@@ -78,7 +78,12 @@
   },
   "enemy_identity": 2,
   "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
-  "authoring_reuse": {
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-death-2e-f0/manifest.json",
+    "original_source_sha256": "186aab758e1f90a0e94465507b4c8ca251b1e4afbb181a07831163ee0768c54e",
+    "method": "Approved selective navy mask"
+  },
+  "original_authoring_reuse": {
     "source_manifest": "assets/modernization/demo-a1-enemy-v2-death-70-f0/manifest.json",
     "source_sha256": "186aab758e1f90a0e94465507b4c8ca251b1e4afbb181a07831163ee0768c54e",
     "generation_metadata_sha256": "440893cb813d2ec09fea6bf93dd4eda4d02e1b21d8a7bcc24f7f8884be8bcd89",

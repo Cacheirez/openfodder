@@ -77,5 +77,10 @@
     "ground_shadow": "none; preserve independent native commands"
   },
   "enemy_identity": 2,
-  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380"
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-death-6a-f0/manifest.json",
+    "original_source_sha256": "4984d1549369482fac93a7981eac9380d9a23b3a6d3b2577ee074574b36bd8f3",
+    "method": "Approved selective navy mask"
+  }
 }

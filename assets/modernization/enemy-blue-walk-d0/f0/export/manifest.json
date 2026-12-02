@@ -75,5 +75,10 @@
       }
     ],
     "ground_shadow": "none; preserve independent native commands"
+  },
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f0/manifest.json",
+    "original_source_sha256": "06750e34b5e4ee07db1cf048226dc03b090a6ca542eadaeb5dbed76d52f8233e",
+    "method": "Approved selective navy mask"
   }
 }

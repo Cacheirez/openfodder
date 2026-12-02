@@ -1,6 +1,8 @@
 # Revisión jugando — soldados enemigos P1
 
-Estado: candidato preparado para revisión de Miguel; sin aceptación visual/jugable global. Hito enemigo en curso, con producción e integración del inventario finito comprobadas salvo la excepción documentada 4B/F0.
+> Candidato anterior de identidad gris oliva, conservado para recuperación. La revisión vigente es [enemigos azul oscuro](REVISION_ENEMIGOS_AZULES_P1.md).
+
+Estado histórico: candidato preparado para revisión de Miguel; sin aceptación visual/jugable global. Hito enemigo en curso, con producción e integración del inventario finito comprobadas salvo la excepción documentada 4B/F0.
 
 En PowerShell:
 

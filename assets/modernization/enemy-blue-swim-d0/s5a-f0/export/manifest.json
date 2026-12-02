@@ -86,5 +86,10 @@
       "reason": "Uniform source scale and common direction crop; original RGBA/PNG/source preserved",
       "native_waterline_bottom": 13
     }
-  ]
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-5a-f0/manifest.json",
+    "original_source_sha256": "d7c6e12c7662909c89941cd12414da902551404d3151d6331ebcaba173afd897",
+    "method": "Approved selective navy mask"
+  }
 }

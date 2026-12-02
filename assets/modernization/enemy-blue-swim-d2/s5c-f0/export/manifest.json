@@ -85,5 +85,10 @@
       "previous_manifest": "manifest-before-proportions-v2.json",
       "reason": "Near-uniform quantized scale and shared direction anchor; originals preserved"
     }
-  ]
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-5c-f0/manifest.json",
+    "original_source_sha256": "2c3a38cb0d3f361060c5a9207f2ea781ea064cf9a6dfb7497faf0ee57366cb2b",
+    "method": "Approved selective navy mask"
+  }
 }

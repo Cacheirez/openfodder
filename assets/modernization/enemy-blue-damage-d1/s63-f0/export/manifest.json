@@ -85,5 +85,10 @@
       "previous_manifest": "manifest-before-native-anchor-v2.json",
       "reason": "Per-frame proportional native box fit; original master/derivatives preserved"
     }
-  ]
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-death-63-f0/manifest.json",
+    "original_source_sha256": "7a4180c1d4bc83a37dfacaaca06dc56a96085024e9a377b10a0d1bbdaf49888f",
+    "method": "Approved selective navy mask"
+  }
 }

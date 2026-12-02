@@ -88,7 +88,12 @@
   },
   "enemy_identity": 2,
   "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
-  "authoring_reuse": {
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-da-f1/manifest.json",
+    "original_source_sha256": "768be19e6efafc43af25f43a512cc146235124434bd990cce17099c3e3b73351",
+    "method": "Approved selective navy mask"
+  },
+  "original_authoring_reuse": {
     "source_manifest": "assets/modernization/demo-a1-enemy-v2-pose-d9-f1/manifest.json",
     "source_sha256": "768be19e6efafc43af25f43a512cc146235124434bd990cce17099c3e3b73351",
     "generation_metadata_sha256": "18279f13e136b3701f764b578b887bdb0ef8baf18cc4e8ebf4d5e13fa2f38648",

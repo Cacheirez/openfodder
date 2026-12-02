@@ -77,5 +77,10 @@
     "ground_shadow": "none; preserve independent native commands"
   },
   "enemy_identity": 2,
-  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380"
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-a7-f5/manifest.json",
+    "original_source_sha256": "2b78484662e8043f3b5c0dcef7c25cea65cebdf45d3e1f3bed224c3c31cbb430",
+    "method": "Approved selective navy mask"
+  }
 }

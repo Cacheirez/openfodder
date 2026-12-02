@@ -87,5 +87,10 @@
     ]
   },
   "enemy_identity": 2,
-  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380"
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-d9-f9/manifest.json",
+    "original_source_sha256": "e2f6f10e90f077a49489b3fe8c4539db4230ce9e7a0ce03d5bf84ae2fe06cafc",
+    "method": "Approved selective navy mask"
+  }
 }

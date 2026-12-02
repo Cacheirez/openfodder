@@ -77,5 +77,10 @@
     "ground_shadow": "none; preserve independent native commands"
   },
   "enemy_identity": 2,
-  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380"
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-44-f2/manifest.json",
+    "original_source_sha256": "167995f1118fe324f3d5ca0bda9a2c4a2a96ca5aee64400bab4f0b91584b04ce",
+    "method": "Approved selective navy mask"
+  }
 }

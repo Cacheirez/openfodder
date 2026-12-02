@@ -29,6 +29,10 @@ def export(original_path, blue_dir, builders):
     out.mkdir()
     m['source'].update(file='../source.png', sha256=sha(source),
         generator='Authorized deterministic selective navy mask; original master retained')
+    m['uniform_revision'] = dict(original_manifest=original_path.relative_to(ROOT).as_posix(),
+        original_source_sha256=original['source']['sha256'], method='Approved selective navy mask')
+    if 'authoring_reuse' in m:
+        m['original_authoring_reuse'] = m.pop('authoring_reuse')
     with tempfile.TemporaryDirectory(prefix='openfodder-blue-export-') as scratch:
         for asset in m['assets']:
             p = placement_for_asset(e, asset)
