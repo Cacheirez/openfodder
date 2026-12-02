@@ -2884,10 +2884,53 @@
         "outside_mask_identical": true
       },
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-ac-f2/manifest.json",
+      "config": "assets/modernization/enemy-blue-rocket-d4/mask-sac-f2.json",
+      "directory": "assets/modernization/enemy-blue-rocket-d4/sac-f2",
+      "original_source_sha256": "ce0e57fef582f07872d4aa369a2f56853b6d5c0cbc8277aa1d3ac855ddf5c4e8",
+      "source_sha256": "434b7566c8eac8d961a04d54b6e67e76c1d9055a5b43d45230ce148a0c201ab8",
+      "pose": {
+        "type": 36,
+        "sheet": 172,
+        "frame": 2
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-ac-f2-8x",
+          "original_sha256": "1f76b56d8a557391f4716d98dd92d4e168f62899e111288ab2b4fecc6e2277dd",
+          "file": "assets/modernization/enemy-blue-rocket-d4/sac-f2/export/enemy-v2-pose-ac-f2-8x.rgba",
+          "sha256": "3c0f067cbcfc64eb2e35843957a2c86e61f7997f715c5e6323685dd4efbb0a82",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-ac-f2-12x",
+          "original_sha256": "b16b81955f78386bb1467984c0518f102939cb42be2eca645ed47eb68b8ca0b4",
+          "file": "assets/modernization/enemy-blue-rocket-d4/sac-f2/export/enemy-v2-pose-ac-f2-12x.rgba",
+          "sha256": "76a6755bab6450cd1847ec254f78b1b0bcca17a406cd4220abdc8bda1ff8ec74",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 291925,
+        "mask_sha256": "90163fa0e376b3ab5e3ce1e0fa0dd341d5cdbb044ec6545f4bf15246ab466bbb",
+        "alpha_sha256": "e720be0b03544eaa0cb31fb48464a9f03d0f499cba5b7c37e2f723896940d1f4",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     }
   ],
   "counts": {
-    "poses": 67,
-    "derivatives": 134
+    "poses": 68,
+    "derivatives": 136
   }
 }
