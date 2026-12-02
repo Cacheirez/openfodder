@@ -1,0 +1,15 @@
+{
+  "block": "E3.BLUE.WALK.D0",
+  "status": "PASS technical and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 3,
+    "derivatives": 6
+  },
+  "checks": [
+    "Three original poses retained",
+    "Six exact-alpha derivatives 8x/12x",
+    "Native placement/crop/signatures retained",
+    "Recolour reproduction and outside-mask/protected-region invariants PASS"
+  ],
+  "next": "E3.BLUE.WALK.D1: sheet43 frames0..2"
+}

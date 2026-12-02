@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "uniform": "approved dark navy, E01/v2 identity",
+  "approval": "Miguel: sí, ese color está bien (2026-12-02)",
+  "status": "Progressive uniform correction; original E01/v2 registry remains intact",
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-walk-d0/mask-f0.json",
+      "directory": "assets/modernization/enemy-blue-walk-d0/f0",
+      "original_source_sha256": "06750e34b5e4ee07db1cf048226dc03b090a6ca542eadaeb5dbed76d52f8233e",
+      "source_sha256": "5c9f5230f914ef9fd93fc776af5403a6279800cc02a99ec936752852b3909746",
+      "pose": {
+        "type": 5,
+        "sheet": 66,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-42-f0-8x",
+          "original_sha256": "407e918acc9b41045d40d15c40fb27c5d84e2c082891d63adb0793f345fdfc3f",
+          "file": "assets/modernization/enemy-blue-walk-d0/f0/export/enemy-blue-walk-42-f0-8x.rgba",
+          "sha256": "5d86385f5ee1ea30fad3090b3e0146b59d90f33ea6844eabef53278ac4798d1e",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-42-f0-12x",
+          "original_sha256": "0479429f0928598e75afd33726ef929478d02b677a49c81f9f75669698f8de37",
+          "file": "assets/modernization/enemy-blue-walk-d0/f0/export/enemy-blue-walk-42-f0-12x.rgba",
+          "sha256": "0a9cc3800e35e4f445e8f0c3e6318421c85e83b56d26addb930276bd91af6617",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 375479,
+        "mask_sha256": "13afe6dc8795d735744aa0146aafbd1d5457a171e7e1d85272475c9970092e7b",
+        "alpha_sha256": "ec5891724a939b812ec4292d2a3880f024bf5ce41ad2867a3ddf01a2ac37bb52",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f1/manifest.json",
+      "config": "assets/modernization/enemy-blue-sample-42-f1/mask-config.json",
+      "directory": "assets/modernization/enemy-blue-sample-42-f1/selective-v3",
+      "original_source_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+      "source_sha256": "027ffca7e4d3fc1876ae2657938db08466ea42fe9a311f085de7a741ce5f7d74",
+      "pose": {
+        "type": 5,
+        "sheet": 66,
+        "frame": 1
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-42-f1-8x",
+          "original_sha256": "751d8d7c67eb6e08f132a53c3188f0c25063094bc5362c356204ddb28d076ce9",
+          "file": "assets/modernization/enemy-blue-sample-42-f1/selective-v3/export/enemy-blue-walk-42-f1-8x.rgba",
+          "sha256": "ce2ce52889c3efed98e164392d7e479d78ebb49aed77a9b5eea30addd7dffdae",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-42-f1-12x",
+          "original_sha256": "3af2534bf3eb1995513b847b2150574775bee448bc33bb40c07552e7609d6d18",
+          "file": "assets/modernization/enemy-blue-sample-42-f1/selective-v3/export/enemy-blue-walk-42-f1-12x.rgba",
+          "sha256": "0d98900d4b9f448f9ad2cf8b658b6a5dbaf7313958f3323381e50cf05e84d4f9",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 383142,
+        "mask_sha256": "2cbe1de7726d3e28a1b5c442e05d167028d7d47ffeb00a6631bccbc0d03680c4",
+        "alpha_sha256": "55b664b17d41c2e63611da13d5da74920478073f1242a470bf4207599055dc76",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f2/manifest.json",
+      "config": "assets/modernization/enemy-blue-walk-d0/mask-f2.json",
+      "directory": "assets/modernization/enemy-blue-walk-d0/f2",
+      "original_source_sha256": "66e696728a2c883f0d7644c066fdd25bf6c3dfd49ff3bf93a0a333af78d296a2",
+      "source_sha256": "dedd79853a4ad325c3daa7da3c8202cedf158cdc5008d753afd0a0f4de59a49e",
+      "pose": {
+        "type": 5,
+        "sheet": 66,
+        "frame": 2
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-42-f2-8x",
+          "original_sha256": "4be797934f406604171f2d988fb667fde2d768f434b093fa218436c93fcae07b",
+          "file": "assets/modernization/enemy-blue-walk-d0/f2/export/enemy-blue-walk-42-f2-8x.rgba",
+          "sha256": "f1d8cb522859b9c5dd98cd1d343423bab6b1d45d68a3fe5acabcf37d61a77c15",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-42-f2-12x",
+          "original_sha256": "eb7bcd3b0cbdadd975a3433379e51cf09d8d1c3938b0f46bdd752d9c514f1f98",
+          "file": "assets/modernization/enemy-blue-walk-d0/f2/export/enemy-blue-walk-42-f2-12x.rgba",
+          "sha256": "8c0f0b58012506b2020148ea740aed0112a7f208d61573673c19436db970ff6b",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 384070,
+        "mask_sha256": "cdd03fa4c1f022e2780fde4db57a577e93100fce1bb947fc792c5d187e428493",
+        "alpha_sha256": "7192a425530f9758c2c2a50daf6684b8df0453f3127e5617e0569a8235e307cb",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    }
+  ],
+  "counts": {
+    "poses": 3,
+    "derivatives": 6
+  }
+}

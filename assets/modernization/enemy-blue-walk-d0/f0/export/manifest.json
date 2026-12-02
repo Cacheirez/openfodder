@@ -1,0 +1,79 @@
+{
+  "status": "Authorized autonomous enemy art; internal inspection and exact export; not global visual/gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 66,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-blue-walk-42-f0-8x.rgba",
+      "height": 14,
+      "id": "enemy-blue-walk-42-f0-8x",
+      "sha256": "5d86385f5ee1ea30fad3090b3e0146b59d90f33ea6844eabef53278ac4798d1e",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-blue-walk-42-f0-12x.rgba",
+      "height": 14,
+      "id": "enemy-blue-walk-42-f0-12x",
+      "sha256": "0a9cc3800e35e4f445e8f0c3e6318421c85e83b56d26addb930276bd91af6617",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "size": [
+      948,
+      1659
+    ],
+    "mode": "RGBA",
+    "sha256": "5c9f5230f914ef9fd93fc776af5403a6279800cc02a99ec936752852b3909746",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      106,
+      179,
+      830,
+      1524
+    ],
+    "placement": {
+      "x": 4,
+      "y": 0,
+      "width": 8,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "81fcfa28f43605b0ae5d99d17b88bd2b05e364e05aa9413b928ac1b4a223d97b",
+        "bbox": [
+          4,
+          0,
+          12,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "81fcfa28f43605b0ae5d99d17b88bd2b05e364e05aa9413b928ac1b4a223d97b",
+        "bbox": [
+          4,
+          0,
+          12,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  }
+}
