@@ -906,10 +906,139 @@
         "outside_mask_identical": true
       },
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-49-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-walk-d7/mask-f0.json",
+      "directory": "assets/modernization/enemy-blue-walk-d7/f0",
+      "original_source_sha256": "1d9875cc7a4042e2e1c57b7d43251433c955241c0a5cb36e918284c845eb65a4",
+      "source_sha256": "dc6c0b1420af8ba35a72c522e55a3174db97bd8b384abff840ab71016855ac1e",
+      "pose": {
+        "type": 5,
+        "sheet": 73,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-49-f0-8x",
+          "original_sha256": "5766a41e9f7c9746dd18473f5b2fa87780bca9830ad96c13d3c1984be7630429",
+          "file": "assets/modernization/enemy-blue-walk-d7/f0/export/enemy-v2-walk-49-f0-8x.rgba",
+          "sha256": "ead78a061e4ea7bcc04858502a8a424ce49b00f2da83a3c47e6549f5d2071429",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-49-f0-12x",
+          "original_sha256": "d539f7f4412300582652ae856ac053b6eb01d950a7baf0a6ae028cdad3e4c2e8",
+          "file": "assets/modernization/enemy-blue-walk-d7/f0/export/enemy-v2-walk-49-f0-12x.rgba",
+          "sha256": "b9301fbe6856863fd5bdb2bd0745ead9a0a47896f7ae5cb484e8ba0a1c071348",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 373751,
+        "mask_sha256": "e0e4de5ffb8f8c4c5e78b661255a2ac570591446f52f546c98731ff20fbb7d0b",
+        "alpha_sha256": "37ae5e27c189823071e6654086957072c1394b2a2092c028e1a32519343f5ef3",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-49-f1/manifest.json",
+      "config": "assets/modernization/enemy-blue-walk-d7/mask-f1.json",
+      "directory": "assets/modernization/enemy-blue-walk-d7/f1",
+      "original_source_sha256": "c64168957a8abe8cbd3bbebfac45f95b1338cc54fa439aee2ee835263574e212",
+      "source_sha256": "4456bf298f539a850151309b7ad97f87c748b6ca97a2f8bf426d9ac997df88c7",
+      "pose": {
+        "type": 5,
+        "sheet": 73,
+        "frame": 1
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-49-f1-8x",
+          "original_sha256": "35383e6699d5c07524aabe68104c255f7b3b3c3a65fec1e5d1e05b2edd9f844f",
+          "file": "assets/modernization/enemy-blue-walk-d7/f1/export/enemy-v2-walk-49-f1-8x.rgba",
+          "sha256": "dab482d0454a78838faac9685987c74d5d32008732a5be2a9b76f0de533794e0",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-49-f1-12x",
+          "original_sha256": "dd673219aa30b15b1cb7f1ba0123b97d739a36a41247ef3bcc0a45a3ae312f93",
+          "file": "assets/modernization/enemy-blue-walk-d7/f1/export/enemy-v2-walk-49-f1-12x.rgba",
+          "sha256": "1b035929e0022f04b275462153b138f34c2720b1bc913c9f7a81ab23daa536e1",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 362542,
+        "mask_sha256": "c7aa3b683bc2a725320975fe375ab291aaefb734193a09d9e400b7d4b44446ea",
+        "alpha_sha256": "a90bd774de74cd4c9e8da96efde34f8fca6ba3f9381daccbca9ca4d553f30f73",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-49-f2/manifest.json",
+      "config": "assets/modernization/enemy-blue-walk-d7/mask-f2.json",
+      "directory": "assets/modernization/enemy-blue-walk-d7/f2",
+      "original_source_sha256": "1aaa71413036ffe81095a21d1df3a48d11e05abe2ee8a97df0cfe45501e31688",
+      "source_sha256": "5a593ce0f92caa3aa047060a71e9b6f9bea11e6786be44da7369963a812a1419",
+      "pose": {
+        "type": 5,
+        "sheet": 73,
+        "frame": 2
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-walk-49-f2-8x",
+          "original_sha256": "13e64b6368acf5716344d6af8bf7c3a3ddc6f3891c774e330aebf3037bd56518",
+          "file": "assets/modernization/enemy-blue-walk-d7/f2/export/enemy-v2-walk-49-f2-8x.rgba",
+          "sha256": "2abeca57b8f64dfa8dee04adad415919c5fe47c8f08c9b7a3292b81c2ec40eb6",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-walk-49-f2-12x",
+          "original_sha256": "0fd3f267f8e280fe85b1642d4d42d7b6168ea27bdb0bbf4db9b0addbb8862f74",
+          "file": "assets/modernization/enemy-blue-walk-d7/f2/export/enemy-v2-walk-49-f2-12x.rgba",
+          "sha256": "1b9ceba33a1fd08775ccc66443d1f8179099bb55494a6eb012066c458eb7cd7b",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 369780,
+        "mask_sha256": "b23d0c36c362fc83a3102f37ef8f5ac3a928e7fb20a0fb3fe10203ac99093d83",
+        "alpha_sha256": "ab9c6c6edd448eba2f471e4bcfddd12861c0aef187556708903c7d51d1c51949",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     }
   ],
   "counts": {
-    "poses": 21,
-    "derivatives": 42
+    "poses": 24,
+    "derivatives": 48
   }
 }

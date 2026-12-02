@@ -1,0 +1,31 @@
+{
+  "block": "E3.BLUE.WALK.D7",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 24,
+    "derivatives": 48
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-49-f0/manifest.json"
+    },
+    {
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-49-f1/manifest.json"
+    },
+    {
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-49-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-walk-d7/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.AIM.D0 \u2014 apuntado frontal ya auditado10/F0 y52/F0: comprobar reutilizaci\u00f3n de maestro y contratos propios, recolorear una direcci\u00f3n y cualificar antes de D1. Marcha24poses/48derivados terminada; continuar familias existentes dentro del hito, sin arte nuevo ni cambios de simulaci\u00f3n."
+}
