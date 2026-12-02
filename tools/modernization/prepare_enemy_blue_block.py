@@ -37,7 +37,7 @@ def reference(out, block, family, sheet, frames, also_sheet=None):
     return description
 
 
-def paint(out, helmet, protected):
+def paint(out, helmet, protected, textile=None):
     block = json.loads((out/'block.json').read_text())
     known = json.loads(REGISTRY.read_text(encoding='utf-8'))['poses'] if REGISTRY.exists() else []
     for pose in block['poses']:
@@ -62,9 +62,10 @@ def paint(out, helmet, protected):
         # exclusion across an animation when that would freeze uniform pixels.
         frame_helmet = helmet[str(pose['frame'])] if isinstance(helmet, dict) else helmet
         frame_protected = protected.get(str(pose['frame']), []) if isinstance(protected, dict) else protected
+        frame_textile = textile[str(pose['frame'])] if isinstance(textile, dict) else textile
         config = dict(source=(original.parent/'source.png').relative_to(ROOT).as_posix(),
             source_sha256=m['source']['sha256'], helmet=[polygon(frame_helmet)] if frame_helmet else [],
-            textile=[polygon([(0, 0), (1, 0), (1, 1), (0, 1)])],
+            textile=[polygon(p) for p in (frame_textile if frame_textile is not None else [[(0, 0), (1, 0), (1, 1), (0, 1)]])],
             protected_polygons=[polygon(p) for p in frame_protected])
         key = label(pose); path = out/f'mask-{key}.json'
         path.write_text(json.dumps(config, indent=2)+'\n')

@@ -2714,6 +2714,92 @@
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     },
     {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-5a-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-swim-d0/mask-s5a-f0.json",
+      "directory": "assets/modernization/enemy-blue-swim-d0/s5a-f0",
+      "original_source_sha256": "d7c6e12c7662909c89941cd12414da902551404d3151d6331ebcaba173afd897",
+      "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
+      "pose": {
+        "type": 5,
+        "sheet": 90,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-5a-f0-8x",
+          "original_sha256": "c489277cd51a6c0ea46174710e3b192ddfee72c1e861b638df361670ad45560f",
+          "file": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
+          "sha256": "52b99269bd66ed4c56346ad25af8f5d70af15d9c4a313ab8d2028248cb50a018",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-5a-f0-12x",
+          "original_sha256": "a9e745b1959d1dbd2977978cfc2620c3ca6130fd449b9a8d2fd391a960de8f8e",
+          "file": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
+          "sha256": "fd47d2852d5b54fac6da5b72dec2f9049dc5f878ccc4666c1a203041ad6b275f",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 122521,
+        "mask_sha256": "12b447533f792c0cfcc9d9f0016dd22430401a74e07b0fda324caac891999801",
+        "alpha_sha256": "144a7f773e4812cb5dffe3007ca4a15a8e5a07c4fd2a164779bb0db8f041ae70",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-5a-f1/manifest.json",
+      "config": "assets/modernization/enemy-blue-swim-d0/mask-s5a-f1.json",
+      "directory": "assets/modernization/enemy-blue-swim-d0/s5a-f1",
+      "original_source_sha256": "7fe0e089c1096470ac10c6999f9c8db5b2517b5a38b358d639933ca89ac5914b",
+      "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
+      "pose": {
+        "type": 5,
+        "sheet": 90,
+        "frame": 1
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-5a-f1-8x",
+          "original_sha256": "c0faee34fb931256783f22128eec05d98634d5d6a7dbfc5d7d55fc1ef47876c1",
+          "file": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
+          "sha256": "7734e9965373b92448067f96c05ebb73d0ecba4d7d78561acc3b6e32622dca8b",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-5a-f1-12x",
+          "original_sha256": "1e0eadba9dc14d71fb59b9c0a88a5ec6d75c63717243d27917ce8b78686df562",
+          "file": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
+          "sha256": "ecfa739332546a92ffd7301820297099b48f1d56609a2e0e7accf403aacd1c0f",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 120196,
+        "mask_sha256": "ce6d572d2433086d9e73182016ae47e84dc693c6ca3f74a5154e72e89bb165a4",
+        "alpha_sha256": "e247838cd49e655895a9f46cad4a7e6a44ce691036dc021fd6015d0d93a819ca",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
       "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-a8-f2/manifest.json",
       "config": "assets/modernization/enemy-blue-rocket-d0/mask-sa8-f2.json",
       "directory": "assets/modernization/enemy-blue-rocket-d0/sa8-f2",
@@ -3059,7 +3145,7 @@
     }
   ],
   "counts": {
-    "poses": 71,
-    "derivatives": 142
+    "poses": 73,
+    "derivatives": 146
   }
 }
