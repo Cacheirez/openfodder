@@ -5,6 +5,49 @@
   "status": "Progressive uniform correction; original E01/v2 registry remains intact",
   "poses": [
     {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-prone-10-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-aim-d0/mask-s10-f0.json",
+      "directory": "assets/modernization/enemy-blue-aim-d0/s10-f0",
+      "original_source_sha256": "a9859d1c836c20bb58b565d5db98a5b9a8d08328f3fd7383b6664e86c44c2eea",
+      "source_sha256": "5dde5c7c5c433634ed991f3dba59b149e2979cbba5210ccceb816c34b6c4fcf6",
+      "pose": {
+        "type": 5,
+        "sheet": 16,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-prone-10-f0-8x",
+          "original_sha256": "ea2eddd05b9ccf188f2e581026dc056bda55a783b9b86f49c03220bfbe0b2328",
+          "file": "assets/modernization/enemy-blue-aim-d0/s10-f0/export/enemy-v2-prone-10-f0-8x.rgba",
+          "sha256": "cbd188b0a8481444626db330d541500d0c975440f888d6c7140a5ee4037d3287",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-prone-10-f0-12x",
+          "original_sha256": "1c68357d12113d096bebbfda2a7a9ca6d58d82118d6e136417cf915bc05b93a4",
+          "file": "assets/modernization/enemy-blue-aim-d0/s10-f0/export/enemy-v2-prone-10-f0-12x.rgba",
+          "sha256": "78c91e00959d8d0c1aff749079ebaa473cf004060b5c0b704582892176ad0713",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 197352,
+        "mask_sha256": "cb63e0e0fa3c01cb380293198c3dc6c00c1ca1e2032b2c9dce671535610b54bb",
+        "alpha_sha256": "4efb89efb1496bc84ea90246e3ebcc97d91f198263e9ebca85d5c183f6e42828",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
       "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f0/manifest.json",
       "config": "assets/modernization/enemy-blue-walk-d0/mask-f0.json",
       "directory": "assets/modernization/enemy-blue-walk-d0/f0",
@@ -1035,10 +1078,53 @@
         "outside_mask_identical": true
       },
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-prone-52-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-aim-d0/mask-s52-f0.json",
+      "directory": "assets/modernization/enemy-blue-aim-d0/s52-f0",
+      "original_source_sha256": "a9859d1c836c20bb58b565d5db98a5b9a8d08328f3fd7383b6664e86c44c2eea",
+      "source_sha256": "5dde5c7c5c433634ed991f3dba59b149e2979cbba5210ccceb816c34b6c4fcf6",
+      "pose": {
+        "type": 5,
+        "sheet": 82,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-prone-52-f0-8x",
+          "original_sha256": "ea2eddd05b9ccf188f2e581026dc056bda55a783b9b86f49c03220bfbe0b2328",
+          "file": "assets/modernization/enemy-blue-aim-d0/s52-f0/export/enemy-v2-prone-52-f0-8x.rgba",
+          "sha256": "cbd188b0a8481444626db330d541500d0c975440f888d6c7140a5ee4037d3287",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-prone-52-f0-12x",
+          "original_sha256": "1c68357d12113d096bebbfda2a7a9ca6d58d82118d6e136417cf915bc05b93a4",
+          "file": "assets/modernization/enemy-blue-aim-d0/s52-f0/export/enemy-v2-prone-52-f0-12x.rgba",
+          "sha256": "78c91e00959d8d0c1aff749079ebaa473cf004060b5c0b704582892176ad0713",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 197352,
+        "mask_sha256": "cb63e0e0fa3c01cb380293198c3dc6c00c1ca1e2032b2c9dce671535610b54bb",
+        "alpha_sha256": "4efb89efb1496bc84ea90246e3ebcc97d91f198263e9ebca85d5c183f6e42828",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     }
   ],
   "counts": {
-    "poses": 24,
-    "derivatives": 48
+    "poses": 26,
+    "derivatives": 52
   }
 }

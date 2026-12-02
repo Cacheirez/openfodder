@@ -1,0 +1,81 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 82,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-prone-52-f0-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-prone-52-f0-8x",
+      "sha256": "cbd188b0a8481444626db330d541500d0c975440f888d6c7140a5ee4037d3287",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-prone-52-f0-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-prone-52-f0-12x",
+      "sha256": "78c91e00959d8d0c1aff749079ebaa473cf004060b5c0b704582892176ad0713",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1353,
+      1162
+    ],
+    "mode": "RGBA",
+    "sha256": "5dde5c7c5c433634ed991f3dba59b149e2979cbba5210ccceb816c34b6c4fcf6",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      425,
+      215,
+      915,
+      1027
+    ],
+    "placement": {
+      "x": 4,
+      "y": 2,
+      "width": 8,
+      "height": 11
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "18df37e03a3445875d6647ed7a6eb07dcfce5fb9124e1b497c90b6d014afeabd",
+        "bbox": [
+          4,
+          2,
+          12,
+          13
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "18df37e03a3445875d6647ed7a6eb07dcfce5fb9124e1b497c90b6d014afeabd",
+        "bbox": [
+          4,
+          2,
+          12,
+          13
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380"
+}

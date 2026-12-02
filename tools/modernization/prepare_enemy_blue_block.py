@@ -13,21 +13,26 @@ from register_enemy_blue import register, REGISTRY
 BUILDERS = Path('C:/Users/migue/.codex/visualizations/2026/11/06/01a1b328-fed4-7e22-8351-edd56f133b83/openfodder-d3-crops')
 
 
-def reference(out, block, family, sheet, frames):
+def label(pose):
+    return f"s{pose['sheet']:02x}-f{pose['frame']}" if 'sheet' in pose else f"f{pose['frame']}"
+
+
+def reference(out, block, family, sheet, frames, also_sheet=None):
     assert not out.exists(), 'Preserve previous block'
     old = json.loads((ROOT/'assets/modernization/enemy-v2-pose-art.json').read_text(encoding='utf-8'))
-    poses = [p for p in old['poses'] if p['family'] == family and p['sheet'] == sheet and p['frame'] in frames]
+    sheets = {sheet} if also_sheet is None else {sheet, also_sheet}
+    poses = [p for p in old['poses'] if p['family'] == family and p['sheet'] in sheets and p['frame'] in frames]
     assert 0 < len(poses) <= 3 and {p['frame'] for p in poses} == set(frames), 'Explicit audited poses only, at most three'
     out.mkdir()
     description = dict(block=block, family=family, sheet=sheet,
-        poses=[dict(frame=p['frame'], original=p['manifest']) for p in poses])
+        poses=[dict(sheet=p['sheet'], frame=p['frame'], original=p['manifest']) for p in poses])
     (out/'block.json').write_text(json.dumps(description, indent=2)+'\n')
     canvas = Image.new('RGB', (320*len(poses), 580), (66, 66, 66)); draw = ImageDraw.Draw(canvas)
     for i, pose in enumerate(poses):
         path = ROOT/pose['manifest']; m = json.loads(path.read_text(encoding='utf-8'))
         image = Image.open(path.parent/'source.png').convert('RGBA').crop(m['export']['crop'])
         image.thumbnail((310, 520)); canvas.paste(image, (320*i, 30), image)
-        draw.text((320*i+5, 5), f"{sheet:02X}/F{pose['frame']}", fill='white')
+        draw.text((320*i+5, 5), f"{pose['sheet']:02X}/F{pose['frame']}", fill='white')
     canvas.save(out/'input-reference.png')
     return description
 
@@ -43,10 +48,10 @@ def paint(out, helmet, protected):
             source_sha256=m['source']['sha256'], helmet=[polygon(helmet)] if helmet else [],
             textile=[polygon([(0, 0), (1, 0), (1, 1), (0, 1)])],
             protected_polygons=[polygon(p) for p in protected])
-        f = pose['frame']; path = out/f'mask-f{f}.json'
+        key = label(pose); path = out/f'mask-{key}.json'
         path.write_text(json.dumps(config, indent=2)+'\n')
-        prepare(path, out/f'f{f}')
-        export(original, out/f'f{f}', BUILDERS)
+        prepare(path, out/key)
+        export(original, out/key, BUILDERS)
     review(out)
     return dict(block=block['block'], poses=len(block['poses']), status='Inspect review.png before finish')
 
@@ -55,11 +60,12 @@ def review(out):
     block = json.loads((out/'block.json').read_text()); count = len(block['poses'])
     canvas = Image.new('RGB', ((count+1)*200, 425), (78, 86, 66)); draw = ImageDraw.Draw(canvas)
     for i, pose in enumerate(block['poses']):
-        m = json.loads((out/f"f{pose['frame']}/export/manifest.json").read_text())
-        draw.text((i*200+5, 10), f"{block['sheet']:02X}/F{pose['frame']}", fill='white')
+        key = label(pose)
+        m = json.loads((out/key/'export/manifest.json').read_text())
+        draw.text((i*200+5, 10), f"{pose.get('sheet',block['sheet']):02X}/F{pose['frame']}", fill='white')
         for density, top in ((12, 40), (8, 255)):
             a = next(a for a in m['assets'] if a['density'] == density)
-            image = Image.open(out/f"f{pose['frame']}/export"/Path(a['file']).with_suffix('.png'))
+            image = Image.open(out/key/'export'/Path(a['file']).with_suffix('.png'))
             canvas.paste(image, (i*200+(192-image.width)//2, top), image)
     image = Image.open(ROOT/'assets/modernization/soldier-c01/uniform-sample/c01-verde-a-12x.png')
     canvas.paste(image, (count*200, 40), image); draw.text((count*200+5, 10), 'C01 congelado', fill='white')
@@ -69,8 +75,8 @@ def review(out):
 def finish(out, next_task):
     block = json.loads((out/'block.json').read_text())
     for pose in block['poses']:
-        f = pose['frame']
-        register(ROOT/pose['original'], out/f'f{f}', out/f'mask-f{f}.json')
+        key = label(pose)
+        register(ROOT/pose['original'], out/key, out/f'mask-{key}.json')
     registry = json.loads(REGISTRY.read_text(encoding='utf-8'))
     evidence = dict(block=block['block'], status='PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending',
         counts=registry['counts'], poses=block['poses'], review=(out/'review.png').relative_to(ROOT).as_posix(),
@@ -100,12 +106,13 @@ if __name__ == '__main__':
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--block'); p.add_argument('--family')
     p.add_argument('--sheet', type=lambda v: int(v, 0)); p.add_argument('--frames', type=int, nargs='+')
+    p.add_argument('--also-sheet', type=lambda v: int(v, 0), help='Same direction/family, exact authored reuse only')
     p.add_argument('--helmet', default='[]', help='Normalized polygon JSON; empty for no helmet material')
     p.add_argument('--protected', default='[]', help='Normalized protected polygons JSON')
     p.add_argument('--next')
     a = p.parse_args(); out = a.out.resolve()
     if a.action == 'reference':
-        result = reference(out, a.block, a.family, a.sheet, a.frames)
+        result = reference(out, a.block, a.family, a.sheet, a.frames, a.also_sheet)
     elif a.action == 'paint':
         result = paint(out, json.loads(a.helmet), json.loads(a.protected))
     else:
