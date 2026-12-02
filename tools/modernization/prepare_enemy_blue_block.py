@@ -44,10 +44,14 @@ def paint(out, helmet, protected):
         l, t, r, b = m['export']['crop']; w, h = r-l, b-t
         def polygon(points):
             return [[round(l+x*w), round(t+y*h)] for x, y in points]
+        # A thrown/held item moves between frames. Never use one equipment
+        # exclusion across an animation when that would freeze uniform pixels.
+        frame_helmet = helmet[str(pose['frame'])] if isinstance(helmet, dict) else helmet
+        frame_protected = protected.get(str(pose['frame']), []) if isinstance(protected, dict) else protected
         config = dict(source=(original.parent/'source.png').relative_to(ROOT).as_posix(),
-            source_sha256=m['source']['sha256'], helmet=[polygon(helmet)] if helmet else [],
+            source_sha256=m['source']['sha256'], helmet=[polygon(frame_helmet)] if frame_helmet else [],
             textile=[polygon([(0, 0), (1, 0), (1, 1), (0, 1)])],
-            protected_polygons=[polygon(p) for p in protected])
+            protected_polygons=[polygon(p) for p in frame_protected])
         key = label(pose); path = out/f'mask-{key}.json'
         path.write_text(json.dumps(config, indent=2)+'\n')
         prepare(path, out/key)
