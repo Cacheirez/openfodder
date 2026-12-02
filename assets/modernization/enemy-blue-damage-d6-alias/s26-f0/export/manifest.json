@@ -1,0 +1,87 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 38,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-death-26-f0-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-26-f0-8x",
+      "sha256": "1927f6c042fc214fea13bd7dcfc3fd914fcd4a13bcfeeafa6e4df2f397e46ddb",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-death-26-f0-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-26-f0-12x",
+      "sha256": "0bdb26efcdd49c10c5901c590fade50756c159523b4f7ffc3e7c73d0cd6dd4c9",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "45f7415649cbdd8081b7c87e78166ebce56af2616cf082bc0274a8499e0d5035",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      328,
+      173,
+      886,
+      1098
+    ],
+    "placement": {
+      "x": 3,
+      "y": 0,
+      "width": 7,
+      "height": 12
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "8fbc9739bd65fecc06c67e0516419a06f11595364b0c151180e26de27488cf58",
+        "bbox": [
+          2,
+          0,
+          11,
+          12
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "8fbc9739bd65fecc06c67e0516419a06f11595364b0c151180e26de27488cf58",
+        "bbox": [
+          2,
+          0,
+          11,
+          12
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "authoring_reuse": {
+    "source_manifest": "assets/modernization/demo-a1-enemy-v2-death-68-f0/manifest.json",
+    "source_sha256": "a7b114d1d6feb6883fc8cab8b320b38d8f92adec9e96305b83d35b99d584f777",
+    "generation_metadata_sha256": "443dd6182709358720296cbbb27d1167c6c0dd45dfc39765df63675184f00e2d",
+    "reason": "Same native injury table action/direction/frame, distinct type5 person0 contract; authoring reuse, not native alias"
+  }
+}
