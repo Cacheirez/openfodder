@@ -76,14 +76,20 @@ def paint(out, helmet, protected, textile=None):
 
 
 def review(out):
-    block = json.loads((out/'block.json').read_text()); count = len(block['poses'])
-    canvas = Image.new('RGB', ((count+1)*200, 425), (78, 86, 66)); draw = ImageDraw.Draw(canvas)
-    for i, pose in enumerate(block['poses']):
+    block = json.loads((out/'block.json').read_text()); panels = []
+    for pose in block['poses']:
         key = label(pose)
         m = json.loads((out/key/'export/manifest.json').read_text())
-        draw.text((i*200+5, 10), f"{pose.get('sheet',block['sheet']):02X}/F{pose['frame']}", fill='white')
+        formats = list(dict.fromkeys(tuple(a.get('native_formats', [])) for a in m['assets']))
+        for variant in formats:
+            panels.append((pose, key, m, variant))
+    count = len(panels)
+    canvas = Image.new('RGB', ((count+1)*200, 425), (78, 86, 66)); draw = ImageDraw.Draw(canvas)
+    for i, (pose, key, m, variant) in enumerate(panels):
+        suffix = ' PC' if variant == (0,) else ' Amiga' if variant == (1,) else ''
+        draw.text((i*200+5, 10), f"{pose.get('sheet',block['sheet']):02X}/F{pose['frame']}"+suffix, fill='white')
         for density, top in ((12, 40), (8, 255)):
-            a = next(a for a in m['assets'] if a['density'] == density)
+            a = next(a for a in m['assets'] if a['density'] == density and tuple(a.get('native_formats', [])) == variant)
             image = Image.open(out/key/'export'/Path(a['file']).with_suffix('.png'))
             canvas.paste(image, (i*200+(192-image.width)//2, top), image)
     image = Image.open(ROOT/'assets/modernization/soldier-c01/uniform-sample/c01-verde-a-12x.png')

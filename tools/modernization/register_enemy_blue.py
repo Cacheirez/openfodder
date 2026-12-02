@@ -9,6 +9,18 @@ from prepare_enemy_blue import ROOT, recolour, sha
 REGISTRY = ROOT/'assets/modernization/enemy-blue-pose-art.json'
 
 
+def replacement_for_asset(old, assets):
+    matches = [a for a in assets if a['id'] == old['id']]
+    if not matches:
+        # The first three sample exports used an isolated preview ID prefix.
+        matches = [a for a in assets if all(a[k] == old[k] for k in ('density', 'width', 'height'))
+                   and a.get('native_formats') == old.get('native_formats')]
+    assert len(matches) == 1, 'Ambiguous/missing replacement; never collapse native formats'
+    new = matches[0]
+    assert new.get('native_formats') == old.get('native_formats'), 'Native format changed'
+    return new
+
+
 def register(original_path, blue_dir, config_path):
     original = json.loads(original_path.read_text(encoding='utf-8'))
     revised = json.loads((blue_dir/'export/manifest.json').read_text(encoding='utf-8'))
@@ -23,7 +35,7 @@ def register(original_path, blue_dir, config_path):
     assert sha(blue_dir/'source.png') == revised['source']['sha256']
     items = []
     for old in original['assets']:
-        new = next(a for a in revised['assets'] if a['density'] == old['density'])
+        new = replacement_for_asset(old, revised['assets'])
         assert all(old[k] == new[k] for k in ('width', 'height', 'density'))
         raw = blue_dir/'export'/new['file']
         old_raw = original_path.parent/old['file']

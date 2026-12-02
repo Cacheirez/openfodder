@@ -10,19 +10,28 @@ from PIL import Image
 from prepare_enemy_blue import ROOT, sha
 
 
+def placement_for_asset(export_plan, asset):
+    if 'placements_by_format' not in export_plan:
+        return export_plan['placement']
+    formats = asset.get('native_formats')
+    assert formats in ([0], [1]), 'Format-specific placement requires one explicit native format'
+    return export_plan['placements_by_format'][str(formats[0])]
+
+
 def export(original_path, blue_dir, builders):
     original = json.loads(original_path.read_text(encoding='utf-8'))
     assert sha(original_path.parent/'source.png') == original['source']['sha256']
     out = blue_dir/'export'
     assert not out.exists(), 'Preserve previous export'
     m = copy.deepcopy(original)
-    e = m['export']; p = e['placement']; source = blue_dir/'source.png'
+    e = m['export']; source = blue_dir/'source.png'
     assert Image.open(source).size == tuple(original['source']['size'])
     out.mkdir()
     m['source'].update(file='../source.png', sha256=sha(source),
         generator='Authorized deterministic selective navy mask; original master retained')
     with tempfile.TemporaryDirectory(prefix='openfodder-blue-export-') as scratch:
         for asset in m['assets']:
+            p = placement_for_asset(e, asset)
             d = asset['density']; width = asset['width']; height = asset['height']
             header = Path(scratch)/'pixels.hpp'
             subprocess.run([str(builders/'openfodder_batch_builder.exe'), str(source), str(header), str(d), 'PlayerPose',
