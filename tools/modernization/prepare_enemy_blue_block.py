@@ -39,8 +39,22 @@ def reference(out, block, family, sheet, frames, also_sheet=None):
 
 def paint(out, helmet, protected):
     block = json.loads((out/'block.json').read_text())
+    known = json.loads(REGISTRY.read_text(encoding='utf-8'))['poses'] if REGISTRY.exists() else []
     for pose in block['poses']:
         original = ROOT/pose['original']; m = json.loads(original.read_text(encoding='utf-8'))
+        reusable = next((e for e in known if e['original_source_sha256'] == m['source']['sha256']), None)
+        if reusable:
+            config = json.loads((ROOT/reusable['config']).read_text())
+            config.update(source=(original.parent/'source.png').relative_to(ROOT).as_posix(),
+                qualified_master_reuse=reusable['directory'])
+            key = label(pose); path = out/f'mask-{key}.json'
+            path.write_text(json.dumps(config, indent=2)+'\n')
+            prepare(path, out/key)
+            # Reuse is justified by exact original bytes, not by a similar pose.
+            from prepare_enemy_blue import sha
+            assert sha(out/key/'source.png') == reusable['source_sha256'], 'Qualified master reuse drift'
+            export(original, out/key, BUILDERS)
+            continue
         l, t, r, b = m['export']['crop']; w, h = r-l, b-t
         def polygon(points):
             return [[round(l+x*w), round(t+y*h)] for x, y in points]

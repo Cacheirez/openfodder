@@ -1,0 +1,87 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 81,
+    "frame": 2
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-51-f2-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-51-f2-8x",
+      "sha256": "dab482d0454a78838faac9685987c74d5d32008732a5be2a9b76f0de533794e0",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-51-f2-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-51-f2-12x",
+      "sha256": "1b035929e0022f04b275462153b138f34c2720b1bc913c9f7a81ab23daa536e1",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      887,
+      1774
+    ],
+    "mode": "RGBA",
+    "sha256": "4456bf298f539a850151309b7ad97f87c748b6ca97a2f8bf426d9ac997df88c7",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      61,
+      212,
+      803,
+      1471
+    ],
+    "placement": {
+      "x": 5,
+      "y": 0,
+      "width": 7,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "9e3bae0c23a529531bf922c63e5c83a70cfa29ad18d3ac5fb8a01c6b20a41a20",
+        "bbox": [
+          5,
+          0,
+          12,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "9e3bae0c23a529531bf922c63e5c83a70cfa29ad18d3ac5fb8a01c6b20a41a20",
+        "bbox": [
+          5,
+          0,
+          12,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "authoring_reuse": {
+    "source_manifest": "assets/modernization/demo-a1-enemy-v2-walk-49-f1/manifest.json",
+    "source_sha256": "c64168957a8abe8cbd3bbebfac45f95b1338cc54fa439aee2ee835263574e212",
+    "generation_metadata_sha256": "ef7ed760929da511a2991eda4e9eb8a5ba77e58af7e300b7d3dedc5165857fb8",
+    "reason": "Both full native signatures/dimensions and own anchors equal; no runtime alias"
+  }
+}
