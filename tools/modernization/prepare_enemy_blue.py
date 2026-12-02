@@ -32,7 +32,9 @@ def gate(value, lo, full_lo, full_hi, hi):
 
 def masks(source, config):
     h, s, v = source.convert('HSV').split()
-    chroma = ImageChops.multiply(h.point([gate(i, 20, 25, 55, 68) for i in range(256)]),
+    hue_gate = config.get('hue_gate', [20, 25, 55, 68])
+    assert len(hue_gate) == 4 and all(a < b for a, b in zip(hue_gate, hue_gate[1:])), 'Invalid hue gate'
+    chroma = ImageChops.multiply(h.point([gate(i, *hue_gate) for i in range(256)]),
                                 s.point([gate(i, 6, 12, 68, 96) for i in range(256)]))
     chroma = ImageChops.multiply(chroma, v.point([0 if i < 24 else 255 for i in range(256)]))
     chroma = ImageChops.multiply(chroma, source.getchannel('A').point([0 if i < 16 else 255 for i in range(256)]))

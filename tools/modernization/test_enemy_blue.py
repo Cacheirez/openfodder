@@ -32,6 +32,15 @@ class BlueUniformTests(unittest.TestCase):
         for x, colour in enumerate(colours):
             self.assertEqual(revised.getpixel((x, 6)), colour)
 
+    def test_warm_olive_override_preserves_an_explicit_guard(self):
+        self.source = Image.new('RGBA', (8, 8), (132, 118, 102, 253))
+        self.config['hue_gate'] = [16, 20, 55, 68]
+        selected, _ = masks(self.source, self.config)
+        self.assertEqual(selected['textile'].getpixel((1, 6)), 255)
+        revised, _, _ = recolour(self.source, self.config)
+        self.assertEqual(revised.getpixel((3, 3)), self.source.getpixel((3, 3)))
+        self.assertGreater(revised.getpixel((1, 6))[2], revised.getpixel((1, 6))[0])
+
 
 if __name__ == '__main__':
     unittest.main()
