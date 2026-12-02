@@ -1,0 +1,89 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 94,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-5e-f0-8x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-5e-f0-8x",
+      "sha256": "4125306a24c93bd27957b3e8297377cd1f807df1db63796858a7d43322a3210c",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-5e-f0-12x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-5e-f0-12x",
+      "sha256": "a2cad1bf24ecff2c9e63faed08af3927a49dc3d1a42f768505f90650f9694af4",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "sha256": "3ac25a90ff37bb36e6f481f9bf6fff4aeca51cd008abc02855ccb9da574f5709",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      229,
+      188,
+      1069,
+      1038
+    ],
+    "placement": {
+      "x": 1,
+      "y": 1,
+      "width": 13,
+      "height": 13
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "874f676ec38c07716ac6c352ddb2b9a8fb9c957cf60e8f281994b2fc32500f33",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "874f676ec38c07716ac6c352ddb2b9a8fb9c957cf60e8f281994b2fc32500f33",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revisions": [
+    {
+      "name": "proportions-v2",
+      "date": "2026-11-26",
+      "previous_manifest": "manifest-before-proportions-v2.json",
+      "reason": "Near-uniform quantized scale and shared direction anchor; originals preserved"
+    }
+  ]
+}
