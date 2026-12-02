@@ -5,7 +5,7 @@
 ## Control operativo — siguiente paso (lectura inicial obligatoria)
 **Única autoridad sobre el trabajo inmediato.** Plan2.74 vigente. Rama `modernization/windows-foundation`; PR#1 abierta, borrador y sin fusionar. Nunca modificar master, usar subagentes ni cambiar de modelo sin permiso.
 
-- **Azul oscuro — progreso actual:** 77poses/154derivados cualificados; último microbloqueE3.BLUE.SWIM.D2 PASS técnico e inspección interna, sin aceptación jugando. Originales/candidatos anteriores intactos. [Evidencia](evidence/e3-blue-swim-d2.json).
+- **Azul oscuro — progreso actual:** 79poses/158derivados cualificados; último microbloqueE3.BLUE.SWIM.D3 PASS técnico e inspección interna, sin aceptación jugando. Originales/candidatos anteriores intactos. [Evidencia](evidence/e3-blue-swim-d3.json).
 - **E3.BLUE.WALK.D1 PASS:**43/F0..2, acumulado6poses/12derivados azules; alfa exacto y geometría nativa, máscaras reproducibles y comparación8×/12× con C01 comprobadas. [Evidencia](evidence/enemy-blue-walk-d1.json).
 - **E3.BLUE.WALK.D0 PASS:** marcha frontal42/F0..2 cualificada:3poses/6derivados azules, alfa maestro/derivados exacto, regiones protegidas, reproducción y contratos nativos intactos; originales y candidatos anteriores conservados. [Evidencia](evidence/enemy-blue-walk-d0.json).
 - **E3.BLUE.SAMPLE PASS técnico:** color azul oscuro aprobado por Miguel («sí, ese color está bien»). Recoloreado selectivo42/F1 con alfa exacto de maestro y derivados8×/12×, regiones protegidas y píxeles fuera de máscara intactos; tres pruebas focalizadas PASS. Versión cualificada local selective-v3, comparación con protagonista congelado y referencia aprobada conservada; sin aceptación jugando. [Evidencia](../../assets/modernization/enemy-blue-sample-42-f1/selective-v3/validation.json).
@@ -53,7 +53,7 @@
 - **E3.LEADER.RA comprobado:**51posesPC/51no-writeAmiga de106/persona2 y rutas reales de reposo/movimiento/vehículo/marcador; elegibilidad finita y exclusiones definidas, sin cambio Source. [Contrato](evidence/enemy-leader-runtime-source-audit-v1.json).
 - **E3.LEADER.RH cerrado técnicamente:**H3/Window/A2locales y cinco workflowsCI completosPASS sobrea192; continuidad comprobada y revisión de Miguel pendiente. [Cierre](evidence/enemy-leader-runtime-ci-h3-a192e5c2.json).
 - **E3.ENEMY.REVIEW.PREP comprobado:**copia Sourcea192 y473activos/457archivosRGBA,59969664bytes; CMD-ComprobarPASS, diez lanzadores previos intactos. Revisión de Miguel pendiente. [Instrucciones](REVISION_ENEMIGOS_P1.md).
-- **Siguiente tarea única:** E3.BLUE.SWIM.D3 — natación5D/F0,F1 trasera izquierda; máscaras limitadas a casco/ropa y guardas de agua/espuma, conservar recorte/alfa y ausencia de suelo añadido, revisar y publicar antes de D4. Dentro del inventario autorizado.
+- **Siguiente tarea única:** E3.BLUE.SWIM.D4 — natación5E/F0,F1 trasera central; máscaras limitadas a casco/ropa y guardas de agua/espuma, conservar recorte/alfa y ausencia de suelo añadido, revisar y publicar antes de D5. Dentro del inventario autorizado.
 - **Límites:** sin B, civiles generales/vehículos, escenarios nuevos, scroll ni16:9. Mantener simulación/IA/RNG/colisiones/reloj/dirección/frame, clásico independiente, fallback ante errores reales y64MiB. ZIP ajeno y lanzadores anteriores intactos.
 
 
