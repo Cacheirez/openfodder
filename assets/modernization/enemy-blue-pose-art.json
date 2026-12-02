@@ -9768,6 +9768,135 @@
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     },
     {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-d8-f6/manifest.json",
+      "config": "assets/modernization/enemy-blue-leader-d8-d2/mask-sd8-f6.json",
+      "directory": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f6",
+      "original_source_sha256": "357dc3e82590b585f8d64dec6a48cfa338d0b2afbf7cfbbd1b544ff6c6aced9d",
+      "source_sha256": "485e5fbb809b0ab6bd7b85a0c004c38bb1bae215502da0b935e1adbed87190b4",
+      "pose": {
+        "type": 106,
+        "sheet": 216,
+        "frame": 6
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-d8-f6-pc-8x",
+          "original_sha256": "effabe67602c9c1c7197842d771081b22796d09d83edcc73053f3bfe0192d2ef",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f6/export/enemy-v2-pose-d8-f6-pc-8x.rgba",
+          "sha256": "95bee454c6d144140c1e4073048e59e0f01c07c7146ed031755c7a31657ef2cc",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-d8-f6-pc-12x",
+          "original_sha256": "47b0bc2f9fb482a29a5478d753998d560c1d1b49a169a3e7d80c4ba85f842326",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f6/export/enemy-v2-pose-d8-f6-pc-12x.rgba",
+          "sha256": "48b72d8d09531047de2e08baa8189c50c8a48679a4e191462656bb8e9a4b5ff1",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 266626,
+        "mask_sha256": "62b0bbeae6cce365bd432681367eb3d4cb7e7dfd1ef27cd2ceddc89eea69ebe3",
+        "alpha_sha256": "af3820bb3ffc23762e05c9c4999ce61003d669e26aacacc4ddcea95996eabbbc",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-d8-f7/manifest.json",
+      "config": "assets/modernization/enemy-blue-leader-d8-d2/mask-sd8-f7.json",
+      "directory": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f7",
+      "original_source_sha256": "b995e0acc579b1107c6f11617f27b595a54cb216c642c668619db3ea3b52c2ce",
+      "source_sha256": "51cba2c532510b58d8b10db3e3f8bb6930ebdbbe6b089eb961d86336b71ee492",
+      "pose": {
+        "type": 106,
+        "sheet": 216,
+        "frame": 7
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-d8-f7-pc-8x",
+          "original_sha256": "fb2adc0aac05f6a070fa1b307f9ba65985b7750fa3716df8186639009e14e2cd",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f7/export/enemy-v2-pose-d8-f7-pc-8x.rgba",
+          "sha256": "c42f1d14f5669982599c04400dba316f75fa9cc7c39053e953ef13e35f125915",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-d8-f7-pc-12x",
+          "original_sha256": "339e4835109e4d70fdb04189ce2ead29fa71a8370d7ec564e1ee531c1816a866",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f7/export/enemy-v2-pose-d8-f7-pc-12x.rgba",
+          "sha256": "cc05c95188aa4e9843b50fbac2cfccb7e72af7de2a687de27f0c384f180d4f62",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 247739,
+        "mask_sha256": "95e78fdda233b1ce2fb543f856786221ae7e8028f2c967fcc9bd7ee2599f472f",
+        "alpha_sha256": "d2edf4d0b7d156612e402c26e060012de36f499dcdffbc3183a87f0b70041269",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-d8-f8/manifest.json",
+      "config": "assets/modernization/enemy-blue-leader-d8-d2/mask-sd8-f8.json",
+      "directory": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f8",
+      "original_source_sha256": "0b5d670580f02c0a62a1a00539b7ca1a40a8bf94a19825852c9bd8f1bd44a679",
+      "source_sha256": "b78f4a270d24df4dddbc41e8a6c904ac40c03cd0547314d503f186bd51b20eb5",
+      "pose": {
+        "type": 106,
+        "sheet": 216,
+        "frame": 8
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-d8-f8-pc-8x",
+          "original_sha256": "1fff0cdd638999921a458a4b674320eae8d37024233461078aca9ddb4f843fb0",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f8/export/enemy-v2-pose-d8-f8-pc-8x.rgba",
+          "sha256": "6818b33da535339f5948be1d096d78cfe533dbae5a77e1a8ca8119780f8e423d",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-d8-f8-pc-12x",
+          "original_sha256": "8f2871c2444efb3fa44dcfb64eac7e8cd2624eb887193974e48a2ae08b209be3",
+          "file": "assets/modernization/enemy-blue-leader-d8-d2/sd8-f8/export/enemy-v2-pose-d8-f8-pc-12x.rgba",
+          "sha256": "cb057df6918e2b0925c9b9fdabe2944bb6b57704a0340e95085dce4c52f4a3de",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 285728,
+        "mask_sha256": "2f2566bfa199fdfe470a63be6365bcf99a93f9056443997f9cd648af81c40c3a",
+        "alpha_sha256": "594461730d0cde9bfee9b879510493fd05db3a35be5b2f3056b4bd6aa8bc4033",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
       "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-dc-f0/manifest.json",
       "config": "assets/modernization/enemy-blue-guard-dc/mask-sdc-f0.json",
       "directory": "assets/modernization/enemy-blue-guard-dc/sdc-f0",
@@ -9812,7 +9941,7 @@
     }
   ],
   "counts": {
-    "poses": 222,
-    "derivatives": 470
+    "poses": 225,
+    "derivatives": 476
   }
 }
