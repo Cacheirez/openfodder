@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 438583,
+  "mask_sha256": "c9bb453d3cbafb517dd810a916e7f520e9c1bd67f578c94a878e2c9b768cee77",
+  "alpha_sha256": "06e954522dfd89ac276e2c72ecb4fff81a7ae6e9a1f45737010554957042b1c5",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/demo-a1-enemy-v2-walk-46-f1/source.png",
+  "original_sha256": "d281bc5bc2492704d6270cf875e3aabeb896ad9d8143a5fd839a28cdd95df1de",
+  "revised_sha256": "1715e110da3de9549fd0d952c4fc544b2cc21c9e1972e6511c240abea3c2acbe",
+  "size": [
+    948,
+    1659
+  ],
+  "config_sha256": "75152eafdb180cbf87b75b4bb51447d4a538379658a1692fc1971109423b707d",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}
