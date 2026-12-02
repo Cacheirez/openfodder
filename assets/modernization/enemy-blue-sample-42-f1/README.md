@@ -21,3 +21,12 @@ a sus tamaños de píxel 128×112 y 192×168, sin ampliación CSS.
 Pendiente: elección explícita del método para preservar alfa y zonas
 protegidas; se ha propuesto el recoloreado selectivo con máscaras del flujo
 previo de C01. No hay aceptación visual/jugable ni entrega azul para jugar.
+
+## Recoloreado selectivo cualificado
+
+Miguel aprobó el tono: «sí, ese color está bien». `selective-v3` conserva
+el alfa exacto del maestro y los dos derivados, caja/ancla y regiones
+protegidas. Tres pruebas de invariantes PASS; comparación en
+`selective-v3/comparison.png`. `selective-v1/v2` son iteraciones descartadas
+por solapamientos de máscara, conservadas para trazabilidad. Solo v3 está
+cualificada internamente; sigue pendiente la revisión jugando.

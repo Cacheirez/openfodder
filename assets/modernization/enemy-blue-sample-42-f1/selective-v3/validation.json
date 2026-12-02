@@ -1,0 +1,34 @@
+{
+  "changed_pixels": 383142,
+  "mask_sha256": "2cbe1de7726d3e28a1b5c442e05d167028d7d47ffeb00a6631bccbc0d03680c4",
+  "alpha_sha256": "55b664b17d41c2e63611da13d5da74920478073f1242a470bf4207599055dc76",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/enemy-identity-v2/source.png",
+  "original_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revised_sha256": "027ffca7e4d3fc1876ae2657938db08466ea42fe9a311f085de7a741ce5f7d74",
+  "size": [
+    948,
+    1659
+  ],
+  "config_sha256": "5416b7e99828bfa28ea472351634854b8f4778b6d1fd899204af3daf7d29af2c",
+  "status": "Exact pixel invariants PASS; internal visual inspection required",
+  "derivatives": [
+    {
+      "density": 8,
+      "alpha_identical": true,
+      "raw_bytes": 57344,
+      "sha256": "ce2ce52889c3efed98e164392d7e479d78ebb49aed77a9b5eea30addd7dffdae"
+    },
+    {
+      "density": 12,
+      "alpha_identical": true,
+      "raw_bytes": 129024,
+      "sha256": "0d98900d4b9f448f9ad2cf8b658b6a5dbaf7313958f3323381e50cf05e84d4f9"
+    }
+  ],
+  "internal_visual": "Inspected at native derivative dimensions: blue readable, painted volume, warm details retained; not Miguel gameplay acceptance",
+  "approved_colour_quote": "sí, ese color está bien",
+  "approval_date": "2026-12-02"
+}
