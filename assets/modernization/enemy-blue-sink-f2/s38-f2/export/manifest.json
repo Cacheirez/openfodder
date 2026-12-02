@@ -1,0 +1,88 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 56,
+    "frame": 2
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-38-f2-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-38-f2-8x",
+      "sha256": "5bccb88fc10e7423b543da7a931592274c9a1fafb854d42a3153e6b56c3f15e1",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-38-f2-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-38-f2-12x",
+      "sha256": "fd87a5b6f84eb105c64bfb5b1616774e7ec3bb542ebf34ea0944be9900d201e9",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "sha256": "535fc6d81f025e0d8db4e126721e7e69df06a15cdae6cf318ffbc46eddb4efe1",
+    "generator": "Authorized deterministic selective navy mask; original master retained",
+    "reused_from": "assets/modernization/demo-a1-enemy-v2-pose-7a-f2/source.png"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      97,
+      167,
+      859,
+      1204
+    ],
+    "placement": {
+      "x": 2,
+      "y": 0,
+      "width": 10,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "1993ef45eecc30bf6e18df9015b3d257dbbdace6e205f75be9546069ddda9c9d",
+        "bbox": [
+          2,
+          0,
+          12,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "1993ef45eecc30bf6e18df9015b3d257dbbdace6e205f75be9546069ddda9c9d",
+        "bbox": [
+          2,
+          0,
+          12,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "authoring_reuse": {
+    "source_manifest": "assets/modernization/demo-a1-enemy-v2-pose-7a-f2/manifest.json",
+    "source_sha256": "fd0a1bde89a4026b0935e8b218e7e90551bda04e881e0ef77ba765c1274ad1d6",
+    "generation_metadata_sha256": "913ae52a9f9c4de5ba7e1dacbf79ed7c80026774ed8ba1d314337f2502354bc4",
+    "reason": "Original friendly pose reference verified against own initial native signature; no runtime alias"
+  }
+}
