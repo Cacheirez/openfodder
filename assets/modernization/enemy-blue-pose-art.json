@@ -1510,6 +1510,92 @@
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     },
     {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-4b-f1/manifest.json",
+      "config": "assets/modernization/enemy-blue-grenade-d1/mask-s4b-f1.json",
+      "directory": "assets/modernization/enemy-blue-grenade-d1/s4b-f1",
+      "original_source_sha256": "c0270eadfcb5b33a5c4b24783da6103204e232076c529a661c66cbb2e1e51365",
+      "source_sha256": "a19aa2db7e78e0c605c40ad42b8369f87bb79fabe5158f7424c9fb04477ba8a0",
+      "pose": {
+        "type": 5,
+        "sheet": 75,
+        "frame": 1
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-4b-f1-8x",
+          "original_sha256": "7a63a7d16b3b00374e7e36056f7a984f113bf203d694524a05b520bad22c592c",
+          "file": "assets/modernization/enemy-blue-grenade-d1/s4b-f1/export/enemy-v2-pose-4b-f1-8x.rgba",
+          "sha256": "1c2b86cc2fb048278651f571b0206617a46eed41504bae86fbcf071e0f25e45f",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-4b-f1-12x",
+          "original_sha256": "086ad28d40df671e8f23d1d52fad1df2e3dbcd872cd11c108d79e95732155976",
+          "file": "assets/modernization/enemy-blue-grenade-d1/s4b-f1/export/enemy-v2-pose-4b-f1-12x.rgba",
+          "sha256": "6ece9fadc935539903c1513b127bc326eebc96e7314d317c3bb2262c7377c37e",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 364843,
+        "mask_sha256": "fdca9a6c352560441b0c74527f34cdb1801e30d11e6a860a7aea1515208bccbd",
+        "alpha_sha256": "492d4f35351af87a39a3b4b4e1d7cb5b9dfd05a6aca75ac748a918915272751c",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-4b-f2/manifest.json",
+      "config": "assets/modernization/enemy-blue-grenade-d1/mask-s4b-f2.json",
+      "directory": "assets/modernization/enemy-blue-grenade-d1/s4b-f2",
+      "original_source_sha256": "8a00c23b98f5f597de8cd1858f1377705c1a1fda43c4fe0a8419e9df953a5a66",
+      "source_sha256": "469c1e1685bb73b6fb843a0eb082cacd45672435c4912d6d1e3a435c7178a54b",
+      "pose": {
+        "type": 5,
+        "sheet": 75,
+        "frame": 2
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-4b-f2-8x",
+          "original_sha256": "1731227189e85af0fb323e7cf678bc6366d69627e91c49189b40097bc209ba20",
+          "file": "assets/modernization/enemy-blue-grenade-d1/s4b-f2/export/enemy-v2-pose-4b-f2-8x.rgba",
+          "sha256": "d22a73c516d930978bae5f6d656669ab3e6c636f965c5eb9f82d04a8825c634f",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-4b-f2-12x",
+          "original_sha256": "04ea638dc33bbe1e79ba3d882a5567a44ade50f01b6877ed562356f0300048d1",
+          "file": "assets/modernization/enemy-blue-grenade-d1/s4b-f2/export/enemy-v2-pose-4b-f2-12x.rgba",
+          "sha256": "34b84de6fee9efaee28f438cc89493ce8075df1841c0c788e89f87c73915bce8",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 254666,
+        "mask_sha256": "45e5b270228e9e3554e060991048207b9959e354b8e2340a187f5b801ae61e65",
+        "alpha_sha256": "158aa0677433cfe5e1a0fae24c5c2092627ae880e1c9201cb9a7ca8cfc0ad88d",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
       "original_manifest": "assets/modernization/demo-a1-enemy-v2-prone-52-f0/manifest.json",
       "config": "assets/modernization/enemy-blue-aim-d0/mask-s52-f0.json",
       "directory": "assets/modernization/enemy-blue-aim-d0/s52-f0",
@@ -1855,7 +1941,7 @@
     }
   ],
   "counts": {
-    "poses": 43,
-    "derivatives": 86
+    "poses": 45,
+    "derivatives": 90
   }
 }
