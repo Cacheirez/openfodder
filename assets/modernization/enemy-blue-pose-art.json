@@ -6324,10 +6324,96 @@
         "outside_mask_identical": true
       },
       "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-b0-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-fall-d0/mask-sb0-f0.json",
+      "directory": "assets/modernization/enemy-blue-fall-d0/sb0-f0",
+      "original_source_sha256": "69211fc356249a5587558591334be52fe2a115af4c551f20bd75b03e5d34d25d",
+      "source_sha256": "d124bd3ad07a14d452ba22a279a3f07fec9e68e23ae4fb8de967c12b1e6148c1",
+      "pose": {
+        "type": 5,
+        "sheet": 176,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-b0-f0-8x",
+          "original_sha256": "0eb5d9906df9ac750736a1af7e5bce81ccac2c144cba916769a3ed076eca44d1",
+          "file": "assets/modernization/enemy-blue-fall-d0/sb0-f0/export/enemy-v2-pose-b0-f0-8x.rgba",
+          "sha256": "d828717e8ab09ccbbf8303996a2fdaa157136afa91bfde05e41289ca36556e8d",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-b0-f0-12x",
+          "original_sha256": "6909dc19b79cbbebbbd56a652ae49771c671cd59505788b2332ed179cf5089d5",
+          "file": "assets/modernization/enemy-blue-fall-d0/sb0-f0/export/enemy-v2-pose-b0-f0-12x.rgba",
+          "sha256": "137ca131517ab75a11901821e4fdfc2d49d12da3fce55cef6e59531beed3af5c",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 207216,
+        "mask_sha256": "7a2ae5498b63b3cb81cdcd064d29918528cac3fe932cbc154c11740584e0da0e",
+        "alpha_sha256": "0f6b9f9f5b0dc8c6e4d8e711075664f5986c56f694949d14d9d3a12b3b4b2673",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-b8-f0/manifest.json",
+      "config": "assets/modernization/enemy-blue-fall-d0/mask-sb8-f0.json",
+      "directory": "assets/modernization/enemy-blue-fall-d0/sb8-f0",
+      "original_source_sha256": "69211fc356249a5587558591334be52fe2a115af4c551f20bd75b03e5d34d25d",
+      "source_sha256": "d124bd3ad07a14d452ba22a279a3f07fec9e68e23ae4fb8de967c12b1e6148c1",
+      "pose": {
+        "type": 5,
+        "sheet": 184,
+        "frame": 0
+      },
+      "assets": [
+        {
+          "original_id": "enemy-v2-pose-b8-f0-8x",
+          "original_sha256": "0eb5d9906df9ac750736a1af7e5bce81ccac2c144cba916769a3ed076eca44d1",
+          "file": "assets/modernization/enemy-blue-fall-d0/sb8-f0/export/enemy-v2-pose-b8-f0-8x.rgba",
+          "sha256": "d828717e8ab09ccbbf8303996a2fdaa157136afa91bfde05e41289ca36556e8d",
+          "density": 8,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        },
+        {
+          "original_id": "enemy-v2-pose-b8-f0-12x",
+          "original_sha256": "6909dc19b79cbbebbbd56a652ae49771c671cd59505788b2332ed179cf5089d5",
+          "file": "assets/modernization/enemy-blue-fall-d0/sb8-f0/export/enemy-v2-pose-b8-f0-12x.rgba",
+          "sha256": "137ca131517ab75a11901821e4fdfc2d49d12da3fce55cef6e59531beed3af5c",
+          "density": 12,
+          "width": 16,
+          "height": 14,
+          "alpha_identical": true
+        }
+      ],
+      "checks": {
+        "changed_pixels": 207216,
+        "mask_sha256": "7a2ae5498b63b3cb81cdcd064d29918528cac3fe932cbc154c11740584e0da0e",
+        "alpha_sha256": "0f6b9f9f5b0dc8c6e4d8e711075664f5986c56f694949d14d9d3a12b3b4b2673",
+        "alpha_identical": true,
+        "protected_identical": true,
+        "outside_mask_identical": true
+      },
+      "internal_visual": "Inspected; not Miguel final gameplay acceptance"
     }
   ],
   "counts": {
-    "poses": 147,
-    "derivatives": 294
+    "poses": 149,
+    "derivatives": 298
   }
 }
