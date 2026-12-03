@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.SWIM.SCALE.ACCEPT",
+  "status": "Miguel accepts swimming sizes in reviewed candidate; no global hito acceptance inferred",
+  "feedback": "comprobado, ok a los tamaños nadando",
+  "scope": "Size consistency of existing swimming designs only; does not assert every direction/state was exercised",
+  "candidate": "swim-scale-review-v1/candidate",
+  "manifest_sha256": "f901da823a7169c44dd3a1515c56ab981e13870e2152984c00fc5dc1c55309f8",
+  "log_sha256": "6d3299d4a9c61e876ec83a275bb06f39a7005a8dd1c40b65e2b99c8ed8bf4c4d",
+  "observed_swimming": {
+    "0": {
+      "observed_slots": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          31,
+          1
+        ]
+      ],
+      "published_presentations": 2760,
+      "classic": 0,
+      "missing": 0
+    },
+    "5": {
+      "observed_slots": [
+        [
+          91,
+          0
+        ],
+        [
+          91,
+          1
+        ],
+        [
+          92,
+          0
+        ],
+        [
+          92,
+          1
+        ],
+        [
+          93,
+          0
+        ],
+        [
+          93,
+          1
+        ],
+        [
+          94,
+          0
+        ],
+        [
+          94,
+          1
+        ],
+        [
+          95,
+          0
+        ],
+        [
+          95,
+          1
+        ],
+        [
+          96,
+          0
+        ],
+        [
+          96,
+          1
+        ],
+        [
+          97,
+          0
+        ],
+        [
+          97,
+          1
+        ]
+      ],
+      "published_presentations": 1836,
+      "classic": 0,
+      "missing": 0
+    }
+  },
+  "unchanged": "No art, executable or simulation edits in this feedback audit"
+}

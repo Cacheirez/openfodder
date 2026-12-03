@@ -4,8 +4,9 @@ La referencia D2 fue aprobada por Miguel el03-12-2026. Se ha extendido a las
 32poses existentes de natación (16aliadas/16enemigas),64derivados a8×/12×.
 Los maestros conservan sus píxeles; cambia el encuadre y la exportación para
 evitar que las estelas reduzcan al personaje o se deforme su proporción.
-Se conserva el apoyo anterior de cada pose. La aceptación jugando del conjunto
-sigue pendiente.
+Se conserva el apoyo anterior de cada pose. Miguel comprobó y aprobó los tamaños nadando el03-12-2026;
+[aceptación y cobertura observada](evidence/swimming-size-acceptance-20261203.json).
+No se infiere aceptación del resto del hito.
 
 En PowerShell:
 
@@ -40,8 +41,10 @@ equivocarse al verlo. No se ha modificado la muerte por esa sospecha.
   de corregirlas y sus24RGBA originales se reprodujeron byte a byte.
 - ReplayM1P2 Windows/Linux:1546estados lógicos y4635publicacionesHD por sistema,
   iguales a la referencia;339publicaciones de natación enemiga, cero clásicos y
-  cero faltantes en esos estados. No se ejercita natación aliada en este replay:
-  su valoración jugando queda pendiente, sin atribuirle cobertura de esa prueba.
+  cero faltantes en esos estados. No se ejercita natación aliada en ese replay automático. La partida manual154124
+  posterior sí registra2760presentaciones aliadas y1836enemigas acuáticasHD, sin
+  keep/missing acuáticos observados; Miguel aprueba sus tamaños. No se atribuye
+  retroactivamente esa cobertura al replay automático.
 - El ejecutable es exactamente el anterior, SHA-256
   `e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab`.
   Source sigue idéntico a`a192e5c2`; se conservan H3completo yCIWindows/Linux del
@@ -52,5 +55,5 @@ equivocarse al verlo. No se ha modificado la muerte por esa sospecha.
   líder106 no aparecen enM1P2; esa limitación no ha cambiado.
 
 Revisión privada dentro del hito vigente. Sin faseB, familias o escenarios nuevos,
-scroll ni16:9. PASS técnico y aprobación de la referencia no implican aceptación
-visual/jugable del conjunto.
+scroll ni16:9. Los tamaños de natación están aceptados por Miguel; esta decisión no acredita
+los demás aspectos visuales/jugables del hito.
