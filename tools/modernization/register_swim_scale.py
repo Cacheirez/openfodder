@@ -8,7 +8,7 @@ from prepare_enemy_blue import ROOT, sha
 REGISTRY=ROOT/'assets/modernization/swimming-scale-art.json'
 
 
-def finish(package, block, next_task, approval=False):
+def finish(package, block, next_task, approval=False, replace=False):
     registry=json.loads(REGISTRY.read_text()) if REGISTRY.exists() else dict(schema=1,
         approval='Miguel20261203: Veo bien la escala de los soldados en agua; reference enemyD2prototype',
         scope='Existing32swimposes only; no new family or simulation changes',poses=[])
@@ -18,7 +18,11 @@ def finish(package, block, next_task, approval=False):
         original=ROOT/m['scale_correction']['original_manifest'];old=json.loads(original.read_text())
         assert m['pose']==old['pose'] and m['export']['native']==old['export']['native']
         assert sha((path.parent/m['source']['file']).resolve())==old['source']['sha256']==m['source']['sha256']
-        assert not any(p['original_manifest']==original.relative_to(ROOT).as_posix() for p in registry['poses'])
+        prior=next((p for p in registry['poses'] if p['original_manifest']==original.relative_to(ROOT).as_posix()),None)
+        if prior:
+            assert replace and prior['manifest']!=path.relative_to(ROOT).as_posix(), 'Preserve old revision in a separate package'
+            registry.setdefault('superseded_revisions',[]).append(prior)
+            registry['poses'].remove(prior)
         assert m['pose']['frame']==frame
         for a in m['assets']:
             assert (a['width'],a['height'])==(16,14) and sha(path.parent/a['file'])==a['sha256']
@@ -53,4 +57,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--package',type=Path,required=True);p.add_argument('--block',required=True)
     p.add_argument('--next',required=True);p.add_argument('--approved-reference',action='store_true')
-    a=p.parse_args();print(json.dumps(finish(a.package.resolve(),a.block,a.next,a.approved_reference)))
+    p.add_argument('--replace',action='store_true')
+    a=p.parse_args();print(json.dumps(finish(a.package.resolve(),a.block,a.next,a.approved_reference,a.replace)))

@@ -21,6 +21,15 @@ def helmet(source, polygons):
     return ImageChops.multiply(polygon_mask(image.size,polygons),image.getchannel('A')).point(lambda v:255 if v>=128 else 0).getbbox()
 
 
+def body_colour_bbox(source, crop):
+    image=Image.open(source).convert('RGBA');h,s,v=image.convert('HSV').split()
+    mask=h.point([255 if x<=32 or 120<=x<=190 else 0 for x in range(256)])
+    for channel,limit in ((s,48),(v,40),(image.getchannel('A'),128)):
+        mask=ImageChops.multiply(mask,channel.point([255 if x>=limit else 0 for x in range(256)]))
+    region=Image.new('L',image.size);ImageDraw.Draw(region).rectangle((crop[0],crop[1],crop[2]-1,crop[3]-1),fill=255)
+    return ImageChops.multiply(mask,region).getbbox()
+
+
 def target_width():
     ref=load(ROOT/'assets/modernization/swim-scale-enemy-d2/f0/manifest.json')
     p=entry(0x5c,0);config=load(ROOT/p['config']);box=helmet(ROOT/p['directory']/'source.png',config['helmet'])
@@ -87,11 +96,25 @@ def prepare(actor,direction,out,rois=None):
             native_centre=oldx+(centre-oldcrop[0])*oldwidth/(oldcrop[2]-oldcrop[0])
             left=max(0,min(round(centre-(native_centre-x)/scale),im.width-round(width/scale)))
             right=round(left+width/scale)
+        body=body_colour_bbox(source,oldcrop)
+        if body:
+            if body[0]<left:
+                left=max(0,body[0]-round(.15/scale));right=round(left+width/scale)
+            if body[2]>right:
+                width=math.ceil((body[2]-left)*scale+.1)
+                assert width<=16, 'Body cannot fit native canvas'
+                x=min(x,16-width);right=round(left+width/scale)
+            if body[1]<top:
+                height=math.ceil((bottom-body[1])*scale+.1)
+                assert height<=14, 'Body cannot fit native canvas'
+                y=14-height;top=max(0,round(bottom-height/scale))
+            assert left<=body[0]<body[2]<=right and top<=body[1]<body[3]<=bottom, 'Body colour clipped'
+        assert right<=im.width
         crop=[left,top,right,bottom];placement=[x,y,width,height]
         assert left<=cap[0]<cap[2]<=right and top<=cap[1]<cap[3]<=bottom, 'Helmet clipped'
         assert abs(width/(right-left)/(height/(bottom-top))-1)<.01, 'Anisotropic scale'
         frame=dict(frame=f,original_manifest=original.relative_to(ROOT).as_posix(),source_sha256=sha(source),
-            helmet_source_bbox=cap,target_helmet_width=target,scale=scale,crop=crop,placement=placement,
+            helmet_source_bbox=cap,body_colour_bbox=body,target_helmet_width=target,scale=scale,crop=crop,placement=placement,
             actual_helmet_width=(cap[2]-cap[0])*width/(right-left))
         frames.append(frame)
     out.mkdir()
