@@ -143,6 +143,10 @@ def prepare(actor,direction,out,rois=None,preserve_head=False):
             helmet_source_bbox=cap,body_colour_bbox=body,water_anchor_baseline=baseline,target_helmet_width=target,scale=scale,crop=crop,placement=placement,
             actual_helmet_width=(cap[2]-cap[0])*width/(right-left))
         frames.append(frame)
+    # One stroke may need a wider box to retain fingertips. Keep the pair's
+    # canvas translation common so this safety margin cannot introduce jitter.
+    common_x=min(frame['placement'][0] for frame in frames)
+    for frame in frames:frame['placement'][0]=common_x
     out.mkdir()
     for frame in frames:
         export(ROOT/frame['original_manifest'],out/f"f{frame['frame']}",frame['crop'],frame['placement'])
