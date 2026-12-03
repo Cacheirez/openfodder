@@ -78,6 +78,15 @@ def prepare(actor,direction,out,rois=None):
         right=round(left+width/scale)
         assert right<=im.width
         x=min(old['export']['placement']['x'],16-width);y=14-height
+        if not left<=cap[0]<cap[2]<=right:
+            # A right-facing master can place the long wake to the left.
+            # Reframe that wake while retaining the former projected head centre;
+            # never reflect the image or crop the helmet to force a target width.
+            oldx=old['export']['placement']['x'];oldwidth=old['export']['placement']['width']
+            centre=(cap[0]+cap[2])/2
+            native_centre=oldx+(centre-oldcrop[0])*oldwidth/(oldcrop[2]-oldcrop[0])
+            left=max(0,min(round(centre-(native_centre-x)/scale),im.width-round(width/scale)))
+            right=round(left+width/scale)
         crop=[left,top,right,bottom];placement=[x,y,width,height]
         assert left<=cap[0]<cap[2]<=right and top<=cap[1]<cap[3]<=bottom, 'Helmet clipped'
         assert abs(width/(right-left)/(height/(bottom-top))-1)<.01, 'Anisotropic scale'
