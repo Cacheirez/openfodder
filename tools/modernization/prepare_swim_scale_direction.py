@@ -1,0 +1,102 @@
+"""One existing swim direction, immutable masters and an approved anatomy-width reference."""
+import argparse
+import json
+import math
+from pathlib import Path
+from PIL import Image, ImageChops, ImageDraw
+from prepare_enemy_blue import ROOT, sha, polygon_mask
+from reframe_swimming_pose import export
+
+
+def load(path): return json.loads(path.read_text(encoding='utf-8'))
+
+
+def entry(sheet,frame):
+    return next(p for p in load(ROOT/'assets/modernization/enemy-blue-pose-art.json')['poses']
+                if p['pose']['sheet']==sheet and p['pose']['frame']==frame)
+
+
+def helmet(source, polygons):
+    image=Image.open(source).convert('RGBA')
+    return ImageChops.multiply(polygon_mask(image.size,polygons),image.getchannel('A')).point(lambda v:255 if v>=128 else 0).getbbox()
+
+
+def target_width():
+    ref=load(ROOT/'assets/modernization/swim-scale-enemy-d2/f0/manifest.json')
+    p=entry(0x5c,0);config=load(ROOT/p['config']);box=helmet(ROOT/p['directory']/'source.png',config['helmet'])
+    return (box[2]-box[0])*ref['export']['placement']['width']/(ref['export']['crop'][2]-ref['export']['crop'][0])
+
+
+def review(out, actor, direction):
+    canvas=Image.new('RGB',(5*208,430),(78,86,66));draw=ImageDraw.Draw(canvas)
+    registry=load(out/'calibration.json')
+    for i,(title,kind,frame) in enumerate([('Marcha propia','walk',0),('AntesF0','old',0),('CorregidoF0','new',0),('AntesF1','old',1),('CorregidoF1','new',1)]):
+        draw.text((i*208+4,5),title,fill='white')
+        for density,y in ((12,30),(8,250)):
+            if kind=='new': path=out/f'f{frame}/manifest.json'
+            elif kind=='old':path=ROOT/registry['frames'][frame]['original_manifest']
+            else:
+                if actor=='enemy':path=ROOT/entry(0x42+direction,0)['directory']/'export/manifest.json'
+                else:
+                    catalog=load(Path(registry['private_candidate'])/'candidate-manifest.json')
+                    p=next(p for p in catalog['player_catalog']['poses'] if p['format']==1 and p['type']==0 and p['sheet']==direction and p['frame']==0)
+                    base=Path(registry['private_candidate']) if density==12 else Path(registry['private_candidate']).parent.parent/'enemy-blue-technical-v1/8x'
+                    catalog=load(base/'candidate-manifest.json');a=next(a for a in catalog['assets'] if a['id']==p['assets']['12'].replace('12x',f'{density}x').replace('-12',f'-{density}'))
+                    image=Image.frombytes('RGBA',(16*density,14*density),(base/a['file']).read_bytes());canvas.paste(image,(i*208+8,y),image);continue
+            manifest=load(path);asset=next(a for a in manifest['assets'] if a['density']==density)
+            image=Image.frombytes('RGBA',(16*density,14*density),(path.parent/asset['file']).read_bytes())
+            canvas.paste(image,(i*208+8,y),image)
+    canvas.save(out/'review.png')
+
+
+def prepare(actor,direction,out,rois=None):
+    assert not out.exists() and 0<=direction<=7
+    target=target_width();frames=[]
+    for f in (0,1):
+        if actor=='enemy':
+            p=entry(0x5a+direction,f);original=ROOT/p['directory']/'export/manifest.json';old=load(original)
+            source=(original.parent/old['source']['file']).resolve();cap=helmet(source,load(ROOT/p['config'])['helmet'])
+        else:
+            sheet=0x18+direction;prefix='pose' if direction in (3,4) else 'swim'
+            original=ROOT/f'assets/modernization/demo-a1-player-{prefix}-{sheet:x}-f{f}/manifest.json';old=load(original)
+            source=(original.parent/old['source']['file']).resolve()
+            assert rois is not None, 'Player helmet ROIs require explicit source inspection'
+            l,t,r,b=rois[f];cap=helmet(source,[[[l,t],[r,t],[r,b],[l,b]]])
+        assert cap
+        oldcrop=old['export']['crop'];im=Image.open(source);scale=target/(cap[2]-cap[0])
+        # Leave half a logical pixel beneath the former painted water envelope,
+        # matching the approved D2 reference, while preserving all source masters.
+        bottom=min(im.height,round(oldcrop[3]+.5/scale))
+        height=math.ceil((bottom-oldcrop[1])*scale-1e-6)
+        assert 1<=height<=14, 'Anatomy cannot fit native canvas; inspect this direction'
+        top=round(bottom-height/scale)
+        if top<0:
+            top=0;bottom=min(im.height,round(height/scale))
+        left=oldcrop[0]
+        width=min(14,math.floor((im.width-left)*scale))
+        assert width>=1
+        right=round(left+width/scale)
+        assert right<=im.width
+        x=min(old['export']['placement']['x'],16-width);y=14-height
+        crop=[left,top,right,bottom];placement=[x,y,width,height]
+        assert left<=cap[0]<cap[2]<=right and top<=cap[1]<cap[3]<=bottom, 'Helmet clipped'
+        assert abs(width/(right-left)/(height/(bottom-top))-1)<.01, 'Anisotropic scale'
+        frame=dict(frame=f,original_manifest=original.relative_to(ROOT).as_posix(),source_sha256=sha(source),
+            helmet_source_bbox=cap,target_helmet_width=target,scale=scale,crop=crop,placement=placement,
+            actual_helmet_width=(cap[2]-cap[0])*width/(right-left))
+        frames.append(frame)
+    out.mkdir()
+    for frame in frames:
+        export(ROOT/frame['original_manifest'],out/f"f{frame['frame']}",frame['crop'],frame['placement'])
+    data=dict(actor=actor,direction=direction,target='Miguel approved enemyD2 helmet width at native scale',frames=frames,
+        private_candidate='C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/enemy-blue-review-v1/candidate')
+    (out/'calibration.json').write_text(json.dumps(data,indent=2)+'\n')
+    review(out,actor,direction)
+    return dict(actor=actor,direction=direction,target=target,frames=frames)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--actor',choices=('enemy','player'),required=True)
+    p.add_argument('--direction',type=int,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--helmet-rois',help='Two inspected source-space rectangles, JSON')
+    a=p.parse_args();print(json.dumps(prepare(a.actor,a.direction,a.out.resolve(),json.loads(a.helmet_rois) if a.helmet_rois else None)))
