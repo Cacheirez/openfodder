@@ -82,7 +82,7 @@ def review(out, actor, direction):
     canvas.save(out/'review.png')
 
 
-def prepare(actor,direction,out,rois=None):
+def prepare(actor,direction,out,rois=None,preserve_head=False):
     assert not out.exists() and 0<=direction<=7
     target=target_width();frames=[]
     for f in (0,1):
@@ -112,7 +112,7 @@ def prepare(actor,direction,out,rois=None):
         baseline=old['export']['placement']['y']+old['export']['placement']['height']
         assert height<=baseline, 'Scale cannot preserve the previous water anchor inside the native canvas'
         x=min(old['export']['placement']['x'],16-width);y=baseline-height
-        if not left<=cap[0]<cap[2]<=right:
+        if preserve_head or not left<=cap[0]<cap[2]<=right:
             # A right-facing master can place the long wake to the left.
             # Reframe that wake while retaining the former projected head centre;
             # never reflect the image or crop the helmet to force a target width.
@@ -146,7 +146,7 @@ def prepare(actor,direction,out,rois=None):
     out.mkdir()
     for frame in frames:
         export(ROOT/frame['original_manifest'],out/f"f{frame['frame']}",frame['crop'],frame['placement'])
-    data=dict(actor=actor,direction=direction,target='Miguel approved enemyD2 helmet width at native scale',frames=frames,
+    data=dict(actor=actor,direction=direction,preserve_previous_head_centre=preserve_head,target='Miguel approved enemyD2 helmet width at native scale',frames=frames,
         private_candidate='C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/enemy-blue-review-v1/candidate')
     (out/'calibration.json').write_text(json.dumps(data,indent=2)+'\n')
     review(out,actor,direction)
@@ -159,8 +159,9 @@ if __name__=='__main__':
     p.add_argument('--helmet-rois',help='Two inspected source-space rectangles, JSON')
     p.add_argument('--helmet-rois-display',help='Rectangles in each reference panel, including30px top label')
     p.add_argument('--reference-only',action='store_true')
+    p.add_argument('--preserve-head-centre',action='store_true',help='Reduce oversized views about their previous projected head anchor')
     a=p.parse_args()
     if a.reference_only:print(json.dumps(player_reference(a.direction,a.out.resolve())))
     else:
         rois=json.loads(a.helmet_rois) if a.helmet_rois else display_rois(a.direction,json.loads(a.helmet_rois_display)) if a.helmet_rois_display else None
-        print(json.dumps(prepare(a.actor,a.direction,a.out.resolve(),rois)))
+        print(json.dumps(prepare(a.actor,a.direction,a.out.resolve(),rois,a.preserve_head_centre)))

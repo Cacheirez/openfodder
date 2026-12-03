@@ -1,0 +1,1 @@
+Primer encuadre de trabajo, conservado como evidencia. No registrado ni activado: al reducir el tamaño desplazaba la cabeza hacia la izquierda. La versión seleccionada es ../swim-scale-player-d3-v2, que conserva su centro proyectado anterior. Maestros intactos.
