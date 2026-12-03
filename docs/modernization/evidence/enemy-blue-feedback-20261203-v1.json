@@ -1,0 +1,721 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.REVIEW.D1",
+  "head": "95bd9cd08ea650e3cdbb479345ed948298eb234f",
+  "status": "Diagnostic complete; swimming scale defect confirmed, player land-death classic return not reproduced",
+  "feedback": {
+    "blue": "Miguel: mucho mejor el color azul; no global acceptance",
+    "death": "Possible classic protagonist death, uncertain; Miguel clarifies on land",
+    "swim": "Size changes while swimming; should remain consistent"
+  },
+  "private_inputs": {
+    "snapshots": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemigos-azules-snapshots-20261203-140308",
+    "log": "C:/Users/migue/AppData/Local/Temp/OpenFodder-P1-EnemigosAzules-hibrido-20261203-140308.log",
+    "log_sha256": "f5c6be47408e0e1ea05e252199522ee16e6777d64a688dca780af0f023d7fbef",
+    "snapshots_count": 109,
+    "snapshot_limitation": "Native pose/resource metadata, all observed captures type0 walk sheets0..7; no on-screen death video"
+  },
+  "transactions": {
+    "published": 16039,
+    "unresolved": 0,
+    "scene_classic_recovery": 0,
+    "missing": 0
+  },
+  "death": {
+    "player_body_keep": [
+      {
+        "type": 0,
+        "sheet": 124,
+        "frame": 1,
+        "resolution_keep": 84,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      }
+    ],
+    "modern_damage_presentations": 891,
+    "modern_fall_presentations": 12,
+    "observed_damage_fall_slots": 16,
+    "classic_floating_corpse_presentations": 4326,
+    "floating_corpse_type": 27,
+    "floating_corpse_sheet": 158,
+    "interpretation": "Type0 keeps only invisible7C/F1,84presentations. Type27 is independently classic by role0; source handler and campaign creation do not establish it as this land death. Do not call it the cause. Actual death/fall art internally inspected; user visual observation remains unconfirmed."
+  },
+  "swim": {
+    "affected_families": [
+      "player18..1F/F0..1",
+      "enemy5A..61/F0..1"
+    ],
+    "native_canvas": [
+      16,
+      14
+    ],
+    "density": 12,
+    "diagnosis": "Art framing/fit includes long painted wave tails, causing the body to shrink in small directions. Actual paired derivatives show inconsistent anatomy scale; large swim reference resembles validated walking scale. Native canvas/density are not changing.",
+    "original_enemy_placement_heights": [
+      7,
+      5,
+      5,
+      5,
+      13,
+      6,
+      5,
+      7
+    ],
+    "observed": [
+      {
+        "type": 0,
+        "sheet": 24,
+        "frame": 0,
+        "asset": "player-swim-18-f0-12x",
+        "bbox_12": [
+          25,
+          36,
+          167,
+          144
+        ],
+        "bbox_logical": [
+          2.0833333333333335,
+          3.0,
+          13.916666666666666,
+          12.0
+        ],
+        "alpha_pixels": 7679,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 24,
+        "frame": 1,
+        "asset": "player-swim-18-f1-12x",
+        "bbox_12": [
+          28,
+          36,
+          165,
+          144
+        ],
+        "bbox_logical": [
+          2.3333333333333335,
+          3.0,
+          13.75,
+          12.0
+        ],
+        "alpha_pixels": 7400,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 25,
+        "frame": 0,
+        "asset": "player-swim-19-f0-12x",
+        "bbox_12": [
+          12,
+          37,
+          180,
+          156
+        ],
+        "bbox_logical": [
+          1.0,
+          3.0833333333333335,
+          15.0,
+          13.0
+        ],
+        "alpha_pixels": 6431,
+        "published_presentations": 6
+      },
+      {
+        "type": 0,
+        "sheet": 25,
+        "frame": 1,
+        "asset": "player-swim-19-f1-12x",
+        "bbox_12": [
+          28,
+          36,
+          168,
+          146
+        ],
+        "bbox_logical": [
+          2.3333333333333335,
+          3.0,
+          14.0,
+          12.166666666666666
+        ],
+        "alpha_pixels": 6181,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 26,
+        "frame": 0,
+        "asset": "player-swim-1a-f0-12x",
+        "bbox_12": [
+          2,
+          36,
+          179,
+          131
+        ],
+        "bbox_logical": [
+          0.16666666666666666,
+          3.0,
+          14.916666666666666,
+          10.916666666666666
+        ],
+        "alpha_pixels": 5431,
+        "published_presentations": 15
+      },
+      {
+        "type": 0,
+        "sheet": 26,
+        "frame": 1,
+        "asset": "player-swim-1a-f1-12x",
+        "bbox_12": [
+          15,
+          36,
+          176,
+          131
+        ],
+        "bbox_logical": [
+          1.25,
+          3.0,
+          14.666666666666666,
+          10.916666666666666
+        ],
+        "alpha_pixels": 5127,
+        "published_presentations": 9
+      },
+      {
+        "type": 0,
+        "sheet": 27,
+        "frame": 0,
+        "asset": "player-pose-1b-f0-12x",
+        "bbox_12": [
+          2,
+          14,
+          167,
+          167
+        ],
+        "bbox_logical": [
+          0.16666666666666666,
+          1.1666666666666667,
+          13.916666666666666,
+          13.916666666666666
+        ],
+        "alpha_pixels": 12156,
+        "published_presentations": 144
+      },
+      {
+        "type": 0,
+        "sheet": 27,
+        "frame": 1,
+        "asset": "player-pose-1b-f1-12x",
+        "bbox_12": [
+          26,
+          13,
+          151,
+          155
+        ],
+        "bbox_logical": [
+          2.1666666666666665,
+          1.0833333333333333,
+          12.583333333333334,
+          12.916666666666666
+        ],
+        "alpha_pixels": 10869,
+        "published_presentations": 138
+      },
+      {
+        "type": 0,
+        "sheet": 28,
+        "frame": 0,
+        "asset": "player-pose-1c-f0-12x",
+        "bbox_12": [
+          15,
+          3,
+          167,
+          167
+        ],
+        "bbox_logical": [
+          1.25,
+          0.25,
+          13.916666666666666,
+          13.916666666666666
+        ],
+        "alpha_pixels": 14498,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 28,
+        "frame": 1,
+        "asset": "player-pose-1c-f1-12x",
+        "bbox_12": [
+          23,
+          2,
+          152,
+          157
+        ],
+        "bbox_logical": [
+          1.9166666666666667,
+          0.16666666666666666,
+          12.666666666666666,
+          13.083333333333334
+        ],
+        "alpha_pixels": 12038,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 29,
+        "frame": 0,
+        "asset": "player-swim-1d-f0-12x",
+        "bbox_12": [
+          26,
+          12,
+          191,
+          155
+        ],
+        "bbox_logical": [
+          2.1666666666666665,
+          1.0,
+          15.916666666666666,
+          12.916666666666666
+        ],
+        "alpha_pixels": 6285,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 29,
+        "frame": 1,
+        "asset": "player-swim-1d-f1-12x",
+        "bbox_12": [
+          30,
+          12,
+          176,
+          154
+        ],
+        "bbox_logical": [
+          2.5,
+          1.0,
+          14.666666666666666,
+          12.833333333333334
+        ],
+        "alpha_pixels": 5939,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 30,
+        "frame": 0,
+        "asset": "player-swim-1e-f0-12x",
+        "bbox_12": [
+          21,
+          36,
+          189,
+          131
+        ],
+        "bbox_logical": [
+          1.75,
+          3.0,
+          15.75,
+          10.916666666666666
+        ],
+        "alpha_pixels": 5061,
+        "published_presentations": 189
+      },
+      {
+        "type": 0,
+        "sheet": 30,
+        "frame": 1,
+        "asset": "player-swim-1e-f1-12x",
+        "bbox_12": [
+          22,
+          36,
+          173,
+          130
+        ],
+        "bbox_logical": [
+          1.8333333333333333,
+          3.0,
+          14.416666666666666,
+          10.833333333333334
+        ],
+        "alpha_pixels": 4804,
+        "published_presentations": 216
+      },
+      {
+        "type": 0,
+        "sheet": 31,
+        "frame": 0,
+        "asset": "player-swim-1f-f0-12x",
+        "bbox_12": [
+          15,
+          37,
+          179,
+          156
+        ],
+        "bbox_logical": [
+          1.25,
+          3.0833333333333335,
+          14.916666666666666,
+          13.0
+        ],
+        "alpha_pixels": 7428,
+        "published_presentations": 0
+      },
+      {
+        "type": 0,
+        "sheet": 31,
+        "frame": 1,
+        "asset": "player-swim-1f-f1-12x",
+        "bbox_12": [
+          16,
+          36,
+          174,
+          146
+        ],
+        "bbox_logical": [
+          1.3333333333333333,
+          3.0,
+          14.5,
+          12.166666666666666
+        ],
+        "alpha_pixels": 7182,
+        "published_presentations": 0
+      },
+      {
+        "type": 5,
+        "sheet": 90,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5a-f0-12x",
+        "bbox_12": [
+          37,
+          72,
+          168,
+          156
+        ],
+        "bbox_logical": [
+          3.0833333333333335,
+          6.0,
+          14.0,
+          13.0
+        ],
+        "alpha_pixels": 5654,
+        "published_presentations": 18
+      },
+      {
+        "type": 5,
+        "sheet": 90,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5a-f1-12x",
+        "bbox_12": [
+          39,
+          72,
+          166,
+          156
+        ],
+        "bbox_logical": [
+          3.25,
+          6.0,
+          13.833333333333334,
+          13.0
+        ],
+        "alpha_pixels": 5435,
+        "published_presentations": 18
+      },
+      {
+        "type": 5,
+        "sheet": 91,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5b-f0-12x",
+        "bbox_12": [
+          13,
+          108,
+          155,
+          168
+        ],
+        "bbox_logical": [
+          1.0833333333333333,
+          9.0,
+          12.916666666666666,
+          14.0
+        ],
+        "alpha_pixels": 2768,
+        "published_presentations": 87
+      },
+      {
+        "type": 5,
+        "sheet": 91,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5b-f1-12x",
+        "bbox_12": [
+          26,
+          108,
+          144,
+          163
+        ],
+        "bbox_logical": [
+          2.1666666666666665,
+          9.0,
+          12.0,
+          13.583333333333334
+        ],
+        "alpha_pixels": 2630,
+        "published_presentations": 78
+      },
+      {
+        "type": 5,
+        "sheet": 92,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5c-f0-12x",
+        "bbox_12": [
+          13,
+          108,
+          167,
+          168
+        ],
+        "bbox_logical": [
+          1.0833333333333333,
+          9.0,
+          13.916666666666666,
+          14.0
+        ],
+        "alpha_pixels": 3063,
+        "published_presentations": 27
+      },
+      {
+        "type": 5,
+        "sheet": 92,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5c-f1-12x",
+        "bbox_12": [
+          25,
+          108,
+          164,
+          167
+        ],
+        "bbox_logical": [
+          2.0833333333333335,
+          9.0,
+          13.666666666666666,
+          13.916666666666666
+        ],
+        "alpha_pixels": 2860,
+        "published_presentations": 33
+      },
+      {
+        "type": 5,
+        "sheet": 93,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5d-f0-12x",
+        "bbox_12": [
+          1,
+          108,
+          155,
+          166
+        ],
+        "bbox_logical": [
+          0.08333333333333333,
+          9.0,
+          12.916666666666666,
+          13.833333333333334
+        ],
+        "alpha_pixels": 2758,
+        "published_presentations": 162
+      },
+      {
+        "type": 5,
+        "sheet": 93,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5d-f1-12x",
+        "bbox_12": [
+          24,
+          108,
+          153,
+          168
+        ],
+        "bbox_logical": [
+          2.0,
+          9.0,
+          12.75,
+          14.0
+        ],
+        "alpha_pixels": 2708,
+        "published_presentations": 162
+      },
+      {
+        "type": 5,
+        "sheet": 94,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5e-f0-12x",
+        "bbox_12": [
+          17,
+          13,
+          140,
+          168
+        ],
+        "bbox_logical": [
+          1.4166666666666667,
+          1.0833333333333333,
+          11.666666666666666,
+          14.0
+        ],
+        "alpha_pixels": 9300,
+        "published_presentations": 393
+      },
+      {
+        "type": 5,
+        "sheet": 94,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5e-f1-12x",
+        "bbox_12": [
+          12,
+          12,
+          167,
+          154
+        ],
+        "bbox_logical": [
+          1.0,
+          1.0,
+          13.916666666666666,
+          12.833333333333334
+        ],
+        "alpha_pixels": 10364,
+        "published_presentations": 381
+      },
+      {
+        "type": 5,
+        "sheet": 95,
+        "frame": 0,
+        "asset": "enemy-v2-pose-5f-f0-12x",
+        "bbox_12": [
+          25,
+          96,
+          167,
+          168
+        ],
+        "bbox_logical": [
+          2.0833333333333335,
+          8.0,
+          13.916666666666666,
+          14.0
+        ],
+        "alpha_pixels": 2801,
+        "published_presentations": 423
+      },
+      {
+        "type": 5,
+        "sheet": 95,
+        "frame": 1,
+        "asset": "enemy-v2-pose-5f-f1-12x",
+        "bbox_12": [
+          30,
+          97,
+          154,
+          167
+        ],
+        "bbox_logical": [
+          2.5,
+          8.083333333333334,
+          12.833333333333334,
+          13.916666666666666
+        ],
+        "alpha_pixels": 2577,
+        "published_presentations": 423
+      },
+      {
+        "type": 5,
+        "sheet": 96,
+        "frame": 0,
+        "asset": "enemy-v2-pose-60-f0-12x",
+        "bbox_12": [
+          13,
+          108,
+          167,
+          168
+        ],
+        "bbox_logical": [
+          1.0833333333333333,
+          9.0,
+          13.916666666666666,
+          14.0
+        ],
+        "alpha_pixels": 2972,
+        "published_presentations": 57
+      },
+      {
+        "type": 5,
+        "sheet": 96,
+        "frame": 1,
+        "asset": "enemy-v2-pose-60-f1-12x",
+        "bbox_12": [
+          20,
+          108,
+          153,
+          167
+        ],
+        "bbox_logical": [
+          1.6666666666666667,
+          9.0,
+          12.75,
+          13.916666666666666
+        ],
+        "alpha_pixels": 2702,
+        "published_presentations": 51
+      },
+      {
+        "type": 5,
+        "sheet": 97,
+        "frame": 0,
+        "asset": "enemy-v2-pose-61-f0-12x",
+        "bbox_12": [
+          13,
+          84,
+          180,
+          168
+        ],
+        "bbox_logical": [
+          1.0833333333333333,
+          7.0,
+          15.0,
+          14.0
+        ],
+        "alpha_pixels": 5454,
+        "published_presentations": 27
+      },
+      {
+        "type": 5,
+        "sheet": 97,
+        "frame": 1,
+        "asset": "enemy-v2-pose-61-f1-12x",
+        "bbox_12": [
+          14,
+          85,
+          175,
+          161
+        ],
+        "bbox_logical": [
+          1.1666666666666667,
+          7.083333333333333,
+          14.583333333333334,
+          13.416666666666666
+        ],
+        "alpha_pixels": 5167,
+        "published_presentations": 24
+      }
+    ]
+  },
+  "private_evidence": {
+    "directory": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-feedback-20261203-v1",
+    "images": [
+      "swimming-actual12x.png",
+      "player-observed-deaths12x.png",
+      "scale-land-water-reference.png"
+    ]
+  },
+  "unchanged": [
+    "Source, simulation, native reference and selectors",
+    "All existing art/candidates/launchers; no new family generated"
+  ],
+  "next": "E3.SWIM.SCALE.E2 — corregir encuadre/exportación de natación enemigoD2(5C/F0..1), una dirección/dos frames existentes, tomando escala anatómica de su marcha validada y no la longitud de las ondas. Conservar maestros, candidato azul y anclas/contratos nativos; preparar derivados independientes8×/12× y comparación antes/después, validar y publicar antes de otra dirección. No arte nuevo ni cambios de simulación. Muertes de protagonista en tierra: no retorno clásico demostrado en el registro; conservar sospecha visual pendiente."
+}
