@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f0/manifest.json",
+      "original_manifest_sha256": "91818149876c8e88181455cefb12bafe1a15053d8cac3dbab7d9a54bf11c0b1a",
+      "pose": {
+        "type": 0,
+        "sheet": 24,
+        "frame": 0
+      },
+      "source": {
+        "file": "source.png",
+        "size": [
+          1341,
+          1173
+        ],
+        "mode": "RGBA",
+        "sha256": "79ff9dcada1f761881f3e2d7b31055c5da5e558f87a056ce875ae57ab6ae995b",
+        "generator": "Original legacy master preserved"
+      },
+      "export": {
+        "builder": "Existing C++ builders; byte-exact old8x/12x re-export verified",
+        "crop": [
+          245,
+          345,
+          1082,
+          875
+        ],
+        "placement": {
+          "x": 2,
+          "y": 3,
+          "width": 12,
+          "height": 9
+        },
+        "logical_size": [
+          16,
+          14
+        ],
+        "native": [
+          {
+            "format": 0,
+            "native_signatures": [
+              "122678d6121c590569349a40c884fff04f0af8167437f7c70f6168ceefd0426f"
+            ]
+          },
+          {
+            "format": 1,
+            "native_signatures": [
+              "122678d6121c590569349a40c884fff04f0af8167437f7c70f6168ceefd0426f"
+            ]
+          }
+        ]
+      },
+      "native_provenance": {
+        "candidate_manifest_sha256": "22866aa9ee82721ea79ad44b5c7b3e7773d9bcfc2b4cfc59f67b3af197a7a003",
+        "note": "Existing signed catalog contracts copied, no native bank or art signature altered"
+      },
+      "old_rgba_byte_exact": true
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f1/manifest.json",
+      "original_manifest_sha256": "7c172cb8ffbfef600e91630e45c545dd7b3cd96e675439d67a2ed9360cf40ecf",
+      "pose": {
+        "type": 0,
+        "sheet": 24,
+        "frame": 1
+      },
+      "source": {
+        "file": "source.png",
+        "size": [
+          1341,
+          1173
+        ],
+        "mode": "RGBA",
+        "sha256": "545a5bf5f3884c8afdb112cefcbdb1662dfb196f6289e0aa11f4d115de33e884",
+        "generator": "Original legacy master preserved"
+      },
+      "export": {
+        "builder": "Existing C++ builders; byte-exact old8x/12x re-export verified",
+        "crop": [
+          245,
+          345,
+          1082,
+          875
+        ],
+        "placement": {
+          "x": 2,
+          "y": 3,
+          "width": 12,
+          "height": 9
+        },
+        "logical_size": [
+          16,
+          14
+        ],
+        "native": [
+          {
+            "format": 0,
+            "native_signatures": [
+              "6be590fb7597ba5dba8b7ae716eb3b7cbd1a1d4ad9c1b73dacdb17f3e3619131"
+            ]
+          },
+          {
+            "format": 1,
+            "native_signatures": [
+              "6be590fb7597ba5dba8b7ae716eb3b7cbd1a1d4ad9c1b73dacdb17f3e3619131"
+            ]
+          }
+        ]
+      },
+      "native_provenance": {
+        "candidate_manifest_sha256": "22866aa9ee82721ea79ad44b5c7b3e7773d9bcfc2b4cfc59f67b3af197a7a003",
+        "note": "Existing signed catalog contracts copied, no native bank or art signature altered"
+      },
+      "old_rgba_byte_exact": true
+    }
+  ]
+}

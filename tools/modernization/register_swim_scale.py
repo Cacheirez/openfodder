@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from prepare_enemy_blue import ROOT, sha
+from reframe_swimming_pose import pose_manifest
 
 REGISTRY=ROOT/'assets/modernization/swimming-scale-art.json'
 
@@ -15,7 +16,7 @@ def finish(package, block, next_task, approval=False, replace=False):
     items=[]
     for frame in (0,1):
         path=package/f'f{frame}/manifest.json';m=json.loads(path.read_text())
-        original=ROOT/m['scale_correction']['original_manifest'];old=json.loads(original.read_text())
+        original=ROOT/m['scale_correction']['original_manifest'];old=pose_manifest(original)
         assert m['pose']==old['pose'] and m['export']['native']==old['export']['native']
         assert sha((path.parent/m['source']['file']).resolve())==old['source']['sha256']==m['source']['sha256']
         prior=next((p for p in registry['poses'] if p['original_manifest']==original.relative_to(ROOT).as_posix()),None)
