@@ -204,7 +204,8 @@
     "python": "11/11 PASS selective pixels, native formats, shared owner digest/geometry/activation rejection",
     "diff_check": "PASS",
     "full_H3_Window_A2": "Historical valid Source-a192 checks retained, not repeated; no Source/native validator changes",
-    "CI": "Current integration commit checks pending; record separately"
+    "CI": "Integration e87cbd14 five checks QUEUED; Windows audit gate now explicitly installs Pillow11.3.0 used for qualification; final commit checks pending",
+    "python_full_discovery": "104/104 PASS Windows, 3.715s; same command as workflow audit gate"
   },
   "reproduction": {
     "python": "3.14.0",
@@ -224,7 +225,8 @@
       "wsl -- python3 -B <repo>/tools/modernization/check_enemy_blue_replay.py --workspace <private> --platform linux",
       "python -B tools/modernization/prepare_enemy_blue_review.py --workspace <private>",
       "PROBAR_ENEMIGOS_AZULES_P1.cmd -Comprobar"
-    ]
+    ],
+    "requirements": "tools/modernization/requirements-art.txt, Pillow==11.3.0"
   },
   "resolved_findings": [
     "Preflight rejected stale shared-file SHA for 16 owner36 descriptors per density; corrected by exact canonical-byte/geometry equality, owner-specific shadow metadata retained. No partial candidate created.",
