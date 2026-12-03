@@ -1,5 +1,5 @@
 {
-  "status": "F0 artistic sample only; pending Miguel visual review; not integrated",
+  "status": "F0 provisionally approved by Miguel as reference; included in four-frame candidate; final gameplay review pending",
   "pose": {
     "type": 23,
     "sheet": 150,
@@ -75,5 +75,10 @@
       }
     ],
     "ground_shadow": "none; preserve independent native commands"
+  },
+  "review": {
+    "date": "2026-12-03",
+    "feedback": "en principio est\u00e1 bien, hasta verlo en el juego",
+    "scope": "provisional reference; not final gameplay acceptance"
   }
 }

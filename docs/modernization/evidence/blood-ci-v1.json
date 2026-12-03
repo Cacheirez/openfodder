@@ -1,0 +1,37 @@
+{
+  "runtime_commit": "606809180d47f51bb34575311e1d3d872aad7e94",
+  "date": "2026-12-03",
+  "status": "PASS 5/5 Windows push/PR, Linux push/PR, H6",
+  "checks": [
+    {
+      "link": "https://github.com/Cacheirez/openfodder/actions/runs/47182781361/job/144526538949",
+      "name": "windows-x64",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/Cacheirez/openfodder/actions/runs/47182759290/job/144526469786",
+      "name": "windows-x64",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/Cacheirez/openfodder/actions/runs/47182781413/job/144526358845",
+      "name": "model",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/Cacheirez/openfodder/actions/runs/47182781493/job/144526359181",
+      "name": "build",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/Cacheirez/openfodder/actions/runs/47182759396/job/144526279764",
+      "name": "build",
+      "state": "SUCCESS"
+    }
+  ],
+  "required_scope": "Same runtime Source/CMake as candidate; full Windows and Linux including sanitizers passed",
+  "obsolete_cancelled": [
+    47179540981,
+    47179516855
+  ]
+}

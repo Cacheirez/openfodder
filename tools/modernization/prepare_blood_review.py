@@ -1,0 +1,58 @@
+"""Prepare a new private blood review launcher; preserve all previous launchers."""
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare(workspace):
+    old = workspace/'Probar-P1-EnemigosAzulesNado.ps1'
+    out = workspace/'blood-review-v1'
+    assert not out.exists(), 'Preserve prior review directories'
+    out.mkdir()
+    shutil.copytree(workspace/'blood-integration-v1/12x', out/'candidate')
+    shutil.copyfile(workspace/'blood-probe-build/Release/native_probe.exe', out/'native_probe.exe')
+    shutil.copyfile(workspace/'swim-scale-review-v1/SDL3.dll', out/'SDL3.dll')
+    manifest = out/'candidate/candidate-manifest.json'
+    data = json.loads(manifest.read_text())
+    assert len(data['assets']) == 477 and len(data['blood_catalog']['poses']) == 8
+    assert {(p['format'], p['type'], p['sheet'], p['frame']) for p in data['blood_catalog']['poses']} == {
+        (fmt, 23, 150, f) for fmt in (0, 1) for f in range(4)}
+    script = old.read_text(encoding='utf-8-sig')
+    substitutions = {
+        'swim-scale-review-v1': 'blood-review-v1',
+        'E3029320F31AAE51259E3ACD3709C63AC97EDF034D73753D6F42D1304B8B46AB': sha(out/'native_probe.exe').upper(),
+        'F901DA823A7169C44DD3A1515C56AB981E13870E2152984C00FC5DC1C55309F8': sha(manifest).upper(),
+        '473': '477', '59969664': '60190848',
+        'EnemigosAzulesNado': 'Sangre', 'enemigos-azules-nado-snapshots': 'sangre-snapshots',
+    }
+    for before, after in substitutions.items():
+        assert before in script, f'Expected launcher contract: {before}'
+        script = script.replace(before, after)
+    marker = "$start.EnvironmentVariables['OPENFODDER_ENEMY_CATALOG'] = '1'"
+    assert marker in script
+    script = script.replace(marker, marker+"\n$start.EnvironmentVariables['OPENFODDER_BLOOD_CATALOG'] = '1'")
+    marker = '$bytes = 0L'
+    script = script.replace(marker, "if ($registry.blood_catalog.schema -ne 1 -or $registry.blood_catalog.density -ne 12 -or $registry.blood_catalog.poses.Count -ne 8) { throw 'Censo de sangre inesperado.' }\n"+marker)
+    target = workspace/'Probar-P1-Sangre.ps1'
+    cmd = workspace/'PROBAR_SANGRE_P1.cmd'
+    assert not target.exists() and not cmd.exists(), 'Preserve earlier launchers'
+    target.write_text(script, encoding='utf-8-sig')
+    cmd.write_text('@echo off\npwsh -NoLogo -NoProfile -File "%~dp0Probar-P1-Sangre.ps1" %*\nif errorlevel 1 pause\n')
+    evidence = dict(executable_sha256=sha(out/'native_probe.exe'), manifest_sha256=sha(manifest),
+        sdl_sha256=sha(out/'SDL3.dll'), launcher=str(target), launcher_sha256=sha(target),
+        source_launcher_sha256=sha(old), candidate=str(out/'candidate'), assets=477, blood_slots=8,
+        status='Prepared; release requires relevant H3/CI; gameplay acceptance pending')
+    (out/'review-evidence.json').write_text(json.dumps(evidence, indent=2)+'\n')
+    print(json.dumps(evidence))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace', type=Path, required=True)
+    prepare(parser.parse_args().workspace)

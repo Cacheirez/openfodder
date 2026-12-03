@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS; focused Windows/Linux checks PASS; H3 and remote CI pending",
+  "status": "PASS technical integration in qualified M1P2; all five Windows/Linux/H6 checks passed on60680918; final Miguel gameplay review pending",
   "scope": "CF1 independent blood type23 sheet0x96 F0..3, opt-in OPENFODDER_BLOOD_CATALOG=1",
   "gameplay_acceptance": "PENDING Miguel",
   "tests": {
@@ -90,5 +90,173 @@
     "original_swimming_candidates": "preserved",
     "previous_launchers": "preserved",
     "classic": "blood opt-in absent keeps previous native behavior"
-  }
+  },
+  "runtime_source_commit": "60680918",
+  "review_scene": {
+    "win": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "67af7df83c42a2f9355bf69f5e17f0d75a9facd2dedbb91f786a14e77c6d3c99"
+    },
+    "linux": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "a06015d7aa1c8da946c889c7eac4cfb242525e7f2cd9a60dba089ccf446d5e2d"
+    }
+  },
+  "native_candidate_tests": {
+    "win": {
+      "blood-8": {
+        "sha256": "c446b708c8d1feedaea0926f1cf44f44bc261e538b866f5f3588dd4ba22495e6",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "f3c17b60f27e643e543d2e3e5953555b92a6e76e8a1d1c9502182c285bb6f706",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "blood-8": {
+        "sha256": "45e7823336a5e21f2439f2401a4071f07e6eddc7a0d9c08d90ebe15d0b3627da",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "3dc3a49569c52cd8233a1c46ba6051e19c844c7cf1cee3862d529202d6d7b7aa",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "full_campaign": {
+    "win": {
+      "h3": "PASS: 11 demo phases, 11361 canonical states match pinned baseline",
+      "publication_status": "LIMITED; strict full-publication probe FAIL retained; interrupted outcome sequence identical to previous executable after removing run-local attempt counter; no additional recovery observed",
+      "outcomes": {
+        "interrupted": 9116,
+        "no-body": 5,
+        "published": 24929
+      },
+      "blood_presentations": 10154,
+      "blood_missing": 0,
+      "blood_classic": 0
+    },
+    "linux": {
+      "h3": "PASS: 11 demo phases, 11361 canonical states match pinned baseline",
+      "publication_status": "LIMITED; strict full-publication probe FAIL retained; interrupted outcome sequence identical to previous executable after removing run-local attempt counter; no additional recovery observed",
+      "outcomes": {
+        "interrupted": 9116,
+        "no-body": 5,
+        "published": 24929
+      },
+      "blood_presentations": 10154,
+      "blood_missing": 0,
+      "blood_classic": 0
+    }
+  },
+  "review_launcher": {
+    "executable_sha256": "67af7df83c42a2f9355bf69f5e17f0d75a9facd2dedbb91f786a14e77c6d3c99",
+    "manifest_sha256": "9dc19ef07186c911b7410737365edd1349d0ffb2cf255c22b5ea9febfeedd60a",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\Probar-P1-Sangre.ps1",
+    "launcher_sha256": "5a130763239c4209d16819db53149f081e33a0f32db7b88d8193b71ae2901d4b",
+    "source_launcher_sha256": "a3cfd738cabbeaff67b5a7231b4699a9514f1f2bd9475c04e81a95443c8260b9",
+    "candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-review-v1\\candidate",
+    "assets": 477,
+    "blood_slots": 8,
+    "status": "PASS ready for review; hashes checked; all5 runtime Windows/Linux/H6 checks passed"
+  },
+  "known_other_native_effect": "type6 bullet may use sheet0x96 but is a distinct actor; unchanged classic; no new family authorized",
+  "preexisting_recovery_control": {
+    "status": "CONTROL only; publication limits retained",
+    "h3": "PASS: 11 demo phases, 11361 canonical states match pinned baseline",
+    "blood_presentations": 0,
+    "outcomes": {
+      "interrupted": 9116,
+      "no-body": 5,
+      "published": 24929
+    },
+    "executable_sha256": "e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab",
+    "interrupted_sequence_checks": {
+      "pc": {
+        "control-old-win": {
+          "count": 3989,
+          "sha256": "727950dd52ca1b1a558ddecc5dfa460abd55230f0c65ecca26c050e8d976aec1"
+        },
+        "replay-win": {
+          "count": 3989,
+          "sha256": "727950dd52ca1b1a558ddecc5dfa460abd55230f0c65ecca26c050e8d976aec1"
+        },
+        "replay-linux": {
+          "count": 3989,
+          "sha256": "727950dd52ca1b1a558ddecc5dfa460abd55230f0c65ecca26c050e8d976aec1"
+        }
+      },
+      "amiga": {
+        "control-old-win": {
+          "count": 5127,
+          "sha256": "904d51eca1b18ce59e71ea886229bd35c261ebcd8ad78169e127608d491d1b32"
+        },
+        "replay-win": {
+          "count": 5127,
+          "sha256": "904d51eca1b18ce59e71ea886229bd35c261ebcd8ad78169e127608d491d1b32"
+        },
+        "replay-linux": {
+          "count": 5127,
+          "sha256": "904d51eca1b18ce59e71ea886229bd35c261ebcd8ad78169e127608d491d1b32"
+        }
+      }
+    },
+    "normalization": "Remove run-local attempt counter only. First Amiga interrupted attempt old Windows11105/new Windows11106; Linux11105. All other interrupted transaction fields and their per-campaign order identical. Original logs retained; no logical references modified.",
+    "diagnosis": "9116 invalid-resource recoveries already occur with unchanged Source-a192 executable and same candidate. Specific invalid-resource subtype not established; no protections altered."
+  },
+  "ci": "blood-ci-v1.json",
+  "limitations": [
+    "Full-campaign modern continuity remains incomplete: same 9116 recovery sequence as unchanged previous executable, excluding local attempt counter only",
+    "CD32 commercial native bank/gameplay not exercised",
+    "Type6 bullet is a distinct actor and remains classic",
+    "Artistic F0 approval is provisional; full moving effect requires Miguel gameplay review"
+  ]
 }
