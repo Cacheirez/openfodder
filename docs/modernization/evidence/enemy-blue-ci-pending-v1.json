@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.BLUE.CI",
+  "target": "b0efec6f9471833dea67d5e1695ead940127aca1",
+  "status": "PENDING remote CI capacity; local/native blue qualification PASS, no gameplay delivery yet",
+  "pr": {
+    "number": 1,
+    "state": "OPEN",
+    "draft": true,
+    "branch": "modernization/windows-foundation"
+  },
+  "observed": {
+    "current_checks": "5 QUEUED/PENDING; no completion asserted",
+    "repository_queue": 151,
+    "repository_in_progress": 29,
+    "current_runs": [
+      46999740415,
+      46999740251,
+      46999740218,
+      46999723622,
+      46999724088
+    ]
+  },
+  "local_checks": "104/104 Python; Windows/Linux 8x/12x native/sanitizers; M1P2 both systems; launcher -Comprobar PASS",
+  "operation_rejected": {
+    "action": "Cancel only obsolete queued/in-progress ancestor-commit workflows on this branch, preserve current five checks and completed history",
+    "source": "Automatic approval review",
+    "reason": "Bulk remote cancellation includes in-progress jobs and requires explicit user authorization",
+    "executed": false,
+    "workaround_attempted": false
+  },
+  "attempt_budget": "No cancellation retry; explicit decision requested once",
+  "recovery": "All267poses/560derivatives and integration published in36c3c686/e87cbd14; Pillow gate correctionb0efec6f. Old candidates/12launchers intact. Blue candidate private enemy-blue-technical-v1; review enemy-blue-review-v1. No Source/simulation/C01 changes. Wait relevant checks; do not treat queue as game failure or PASS.",
+  "next": "Wait for Miguel decision on obsolete-run cancellation or for current CI to finish; then record pertinent CI results before offering gameplay review. No B/new families/scroll/16:9."
+}
