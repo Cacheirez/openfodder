@@ -18,6 +18,10 @@ inline bool CF1EnemyCatalogEnabled() {
     const char* value=std::getenv("OPENFODDER_ENEMY_CATALOG");
     return CF1PlayerCatalogEnabled() && value && std::strcmp(value,"1")==0;
 }
+inline bool CF1BloodCatalogEnabled() {
+    const char* value=std::getenv("OPENFODDER_BLOOD_CATALOG");
+    return CF1PlayerCatalogEnabled() && value && std::strcmp(value,"1")==0;
+}
 struct ResolvedSpriteResource {
     std::shared_ptr<const std::vector<uint8_t>> bytes;
     size_t offset = 0;

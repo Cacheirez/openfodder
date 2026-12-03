@@ -5,6 +5,7 @@
 #include "SoldierArtBatch.hpp"
 #include "NativePlayerCatalog.hpp"
 #include "NativeEnemyCatalog.hpp"
+#include "NativeBloodCatalog.hpp"
 #include "json.hpp"
 #include <fstream>
 #include <set>
@@ -15,6 +16,7 @@ class OrderedSoldierRegistry {
     std::map<std::string,Binding> entries;
     std::shared_ptr<const NativePlayerCatalog> playerCatalog;
     std::shared_ptr<const NativeEnemyCatalog> enemyCatalog;
+    std::shared_ptr<const NativeBloodCatalog> bloodCatalog;
     static bool canKeepNativeAmiga8(const PreparedSpriteDraw& prepared,
                                    size_t targetWidth, size_t targetSize, bool classicEnemies) {
         const auto& state = prepared.soldier;
@@ -186,6 +188,10 @@ public:
             if(v!=4)throw std::invalid_argument("enemy catalog manifest version");
             enemyCatalog=std::make_shared<const NativeEnemyCatalog>(root.at("enemy_catalog"),artwork,selectedDensity);
         }
+        if(root.contains("blood_catalog")){
+            if(v!=4)throw std::invalid_argument("blood catalog manifest version");
+            bloodCatalog=std::make_shared<const NativeBloodCatalog>(root.at("blood_catalog"),artwork,selectedDensity);
+        }
         if(!root.at("bindings").is_array() || root.at("bindings").size()>8192)
             throw std::invalid_argument("ordered manifest version/size");
         for(const auto& row:root.at("bindings")){
@@ -229,6 +235,10 @@ public:
         OrderedSoldierAsset result;
         if(playerCatalog){
             if(!hybrid || !CF1PlayerCatalogEnabled())return result;
+            if(CF1BloodCatalogEnabled() && p.soldier.type==23){
+                if(!bloodCatalog)throw std::invalid_argument("blood catalog not configured");
+                return bloodCatalog->resolve(p,density,targetWidth,targetSize,artwork,*playerCatalog);
+            }
             if(CF1EnemyCatalogEnabled() && (p.soldier.type==5 || p.soldier.type==36 || p.soldier.type==106 ||
                p.nativeAmiga8.role==4 || (p.soldier.type==22 && (p.nativeAmiga8.ownerType==5 || p.nativeAmiga8.ownerType==36)) ||
                (p.soldier.type==41 && p.soldier.sheet==0xc4))){
