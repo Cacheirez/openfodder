@@ -33,5 +33,6 @@
   "attempt_budget": "No cancellation retry; explicit decision requested once",
   "recovery": "All267poses/560derivatives and integration published in36c3c686/e87cbd14; Pillow gate correctionb0efec6f. Old candidates/12launchers intact. Blue candidate private enemy-blue-technical-v1; review enemy-blue-review-v1. No Source/simulation/C01 changes. Wait relevant checks; do not treat queue as game failure or PASS.",
   "next": "Wait for Miguel decision on obsolete-run cancellation or for current CI to finish; then record pertinent CI results before offering gameplay review. No B/new families/scroll/16:9.",
-  "followup": "Miguel explicitly authorized obsolete-run cancellation on 2026-12-03; see enemy-blue-ci-cancellation-v1.json. Original rejection/queue snapshot retained as history, not a current authorization blocker."
+  "followup": "Miguel explicitly authorized obsolete-run cancellation on 2026-12-03; see enemy-blue-ci-cancellation-v1.json. Original rejection/queue snapshot retained as history, not a current authorization blocker.",
+  "resolution": "2026-12-03: previous pending Linux47000073525SUCCESS; current47393af6all5checksSUCCESS. Original snapshot retained as history; see enemy-blue-ci-complete-v1.json."
 }

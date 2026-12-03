@@ -43,5 +43,6 @@
     46999724088
   ],
   "current_checks": "Windows push/PR, H6 and Linux47000088210 SUCCESS; Linux47000073525 still IN_PROGRESS",
-  "next": "Miguel explicitly requested closing monitoring with final Linux pending. Remote run retained; local watcher stopped. No further cancellation or automatic monitoring."
+  "next": "Miguel explicitly requested closing monitoring with final Linux pending. Remote run retained; local watcher stopped. No further cancellation or automatic monitoring.",
+  "resolution": "2026-12-03: previous pending Linux47000073525SUCCESS; current47393af6all5checksSUCCESS. Original snapshot retained as history; see enemy-blue-ci-complete-v1.json."
 }

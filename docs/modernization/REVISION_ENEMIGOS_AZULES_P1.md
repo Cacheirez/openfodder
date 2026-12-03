@@ -1,6 +1,6 @@
 # Revisión jugando — enemigos azul oscuro
 
-> CI pendiente al cierre solicitado por Miguel:4/5checks de81003440 SUCCESS; Linux47000073525 sigue en curso. El candidato queda preparado, pero la entrega para revisión jugando espera el check pertinente restante. [Relevo](evidence/enemy-blue-ci-v1.json).
+> CI pertinente completada:5/5checks de47393af6 SUCCESS(Windows push/PR,Linux push/PR,H6); el anteriorLinux47000073525tambiénSUCCESS. Candidato preparado para revisión jugando de Miguel, sin aceptación final. [Evidencia](evidence/enemy-blue-ci-complete-v1.json).
 
 La corrección del inventario existente está preparada: 267 poses y 560 derivados,
 con el color aprobado por Miguel. **Aceptación visual/jugable pendiente.**
