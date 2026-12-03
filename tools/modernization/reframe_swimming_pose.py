@@ -17,7 +17,7 @@ def export(original, out, crop, placement):
     assert not out.exists(), 'Preserve every previous export'
     before=json.loads(original.read_text(encoding='utf-8')); source=(original.parent/before['source']['file']).resolve()
     assert sha(source)==before['source']['sha256']
-    assert 0x5a<=before['pose']['sheet']<=0x61 and before['pose']['frame'] in (0,1)
+    assert (0x18<=before['pose']['sheet']<=0x1f or 0x5a<=before['pose']['sheet']<=0x61) and before['pose']['frame'] in (0,1)
     assert len(crop)==4 and 0<=crop[0]<crop[2]<=Image.open(source).width and 0<=crop[1]<crop[3]<=Image.open(source).height
     x,y,width,height=placement
     assert all(type(v)==int for v in placement) and 0<=x<x+width<=16 and 0<=y<y+height<=14
