@@ -1,5 +1,7 @@
 # Revisión jugando — enemigos azul oscuro
 
+> Versión anterior de escala, conservada para recuperación. Revisión vigente: [natación corregida](REVISION_NATACION_P1.md).
+
 > CI pertinente completada:5/5checks de47393af6 SUCCESS(Windows push/PR,Linux push/PR,H6); el anteriorLinux47000073525tambiénSUCCESS. Candidato preparado para revisión jugando de Miguel, sin aceptación final. [Evidencia](evidence/enemy-blue-ci-complete-v1.json).
 
 La corrección del inventario existente está preparada: 267 poses y 560 derivados,

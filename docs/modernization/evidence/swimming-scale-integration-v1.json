@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.SWIM.SCALE.I",
+  "status": "PASS focused native composition/sanitizers/logical replay/integrity; final gameplay review PENDING",
+  "art_head": "e00f7ae26d276e3f2bf68928f34957ac1ddeb2fa",
+  "approval": "Miguel: Veo bien la escala de los soldados en agua; extends existing direction correction",
+  "inventory": {
+    "poses": 32,
+    "derivatives": 64
+  },
+  "integration": {
+    "schema": 1,
+    "status": "Asset/master/native catalog/budget invariants PASS; composition/replay/review pending",
+    "poses": 32,
+    "derivatives": 64,
+    "masters": [
+      {
+        "sheet": 24,
+        "frame": 0,
+        "sha256": "79ff9dcada1f761881f3e2d7b31055c5da5e558f87a056ce875ae57ab6ae995b"
+      },
+      {
+        "sheet": 24,
+        "frame": 1,
+        "sha256": "545a5bf5f3884c8afdb112cefcbdb1662dfb196f6289e0aa11f4d115de33e884"
+      },
+      {
+        "sheet": 25,
+        "frame": 0,
+        "sha256": "8513e8445bae3c1a9143a17e8db0f86a02a606a8e7d3c5a7651445caf4215084"
+      },
+      {
+        "sheet": 25,
+        "frame": 1,
+        "sha256": "1931c37e935489a0d32e6de4374d0fbc360e3fe197db63f66d58261a8d22f677"
+      },
+      {
+        "sheet": 26,
+        "frame": 0,
+        "sha256": "3879657c11c7203980d57ac6dee15afdd865dcd188dd6605ba78c5c55f830962"
+      },
+      {
+        "sheet": 26,
+        "frame": 1,
+        "sha256": "3fafda6955c4aafe283a148125775621897a2185b60c66ae122d83f12747da9c"
+      },
+      {
+        "sheet": 27,
+        "frame": 0,
+        "sha256": "d10bedc5f27191f8c6f43509c69f6ed12c2b41e2b5d12acba2ef3064615b258c"
+      },
+      {
+        "sheet": 27,
+        "frame": 1,
+        "sha256": "0ecac06eb27c4024b0da37b84dfdb9c42f532f8a6fec2b66d07dba053b136018"
+      },
+      {
+        "sheet": 28,
+        "frame": 0,
+        "sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95"
+      },
+      {
+        "sheet": 28,
+        "frame": 1,
+        "sha256": "556d677461e4fade0a88089bdeffff307e66008191b2270e2c1c65187a24f4ed"
+      },
+      {
+        "sheet": 29,
+        "frame": 0,
+        "sha256": "f28452463acfda20147a901caa3572f1d2d5b4717f76b0e7d93fe8ccc5de8b39"
+      },
+      {
+        "sheet": 29,
+        "frame": 1,
+        "sha256": "682590f4c5744035e8c6f97f88188b7bf528cde80bf75443763334564e89246b"
+      },
+      {
+        "sheet": 30,
+        "frame": 0,
+        "sha256": "20fd4a9b96d2409123adbd8eb0b35e9a69c09ad457dedd63a644e6972f68aa1b"
+      },
+      {
+        "sheet": 30,
+        "frame": 1,
+        "sha256": "90513721fb838ba6ed3176d162b543fbde7b32c1ee984fcd31c05d8dbc875157"
+      },
+      {
+        "sheet": 31,
+        "frame": 0,
+        "sha256": "a74857026b8e78f1e0b18eefaa2c68fb9a39feba9cd1121dbbbb1891b161cdbb"
+      },
+      {
+        "sheet": 31,
+        "frame": 1,
+        "sha256": "f91b65a59bbef5b7736fa46fc6f7b608e99db912570af5984abb7fcb21e45988"
+      },
+      {
+        "sheet": 90,
+        "frame": 0,
+        "sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023"
+      },
+      {
+        "sheet": 90,
+        "frame": 1,
+        "sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6"
+      },
+      {
+        "sheet": 91,
+        "frame": 0,
+        "sha256": "d0e762da8946f0e9a870a551aedcd291e49184bc442f06e9d4fccecc9a474c18"
+      },
+      {
+        "sheet": 91,
+        "frame": 1,
+        "sha256": "2ca662f6e5efb549b5eca67deee18590c539c16c6683e3dcd956a65b20e56563"
+      },
+      {
+        "sheet": 92,
+        "frame": 0,
+        "sha256": "c952d17c5f6c670024da690e083b1fece06aa2a6e35847da75ff38d5fdc3878e"
+      },
+      {
+        "sheet": 92,
+        "frame": 1,
+        "sha256": "08cb2745ad3f2edc4982c9b7bf0aaeb94a92445010f7b48fd05c76e29d88b749"
+      },
+      {
+        "sheet": 93,
+        "frame": 0,
+        "sha256": "e23e43edcea8dc9d2c2f13a7f4fbbfa8903c07d4470c0920b302243c462a443e"
+      },
+      {
+        "sheet": 93,
+        "frame": 1,
+        "sha256": "e1602b9893e38102f038099414a170071eef859732b74d2c9df61b9ee4bd92f0"
+      },
+      {
+        "sheet": 94,
+        "frame": 0,
+        "sha256": "3ac25a90ff37bb36e6f481f9bf6fff4aeca51cd008abc02855ccb9da574f5709"
+      },
+      {
+        "sheet": 94,
+        "frame": 1,
+        "sha256": "aaaa7cdc5934b1454f9a3073e9bd7749dd20e6fe941c3746a845fe63002dd63c"
+      },
+      {
+        "sheet": 95,
+        "frame": 0,
+        "sha256": "e137f79928c480379bdb3c14e1b83fc51649c604c2fb916686e915dc01690d38"
+      },
+      {
+        "sheet": 95,
+        "frame": 1,
+        "sha256": "585d0c07b996ffd03db86df224cffaf0ba0cf8f01f04a72dc753b47ec2faa2ac"
+      },
+      {
+        "sheet": 96,
+        "frame": 0,
+        "sha256": "ed40d59e60ec21f7839cb45dfdd5ce47173880f99533d702ebba06f1c3c14862"
+      },
+      {
+        "sheet": 96,
+        "frame": 1,
+        "sha256": "21fad5aa1835d8cb98ff9ba11ef6661ab1f890d212367b48d020f544b5fa9243"
+      },
+      {
+        "sheet": 97,
+        "frame": 0,
+        "sha256": "ffaad2aa2353e0a61153b6a30d3546f996b5f061327db4e6944e91da1e17f424"
+      },
+      {
+        "sheet": 97,
+        "frame": 1,
+        "sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb"
+      }
+    ],
+    "densities": {
+      "8": {
+        "changed_descriptors": 32,
+        "assets": 473,
+        "asset_bytes": 26653184,
+        "unchanged_descriptors": 441,
+        "manifest_sha256": "7e655a28afc172e8c006d4569c62d48aab6fecef16c6e2c9b0c30c132d751f1f"
+      },
+      "12": {
+        "changed_descriptors": 32,
+        "assets": 473,
+        "asset_bytes": 59969664,
+        "unchanged_descriptors": 441,
+        "manifest_sha256": "f901da823a7169c44dd3a1515c56ab981e13870e2152984c00fc5dc1c55309f8"
+      }
+    },
+    "guarantee": "Only32swimassetSHAs/pixels per density changed; all other descriptors/files and both catalogs unchanged",
+    "previous": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1",
+    "out": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-complete-technical-v1"
+  },
+  "validation": {
+    "win": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-complete-technical-v1\\validator-8-win.log",
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-complete-technical-v1\\validator-12-win.log",
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-complete-technical-v1\\validator-8-linux.log",
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-complete-technical-v1\\validator-12-linux.log",
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "replay": {
+    "win": {
+      "platform": "win",
+      "logical_states": 1546,
+      "hd_publications": 4635,
+      "actor_metrics": {
+        "0": {
+          "states": 330,
+          "modern": 18913,
+          "classic": 36,
+          "missing": 0
+        },
+        "5": {
+          "states": 292,
+          "modern": 6524,
+          "classic": 171,
+          "missing": 0
+        },
+        "22": {
+          "states": 32,
+          "modern": 1740,
+          "classic": 0,
+          "missing": 0
+        },
+        "36": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        },
+        "106": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        }
+      },
+      "empty_marker_keeps": 171,
+      "visible_classic_enemy_bodies": 0,
+      "limitations": [
+        "GuardDC, rocket36 and leader106 not observed; composition qualification is separate",
+        "Technical replay, not visual/gameplay acceptance"
+      ],
+      "executable_sha256": "e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab",
+      "coverage_sha256": "63b02d22913db6d3b894b00612c2b1996fb6fd61f3d172572e5918a202405827",
+      "engine_log_sha256": "25079d39fb910d53b6e3717107367d16228257279b50ac5ffaed1c9a52a986ac",
+      "swimming": {
+        "observed_states": 15,
+        "published_presentations": 339,
+        "classic": 0,
+        "missing": 0,
+        "slots": [
+          [
+            5,
+            90,
+            1
+          ],
+          [
+            5,
+            91,
+            0
+          ],
+          [
+            5,
+            91,
+            1
+          ],
+          [
+            5,
+            92,
+            0
+          ],
+          [
+            5,
+            92,
+            1
+          ],
+          [
+            5,
+            93,
+            0
+          ],
+          [
+            5,
+            93,
+            1
+          ],
+          [
+            5,
+            94,
+            0
+          ],
+          [
+            5,
+            94,
+            1
+          ],
+          [
+            5,
+            97,
+            0
+          ],
+          [
+            5,
+            97,
+            1
+          ]
+        ]
+      }
+    },
+    "linux": {
+      "platform": "linux",
+      "logical_states": 1546,
+      "hd_publications": 4635,
+      "actor_metrics": {
+        "0": {
+          "states": 330,
+          "modern": 18913,
+          "classic": 36,
+          "missing": 0
+        },
+        "5": {
+          "states": 292,
+          "modern": 6524,
+          "classic": 171,
+          "missing": 0
+        },
+        "22": {
+          "states": 32,
+          "modern": 1740,
+          "classic": 0,
+          "missing": 0
+        },
+        "36": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        },
+        "106": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        }
+      },
+      "empty_marker_keeps": 171,
+      "visible_classic_enemy_bodies": 0,
+      "limitations": [
+        "GuardDC, rocket36 and leader106 not observed; composition qualification is separate",
+        "Technical replay, not visual/gameplay acceptance"
+      ],
+      "executable_sha256": "3d4835c5dbd24d0b7d7a11671985ba3dcd274280c3aa8b43a8fdcc0a5c190298",
+      "coverage_sha256": "72083d571e9120e7e76322431bdf35a4b73216fc5f4cd94f53d60571059979cc",
+      "engine_log_sha256": "9421d08e1938ccf5869c16f0e4f1ef72efa731e1473ef11de291b4f8845dcf43",
+      "swimming": {
+        "observed_states": 15,
+        "published_presentations": 339,
+        "classic": 0,
+        "missing": 0,
+        "slots": [
+          [
+            5,
+            90,
+            1
+          ],
+          [
+            5,
+            91,
+            0
+          ],
+          [
+            5,
+            91,
+            1
+          ],
+          [
+            5,
+            92,
+            0
+          ],
+          [
+            5,
+            92,
+            1
+          ],
+          [
+            5,
+            93,
+            0
+          ],
+          [
+            5,
+            93,
+            1
+          ],
+          [
+            5,
+            94,
+            0
+          ],
+          [
+            5,
+            94,
+            1
+          ],
+          [
+            5,
+            97,
+            0
+          ],
+          [
+            5,
+            97,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "review": {
+    "schema": 1,
+    "status": "PASS actual CMD -Comprobar exit0; final Miguel gameplay review PENDING",
+    "directory": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-review-v1",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\PROBAR_ENEMIGOS_AZULES_NADO_P1.cmd",
+    "frozen_previous_launcher_files": 14,
+    "manifest_sha256": "f901da823a7169c44dd3a1515c56ab981e13870e2152984c00fc5dc1c55309f8",
+    "executable_sha256": "e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "script_sha256": "a3cfd738cabbeaff67b5a7231b4699a9514f1f2bd9475c04e81a95443c8260b9",
+    "launcher_sha256": "d895854bb4126c169366680196b75ef9312d85211e50cf71cc1b9d10e7970a1d",
+    "runtime": "Same existing Sourcea192 executable; no new compilation or simulation change"
+  },
+  "legacy_qualification": {
+    "poses": 12,
+    "derivatives": 24,
+    "old_rgba_byte_exact": true,
+    "registry_sha256": "aa3cf6db14f0ca0cba4a663cbe0c64d8b4ec2e3bf361781b399a4ae27851dc3c"
+  },
+  "python_tests": "104/104PASS,3.605s",
+  "runtime": {
+    "source": "a192e5c2f813215ff32459042277ee41f04c1e26",
+    "source_unchanged": true,
+    "executable_unchanged": true,
+    "existing_H3_CI": "Full H3 and Windows/Linux CI for identical Source retained; all5checks on47393af6 verified in enemy-blue-ci-complete-v1.json",
+    "remote_current_art_head": "H6SUCCESS,Windows push/PR and Linux push/PR IN_PROGRESS when consulted; no new PASS inferred",
+    "proportionality": "No new engine binary. Only immutable source art re-export and file digests; new private candidate exercised by focused native/sanitizer/replay checks. Do not duplicate valid full Source CI/H3."
+  },
+  "known_revisions": [
+    "E6fingertip source margin retained in separate v2; old revision preserved",
+    "E0oldwater anchor row13 retained; no common row14 assumption",
+    "P3oversize reduction preserves old head centre; draft excluded",
+    "P5pair shares canvasX to avoid safety-margin induced jitter; draft excluded"
+  ],
+  "limits": [
+    "Actual ally swimming not exercised by deterministicM1P2; no manual acceptance asserted",
+    "4B/F0PC+Amiga classic exception unchanged; guard/rocket/leader absent from replay",
+    "No confirmed land-death classic return; user says perception may have been mistaken"
+  ],
+  "reproduction": [
+    "qualify_legacy_swim_recipe.py validates old8x/12xbyte equality",
+    "prepare_swim_scale_direction.py processes exactly one direction; per-posecalibration.json records parameters",
+    "reframe_swimming_pose.py deterministically exports recordedcrop/placement with C++builders",
+    "integrate_swimming_scale.py overlays active32poses only; superseded/draft revisions excluded",
+    "check_enemy_blue_replay.py --candidate swim-scale-complete-technical-v1 --platform win/linux",
+    "prepare_swimming_scale_review.py --workspace <private>; PROBAR_ENEMIGOS_AZULES_NADO_P1.cmd -Comprobar"
+  ],
+  "next": "REVISION_MIGUEL_NATACION_COMPLETA — probar PROBAR_ENEMIGOS_AZULES_NADO_P1.cmd, candidato separado con32poses/64derivados existentes corregidos. Valorar escala/continuidad de aliados y enemigos al nadar, girar y entrar/salir del agua. ReferenciaD2 aprobada no equivale a aceptación global. Composición8×/12× Windows/Linux y replaysM1P2PASS; mismo ejecutable/Source ya validado. Natación aliada no observada en replayautomático: revisión humana pendiente. Muerte clásica en tierra no confirmada, sin corrección activa. Esperar valoración; sin B, familias/escenarios nuevos, scroll ni16:9."
+}
