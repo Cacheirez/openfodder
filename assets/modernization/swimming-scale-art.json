@@ -380,10 +380,64 @@
       ],
       "internal_visual": "Inspected12x8xagainst same-direction walking scale",
       "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d7/f0/manifest.json",
+      "sheet": 97,
+      "frame": 0,
+      "source_sha256": "ffaad2aa2353e0a61153b6a30d3546f996b5f061327db4e6944e91da1e17f424",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-61-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f0-8x",
+          "sha256": "5a4716ac5fe9e513e6febc6b5dde905eb2ce4f1aea9053a664b9e45af8a01516",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-61-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f0-12x",
+          "sha256": "1a239ee5e3504790653dbf778911080820e43789c73444dbba5628c1073fb8de",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d7/f1/manifest.json",
+      "sheet": 97,
+      "frame": 1,
+      "source_sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-61-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f1-8x",
+          "sha256": "135ba06e6246b5a96762ee1121ab1631d68bbf6f53b4e1bdef873861742e2431",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-61-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f1-12x",
+          "sha256": "fb2d2e83641aa1453ee3a3a44eaae3c15bd7ef75628509480c2b87ae21fde356",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
     }
   ],
   "counts": {
-    "poses": 14,
-    "derivatives": 28
+    "poses": 16,
+    "derivatives": 32
   }
 }
