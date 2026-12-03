@@ -220,6 +220,60 @@
       "miguel": "General scale criterion approved; individual final gameplay pending"
     },
     {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d4/f0/manifest.json",
+      "sheet": 28,
+      "frame": 0,
+      "source_sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1c-f0-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f0-8x",
+          "sha256": "c558d0b26afe4ac48aefc1d1d1361309dfdf99d9539fcaba4a61cfd87abab13c",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1c-f0-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f0-12x",
+          "sha256": "858990919bdc293535258b34b28f307b4ee34f797367ead3b6c0d8f671882cea",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d4/f1/manifest.json",
+      "sheet": 28,
+      "frame": 1,
+      "source_sha256": "556d677461e4fade0a88089bdeffff307e66008191b2270e2c1c65187a24f4ed",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1c-f1-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f1-8x",
+          "sha256": "e94c92fbd746577b2ddafd6d94b35e36b361c7f78d2dfc4a5599e1af3839b372",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1c-f1-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f1-12x",
+          "sha256": "a25499ce7094fb527d1e78ac9df18ff131493bffe94fe51f0331e3c667a93e6b",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
       "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
       "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f0/manifest.json",
       "sheet": 90,
@@ -653,8 +707,8 @@
     }
   ],
   "counts": {
-    "poses": 24,
-    "derivatives": 48
+    "poses": 26,
+    "derivatives": 52
   },
   "superseded_revisions": [
     {
