@@ -59,7 +59,7 @@
     },
     {
       "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
-      "manifest": "assets/modernization/swim-scale-enemy-d0/f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f0/manifest.json",
       "sheet": 90,
       "frame": 0,
       "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
@@ -69,7 +69,7 @@
           "file": "enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
           "height": 14,
           "id": "enemy-v2-pose-5a-f0-8x",
-          "sha256": "d596c885ce018ed06cca0223a97f205a1d51f0be7f13c07011572f7b2d30be96",
+          "sha256": "27a22526012910384b02fdc6b74657cb5454d56c8614591980f48f3c03ce309f",
           "width": 16
         },
         {
@@ -77,7 +77,7 @@
           "file": "enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
           "height": 14,
           "id": "enemy-v2-pose-5a-f0-12x",
-          "sha256": "c5170e97853c98c8cd343b595325aae38748a164953e78a904d39c71e77e1650",
+          "sha256": "462a1b68c83364082495e3d98409428e584ef6ce3e897139fca0d1b988a0b4e0",
           "width": 16
         }
       ],
@@ -86,7 +86,7 @@
     },
     {
       "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/manifest.json",
-      "manifest": "assets/modernization/swim-scale-enemy-d0/f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f1/manifest.json",
       "sheet": 90,
       "frame": 1,
       "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
@@ -96,7 +96,7 @@
           "file": "enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
           "height": 14,
           "id": "enemy-v2-pose-5a-f1-8x",
-          "sha256": "4fc961d99c013e52796e535ee548770bbb32a1cd29ee91ec0b4e45aa3eba5be8",
+          "sha256": "c51c966c6435292f3839d2fbf7d34a758309109acdf4bff1cf9b4ff18c5b9b87",
           "width": 16
         },
         {
@@ -104,7 +104,7 @@
           "file": "enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
           "height": 14,
           "id": "enemy-v2-pose-5a-f1-12x",
-          "sha256": "e4e73bd790270d830078771272b1c66c297992de7bd8f606f2b5e0d40ce77516",
+          "sha256": "dc9b1d090ad10928e2b2b15e1b51de214fa16c7cd2bbf9572552b58830abad59",
           "width": 16
         }
       ],
@@ -543,6 +543,60 @@
           "height": 14,
           "id": "enemy-v2-pose-60-f1-12x",
           "sha256": "f74a358f03b8ef03921fce6265a7cb35a1d5344effc85a93639e72b66a85d3c2",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0/f0/manifest.json",
+      "sheet": 90,
+      "frame": 0,
+      "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-8x",
+          "sha256": "d596c885ce018ed06cca0223a97f205a1d51f0be7f13c07011572f7b2d30be96",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-12x",
+          "sha256": "c5170e97853c98c8cd343b595325aae38748a164953e78a904d39c71e77e1650",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0/f1/manifest.json",
+      "sheet": 90,
+      "frame": 1,
+      "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-8x",
+          "sha256": "4fc961d99c013e52796e535ee548770bbb32a1cd29ee91ec0b4e45aa3eba5be8",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-12x",
+          "sha256": "e4e73bd790270d830078771272b1c66c297992de7bd8f606f2b5e0d40ce77516",
           "width": 16
         }
       ],
