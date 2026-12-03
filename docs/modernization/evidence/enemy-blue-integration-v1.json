@@ -204,7 +204,7 @@
     "python": "11/11 PASS selective pixels, native formats, shared owner digest/geometry/activation rejection",
     "diff_check": "PASS",
     "full_H3_Window_A2": "Historical valid Source-a192 checks retained, not repeated; no Source/native validator changes",
-    "CI": "Integration e87cbd14 five checks QUEUED; Windows audit gate now explicitly installs Pillow11.3.0 used for qualification; final commit checks pending",
+    "CI": "81003440:4/5SUCCESS (Windows push/PR,H6,Linux47000088210); Linux47000073525IN_PROGRESS. Windows log confirms Pillow11.3.0 and104tests PASS. Miguel requested closing monitoring with final Linux pending; see enemy-blue-ci-v1.json.",
     "python_full_discovery": "104/104 PASS Windows, 3.715s; same command as workflow audit gate"
   },
   "reproduction": {
