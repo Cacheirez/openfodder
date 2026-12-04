@@ -20,21 +20,27 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export(source, builders, work, out):
+def export(source, builders, work, out, frame=0, shared_crop=None):
     assert not out.exists(), 'Preserve previous samples and masters'
     master = Image.open(source)
     assert master.mode == 'RGBA'
     crop = master.getchannel('A').point(lambda a: 255 if a >= 16 else 0).getbbox()
     assert crop
+    if shared_crop is not None:
+        left, top, right, bottom = shared_crop
+        assert 0 <= left <= crop[0] < crop[2] <= right <= master.width
+        assert 0 <= top <= crop[1] < crop[3] <= bottom <= master.height
+        crop = tuple(shared_crop)
     native = json.loads((ROOT/'docs/modernization/evidence/blood-contract-v1.json').read_text())
-    frames = [r for r in native['frames'] if r['frame'] == 0]
-    assert len(frames) == 2 and all((r['width'], r['height'], r['bbox']) == (16, 6, [3, 4, 7, 6]) for r in frames)
+    frames = [r for r in native['frames'] if r['frame'] == frame]
+    assert len(frames) == 2 and all((r['width'], r['height']) == (16, 6) for r in frames)
+    assert frames[0]['bbox'] == frames[1]['bbox']
     out.mkdir(parents=True)
     work.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, out/'source.png')
     assets, checks = [], []
     for d in (8, 12):
-        name = f'effect-blood-v2-96-f0-{d}x'
+        name = f'effect-blood-v2-96-f{frame}-{d}x'
         header = work/f'{name}.hpp'
         subprocess.run([str(builders/'openfodder_batch_builder.exe'), str(source), str(header), str(d),
                         'BloodSample', *map(str, crop), '3', '12', '6'], check=True)
@@ -58,11 +64,11 @@ def export(source, builders, work, out):
         checks.append(dict(density=d, size=decoded.size, bbox=box, alpha_area=round(sum(decoded.getchannel('A').getdata())/255/d/d, 3)))
     assert sha(source) == sha(out/'source.png')
     manifest = dict(status='F0 revised artistic sample only; not activated; Miguel visual review pending',
-        pose=dict(type=23, sheet=150, frame=0), assets=assets, bindings=[],
+        pose=dict(type=23, sheet=150, frame=frame), assets=assets, bindings=[],
         source=dict(file='source.png', sha256=sha(source), size=master.size, mode=master.mode,
                     generator='built-in image_gen; original alpha preserved'),
         export=dict(builder='existing C++ batch and ordered asset builders', crop=crop,
-                    logical_size=[16, 6], native_paint_bbox=[3, 4, 7, 6],
+                    logical_size=[16, 6], native_paint_bbox=frames[0]['bbox'],
                     revised_hd_paint_box=dict(x=3, y=0, width=12, height=6),
                     authorization='Miguel04-12: more exaggerated comic bleeding, almost spurts',
                     contract='Native command origin, geometry, height, emission and logical clock unchanged; HD paint extent deliberately larger',
@@ -75,5 +81,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('source', 'builders', 'work', 'out'):
         p.add_argument('--'+key, type=Path, required=True)
+    p.add_argument('--frame', type=int, choices=range(4), default=0)
+    p.add_argument('--crop', type=int, nargs=4)
     a = p.parse_args()
-    export(a.source, a.builders, a.work, a.out)
+    export(a.source, a.builders, a.work, a.out, a.frame, a.crop)

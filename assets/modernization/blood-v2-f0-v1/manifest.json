@@ -1,5 +1,5 @@
 {
-  "status": "F0 revised artistic sample only; not activated; Miguel visual review pending",
+  "status": "F0 approved by Miguel as V2 reference; final animation/gameplay acceptance pending",
   "pose": {
     "type": 23,
     "sheet": 150,
@@ -91,5 +91,10 @@
       ],
       "alpha_area": 24.121
     }
-  ]
+  ],
+  "review": {
+    "date": "2026-12-04",
+    "feedback": "s\u00ed, est\u00e1 mejor",
+    "scope": "reference for F1..3 and new pilot; not final gameplay acceptance"
+  }
 }
