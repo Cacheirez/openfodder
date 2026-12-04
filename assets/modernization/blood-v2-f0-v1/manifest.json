@@ -1,0 +1,95 @@
+{
+  "status": "F0 revised artistic sample only; not activated; Miguel visual review pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-v2-96-f0-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f0-8x",
+      "sha256": "6b13419eb280ca97aecc6a9f73cc686ea5dd5ab5595c8cf2f64b3cdcbd0c1585",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-v2-96-f0-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f0-12x",
+      "sha256": "92ad8d282ef5acb60d54354825bec28b6ed3f21c4671892195acc9e6bb27b48c",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "057c73f79d099eafe6e1f4c9d9186d8ff0f4a6eb0fd0d090a15538551b80c583",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      464,
+      199,
+      1469,
+      748
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      3,
+      4,
+      7,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 3,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel04-12: more exaggerated comic bleeding, almost spurts",
+    "contract": "Native command origin, geometry, height, emission and logical clock unchanged; HD paint extent deliberately larger",
+    "cast_shadow": "none"
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        0,
+        120,
+        48
+      ],
+      "alpha_area": 24.116
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        0,
+        180,
+        72
+      ],
+      "alpha_area": 24.121
+    }
+  ]
+}
