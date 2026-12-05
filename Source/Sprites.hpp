@@ -333,6 +333,7 @@ struct sSprite
 	int8 field_75;			// Power-up flags + heli call state (invincibility/homing, callpad)
 
     uint64_t mPresentationGeneration = 0; // Not serialized or included in gameplay traces.
+    openfodder::blood_direction::Emission mBloodPresentation; // Presentation only; never native direction/owner state.
 
 	sSprite()
 	{

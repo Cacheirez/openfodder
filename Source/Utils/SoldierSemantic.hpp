@@ -1,6 +1,7 @@
 // GPL-3.0-or-later. Presentation-only identity and value snapshot; no gameplay calls.
 #pragma once
 #include "SpriteDrawState.hpp"
+#include "BloodPresentation.hpp"
 #include <atomic>
 #include <stdexcept>
 namespace openfodder {
@@ -19,5 +20,6 @@ struct SoldierSemantic {
     uint16_t segment = 0;
     // source is always null in snapshots: resolved resource owns the bytes.
     SpriteDrawInput geometry;
+    blood_direction::Emission blood;
 };
 }

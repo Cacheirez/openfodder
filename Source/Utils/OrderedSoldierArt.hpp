@@ -22,6 +22,8 @@ struct OrderedSoldierAsset {
     unsigned density = 1;
     std::shared_ptr<const std::vector<uint32_t>> pixels;
     OrderedSoldierGroundShadow groundShadow;
+    bool directionalBlood=false;
+    blood_direction::Direction bloodDirection=blood_direction::Direction::Right;
 };
 inline bool OrderedGroundShadowEligible(const PreparedSpriteDraw& p,int ownerType) {
     const auto& s=p.soldier;const auto& g=s.geometry;
@@ -220,6 +222,38 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
                 const size_t at=size_t(y%density)*density+size_t(x%density);
                 found->second[at]=SoldierBlend(pixel,found->second[at]);
             }
+        }
+        if(a.directionalBlood){
+            const auto paint=blood_direction::paint(a.bloodDirection);
+            if(p.soldier.type!=23 || p.soldier.sheet!=0x96 || !p.nativeAmiga8.cf1 ||
+               p.nativeAmiga8.role || !p.soldier.blood.valid || p.soldier.blood.direction!=a.bloodDirection ||
+               p.soldier.blood.birth.effectSlot!=p.soldier.slot ||
+               blood_direction::choose(p.soldier.blood.birth)!=a.bloodDirection ||
+               !blood_direction::valid(paint,a.bloodDirection,density) || a.groundShadow.pixels ||
+               a.width!=16 || a.height!=6 || g.rowsToSkip<0 || g.rowsToSkip>=g.rows)
+                throw std::invalid_argument("ordered blood presentation contract");
+            const int rows=g.rows-g.rowsToSkip;
+            const auto originX=std::ptrdiff_t(int16_t(g.modX+g.spriteX-g.mapX+g.xBias));
+            const auto originY=std::ptrdiff_t(int16_t(int16_t(g.modY+g.spriteY-rows-g.height-g.mapY)+16));
+            const auto left=(originX+paint.offsetX)*density,top=(originY+paint.offsetY)*density;
+            const auto maxX=std::min<std::ptrdiff_t>(w,std::ptrdiff_t(g.viewWidth)+32)*density;
+            const auto maxY=std::min<std::ptrdiff_t>(h,std::ptrdiff_t(g.viewHeight)+32)*density;
+            // Same native eligibility and operation turn; only the HD footprint
+            // moves. Screen clipping uses signed coordinates, never native row wrap.
+            for(size_t sy=0;sy<size_t(rows)*density;++sy)for(size_t sx=0;sx<a.width*density;++sx){
+                const auto pixel=(*a.pixels)[sy*a.width*density+sx];if(!(pixel>>24))continue;
+                const auto x=left+std::ptrdiff_t(sx),y=top+std::ptrdiff_t(sy);
+                if(x<0 || y<0 || x>=maxX || y>=maxY)continue;
+                const size_t n=size_t(y/density)*w+size_t(x/density);if(!visible(n))continue;
+                auto found=out.cells.find(n);
+                if(found==out.cells.end()){
+                    budget(out.cells.size()+1,savedCells.size());
+                    found=out.cells.emplace(n,std::vector<uint32_t>(density*density,color(n))).first;
+                }
+                const size_t at=size_t(y%density)*density+size_t(x%density);
+                found->second[at]=SoldierBlend(pixel,found->second[at]);
+            }
+            ++out.replaced;continue;
         }
         for(size_t y=0;y<size_t(d.rows);++y)for(size_t x=0;x<columns;++x){
             const size_t n=size_t(start)+y*w+x;if(!visible(n))continue;
