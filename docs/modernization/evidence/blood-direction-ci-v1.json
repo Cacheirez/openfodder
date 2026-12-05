@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "E3.BLOOD.DIR integrated two-direction prototype; technical qualification only",
+  "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+  "source_revision": "056d280e803a376f38d0902f34b3d8ad496f2f83",
+  "source_tree_sha": "7dbeafedb911caf8b6f7b15092d9ce51030f0c16",
+  "cmake_blob_sha": "6a5508049658f3bf3a7a9dbc53e68108d6badc46",
+  "source_equivalence": "Source tree and CMake blob identical at runtime integration and CI-qualified revision; following handoff only changes documentation/evidence",
+  "status": "PASS 5/5 completed checks",
+  "runs": [
+    {
+      "id": 47498959877,
+      "workflow": "H6 - offline density review",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47498959877"
+    },
+    {
+      "id": 47498959875,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47498959875"
+    },
+    {
+      "id": 47498959879,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47498959879"
+    },
+    {
+      "id": 47498950963,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47498950963"
+    },
+    {
+      "id": 47498950890,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47498950890"
+    }
+  ],
+  "coverage": [
+    "Windows full workflow twice: audit gate, 47 CTest contracts including directional blood, replay completion, PC/Amiga H3 pinned reference, HD 8x/12x and pause transitions",
+    "Linux full workflow twice: contracts, native composition, H3, zero/one/five presentations, ASan/UBSan/LSan/TSan campaigns and active publication/pause",
+    "H6 offline density review"
+  ],
+  "launcher_check": "PASS: executable, manifest, 481 assets,339 protagonist and679 enemy contracts verified immediately before handoff",
+  "visual_acceptance": "Miguel tested the two-direction bleeding prototype and gave favorable scoped gameplay feedback 2026-12-05; see blood-direction-review-20261205-v1.json. No global/campaign/CD32 acceptance.",
+  "limits": [
+    "Only blood type23/96 modernized; impacts type6/96 remain classic",
+    "Graphics replay qualification M1P2; inherited full-campaign HD continuity limits remain",
+    "Commercial CD32 runtime not exercised; no new family/B/scroll/16:9 authorization"
+  ]
+}

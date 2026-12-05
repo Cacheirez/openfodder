@@ -1,0 +1,94 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 99,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-death-63-f1-8x-native-anchor-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-63-f1-8x",
+      "sha256": "993f478e820d81a676d2eb3fa9e05d260f7c02a3b7f0b3a4acf063c8c5c6c278",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-death-63-f1-12x-native-anchor-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-63-f1-12x",
+      "sha256": "966508956a2b7bdecef6a750d3653990191f6730b4bb0e11a03911c669d2bca1",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "df3ea58557c74cfa33022bafc50a3e80236b04cd20233c1bd4a52666713dbcd0",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      313,
+      258,
+      893,
+      1032
+    ],
+    "placement": {
+      "x": 4,
+      "y": 0,
+      "width": 9,
+      "height": 12
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "ade3a2278c42b6d9dbdfd30e36ab0060fce7404ddf72d2be01b2bd0c879cd8b3",
+        "bbox": [
+          4,
+          0,
+          14,
+          12
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "ade3a2278c42b6d9dbdfd30e36ab0060fce7404ddf72d2be01b2bd0c879cd8b3",
+        "bbox": [
+          4,
+          0,
+          14,
+          12
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revisions": [
+    {
+      "name": "native-anchor-v2",
+      "date": "2026-11-26",
+      "previous_manifest": "manifest-before-native-anchor-v2.json",
+      "reason": "Per-frame proportional native box fit; original master/derivatives preserved"
+    }
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-death-63-f1/manifest.json",
+    "original_source_sha256": "06b329b19e57c6f0927bba79feee28b8f5249082229e4941f1f307a858f2cdc1",
+    "method": "Approved selective navy mask"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.AIM.D7",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 40,
+    "derivatives": 80
+  },
+  "poses": [
+    {
+      "sheet": 23,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-17-f0/manifest.json"
+    },
+    {
+      "sheet": 89,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-59-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-aim-d7/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.GRENADE.D0 \u2014 granada frontal4A/F0..2 ya auditada; proteger expl\u00edcitamente granada y manos, conservar alfa/geometr\u00eda/sombras, revisar8\u00d7/12\u00d7 y publicar antes de D1. Apuntado16poses/32derivados terminado.4B/F0 conserva excepci\u00f3n sin reintento."
+}

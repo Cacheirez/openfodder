@@ -1,0 +1,84 @@
+{
+  "status": "F0 provisionally approved by Miguel as reference; included in four-frame candidate; final gameplay review pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-96-f0-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-96-f0-8x",
+      "sha256": "c7453a7b6777fbca19c1f46f929f20ba8965fd2205f60442367a5a00fac3b042",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-96-f0-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-96-f0-12x",
+      "sha256": "c2fd9a13b6c00688373a827fda129011bc1c9a593c01e1a0b7b5051f1dbf1cbb",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "4a56c20e7eba491b5f0a528e9c5e920aa617f2f62712453828fd34fb8f52c09b",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      585,
+      289,
+      1135,
+      591
+    ],
+    "placement": {
+      "x": 3,
+      "y": 4,
+      "width": 4,
+      "height": 2
+    },
+    "logical_size": [
+      16,
+      6
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+        "bbox": [
+          3,
+          4,
+          7,
+          6
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+        "bbox": [
+          3,
+          4,
+          7,
+          6
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "review": {
+    "date": "2026-12-03",
+    "feedback": "en principio est\u00e1 bien, hasta verlo en el juego",
+    "scope": "provisional reference; not final gameplay acceptance"
+  }
+}

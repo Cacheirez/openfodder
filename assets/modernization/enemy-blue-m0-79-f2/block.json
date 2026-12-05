@@ -1,0 +1,12 @@
+{
+  "block": "E3.BLUE.M0.79F2",
+  "family": "pose",
+  "sheet": 121,
+  "poses": [
+    {
+      "sheet": 121,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-79-f2/manifest.json"
+    }
+  ]
+}

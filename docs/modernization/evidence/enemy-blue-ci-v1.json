@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-03",
+  "block": "E3.BLUE.CI",
+  "ci_target": "810034407ae6a2c1958d51ece3e56764dab99aae",
+  "status": "PENDING final Linux run; monitoring closed at Miguel explicit request",
+  "success_count": 4,
+  "total": 5,
+  "pr_open": true,
+  "pr_draft": true,
+  "checks": [
+    {
+      "name": "build",
+      "status": "IN_PROGRESS",
+      "conclusion": "",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000073525/job/143889953283"
+    },
+    {
+      "name": "model",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000088691/job/143890009361"
+    },
+    {
+      "name": "windows-x64",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000088215/job/143890013029"
+    },
+    {
+      "name": "windows-x64",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000073561/job/143889958595"
+    },
+    {
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000088210/job/143890007139"
+    }
+  ],
+  "cancellation_evidence": "enemy-blue-ci-cancellation-v1.json",
+  "previous_completed_linux": 47000088210,
+  "pending_linux": 47000073525,
+  "note": "Both Linux runs use identical HEAD81003440; no PASS asserted for the unfinished run. No gameplay delivery before planned CI criterion.",
+  "user_decision": "Cerrar el seguimiento con ese check pendiente",
+  "remote_run_cancelled": false,
+  "local_watcher_stopped": true,
+  "next": "On a later authorised continuation, read result of Linux run47000073525 and pertinent CI before gameplay delivery. Do not rerun valid checks or infer final PASS.",
+  "documentation_followup": "A later documentation-only commit records this snapshot; CI results here apply to code/art head81003440, not to unobserved follow-up checks.",
+  "resolution": "2026-12-03: previous pending Linux47000073525SUCCESS; current47393af6all5checksSUCCESS. Original snapshot retained as history; see enemy-blue-ci-complete-v1.json."
+}

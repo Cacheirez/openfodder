@@ -21,6 +21,9 @@
  */
 
 #include "stdafx.hpp"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 int16 cFodder::Sprite_Create_RandomExplosion() {
     int16 Data0 = 1;
@@ -616,6 +619,23 @@ int16 cFodder::Sprite_Create_BloodTrail(sSprite* pSprite, sSprite*& pData2C, sSp
         pData2C->mDrawOrder = eSprite_Draw_OnTop;
         pData2C->mRowsToSkip = 0;
         pData2C->field_12 = 1;
+        // Separate presentation metadata, captured once after native creation.
+        // Do not consume RNG or repurpose native facing/owner/timer fields.
+        if(mSprites.size()<65535){
+            size_t emitter=mSprites.size(),effect=mSprites.size();
+            for(size_t slot=0;slot<mSprites.size();++slot){
+                if(&mSprites[slot]==pSprite)emitter=slot;
+                if(&mSprites[slot]==pData2C)effect=slot;
+            }
+            pData2C->mBloodPresentation=openfodder::blood_direction::create({
+                uint16_t(mMission_EngineTicks),uint16_t(emitter),uint16_t(effect),
+                pData2C->mPosX,pData2C->mPosY});
+            const char* trace=std::getenv("OPENFODDER_BLOOD_BIRTH_TRACE");
+            if(trace && std::strcmp(trace,"1")==0)
+                std::fprintf(stderr,"BLOOD_BIRTH: tick=%u emitter=%zu effect=%zu x=%d y=%d direction=%u\n",
+                    unsigned(uint16_t(mMission_EngineTicks)),emitter,effect,int(pData2C->mPosX),int(pData2C->mPosY),
+                    unsigned(pData2C->mBloodPresentation.direction));
+        }
         Data0 = 0;
     }
 

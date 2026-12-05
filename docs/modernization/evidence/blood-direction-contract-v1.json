@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "authorization": "Miguel: s\u00ed, autorizo; two-direction bleeding presentation prototype",
+  "status": "PASS isolated numeric contract only; engine integration not exercised",
+  "scope": "CF1 type23/96 only; no impact6/96",
+  "native_runtime_unchanged": true,
+  "reference_runtime": "60680918",
+  "tests": {
+    "win": {
+      "summary": "PASS isolated blood direction contract: 7384 checks; births right=71 left=57; fixed emission, shared root, 8x/12x signed clipping; NOT engine integration",
+      "sha256": "275bb984b93514c12b5116d66eaa24e816ea92aebfe32a22ac57e410cbbba0ef"
+    },
+    "linux": {
+      "summary": "PASS isolated blood direction contract: 7384 checks; births right=71 left=57; fixed emission, shared root, 8x/12x signed clipping; NOT engine integration",
+      "sha256": "516ffcb2e358c45b5b8e28f076b1073da86cbb9294bb2330c0a04f6698d79390"
+    }
+  },
+  "paint": {
+    "size": [
+      16,
+      6
+    ],
+    "right_root": [
+      3,
+      6
+    ],
+    "right_offset": [
+      0,
+      0
+    ],
+    "left_root": [
+      13,
+      6
+    ],
+    "left_offset": [
+      -10,
+      0
+    ],
+    "common_root": [
+      3,
+      6
+    ]
+  },
+  "pending": [
+    "Left F0 artistic reference",
+    "Remaining left frames after reference approval",
+    "Engine birth metadata and compositor offset integration",
+    "Real composition/occlusion/Save-Restore/fallback, H3/CI and gameplay review after runtime change"
+  ]
+}

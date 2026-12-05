@@ -1,0 +1,985 @@
+{
+  "schema": 1,
+  "approval": "Miguel20261203: Veo bien la escala de los soldados en agua; reference enemyD2prototype",
+  "scope": "Existing32swimposes only; no new family or simulation changes",
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d0/f0/manifest.json",
+      "sheet": 24,
+      "frame": 0,
+      "source_sha256": "79ff9dcada1f761881f3e2d7b31055c5da5e558f87a056ce875ae57ab6ae995b",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-18-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f0-8x",
+          "sha256": "2e8ed8e867056e28b0fc73410ca665cbfd69e4839771b53854bea576007a8f26",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-18-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f0-12x",
+          "sha256": "3abc9a777a159244d91f4957cc2af9676d9e76e1aac8ef265d472a7ff3edbacc",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d0/f1/manifest.json",
+      "sheet": 24,
+      "frame": 1,
+      "source_sha256": "545a5bf5f3884c8afdb112cefcbdb1662dfb196f6289e0aa11f4d115de33e884",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-18-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f1-8x",
+          "sha256": "53cc010773369fac25dc5c3faa0d3819d54d10f1ccb42e79b41e35e163df9807",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-18-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f1-12x",
+          "sha256": "4c1bf3e3cef30bfd654a8b7888d082964e92bb4f6251677459cc01ea2c32f7df",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-19-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d1/f0/manifest.json",
+      "sheet": 25,
+      "frame": 0,
+      "source_sha256": "8513e8445bae3c1a9143a17e8db0f86a02a606a8e7d3c5a7651445caf4215084",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-19-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-19-f0-8x",
+          "sha256": "1c49c658fd523ce86558094ec1434aad86e5f6f6ca4363de50059b99da81234c",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-19-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-19-f0-12x",
+          "sha256": "7f35c643df74e085a5f46e0894a6721328c7eee30588c467816d703208b54b52",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-19-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d1/f1/manifest.json",
+      "sheet": 25,
+      "frame": 1,
+      "source_sha256": "1931c37e935489a0d32e6de4374d0fbc360e3fe197db63f66d58261a8d22f677",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-19-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-19-f1-8x",
+          "sha256": "2f006f9ac630a9282aa6df62460684e1559e413b042bc062e42e6cc595f722c5",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-19-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-19-f1-12x",
+          "sha256": "a291ef04ea37b7a6bfe8b8be63abecee11fd47fbef23f4558d2138e8a6f6f3ce",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1a-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d2/f0/manifest.json",
+      "sheet": 26,
+      "frame": 0,
+      "source_sha256": "3879657c11c7203980d57ac6dee15afdd865dcd188dd6605ba78c5c55f830962",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1a-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1a-f0-8x",
+          "sha256": "58d86373a0c7430959ce046e076f8082e45a8d2e30702ff229ba078874655e2d",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1a-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1a-f0-12x",
+          "sha256": "99778527a422429be950e56a267b293f731cbdcb18621f577784e8ed4cc264ff",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1a-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d2/f1/manifest.json",
+      "sheet": 26,
+      "frame": 1,
+      "source_sha256": "3fafda6955c4aafe283a148125775621897a2185b60c66ae122d83f12747da9c",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1a-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1a-f1-8x",
+          "sha256": "6bd7ad0f3b664595f2d66a7a925fd3d5ba8795b17070ef6aab2c8fc69c72125e",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1a-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1a-f1-12x",
+          "sha256": "78b51126d45656e89ee0d45056e26c0a7959b7d8cef2b25b224e2226e6e13423",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1b-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d3-v2/f0/manifest.json",
+      "sheet": 27,
+      "frame": 0,
+      "source_sha256": "d10bedc5f27191f8c6f43509c69f6ed12c2b41e2b5d12acba2ef3064615b258c",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1b-f0-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f0-8x",
+          "sha256": "35904e6d744177d4de737525e93fa5001522d4bbc025eb081a358d6b13a95435",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1b-f0-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f0-12x",
+          "sha256": "3b68ff44d548696b2f206dc66df5c76b9865abfb280bd1a7c67a4c4471b1c82b",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1b-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d3-v2/f1/manifest.json",
+      "sheet": 27,
+      "frame": 1,
+      "source_sha256": "0ecac06eb27c4024b0da37b84dfdb9c42f532f8a6fec2b66d07dba053b136018",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1b-f1-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f1-8x",
+          "sha256": "9972ba3f1fe1bd584e316f4f77783a794bceb6420ad24bc5263a5f500b0a06bf",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1b-f1-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f1-12x",
+          "sha256": "af74ecad55b2610e5bb804a609959d4a68d9dfd681f7522c9633165c635fb208",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d4/f0/manifest.json",
+      "sheet": 28,
+      "frame": 0,
+      "source_sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1c-f0-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f0-8x",
+          "sha256": "c558d0b26afe4ac48aefc1d1d1361309dfdf99d9539fcaba4a61cfd87abab13c",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1c-f0-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f0-12x",
+          "sha256": "858990919bdc293535258b34b28f307b4ee34f797367ead3b6c0d8f671882cea",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d4/f1/manifest.json",
+      "sheet": 28,
+      "frame": 1,
+      "source_sha256": "556d677461e4fade0a88089bdeffff307e66008191b2270e2c1c65187a24f4ed",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1c-f1-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f1-8x",
+          "sha256": "e94c92fbd746577b2ddafd6d94b35e36b361c7f78d2dfc4a5599e1af3839b372",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1c-f1-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1c-f1-12x",
+          "sha256": "a25499ce7094fb527d1e78ac9df18ff131493bffe94fe51f0331e3c667a93e6b",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1d-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d5-v2/f0/manifest.json",
+      "sheet": 29,
+      "frame": 0,
+      "source_sha256": "f28452463acfda20147a901caa3572f1d2d5b4717f76b0e7d93fe8ccc5de8b39",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1d-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1d-f0-8x",
+          "sha256": "eb2ed5401a20a7144de6e2e0c3aaaeb5d53d23b6cc702154374e2066bcf249d4",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1d-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1d-f0-12x",
+          "sha256": "3b3060dad6fae790d91f9f9b216ff81023425272a1be395e03347d6d2f887b46",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1d-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d5-v2/f1/manifest.json",
+      "sheet": 29,
+      "frame": 1,
+      "source_sha256": "682590f4c5744035e8c6f97f88188b7bf528cde80bf75443763334564e89246b",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1d-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1d-f1-8x",
+          "sha256": "259711afd48db9ca753bff05ff9c7df7d5700a1d204f539792639c0b0cd7ea10",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1d-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1d-f1-12x",
+          "sha256": "fc4ed3c1ce4a40fd9369169a79029f91e780c49e54df68795f0a8121c410cb83",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1e-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d6/f0/manifest.json",
+      "sheet": 30,
+      "frame": 0,
+      "source_sha256": "20fd4a9b96d2409123adbd8eb0b35e9a69c09ad457dedd63a644e6972f68aa1b",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1e-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1e-f0-8x",
+          "sha256": "db2d04f18466f9c928dac509fd7beefd8fef2cd882dc575fea122df9e0cd3f6b",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1e-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1e-f0-12x",
+          "sha256": "5cf793664c1c2e194f3c0f0254e25ec971d3e5db519f288db6bf155a9d405f83",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1e-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d6/f1/manifest.json",
+      "sheet": 30,
+      "frame": 1,
+      "source_sha256": "90513721fb838ba6ed3176d162b543fbde7b32c1ee984fcd31c05d8dbc875157",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1e-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1e-f1-8x",
+          "sha256": "5236819eebf74f830e5233335c712613ff894266ba1d4b9a617f33fb5338c979",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1e-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1e-f1-12x",
+          "sha256": "566b1a2290ac483302397afdd1b17fa087f82017e000ba760095db6d7889554f",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1f-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d7/f0/manifest.json",
+      "sheet": 31,
+      "frame": 0,
+      "source_sha256": "a74857026b8e78f1e0b18eefaa2c68fb9a39feba9cd1121dbbbb1891b161cdbb",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1f-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f0-8x",
+          "sha256": "62edbb18dc2527e8fac4ecf263d8c2b7f13f065174c8a3cbefc458a31c3c1f17",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1f-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f0-12x",
+          "sha256": "13080c20fc9f5d3810c343895a44370bbc4c6791333c7aa540857ce139794d8d",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1f-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d7/f1/manifest.json",
+      "sheet": 31,
+      "frame": 1,
+      "source_sha256": "f91b65a59bbef5b7736fa46fc6f7b608e99db912570af5984abb7fcb21e45988",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1f-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f1-8x",
+          "sha256": "5b8671ca651ddf7aa73602bd8600400249a753af197453075ba8898e3a26d49a",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1f-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f1-12x",
+          "sha256": "dcafbdf9e606bce459660cdc93676465516dc9646732d7d3d898a1bf3762a16a",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f0/manifest.json",
+      "sheet": 90,
+      "frame": 0,
+      "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-8x",
+          "sha256": "27a22526012910384b02fdc6b74657cb5454d56c8614591980f48f3c03ce309f",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-12x",
+          "sha256": "462a1b68c83364082495e3d98409428e584ef6ce3e897139fca0d1b988a0b4e0",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f1/manifest.json",
+      "sheet": 90,
+      "frame": 1,
+      "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-8x",
+          "sha256": "c51c966c6435292f3839d2fbf7d34a758309109acdf4bff1cf9b4ff18c5b9b87",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-12x",
+          "sha256": "dc9b1d090ad10928e2b2b15e1b51de214fa16c7cd2bbf9572552b58830abad59",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d1/s5b-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d1/f0/manifest.json",
+      "sheet": 91,
+      "frame": 0,
+      "source_sha256": "d0e762da8946f0e9a870a551aedcd291e49184bc442f06e9d4fccecc9a474c18",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5b-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5b-f0-8x",
+          "sha256": "23c4348ebc0a946022428d0bd2217f5d6fd6cea408207e442432f89c3f2b17e2",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5b-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5b-f0-12x",
+          "sha256": "e2a1b5b63112749b44d9368cef70e567eaed30cf5b0ef7528ecc76d2ba7f8172",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d1/s5b-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d1/f1/manifest.json",
+      "sheet": 91,
+      "frame": 1,
+      "source_sha256": "2ca662f6e5efb549b5eca67deee18590c539c16c6683e3dcd956a65b20e56563",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5b-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5b-f1-8x",
+          "sha256": "9b51c3524478749c6803ef68c6c16b1dc65ffe2f2d3973cd3bbdad49df0c18dd",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5b-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5b-f1-12x",
+          "sha256": "30d0be0863e7862242d0ebfae15eeb7c73e86b2d940a5b955d0a8f6200c8319f",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d2/f0/manifest.json",
+      "sheet": 92,
+      "frame": 0,
+      "source_sha256": "c952d17c5f6c670024da690e083b1fece06aa2a6e35847da75ff38d5fdc3878e",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5c-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f0-8x",
+          "sha256": "cd5a7b9cccf17879464a84edffbdf149cdd58cf1a33d1449a8b885d5f679a44b",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5c-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f0-12x",
+          "sha256": "75756de7e6e83af45e8df545e060e39345ab3a50f8d7d189386b3921b7585fe3",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "Reference pair scale approved"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d2/f1/manifest.json",
+      "sheet": 92,
+      "frame": 1,
+      "source_sha256": "08cb2745ad3f2edc4982c9b7bf0aaeb94a92445010f7b48fd05c76e29d88b749",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5c-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f1-8x",
+          "sha256": "a18b3689879a643d69ccd35f600f0c187df4f1c83c7e9a32340bd9e9f4b23199",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5c-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f1-12x",
+          "sha256": "4563b984f72168adb4c895d8054c8daa33155ff8476ec995f1187a24e0364d7a",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "Reference pair scale approved"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d3/s5d-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d3/f0/manifest.json",
+      "sheet": 93,
+      "frame": 0,
+      "source_sha256": "e23e43edcea8dc9d2c2f13a7f4fbbfa8903c07d4470c0920b302243c462a443e",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5d-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5d-f0-8x",
+          "sha256": "1567a813e8332c32b7a5e9436115cc73cac8c97e1adde8a39c42ddf6dda2d332",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5d-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5d-f0-12x",
+          "sha256": "310f7b601031d210d3bda6999e6ff5fca38550064cd9b48e35b54f1f752d24f0",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d3/s5d-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d3/f1/manifest.json",
+      "sheet": 93,
+      "frame": 1,
+      "source_sha256": "e1602b9893e38102f038099414a170071eef859732b74d2c9df61b9ee4bd92f0",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5d-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5d-f1-8x",
+          "sha256": "0e919805ddb948c428689d61ca925b0c077b906accc850c12167ff59c8a12f66",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5d-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5d-f1-12x",
+          "sha256": "d2cf90e1bbb7d762e9f54d9091bb6442cf71c181ac5923b95e0f3b9303a4b0ba",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d4/s5e-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d4/f0/manifest.json",
+      "sheet": 94,
+      "frame": 0,
+      "source_sha256": "3ac25a90ff37bb36e6f481f9bf6fff4aeca51cd008abc02855ccb9da574f5709",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5e-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5e-f0-8x",
+          "sha256": "1b4a1590c1ab0c8ab8b2539a437bb39df87595e01cea83ad54931cdf27754f0a",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5e-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5e-f0-12x",
+          "sha256": "c148b11cdce2f9f76cc8708edc9fcd08c6787e239003b1789987a6245c104449",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d4/s5e-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d4/f1/manifest.json",
+      "sheet": 94,
+      "frame": 1,
+      "source_sha256": "aaaa7cdc5934b1454f9a3073e9bd7749dd20e6fe941c3746a845fe63002dd63c",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5e-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5e-f1-8x",
+          "sha256": "943a6e5e1a520f6e1ef28fa70ea8595e88cc48c8e9eec0fd798b090359b2d281",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5e-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5e-f1-12x",
+          "sha256": "4984d2fcb64d3bdc40ecefd47dbf855be40e39df820183a7c6d16be5e57a7919",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d5/s5f-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d5/f0/manifest.json",
+      "sheet": 95,
+      "frame": 0,
+      "source_sha256": "e137f79928c480379bdb3c14e1b83fc51649c604c2fb916686e915dc01690d38",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5f-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5f-f0-8x",
+          "sha256": "8a2a143273b50f2f449a93aff8dc613bed1cc9641b01038a1320352bc3c524c7",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5f-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5f-f0-12x",
+          "sha256": "197c5b70ca9a5ebfd07b6883128bca668dca927797ecdcf981b067946f074521",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d5/s5f-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d5/f1/manifest.json",
+      "sheet": 95,
+      "frame": 1,
+      "source_sha256": "585d0c07b996ffd03db86df224cffaf0ba0cf8f01f04a72dc753b47ec2faa2ac",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5f-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5f-f1-8x",
+          "sha256": "8fd7a1142550a508a2de661e8bff94a7362268eef78acaf853ba20ac8dadff53",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5f-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5f-f1-12x",
+          "sha256": "0a45a6ef3a18c1019ef4421d2ed9f79039ee72e9ad05517fc276be7186f61269",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d6/s60-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d6-v2/f0/manifest.json",
+      "sheet": 96,
+      "frame": 0,
+      "source_sha256": "ed40d59e60ec21f7839cb45dfdd5ce47173880f99533d702ebba06f1c3c14862",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-60-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f0-8x",
+          "sha256": "8aa574fa9d2706fb43520e18581bba565ab499f04f6bb27d84404e36d5805a5a",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-60-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f0-12x",
+          "sha256": "e0825a674f71dee8c9ac90e9c657f4e25a9468b6d5dd47a1836a6c0092412017",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d6/s60-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d6-v2/f1/manifest.json",
+      "sheet": 96,
+      "frame": 1,
+      "source_sha256": "21fad5aa1835d8cb98ff9ba11ef6661ab1f890d212367b48d020f544b5fa9243",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-60-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f1-8x",
+          "sha256": "1bd3fde9bae73127791d49c92b3daead7f07d2bee8199e00dad053c2beaaf4cd",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-60-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f1-12x",
+          "sha256": "f74a358f03b8ef03921fce6265a7cb35a1d5344effc85a93639e72b66a85d3c2",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d7/f0/manifest.json",
+      "sheet": 97,
+      "frame": 0,
+      "source_sha256": "ffaad2aa2353e0a61153b6a30d3546f996b5f061327db4e6944e91da1e17f424",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-61-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f0-8x",
+          "sha256": "5a4716ac5fe9e513e6febc6b5dde905eb2ce4f1aea9053a664b9e45af8a01516",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-61-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f0-12x",
+          "sha256": "1a239ee5e3504790653dbf778911080820e43789c73444dbba5628c1073fb8de",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d7/f1/manifest.json",
+      "sheet": 97,
+      "frame": 1,
+      "source_sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-61-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f1-8x",
+          "sha256": "135ba06e6246b5a96762ee1121ab1631d68bbf6f53b4e1bdef873861742e2431",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-61-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-61-f1-12x",
+          "sha256": "fb2d2e83641aa1453ee3a3a44eaae3c15bd7ef75628509480c2b87ae21fde356",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ],
+  "counts": {
+    "poses": 32,
+    "derivatives": 64
+  },
+  "superseded_revisions": [
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d6/s60-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d6/f0/manifest.json",
+      "sheet": 96,
+      "frame": 0,
+      "source_sha256": "ed40d59e60ec21f7839cb45dfdd5ce47173880f99533d702ebba06f1c3c14862",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-60-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f0-8x",
+          "sha256": "55455848aa382239a5e4816f27aa0b7f6c29e1009bb24831e1f1362a28d4827b",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-60-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f0-12x",
+          "sha256": "4969e4c3179057b96e2a12323b029d8cd0e36db41131f1d62f04c42bb5c1af32",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d6/s60-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d6/f1/manifest.json",
+      "sheet": 96,
+      "frame": 1,
+      "source_sha256": "21fad5aa1835d8cb98ff9ba11ef6661ab1f890d212367b48d020f544b5fa9243",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-60-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f1-8x",
+          "sha256": "1bd3fde9bae73127791d49c92b3daead7f07d2bee8199e00dad053c2beaaf4cd",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-60-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-60-f1-12x",
+          "sha256": "f74a358f03b8ef03921fce6265a7cb35a1d5344effc85a93639e72b66a85d3c2",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0/f0/manifest.json",
+      "sheet": 90,
+      "frame": 0,
+      "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-8x",
+          "sha256": "d596c885ce018ed06cca0223a97f205a1d51f0be7f13c07011572f7b2d30be96",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-12x",
+          "sha256": "c5170e97853c98c8cd343b595325aae38748a164953e78a904d39c71e77e1650",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0/f1/manifest.json",
+      "sheet": 90,
+      "frame": 1,
+      "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-8x",
+          "sha256": "4fc961d99c013e52796e535ee548770bbb32a1cd29ee91ec0b4e45aa3eba5be8",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-12x",
+          "sha256": "e4e73bd790270d830078771272b1c66c297992de7bd8f606f2b5e0d40ce77516",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ]
+}

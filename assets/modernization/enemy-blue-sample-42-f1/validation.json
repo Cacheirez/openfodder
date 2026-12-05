@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "block": "E3.BLUE.SAMPLE",
+  "status": "PREVIEW_ONLY_NOT_QUALIFIED",
+  "head_before_changes": "ff3bd6bfceb111e30d9a8984c28a338ac91bc9ad",
+  "native_geometry_preserved_in_preview_export": true,
+  "source_size": [
+    948,
+    1659
+  ],
+  "alpha_identical": false,
+  "alpha_changed_pixels": 80753,
+  "protected_regions": {
+    "piel-mano": {
+      "box": [
+        300,
+        860,
+        375,
+        895
+      ],
+      "identical": false,
+      "mean_rgb_delta": [
+        1.184,
+        1.889,
+        2.202
+      ]
+    },
+    "cuero": {
+      "box": [
+        612,
+        665,
+        634,
+        704
+      ],
+      "identical": false,
+      "mean_rgb_delta": [
+        7.937,
+        5.491,
+        4.056
+      ]
+    },
+    "barba": {
+      "box": [
+        441,
+        708,
+        475,
+        724
+      ],
+      "identical": false,
+      "mean_rgb_delta": [
+        14.013,
+        11.419,
+        9.487
+      ]
+    },
+    "arma": {
+      "box": [
+        563,
+        844,
+        583,
+        858
+      ],
+      "identical": false,
+      "mean_rgb_delta": [
+        8.243,
+        5.418,
+        3.857
+      ]
+    },
+    "bota": {
+      "box": [
+        355,
+        1330,
+        386,
+        1360
+      ],
+      "identical": false,
+      "mean_rgb_delta": [
+        7.615,
+        5.842,
+        5.129
+      ]
+    }
+  },
+  "source_sha256": "51b1704b1c53fab90e500f658d4836a03d82062accd6c717647b9cb4210204d5",
+  "integration": "None; no active registry, candidate or launcher changed",
+  "acceptance": "Miguel visual/gameplay acceptance pending",
+  "blocked_operation_4b_f0": "Not attempted",
+  "next": "Await explicit method choice for deterministic masked recolouring; sample remains pending"
+}

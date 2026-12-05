@@ -1,0 +1,147 @@
+{
+  "status": "Swimming scale prototype, native contract preserved; not activated in a candidate",
+  "pose": {
+    "type": 5,
+    "sheet": 97,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-61-f1-8x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-61-f1-8x",
+      "sha256": "135ba06e6246b5a96762ee1121ab1631d68bbf6f53b4e1bdef873861742e2431",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-61-f1-12x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-61-f1-12x",
+      "sha256": "fb2d2e83641aa1453ee3a3a44eaae3c15bd7ef75628509480c2b87ae21fde356",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../../enemy-blue-swim-d7/s61-f1/source.png",
+    "size": [
+      1341,
+      1173
+    ],
+    "mode": "RGBA",
+    "sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      231,
+      287,
+      1068,
+      825
+    ],
+    "placement": {
+      "x": 1,
+      "y": 5,
+      "width": 14,
+      "height": 9
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "e72e4488a0a632a49099ddc661acab01ad03f19fc8409930468104c39798a038",
+        "bbox": [
+          1,
+          3,
+          16,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "e72e4488a0a632a49099ddc661acab01ad03f19fc8409930468104c39798a038",
+        "bbox": [
+          1,
+          3,
+          16,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revisions": [
+    {
+      "name": "proportions-v2",
+      "date": "2026-11-26",
+      "previous_manifest": "manifest-before-proportions-v2.json",
+      "reason": "Near-uniform quantized scale and shared direction anchor; originals preserved"
+    }
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-61-f1/manifest.json",
+    "original_source_sha256": "48d2ed07940624e1f7792e326b14428803bf2cdec087fbf51419fed0ab8fb681",
+    "method": "Approved selective navy mask"
+  },
+  "previous_art_export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      164,
+      346,
+      1086,
+      795
+    ],
+    "placement": {
+      "x": 1,
+      "y": 7,
+      "width": 14,
+      "height": 7
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "e72e4488a0a632a49099ddc661acab01ad03f19fc8409930468104c39798a038",
+        "bbox": [
+          1,
+          3,
+          16,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "e72e4488a0a632a49099ddc661acab01ad03f19fc8409930468104c39798a038",
+        "bbox": [
+          1,
+          3,
+          16,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "scale_correction": {
+    "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f1/export/manifest.json",
+    "original_source_sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb",
+    "native_canvas_unchanged": [
+      16,
+      14
+    ],
+    "purpose": "Match validated walking anatomy; avoid fitting body to long wave tail",
+    "derivative_alpha": "Intentionally changes with art framing/scale; source alpha/RGB and native signatures unchanged",
+    "acceptance": "Internal prototype; Miguel visual review required"
+  }
+}

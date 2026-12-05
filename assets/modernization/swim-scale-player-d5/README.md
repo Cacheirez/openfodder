@@ -1,0 +1,1 @@
+Primer encuadre de trabajo, conservado y excluido del candidato. La versión seleccionada ../swim-scale-player-d5-v2 comparte desplazamiento de lienzo entreF0/F1: el margen adicional para los dedos deF0 no desplazaF1 al animar. Maestros intactos.

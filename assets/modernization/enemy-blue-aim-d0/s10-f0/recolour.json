@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 197352,
+  "mask_sha256": "cb63e0e0fa3c01cb380293198c3dc6c00c1ca1e2032b2c9dce671535610b54bb",
+  "alpha_sha256": "4efb89efb1496bc84ea90246e3ebcc97d91f198263e9ebca85d5c183f6e42828",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/demo-a1-enemy-v2-prone-10-f0/source.png",
+  "original_sha256": "a9859d1c836c20bb58b565d5db98a5b9a8d08328f3fd7383b6664e86c44c2eea",
+  "revised_sha256": "5dde5c7c5c433634ed991f3dba59b149e2979cbba5210ccceb816c34b6c4fcf6",
+  "size": [
+    1353,
+    1162
+  ],
+  "config_sha256": "1b3df05635d67965b7261503c7984b22a40539190da14427a9ac752a635b1339",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}

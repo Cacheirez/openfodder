@@ -1,0 +1,109 @@
+{
+  "status": "Complete left animation artwork; F0 reference approved; gameplay acceptance pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 3
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-left-96-f3-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-left-96-f3-8x",
+      "sha256": "a6aea608472908316ba60ead39784e676aec18340fe6c31e4077fa03a72210e4",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-left-96-f3-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-left-96-f3-12x",
+      "sha256": "6001924e4642fe795ca601468b35d625f65912eb5fe3c54ec53a293f7313ba12",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "9f03de64b007f9919abd7d12c119dcaf6eaae9214119738f5e27f5f71a6818dc",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      176,
+      139,
+      1316,
+      753
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      0,
+      3,
+      11,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 1,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel05-12: two-direction prototype",
+    "contract": "16x6 asset; left paint x1..13; proposed offset(-10,0) preserves root(3,6). Not engine-integrated.",
+    "cast_shadow": "none",
+    "direction": "left",
+    "local_root": [
+      13,
+      6
+    ],
+    "proposed_hd_offset": [
+      -10,
+      0
+    ],
+    "common_root": [
+      3,
+      6
+    ],
+    "shared_animation_crop": true
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        13,
+        6,
+        88,
+        40
+      ],
+      "alpha_area": 10.588
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        20,
+        9,
+        132,
+        60
+      ],
+      "alpha_area": 10.579
+    }
+  ]
+}

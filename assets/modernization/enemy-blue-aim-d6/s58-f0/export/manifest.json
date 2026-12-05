@@ -1,0 +1,86 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 88,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-prone-58-f0-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-prone-58-f0-8x",
+      "sha256": "f9225a4b9d5933f80844912e98ced9aa771b01cec8bc4a65139bb6df1cd188db",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-prone-58-f0-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-prone-58-f0-12x",
+      "sha256": "52ee8be86341e495fc6a826a5ed59cc8d68e3e159801b19c893e61b5f9e4507b",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1353,
+      1162
+    ],
+    "mode": "RGBA",
+    "sha256": "2f9427659c568fbd3128f0e65bf5913a35db9f56ea48a0480812ecd622a088a0",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      340,
+      239,
+      1046,
+      999
+    ],
+    "placement": {
+      "x": 5,
+      "y": 2,
+      "width": 8,
+      "height": 11
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "b70ed1f5f3126ee21719a3674a35f9ed1fc551c5976db271d1cab8e5d773893a",
+        "bbox": [
+          5,
+          2,
+          13,
+          13
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "b70ed1f5f3126ee21719a3674a35f9ed1fc551c5976db271d1cab8e5d773893a",
+        "bbox": [
+          5,
+          2,
+          13,
+          13
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-prone-58-f0/manifest.json",
+    "original_source_sha256": "0ac268e2e3456d04b3fa2912ec404c395c066879c31aada2ea2738b50a05bc06",
+    "method": "Approved selective navy mask"
+  }
+}
