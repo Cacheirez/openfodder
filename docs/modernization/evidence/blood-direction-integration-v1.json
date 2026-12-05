@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS: local synthetic/real candidates, H3, cadence/replay PASS; CI rerun pending after explicit static vehicle re-review",
+  "status": "PASS technical integration, local H3/cadence/sanitizers and CI5/5; Miguel gameplay acceptance PENDING",
   "scope": "CF1 type23/96, two painted directions only",
   "tests": {
     "win": {
@@ -82,7 +82,6 @@
     }
   },
   "pending": [
-    "Current Windows/Linux CI after evidence re-review",
     "Miguel directional gameplay review"
   ],
   "real_candidates": "PASS 112compositions per density/system, 16directional slots; enemy679slots unchanged",
@@ -325,7 +324,7 @@
     ],
     "classification": "Static vehicle evidence freshness gate correctly rejected changed full-file hashes",
     "correction": "vehicle-blood-source-review-v1.json: old hashes matched preceding revision, all named vehicle routines unchanged; strict gate preserved, no gameplay/census/reference changes",
-    "tests": "8specific and104Python audit tests PASS; new CI pending"
+    "tests": "8specific and104Python audit tests PASS; subsequent full CI5/5 PASS"
   },
   "prepared_review": {
     "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
@@ -338,12 +337,19 @@
     "assets": 481,
     "blood_slots": 16,
     "version": 3,
-    "status": "Prepared; release requires relevant H3/CI; gameplay acceptance pending"
+    "status": "Ready for Miguel gameplay review; relevant H3/CI PASS; launcher -Comprobar PASS"
   },
   "ci_player_catalog_failure": {
     "run": 47498326593,
     "classification": "Only three full-source freshness hashes drifted; complete catalog semantics and route hashes identical",
     "correction": "player-blood-source-review-v1.json; strict catalog equality gate preserved",
-    "tests": "Inventory --check and 8 contract tests PASS Windows/Linux; new full CI pending"
+    "tests": "Inventory --check and8contract tests PASS Windows/Linux; subsequent full CI5/5 PASS"
+  },
+  "ci_final": {
+    "evidence": "blood-direction-ci-v1.json",
+    "head_sha": "5034db4e85eefd13ee4e2091b5e0f6f3fefc49cb",
+    "completed_successful_checks": 5,
+    "source_tree_sha": "7dbeafedb911caf8b6f7b15092d9ce51030f0c16",
+    "status": "PASS"
   }
 }

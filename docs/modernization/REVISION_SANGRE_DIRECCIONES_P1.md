@@ -2,9 +2,9 @@
 
 Prototipo autorizado E3.BLOOD.DIR. La animación derecha V2 se conserva y se añade una izquierda con cuatro frames propios. Cada emisión elige una dirección al nacer y la mantiene durante toda su animación. Ambas parten del mismo origen del cuerpo; el desplazamiento del dibujo HD permite igual tamaño sin cambiar coordenadas, altura, físicas, RNG ni reloj lógico.
 
-**Preparado; entrega pendiente de CI Windows/Linux. Aceptación jugable de Miguel pendiente.** Solo afecta al sangrado tipo23/hoja96, usado en soldados malheridos y algunas caídas/muertes. Los impactos de bala tipo6/96 siguen clásicos, fuera de este alcance.
+**PASS técnico y CI5/5. Aceptación jugable de Miguel pendiente.** Solo afecta al sangrado tipo23/hoja96, usado en soldados malheridos y algunas caídas/muertes. Los impactos de bala tipo6/96 siguen clásicos, fuera de este alcance.
 
-Tras completar la puerta CI indicada en el plan:
+Ejecutar desde PowerShell:
 
 ```powershell
 & 'C:\Users\migue\.codex\visualizations\2026\11\19\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\PROBAR_SANGRE_DIRECCIONES_P1.cmd'
@@ -21,6 +21,8 @@ Comparación clásica: mismo script con `-Modo clasico`. El lanzador anterior `P
 Revisar que los chorros salgan del cuerpo hacia ambos lados, mantengan tamaño e intensidad cómica, no cambien de sentido entre frames y respeten oclusiones y bordes. No se pretende orientar la sangre según el disparo o la dirección del soldado: son dos variantes visuales por emisión, sin nuevas trayectorias físicas.
 
 ## Evidencia técnica y recuperación
+
+CI completa del commit5034db4e: dos Windows, dos Linux y H6, todos finalizados en verde. Source/CMake idénticos al motor056d280e usado para los replays locales. Linux incluye ASan/UBSan/LSan/TSan. [Cinco ejecuciones y correspondencia de fuentes](evidence/blood-direction-ci-v1.json). El commit de este relevo solo cambia documentación/evidencias; no requiere repetir la CI del mismo código.
 
 - 481activos y16slots direccionales;26.849.792bytes a8× y60.412.032a12×, dentro de64MiB. Los demás cuerpos y sombras conservan sus activos anteriores.
 - WindowsASan/UBSan y LinuxASan/UBSan/LSan:1240comprobaciones de integración por sistema;112composiciones de activos reales por densidad/sistema, incluidos ancla común, recortes con signo, altura, oclusión de cero/igual color, Save/Restore y dos efectos. Regresión de catálogos y679contratos enemigos PASS.
