@@ -20,7 +20,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export(source, builders, work, out, frame=0, shared_crop=None):
+def export(source, builders, work, out, frame=0, shared_crop=None, direction='right'):
     assert not out.exists(), 'Preserve previous samples and masters'
     master = Image.open(source)
     assert master.mode == 'RGBA'
@@ -35,15 +35,17 @@ def export(source, builders, work, out, frame=0, shared_crop=None):
     frames = [r for r in native['frames'] if r['frame'] == frame]
     assert len(frames) == 2 and all((r['width'], r['height']) == (16, 6) for r in frames)
     assert frames[0]['bbox'] == frames[1]['bbox']
+    assert direction in ('right', 'left')
+    bx = 1 if direction == 'left' else 3
     out.mkdir(parents=True)
     work.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, out/'source.png')
     assets, checks = [], []
     for d in (8, 12):
-        name = f'effect-blood-v2-96-f{frame}-{d}x'
+        name = f'effect-blood-left-96-f{frame}-{d}x' if direction == 'left' else f'effect-blood-v2-96-f{frame}-{d}x'
         header = work/f'{name}.hpp'
         subprocess.run([str(builders/'openfodder_batch_builder.exe'), str(source), str(header), str(d),
-                        'BloodSample', *map(str, crop), '3', '12', '6'], check=True)
+                        'BloodSample', *map(str, crop), str(bx), '12', '6'], check=True)
         values = [int(v) for v in re.findall(r'(\d+)u', header.read_text())]
         assert len(values) == 16*14*d*d
         rgba = bytes(v for c in values for v in ((c >> 16) & 255, (c >> 8) & 255, c & 255, c >> 24))
@@ -59,7 +61,7 @@ def export(source, builders, work, out, frame=0, shared_crop=None):
         decoded = Image.open(picture)
         assert decoded.size == (16*d, 6*d) and decoded.tobytes() == rgba
         box = decoded.getbbox()
-        assert 3*d <= box[0] < box[2] <= 15*d and 0 <= box[1] < box[3] <= 6*d
+        assert bx*d <= box[0] < box[2] <= (bx+12)*d and 0 <= box[1] < box[3] <= 6*d
         assets.append(result)
         checks.append(dict(density=d, size=decoded.size, bbox=box, alpha_area=round(sum(decoded.getchannel('A').getdata())/255/d/d, 3)))
     assert sha(source) == sha(out/'source.png')
@@ -69,10 +71,17 @@ def export(source, builders, work, out, frame=0, shared_crop=None):
                     generator='built-in image_gen; original alpha preserved'),
         export=dict(builder='existing C++ batch and ordered asset builders', crop=crop,
                     logical_size=[16, 6], native_paint_bbox=frames[0]['bbox'],
-                    revised_hd_paint_box=dict(x=3, y=0, width=12, height=6),
-                    authorization='Miguel04-12: more exaggerated comic bleeding, almost spurts',
+                    revised_hd_paint_box=dict(x=bx, y=0, width=12, height=6),
+                    authorization='Miguel05-12: two-direction prototype' if direction == 'left' else 'Miguel04-12: more exaggerated comic bleeding, almost spurts',
                     contract='Native command origin, geometry, height, emission and logical clock unchanged; HD paint extent deliberately larger',
                     cast_shadow='none'), checks=checks)
+    if direction == 'left':
+        manifest['status'] = 'Left F0 artistic reference only; proposed HD offset not implemented; Miguel review pending'
+        manifest['export']['direction'] = 'left'
+        manifest['export']['local_root'] = [13, 6]
+        manifest['export']['proposed_hd_offset'] = [-10, 0]
+        manifest['export']['common_root'] = [3, 6]
+        manifest['export']['contract'] = '16x6 asset; left paint x1..13; proposed offset(-10,0) preserves root(3,6). Not engine-integrated.'
     (out/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(json.dumps(dict(source_sha256=manifest['source']['sha256'], checks=checks)))
 
@@ -83,5 +92,6 @@ if __name__ == '__main__':
         p.add_argument('--'+key, type=Path, required=True)
     p.add_argument('--frame', type=int, choices=range(4), default=0)
     p.add_argument('--crop', type=int, nargs=4)
+    p.add_argument('--direction', choices=('right', 'left'), default='right')
     a = p.parse_args()
-    export(a.source, a.builders, a.work, a.out, a.frame, a.crop)
+    export(a.source, a.builders, a.work, a.out, a.frame, a.crop, a.direction)
