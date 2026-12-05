@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS: engine and real candidates compiled/qualified with focused sanitizers; H3/cadence/replay/CI pending",
+  "status": "IN_PROGRESS: local synthetic/real candidates, H3, cadence/replay PASS; CI rerun pending after explicit static vehicle re-review",
   "scope": "CF1 type23/96, two painted directions only",
   "tests": {
     "win": {
@@ -82,9 +82,262 @@
     }
   },
   "pending": [
-    "Birth/draw stability across presentation cadences",
-    "Full H3 and current Windows/Linux CI",
-    "Fresh gameplay review by Miguel"
+    "Current Windows/Linux CI after evidence re-review",
+    "Miguel directional gameplay review"
   ],
-  "real_candidates": "PASS 112compositions per density/system, 16directional slots; enemy679slots unchanged"
+  "real_candidates": "PASS 112compositions per density/system, 16directional slots; enemy679slots unchanged",
+  "runtime_commit": "056d280e",
+  "candidate_tests": {
+    "win": {
+      "blood-8": {
+        "sha256": "b1d1f60993061cf0f1f5f5eb6c0e6e678929d9f553333b5714c1aa119c3d3b95",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 directions=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "0ab278df6a0354ba0e46e267120c1d1b6cc74092176016a3d48ed0c9caebc5a1",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 directions=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "blood-8": {
+        "sha256": "6228039451c28dee2c7005b2c5bd00e6f2fb45f7f22c4003ff9a139f770c9e25",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 directions=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "1a1cc345c20a6afa2f4589b0d12532482f62669f21c3d0002dba5db47f78d878",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 directions=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "replays": {
+    "win": {
+      "default": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 1791,
+        "outcomes": {
+          "published": 4635
+        },
+        "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 1791,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": null
+        }
+      },
+      "0": {
+        "status": "PASS logical baseline and birth stability only; no HD publication exercised",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 0,
+        "outcomes": {},
+        "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 0,
+          "stable_drawn_effects": 0,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 0
+        }
+      },
+      "1": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 1791,
+        "outcomes": {
+          "published": 4635
+        },
+        "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 1791,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 1
+        }
+      },
+      "5": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 8955,
+        "outcomes": {
+          "published": 23175
+        },
+        "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 8955,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 5
+        }
+      }
+    },
+    "linux": {
+      "default": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 1791,
+        "outcomes": {
+          "published": 4635
+        },
+        "executable_sha256": "2969af375d1c1b3e6f31fb57f3513b3424446a462e3e7d60c5dde90fd28138db",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 1791,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": null
+        }
+      },
+      "0": {
+        "status": "PASS logical baseline and birth stability only; no HD publication exercised",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 0,
+        "outcomes": {},
+        "executable_sha256": "2969af375d1c1b3e6f31fb57f3513b3424446a462e3e7d60c5dde90fd28138db",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 0,
+          "stable_drawn_effects": 0,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 0
+        }
+      },
+      "1": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 1791,
+        "outcomes": {
+          "published": 4635
+        },
+        "executable_sha256": "2969af375d1c1b3e6f31fb57f3513b3424446a462e3e7d60c5dde90fd28138db",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 1791,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 1
+        }
+      },
+      "5": {
+        "status": "PASS technical; gameplay acceptance pending",
+        "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+        "blood_presentations": 8955,
+        "outcomes": {
+          "published": 23175
+        },
+        "executable_sha256": "2969af375d1c1b3e6f31fb57f3513b3424446a462e3e7d60c5dde90fd28138db",
+        "directions": {
+          "births": 85,
+          "right": 47,
+          "left": 38,
+          "draw_records": 8955,
+          "stable_drawn_effects": 85,
+          "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+          "presentations": 5
+        }
+      }
+    }
+  },
+  "h3": {
+    "win": {
+      "status": "PASS11phases/11361canonical states; two runs per campaign plus mutation detection",
+      "logs": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-direction-integration-v1\\h3-win-pc and C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-direction-integration-v1\\h3-win-amiga"
+    },
+    "linux": {
+      "status": "PASS11phases/11361canonical states; two runs per campaign plus mutation detection",
+      "logs": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-direction-integration-v1\\h3-linux-pc and C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-direction-integration-v1\\h3-linux-amiga"
+    }
+  },
+  "birth_cadence_equivalence": {
+    "status": "PASS",
+    "births": 85,
+    "right": 47,
+    "left": 38,
+    "sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+    "cadences": [
+      "default",
+      0,
+      1,
+      5
+    ],
+    "systems": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "ci_initial_failure": {
+    "runs": [
+      47497652596,
+      47497645064
+    ],
+    "classification": "Static vehicle evidence freshness gate correctly rejected changed full-file hashes",
+    "correction": "vehicle-blood-source-review-v1.json: old hashes matched preceding revision, all named vehicle routines unchanged; strict gate preserved, no gameplay/census/reference changes",
+    "tests": "8specific and104Python audit tests PASS; new CI pending"
+  },
+  "prepared_review": {
+    "executable_sha256": "43148ebdde4ed0eb36f0c697ec5a4d34b7e0222819bcfaad00f84fd8f30c6ddc",
+    "manifest_sha256": "4c9bb6650f8916a57b4879bba57e2445871133b8f62e3625bc62df9c9e6f2bc9",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\Probar-P1-SangreDirecciones.ps1",
+    "launcher_sha256": "01100ff3310f22bdeb7d206bb42501a2524d16688a8cd2489760391298fe14d0",
+    "source_launcher_sha256": "a3cfd738cabbeaff67b5a7231b4699a9514f1f2bd9475c04e81a95443c8260b9",
+    "candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-direction-review-v1\\candidate",
+    "assets": 481,
+    "blood_slots": 16,
+    "version": 3,
+    "status": "Prepared; release requires relevant H3/CI; gameplay acceptance pending"
+  }
 }

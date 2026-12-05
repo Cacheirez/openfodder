@@ -30,7 +30,7 @@
     },
     {
       "path": "Source/Sprites/Sprite_Core.cpp",
-      "sha256": "23d45dd02224eda108f5f3067f5ef2660fd017e0d4ed0314c3b6fadf51f25d63",
+      "sha256": "450dc4a267d0562a7996a5b505b36efc676b29c817577cd0a36791a40bdda80b",
       "functions": [
         "Sprite_Destroy",
         "Sprite_Get_Free_Max42",
@@ -50,7 +50,7 @@
     },
     {
       "path": "Source/Sprites/Sprite_Effects.cpp",
-      "sha256": "ece78d4fbba8337cd186363b7357d7503648852c403b78424837f7f4df385030",
+      "sha256": "58e0c5ee025392221ea3c94ef24d0a8d69a63307616083b31337e508a178760c",
       "functions": [
         "Sprite_Create_Smoke"
       ]
@@ -71,14 +71,14 @@
     },
     {
       "path": "Source/Sprites.cpp",
-      "sha256": "b076d043ddc033b278ee2936a2372ddbec4959e32c807831b54b6fa9d870b947",
+      "sha256": "db44d703e967f8b4ab2182542a599ec508d2969a4681e2fa82868de75b662479",
       "functions": [
         "Sprite_Table_Setup"
       ]
     },
     {
       "path": "Source/Sprites.hpp",
-      "sha256": "2a6369404bcddd376f629303bdab21a45d4f4e3b0d0e79bd2d63fb90e6a34d1c",
+      "sha256": "ec5c1d29bc904089762dbac12ea1e29bfbb9406e99151bcfef182703dc245304",
       "functions": []
     },
     {
@@ -238,5 +238,10 @@
   ],
   "hash_normalization": "CRLF-to-LF only",
   "followup_review": "H4 soldier pilot: presentation generation in sSprite/Clear and scene/capture hooks in Sprite_Core; vehicle behavior unchanged. Original review remains based on source_commit.",
-  "a1a2_source_review": "b418959: only CaptureSoldierSemantic changed in Sprite_Core.cpp. Listed vehicle functions compared byte-for-byte with 5f0d7b1 and unchanged. Full-file freshness hash renewed; runtime CD32 remains pending, no H3 baseline change."
+  "a1a2_source_review": "b418959: only CaptureSoldierSemantic changed in Sprite_Core.cpp. Listed vehicle functions compared byte-for-byte with 5f0d7b1 and unchanged. Full-file freshness hash renewed; runtime CD32 remains pending, no H3 baseline change.",
+  "directional_blood_source_review": {
+    "runtime_commit": "056d280e",
+    "evidence": "docs/modernization/evidence/vehicle-blood-source-review-v1.json",
+    "status": "Static routines unchanged; source hashes refreshed only after explicit re-review; commercial runtime still pending"
+  }
 }
