@@ -339,5 +339,11 @@
     "blood_slots": 16,
     "version": 3,
     "status": "Prepared; release requires relevant H3/CI; gameplay acceptance pending"
+  },
+  "ci_player_catalog_failure": {
+    "run": 47498326593,
+    "classification": "Only three full-source freshness hashes drifted; complete catalog semantics and route hashes identical",
+    "correction": "player-blood-source-review-v1.json; strict catalog equality gate preserved",
+    "tests": "Inventory --check and 8 contract tests PASS Windows/Linux; new full CI pending"
   }
 }
