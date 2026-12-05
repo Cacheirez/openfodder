@@ -55,7 +55,7 @@
     "H6 offline density review"
   ],
   "launcher_check": "PASS: executable, manifest, 481 assets,339 protagonist and679 enemy contracts verified immediately before handoff",
-  "visual_acceptance": "PENDING Miguel gameplay review",
+  "visual_acceptance": "Miguel tested the two-direction bleeding prototype and gave favorable scoped gameplay feedback 2026-12-05; see blood-direction-review-20261205-v1.json. No global/campaign/CD32 acceptance.",
   "limits": [
     "Only blood type23/96 modernized; impacts type6/96 remain classic",
     "Graphics replay qualification M1P2; inherited full-campaign HD continuity limits remain",

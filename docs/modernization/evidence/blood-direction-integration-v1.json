@@ -1,5 +1,5 @@
 {
-  "status": "PASS technical integration, local H3/cadence/sanitizers and CI5/5; Miguel gameplay acceptance PENDING",
+  "status": "PASS technical integration and CI5/5; Miguel tested and gave favorable scoped gameplay review 2026-12-05",
   "scope": "CF1 type23/96, two painted directions only",
   "tests": {
     "win": {
@@ -81,9 +81,7 @@
       }
     }
   },
-  "pending": [
-    "Miguel directional gameplay review"
-  ],
+  "pending": [],
   "real_candidates": "PASS 112compositions per density/system, 16directional slots; enemy679slots unchanged",
   "runtime_commit": "056d280e",
   "candidate_tests": {
@@ -337,7 +335,7 @@
     "assets": 481,
     "blood_slots": 16,
     "version": 3,
-    "status": "Ready for Miguel gameplay review; relevant H3/CI PASS; launcher -Comprobar PASS"
+    "status": "Delivered and reviewed by Miguel; favorable scoped gameplay feedback"
   },
   "ci_player_catalog_failure": {
     "run": 47498326593,
@@ -351,5 +349,10 @@
     "completed_successful_checks": 5,
     "source_tree_sha": "7dbeafedb911caf8b6f7b15092d9ce51030f0c16",
     "status": "PASS"
+  },
+  "gameplay_review": {
+    "evidence": "blood-direction-review-20261205-v1.json",
+    "quote": "comprobado, ahora queda mejor.",
+    "status": "Approved prototype scope completed; no global art acceptance"
   }
 }

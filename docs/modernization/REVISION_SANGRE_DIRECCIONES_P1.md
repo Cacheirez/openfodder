@@ -1,8 +1,10 @@
 # Sangrado en dos direcciones — revisión jugable
 
+[Revisión real05-12](evidence/blood-direction-review-20261205-v1.json):4317presentacionesHD, ambos sentidos y ninguna alternancia dentro de los205efectos dibujados;10414composiciones completas sin fallback. No acredita aceptación global ni campaña completa.
+
 Prototipo autorizado E3.BLOOD.DIR. La animación derecha V2 se conserva y se añade una izquierda con cuatro frames propios. Cada emisión elige una dirección al nacer y la mantiene durante toda su animación. Ambas parten del mismo origen del cuerpo; el desplazamiento del dibujo HD permite igual tamaño sin cambiar coordenadas, altura, físicas, RNG ni reloj lógico.
 
-**PASS técnico y CI5/5. Aceptación jugable de Miguel pendiente.** Solo afecta al sangrado tipo23/hoja96, usado en soldados malheridos y algunas caídas/muertes. Los impactos de bala tipo6/96 siguen clásicos, fuera de este alcance.
+**PASS técnico y CI5/5. Miguel lo ha comprobado jugando y valora: «ahora queda mejor» (05-12-2026). Hito autorizado completado en este alcance.** Solo afecta al sangrado tipo23/hoja96, usado en soldados malheridos y algunas caídas/muertes. Los impactos de bala tipo6/96 siguen clásicos, fuera de este alcance.
 
 Ejecutar desde PowerShell:
 
