@@ -1,5 +1,5 @@
 {
-  "status": "Left F0 artistic reference only; proposed HD offset not implemented; Miguel review pending",
+  "status": "Left F0 approved by Miguel as reference; full direction and engine integration pending",
   "pose": {
     "type": 23,
     "sheet": 150,
@@ -104,5 +104,10 @@
       ],
       "alpha_area": 26.521
     }
-  ]
+  ],
+  "review": {
+    "date": "2026-12-05",
+    "feedback": "s\u00ed, adelante",
+    "scope": "reference for left F1..3 and authorized two-direction prototype; not gameplay acceptance"
+  }
 }
