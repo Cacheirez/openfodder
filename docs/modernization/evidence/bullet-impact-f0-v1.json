@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PASS technical F0 export/standalone composition; Miguel artistic review PENDING",
+  "status": "PASS technical F0 export/standalone composition; artistic reference approved by Miguel06-12",
   "scope": "E3.IMPACT.F0: one native-sequence direction, one frame type6/0x96; no runtime activation",
   "sample": "assets/modernization/bullet-impact-f0-v1",
   "native_contract": "bullet-impact-contract-v1.json",
@@ -97,5 +97,6 @@
     "Only F0 sample; no complete impact animation or gameplay acceptance",
     "Original native sequencing preserved in proposal; do not attach to target or use type23 directional metadata",
     "Commercial CD32 runtime not exercised"
-  ]
+  ],
+  "artistic_approval": "s\u00ed, me encaja"
 }
