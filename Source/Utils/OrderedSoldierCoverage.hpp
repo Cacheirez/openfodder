@@ -49,6 +49,12 @@ public:
                     (unsigned long long)attempt,row.order,s.slot,(unsigned long long)s.generation,int(s.frame),unsigned(s.blood.direction),
                     unsigned(s.blood.birth.logicalTick),unsigned(s.blood.birth.emitterSlot),unsigned(s.blood.birth.effectSlot),
                     int(s.blood.birth.nativeX),int(s.blood.birth.nativeY));
+            if(s.type==6 && s.sheet==0x96 && s.impact.valid && CF1ImpactVariantsEnabled())
+                std::fprintf(stderr,"IMPACT_VARIANT: attempt=%llu order=%zu slot=%zu generation=%llu frame=%d variant=%u "
+                    "birth_tick=%u emitter_slot=%u effect_slot=%u x=%d y=%d\n",
+                    (unsigned long long)attempt,row.order,s.slot,(unsigned long long)s.generation,int(s.frame),unsigned(s.impact.variant),
+                    unsigned(s.impact.birth.logicalTick),unsigned(s.impact.birth.emitterSlot),unsigned(s.impact.birth.effectSlot),
+                    int(s.impact.birth.nativeX),int(s.impact.birth.nativeY));
         }
         // A replace decision counts as published only after the SDL transaction
         // succeeds. Partial census, missing art and recovered classic stay distinct.

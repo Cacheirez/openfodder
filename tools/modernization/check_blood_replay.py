@@ -11,7 +11,7 @@ from ordered_soldier_coverage import report
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def run(exe, data, candidate, out, first_phase=False, control=False, directions=False, presentations=None, impacts=False):
+def run(exe, data, candidate, out, first_phase=False, control=False, directions=False, presentations=None, impacts=False, impact_variants=False):
     out.mkdir(parents=True, exist_ok=False)
     traces, logs = [], []
     env = {k: v for k, v in os.environ.items() if not k.startswith(('OPENFODDER_', 'SDL_'))}
@@ -28,6 +28,11 @@ def run(exe, data, candidate, out, first_phase=False, control=False, directions=
         env.update(OPENFODDER_BLOOD_DIRECTIONS='1', OPENFODDER_BLOOD_BIRTH_TRACE='1')
     if impacts:
         env['OPENFODDER_IMPACT_CATALOG'] = '1'
+        env['OPENFODDER_IMPACT_BIRTH_TRACE'] = '1'
+    if impact_variants:
+        if not impacts:
+            raise ValueError('Impact variants require --impacts')
+        env['OPENFODDER_IMPACT_VARIANTS'] = '1'
     if presentations is not None:
         env['OPENFODDER_TEST_MISSION_PRESENTATIONS'] = str(presentations)
     campaigns = [('Amiga The One', 'amiga')] if first_phase else [('PC Format', 'pc'), ('Amiga The One', 'amiga')]
@@ -84,6 +89,27 @@ def run(exe, data, candidate, out, first_phase=False, control=False, directions=
         published=sum(s.get('published_presentations', 0) for s in impact_states),
         classic=sum(s.get('resolution_keep', 0) for s in impact_states),
         missing=sum(s.get('resolution_missing', 0) for s in impact_states))
+    if impacts:
+        births, draws = [], []
+        for log in logs:
+            for line in log.open():
+                for prefix, rows in (('IMPACT_BIRTH: ', births), ('IMPACT_VARIANT: ', draws)):
+                    if line.startswith(prefix):
+                        rows.append({k:int(v) for k,v in (part.split('=') for part in line[len(prefix):].split())})
+        if impact_variants:
+            assert births and {b['variant'] for b in births} == {0, 1}, 'Both logical impact choices required'
+        stable = {}
+        for draw in draws:
+            assert stable.setdefault((draw['slot'], draw['generation']), draw['variant']) == draw['variant'], 'Impact cycle changed within effect'
+        if impact_variants and not no_presentations:
+            assert all(any(d['variant'] == v and d['frame'] == f for d in draws) for v in (0,1) for f in range(4)), 'Every frame of both impact cycles required'
+        if not impact_variants or no_presentations:
+            assert not draws, 'Unexpected impact variant publications'
+        (out/'impact-births.json').write_text(json.dumps(births, indent=2)+'\n')
+        result['impact_variants'] = dict(enabled=impact_variants, births=len(births),
+            A=sum(b['variant'] == 0 for b in births), B=sum(b['variant'] == 1 for b in births),
+            draws=len(draws), stable_effects=len(stable),
+            births_sha256=hashlib.sha256(json.dumps(births, sort_keys=True).encode()).hexdigest())
     if directions:
         births, draws = [], []
         for log in logs:
@@ -117,6 +143,7 @@ if __name__ == '__main__':
     p.add_argument('--control', action='store_true', help='Unmodified previous executable; preserve all outcomes without claiming modern blood')
     p.add_argument('--directions', action='store_true')
     p.add_argument('--impacts', action='store_true')
+    p.add_argument('--impact-variants', action='store_true')
     p.add_argument('--presentations', type=int, choices=(0,1,5))
     a = p.parse_args()
-    run(a.exe.resolve(), a.data.resolve(), a.candidate.resolve(), a.out.resolve(), a.first_phase, a.control, a.directions, a.presentations, a.impacts)
+    run(a.exe.resolve(), a.data.resolve(), a.candidate.resolve(), a.out.resolve(), a.first_phase, a.control, a.directions, a.presentations, a.impacts, a.impact_variants)

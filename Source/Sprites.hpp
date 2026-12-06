@@ -334,6 +334,7 @@ struct sSprite
 
     uint64_t mPresentationGeneration = 0; // Not serialized or included in gameplay traces.
     openfodder::blood_direction::Emission mBloodPresentation; // Presentation only; never native direction/owner state.
+    openfodder::impact_variant::Emission mImpactPresentation; // Presentation only; frozen logical impact choice.
 
 	sSprite()
 	{

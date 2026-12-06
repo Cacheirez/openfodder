@@ -2,6 +2,7 @@
 #pragma once
 #include "SpriteDrawState.hpp"
 #include "BloodPresentation.hpp"
+#include "ImpactPresentation.hpp"
 #include <atomic>
 #include <stdexcept>
 namespace openfodder {
@@ -21,5 +22,6 @@ struct SoldierSemantic {
     // source is always null in snapshots: resolved resource owns the bytes.
     SpriteDrawInput geometry;
     blood_direction::Emission blood;
+    impact_variant::Emission impact;
 };
 }

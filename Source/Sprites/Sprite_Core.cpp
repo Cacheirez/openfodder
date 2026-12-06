@@ -2433,6 +2433,7 @@ void cFodder::CaptureSoldierSemantic(sSprite* sprite, int16 sheet, int16 frame,
         state.pendingDestroy = sprite->mPendingDestroy;
         state.geometry = input; state.geometry.source = nullptr;
         state.blood = sprite->mBloodPresentation;
+        state.impact = sprite->mImpactPresentation;
         const auto metadata = Sprite_Get_Sheet(sheet, frame);
         state.segment = metadata->mLoadSegment;
         return;

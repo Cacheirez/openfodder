@@ -6,6 +6,7 @@ class NativeImpactCatalog {
     struct Pose {std::set<std::string> signatures;std::string asset;};
     std::map<std::tuple<int,int,int>,Pose> poses;
     unsigned density;
+    bool variants=false;
     static int integer(const nlohmann::json& row,const char* key,int limit) {
         const auto& v=row.at(key);
         if(!v.is_number_integer() || v.get<int64_t>()<0 || v.get<uint64_t>()>unsigned(limit))
@@ -14,14 +15,15 @@ class NativeImpactCatalog {
     }
 public:
     NativeImpactCatalog(const nlohmann::json& input,const std::map<std::string,OrderedSoldierAsset>& art,unsigned selected):density(selected) {
-        const int schema=integer(input,"schema",1);
-        if((density!=8 && density!=12) || schema!=1 || integer(input,"density",12)!=int(density))
+        const int schema=integer(input,"schema",2);
+        if((density!=8 && density!=12) || (schema!=1 && schema!=2) || integer(input,"density",12)!=int(density))
             throw std::invalid_argument("impact catalog schema/density");
         const auto& entries=input.at("poses");
-        if(!entries.is_array() || entries.size()!=8u)throw std::invalid_argument("impact catalog completeness");
+        variants=schema==2;
+        if(!entries.is_array() || entries.size()!=(variants?16u:8u))throw std::invalid_argument("impact catalog completeness");
         for(const auto& entry:entries){
             const int fmt=integer(entry,"format",1),frame=integer(entry,"frame",3);
-            const int direction=0;
+            const int direction=variants?integer(entry,"variant",1):0;
             if(integer(entry,"type",6)!=6 || integer(entry,"sheet",150)!=150)
                 throw std::invalid_argument("impact catalog slot");
             Pose pose;const auto& signatures=entry.at("native_signatures");
@@ -54,7 +56,12 @@ public:
            g.columns!=(pc?16:2) || g.rows!=6 || g.modX || g.modY || g.palette!=(pc?176:0) ||
            n.frameOffset!=size_t((pc?9088:2272)+s.frame*(pc?8:2)))
             throw std::invalid_argument("impact catalog native slot");
-        const int direction=0;
+        int direction=0;
+        if(CF1ImpactVariantsEnabled()){
+            if(!variants || !impact_variant::consistent(s.impact) || s.impact.birth.effectSlot!=s.slot)
+                throw std::invalid_argument("impact variant birth contract");
+            direction=int(s.impact.variant);
+        }
         const auto& pose=poses.at({int(g.format),s.frame,direction});
         if(!pose.signatures.count(CF1NativePoseSignature(p)))throw std::invalid_argument("impact catalog unverified raster");
         // No owner attachment, shadow, animation reselection or height exclusion.

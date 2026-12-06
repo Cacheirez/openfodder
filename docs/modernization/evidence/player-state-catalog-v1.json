@@ -10883,10 +10883,10 @@
     }
   },
   "sources": {
-    "Source/Sprites.hpp": "ec5c1d29bc904089762dbac12ea1e29bfbb9406e99151bcfef182703dc245304",
-    "Source/Sprites.cpp": "db44d703e967f8b4ab2182542a599ec508d2969a4681e2fa82868de75b662479",
+    "Source/Sprites.hpp": "f5aeda70e310858e525c12ea3785c66d64cd519401da5faf7cc884c5d56c683a",
+    "Source/Sprites.cpp": "9563951675de2e541ea90c4a47fb6e9451427fb5deae6763f3c68e2dbf603560",
     "Source/Sprites/Sprite_Troop.cpp": "ef0ba41fd7c531e9bb61c559fb1f6981091fbb82783c957fa951f2c3f8af224b",
-    "Source/Sprites/Sprite_Core.cpp": "450dc4a267d0562a7996a5b505b36efc676b29c817577cd0a36791a40bdda80b",
+    "Source/Sprites/Sprite_Core.cpp": "66290fbf85dd8197e35a9bc2ae7020b3548d537c3cdbe830a8636a8b2cb79c53",
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",

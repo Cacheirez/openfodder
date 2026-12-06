@@ -18,7 +18,7 @@ int main(int argc,char** argv){try{
     OrderedSoldierRegistry registry=OrderedSoldierRegistry::Load(dir+"candidate-manifest.json");
     const bool directional=manifest.at("impact_catalog").at("schema")==2;
     option("OPENFODDER_PLAYER_CATALOG","1");option("OPENFODDER_ENEMY_CATALOG","1");option("OPENFODDER_IMPACT_CATALOG","1");
-    option("OPENFODDER_BLOOD_DIRECTIONS",directional?"1":"0");
+    option("OPENFODDER_IMPACT_VARIANTS",directional?"1":"0");
     size_t compositions=0;std::set<std::pair<int,int>> seen;
     for(const auto& row:rows){
         const int fmt=row.at("format"),frame=row.at("frame");
@@ -39,8 +39,8 @@ int main(int argc,char** argv){try{
         if(CF1NativePoseSignature(p)!=row.at("signature"))throw std::runtime_error("blood native signature");
         for(unsigned direction=0;direction<(directional?2u:1u);++direction)for(int variant=0;variant<7;++variant){
             if(directional)for(unsigned tick=0;tick<256;++tick){
-                s.blood=blood_direction::create({uint16_t(tick),1,uint16_t(s.slot),30,30});
-                if(unsigned(s.blood.direction)==direction)break;
+                s.impact=impact_variant::create({uint16_t(tick),1,uint16_t(s.slot),30,30});
+                if(unsigned(s.impact.variant)==direction)break;
             }
             g.height=variant==1?11:6;g.rowsToSkip=variant==2?1:0;g.spriteX=variant==3?-1:variant==4?340:30;g.spriteY=variant==5?220:30;
             auto input=g;input.source=r.source();p.draw=PrepareSpriteDraw(input);p.draw.source=nullptr;
@@ -55,8 +55,8 @@ int main(int argc,char** argv){try{
             MissionLayer layer;layer.destination=dest.initial.destination;layer.operation=MissionLayerOperation::Soldier;layer.soldier=p;scene.layers={layer};
             if(variant==6){auto second=layer;second.soldier.soldier.slot=5;second.soldier.nativeAmiga8.slot=5;
                 if(directional)for(unsigned tick=0;tick<256;++tick){
-                    second.soldier.soldier.blood=blood_direction::create({uint16_t(tick),1,5,30,30});
-                    if(unsigned(second.soldier.soldier.blood.direction)!=direction)break;
+                    second.soldier.soldier.impact=impact_variant::create({uint16_t(tick),1,5,30,30});
+                    if(unsigned(second.soldier.soldier.impact.variant)!=direction)break;
                 }
                 scene.layers.push_back(second);}
             const auto composed=ComposeOrderedSoldierArt(scene,dest.initial.destination,density,resolver);
@@ -64,6 +64,6 @@ int main(int argc,char** argv){try{
             ++compositions;
         }
     }
-    std::cout<<"PASS impact candidate: density="<<density<<" slots="<<seen.size()<<" directions="<<(directional?2:1)<<" ordered_compositions="<<compositions<<"; native banks, authored assets, height/crop/edges and two effects\n";
+    std::cout<<"PASS impact candidate: density="<<density<<" slots="<<seen.size()<<" variants="<<(directional?2:1)<<" ordered_compositions="<<compositions<<"; native banks, authored assets, height/crop/edges and two effects\n";
     return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL blood candidate: "<<e.what()<<'\n';return 1;}}
