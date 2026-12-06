@@ -20,7 +20,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export(source, builders, work, out, frame=0, shared_crop=None, direction='right', effect_kind='blood'):
+def export(source, builders, work, out, frame=0, shared_crop=None, direction='right', effect_kind='blood', variant='A'):
     assert not out.exists(), 'Preserve previous samples and masters'
     master = Image.open(source)
     assert master.mode == 'RGBA'
@@ -37,6 +37,7 @@ def export(source, builders, work, out, frame=0, shared_crop=None, direction='ri
     assert frames[0]['bbox'] == frames[1]['bbox']
     assert direction in ('right', 'left')
     assert effect_kind in ('blood', 'impact')
+    assert variant in ('A', 'B') and (variant == 'A' or effect_kind == 'impact')
     assert effect_kind != 'impact' or direction == 'right', 'Impact keeps native sequence; no directional variants'
     bx = 1 if direction == 'left' else 3
     out.mkdir(parents=True)
@@ -46,7 +47,7 @@ def export(source, builders, work, out, frame=0, shared_crop=None, direction='ri
     for d in (8, 12):
         name = f'effect-blood-left-96-f{frame}-{d}x' if direction == 'left' else f'effect-blood-v2-96-f{frame}-{d}x'
         if effect_kind == 'impact':
-            name = f'effect-impact-96-f{frame}-{d}x'
+            name = f'effect-impact-96-f{frame}-{d}x' if variant == 'A' else f'effect-impact-b-96-f{frame}-{d}x'
         header = work/f'{name}.hpp'
         subprocess.run([str(builders/'openfodder_batch_builder.exe'), str(source), str(header), str(d),
                         'BloodSample', *map(str, crop), str(bx), '12', '6'], check=True)
@@ -92,6 +93,11 @@ def export(source, builders, work, out, frame=0, shared_crop=None, direction='ri
         manifest['export']['authorization'] = 'Miguel06-12: impact audit, first sample and integration after approved reference'
         manifest['export']['native_contract'] = 'docs/modernization/evidence/bullet-impact-contract-v1.json'
         manifest['export']['contract'] = 'Native type6/0x96 command geometry, position, height, OnTop order and one-frame-per-update clock retained; sample not integrated'
+        if variant == 'B':
+            manifest['status'] = 'Impact cycle B F0 artistic sample only; not activated; Miguel review pending'
+            manifest['pose']['variant'] = 1
+            manifest['export']['effect_variant'] = 'B'
+            manifest['export']['authorization'] = 'Miguel06-12: two complete impact cycles; B reference before further art/integration'
     (out/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(json.dumps(dict(source_sha256=manifest['source']['sha256'], checks=checks)))
 
@@ -104,5 +110,6 @@ if __name__ == '__main__':
     p.add_argument('--crop', type=int, nargs=4)
     p.add_argument('--direction', choices=('right', 'left'), default='right')
     p.add_argument('--effect-kind', choices=('blood', 'impact'), default='blood')
+    p.add_argument('--variant', choices=('A', 'B'), default='A')
     a = p.parse_args()
-    export(a.source, a.builders, a.work, a.out, a.frame, a.crop, a.direction, a.effect_kind)
+    export(a.source, a.builders, a.work, a.out, a.frame, a.crop, a.direction, a.effect_kind, a.variant)

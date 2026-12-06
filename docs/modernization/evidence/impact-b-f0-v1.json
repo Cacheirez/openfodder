@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "scope": "E3.IMPACT.B.F0: one alternate-cycle artistic reference, no runtime activation",
+  "status": "PASS technical export/standalone composition; Miguel artistic review PENDING",
+  "sample": "assets/modernization/impact-b-f0-v1",
+  "generator": "built-in image_gen",
+  "prompt": "assets/modernization/impact-b-f0-v1/PROMPT.txt",
+  "source_sha256": "f0f1c5bb91caac263f233669d8e976a14f4cee3110b83653dc038e083bebb4e5",
+  "master_alpha_unchanged": true,
+  "master_canvas": [
+    1774,
+    887
+  ],
+  "native_logical_size": [
+    16,
+    6
+  ],
+  "paint_box": {
+    "x": 3,
+    "y": 0,
+    "width": 12,
+    "height": 6
+  },
+  "registration": {
+    "A_crop": [
+      481,
+      111,
+      1424,
+      717
+    ],
+    "B_crop": [
+      514,
+      121,
+      1457,
+      727
+    ],
+    "same_crop_size": [
+      943,
+      606
+    ],
+    "authoring_translation": [
+      33,
+      10
+    ],
+    "method": "Fixed source-crop registration only, no master edit, per-frame normalization or HD/native offset",
+    "root_check": "Alpha>=16 minimumX and maximumY relative to registered source crop equal between A.F0 and B.F0"
+  },
+  "export_checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        4,
+        100,
+        48
+      ],
+      "alpha_area": 21.347
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        7,
+        150,
+        72
+      ],
+      "alpha_area": 21.352
+    }
+  ],
+  "composition_checks": {
+    "win-8": {
+      "status": "PASS",
+      "summary": "PASS standalone impact F0: density=8 slots=2 directions=1 ordered_compositions=14; native banks, actual authored sample, impact height/crop/edges and two effects; catalog/runtime integration NOT exercised",
+      "sha256": "dad35aec5b7f129f27b4b0b46187016da5fead237cac14cfb08556cb33b0bd01",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-b-f0-sample-v1\\validator-8-win.log"
+    },
+    "win-12": {
+      "status": "PASS",
+      "summary": "PASS standalone impact F0: density=12 slots=2 directions=1 ordered_compositions=14; native banks, actual authored sample, impact height/crop/edges and two effects; catalog/runtime integration NOT exercised",
+      "sha256": "f12f2f47780ca793fe8f7dc7d8657d263ae684d502b4109aa34d1af5fe661bd2",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-b-f0-sample-v1\\validator-12-win.log"
+    },
+    "linux-8": {
+      "status": "PASS",
+      "summary": "PASS standalone impact F0: density=8 slots=2 directions=1 ordered_compositions=14; native banks, actual authored sample, impact height/crop/edges and two effects; catalog/runtime integration NOT exercised",
+      "sha256": "f61e4ed862ae85e0d938e57be8e110861c5ce87ff5e9bd3f807d6d06500d839b",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-b-f0-sample-v1\\validator-8-linux.log"
+    },
+    "linux-12": {
+      "status": "PASS",
+      "summary": "PASS standalone impact F0: density=12 slots=2 directions=1 ordered_compositions=14; native banks, actual authored sample, impact height/crop/edges and two effects; catalog/runtime integration NOT exercised",
+      "sha256": "13b95ec2eeaffbaa3d3ee4ed2bf2f72150ede5bfca8d29cdedbe0705dc27ac41",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-b-f0-sample-v1\\validator-12-linux.log"
+    }
+  },
+  "fixture_limit": "Explicit standalone F0 resolver and actual native PC/Amiga banks; production variant catalog, logical onset/capture and gameplay not exercised",
+  "regression": "Default A exporter reproduces both approved RGBA hashes/source; A assets and all Source/CMake unchanged",
+  "runtime_revision": "0488194d",
+  "previous_h3_ci": "5/5 CI and11phases/11361state H3 of unchanged runtime retained; no redundant rerun for an unactivated sample",
+  "pending": [
+    "Miguel artistic review of B.F0",
+    "B.F1\u20133 after approved reference, fixed cycle authoring registration",
+    "Actual logical onset/capture/catalog integration; H3/cadence/sanitizers/CI; gameplay review"
+  ],
+  "limits": [
+    "Isolated selector contract qualifies9235checks per system but is not engine integration",
+    "Variation A/B, not strict visible alternation",
+    "Commercial CD32 runtime not exercised"
+  ]
+}
