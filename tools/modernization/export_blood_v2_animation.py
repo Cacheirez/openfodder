@@ -12,6 +12,7 @@ if __name__ == '__main__':
     for key in ('builders', 'work', 'out'):
         p.add_argument('--'+key, type=Path, required=True)
     p.add_argument('--direction', choices=('right', 'left'), default='right')
+    p.add_argument('--effect-kind', choices=('blood', 'impact'), default='blood')
     a = p.parse_args()
     images = [Image.open(path) for path in a.sources]
     assert len({im.size for im in images}) == 1, 'No independent canvas normalization'
@@ -21,7 +22,7 @@ if __name__ == '__main__':
     assert not a.out.exists(), 'Preserve older exports'
     for frame, source in enumerate(a.sources):
         target = a.out/f'f{frame}'
-        export(source, a.builders, a.work/f'f{frame}', target, frame, common, a.direction)
+        export(source, a.builders, a.work/f'f{frame}', target, frame, common, a.direction, a.effect_kind)
         path = target/'manifest.json'
         data = json.loads(path.read_text())
         data['status'] = 'Complete '+a.direction+' animation artwork; F0 reference approved; gameplay acceptance pending'
