@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "E3.IMPACT.VARIANTS.CONTRACT isolated logical-birth visual selection; no engine integration",
+  "status": "PASS isolated contract WindowsASan/UBSan and LinuxASan/UBSan/LSan; runtime/art integration pending",
+  "native_runtime_revision": "0488194d",
+  "contract": "docs/modernization/CONTRATO_VARIANTES_IMPACTO.md",
+  "checks": {
+    "win": {
+      "status": "PASS",
+      "summary": "PASS isolated impact variant contract: 9235 checks, 256 births A=114 B=142; frozen four-frame choice, identical0/1/5, extrema; NOT engine integration",
+      "sha256": "3bac2c5b747695e51f618cc3afe477a62030d76f88d139890e9ba4f8b942e57f",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-variant-contract-v1\\validator-win.log"
+    },
+    "linux": {
+      "status": "PASS",
+      "summary": "PASS isolated impact variant contract: 9235 checks, 256 births A=114 B=142; frozen four-frame choice, identical0/1/5, extrema; NOT engine integration",
+      "sha256": "276a4c347adb93ccc51244a79deb16afdf02e88e8c64cc549d8d6c88ee1dd6a4",
+      "private_log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-variant-contract-v1\\validator-linux.log"
+    }
+  },
+  "birth_corpus": {
+    "events": 256,
+    "A": 114,
+    "B": 142
+  },
+  "selection": "One deterministic choice per logical onset from tick/slots/nativeXY; frozenF0..3, independent0/1/5; no gameplay RNG, current frame/camera/density or global presentation serial",
+  "alternation_limit": "Variation, not strict visible A-B-A-B; repeated variants are valid",
+  "resource_plan": {
+    "preserve": "All existing A and bleeding assets",
+    "additional_masters": 4,
+    "additional_derivatives": 8,
+    "projected_assets": 489,
+    "projected_bytes12x": 60854400,
+    "budget_bytes": 67108864
+  },
+  "source_changes": "None; prototype header and test in tools only",
+  "pending": [
+    "B.F0 sample and Miguel artistic review",
+    "B.F1\u20133 after approved reference",
+    "Real onset/capture/catalog/composition, H3/cadence/sanitizers/CI, final gameplay review"
+  ]
+}
