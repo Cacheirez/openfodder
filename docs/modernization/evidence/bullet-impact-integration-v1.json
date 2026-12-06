@@ -82,7 +82,7 @@
   "audit_tests": "104Python and static player inventory PASS",
   "test_expectation_correction": "A fixture copied from blood expected global rejection of other sheet0x97; impact dispatch deliberately excludes other sheets. Corrected test proves registry does not replace and direct impact catalog rejects. No production classifier changed.",
   "pending": [
-    "Miguel gameplay review of impacts"
+    "Miguel decision on proposed complete visual impact cycles and selection contract"
   ],
   "runtime_commit": "0488194d32df5d760678e91e8674b8672ce3b1a1",
   "replays": {
@@ -303,5 +303,9 @@
     "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
     "status": "PASS5/5",
     "source_tree_sha": "e4bde699f48d5a84f90a2cc5750d24af0653262f"
+  },
+  "gameplay_feedback": {
+    "evidence": "impact-feedback-20261206-v1.json",
+    "status": "Favorable assessment limited by small scale; variety requested; proposal pending"
   }
 }
