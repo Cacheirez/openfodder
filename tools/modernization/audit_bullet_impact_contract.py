@@ -71,7 +71,7 @@ def audit():
             proposed='Dedicated opt-in type6/0x96 catalog using verified resource/provenance checks; no changes to simulation handlers',
             required='Native/corrupt resource rejection, budgets, classic independence, ordered composition/edges/occlusions, H3 and pertinent sanitizers/CI; gameplay review separate'),
         limits=['PC/Amiga verified metadata reused; commercial CD32 runtime not exercised',
-                'Ground/no-human impact branches and other projectile sheets remain classical',
+                'Non-blood impact branches and other projectile sheets remain classical',
                 'Static audit is not visual or full-campaign acceptance'])
 
 
