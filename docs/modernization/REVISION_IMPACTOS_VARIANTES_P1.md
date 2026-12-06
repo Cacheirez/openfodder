@@ -2,7 +2,7 @@
 
 Miguel autoriza el prototipo A/B y aprueba B.F0 («sí, está bien»). A conserva sus cuatro recursos; B añade una salpicadura más abierta, seguida de fragmentos y gotas distintos. No se reflejan dibujos ni se crea otra dirección.
 
-**PASS técnico y CI5/5. Valoración jugable de Miguel pendiente.** Cada impacto lógico elige un ciclo completo y lo mantiene F0–F3. La elección usa sus datos lógicos de nacimiento, sin consumir RNG del juego ni depender de frame actual, cámara, densidad, FPS o serial global de presentación. Es variedad A/B; puede repetirse una variante y no se garantiza alternancia visible estricta A-B-A-B.
+**PASS técnico y CI5/5; valoración favorable de Miguel del efecto A/B («está bien»).** La sesión interactiva contiene148composiciones interrumpidas tras otro banco/escena:es un límite heredado de continuidadM1P3, reproducido con el piloto previo. Esta valoración no acredita sesión/campaña completa sin recuperaciones. [Revisión real](evidence/impact-variants-review-20261206-v1.json), [diagnóstico separado](DIAGNOSTICO_CONTINUIDAD_M1P3.md). Cada impacto lógico elige un ciclo completo y lo mantiene F0–F3. La elección usa sus datos lógicos de nacimiento, sin consumir RNG del juego ni depender de frame actual, cámara, densidad, FPS o serial global de presentación. Es variedad A/B; puede repetirse una variante y no se garantiza alternancia visible estricta A-B-A-B.
 
 Ejecutar desde PowerShell:
 

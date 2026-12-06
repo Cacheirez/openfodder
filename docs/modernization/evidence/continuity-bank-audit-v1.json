@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "status": "PASS diagnostic audit; HD continuity remains incomplete, no production fix applied",
+  "scope": "Observed post-scene-change resource and bounded M1P3 control; not new family/art",
+  "snapshot_metadata_count": 81,
+  "banks": [
+    {
+      "sha256": "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9",
+      "bytes": 53760,
+      "format": 1,
+      "segment": 0,
+      "layout_height": 336,
+      "metadata_count": 24,
+      "admitted": false,
+      "finite_player_segment_comparison": {
+        "different": 158,
+        "same": 5
+      },
+      "different_examples": [
+        {
+          "type": 0,
+          "sheet": 0,
+          "frame": 0,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 0,
+          "frame": 1,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 0,
+          "frame": 2,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 1,
+          "frame": 0,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 1,
+          "frame": 1,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 1,
+          "frame": 2,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 2,
+          "frame": 0,
+          "role": 1
+        },
+        {
+          "type": 0,
+          "sheet": 2,
+          "frame": 1,
+          "role": 1
+        }
+      ],
+      "observed_comparison": {
+        "different_or_not_catalogued": 24
+      },
+      "historical_walk_binding_slots": 22
+    },
+    {
+      "sha256": "7a44b4a6dafa1350da974825ea1e2028fd5d3d946f415781966ea1cadc9bb134",
+      "bytes": 53760,
+      "format": 1,
+      "segment": 0,
+      "layout_height": 336,
+      "metadata_count": 57,
+      "admitted": true,
+      "finite_player_segment_comparison": {
+        "same": 163
+      },
+      "different_examples": [],
+      "observed_comparison": {
+        "same": 57
+      },
+      "historical_walk_binding_slots": 24
+    }
+  ],
+  "controls": {
+    "current": {
+      "outcomes": {
+        "interrupted": 5127
+      },
+      "unresolved": 70249,
+      "log_sha256": "8ccde9773c2902f60df33c601c96c848297b23a75e00d59df6b287a691b1af85",
+      "native_banks": [
+        "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9"
+      ],
+      "traces": [
+        {
+          "file": "Amiga_The_One_m1_p3.jsonl",
+          "sha256": "d2332c2095721b84bbc3a0d1734e5e188074788e16d6ad4076be074796b0a8a7"
+        }
+      ]
+    },
+    "previous": {
+      "outcomes": {
+        "interrupted": 5127
+      },
+      "unresolved": 70249,
+      "log_sha256": "c5bdba8703667f883b587913a4e75f38c6cabb830dbbfaa7ca221b9801aa9077",
+      "native_banks": [
+        "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9"
+      ],
+      "traces": [
+        {
+          "file": "Amiga_The_One_m1_p3.jsonl",
+          "sha256": "d2332c2095721b84bbc3a0d1734e5e188074788e16d6ad4076be074796b0a8a7"
+        }
+      ]
+    }
+  },
+  "interrupted_sequence": {
+    "count": 5127,
+    "equal": true,
+    "normalization": "Remove run-local attempt counter only",
+    "sha256": "0e5641df1eebd21e1db37fa738d3eaeff078107eff78481a48ef9c75838e1ba7"
+  },
+  "interpretation": "M1P3 graphical rejection is reproduced with prior A-only pilot and current A/B pilot. Unknown bank and different pose signatures cannot be admitted by appending only a hash.",
+  "context_limit": "Interactive log does not label its new phase; matching the M1P3 bank is evidence for that transition, not an explicit logged phase label.",
+  "next_proposal": "Qualify complete M1P3 bank provenance, native commands/signatures and existing-art semantics before a separate candidate/pilot; preserve all rejection/fallback gates",
+  "unchanged": "No runtime/catalog whitelist/art/reference/launcher changes; native commercial bytes remain private",
+  "logical_control_baseline": "PASS both controls:1phase/1710canonical states match pinned M1P3reference; original reference untouched",
+  "control_executables": {
+    "current": {
+      "sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "source": "7c492c98"
+    },
+    "previous": {
+      "sha256": "96c73cea00fe2d425bb4898278e077aa27b15027d9af1b72f76a62f173cbfe55",
+      "source": "0488194d"
+    }
+  },
+  "planning_priority": "Deferred debt:remote strategic decisions9b4ac742/4f1ca554 approve limited terrainM1P2pilot after closed A/Breview. The interim M1P3scope question is withdrawn. No M1P3production fix authorized by this audit."
+}

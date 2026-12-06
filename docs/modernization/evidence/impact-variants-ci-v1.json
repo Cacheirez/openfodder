@@ -54,7 +54,7 @@
   ],
   "source_equivalence": "Source/CMake and existing art unchanged since7c492c98; following handoff only adds launcher preparation tool and documentation/evidence",
   "launcher_check": "PASS immediately before delivery:489assets,339protagonist/679enemy contracts, executable/manifest hashes",
-  "visual_acceptance": "PENDING Miguel gameplay review",
+  "visual_acceptance": "Miguel favorably reviewed scoped A/B effect; interactive session contains inherited next-scene interruptions, not global/campaign acceptance; see impact-variants-review-20261206-v1.json",
   "limits": [
     "Only two cycles of type6/sheet0x96 F0..3; other projectile sheets remain classic",
     "Variety selected per logical impact; not strict visible alternation",

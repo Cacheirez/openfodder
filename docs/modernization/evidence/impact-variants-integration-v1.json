@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PASS technical integration, local replay/H3/sanitizers and CI5/5; Miguel gameplay review PENDING",
+  "status": "PASS technical A/B qualification and favorable scoped gameplay review; separate next-scene continuity fault remains",
   "scope": "E3.IMPACT.VARIANTS: two complete cycles for type6/0x96 only",
   "implementation": [
     "Logical onset stores visual birth choice, clears on recycle, copies into retained semantic snapshot",
@@ -98,7 +98,7 @@
     }
   },
   "pending": [
-    "Miguel gameplay review of two complete impact cycles"
+    "Inherited M1P3 continuity debt deferred; approved terrainM1P2pilot takes priority after A/Breview"
   ],
   "runtime_commit": "7c492c98a8cdced4b42625736d539f01776418b5",
   "replays": {
@@ -408,5 +408,10 @@
     "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
     "status": "PASS5/5",
     "source_tree_sha": "1b046ef253dd2032e1f01b0ec63a4043d764935c"
+  },
+  "gameplay_review": {
+    "evidence": "impact-variants-review-20261206-v1.json",
+    "quote": "est\u00e1 bien, sigue como consideres.",
+    "status": "Scoped A/B effect accepted; no whole-session or full-campaign HD acceptance"
   }
 }
