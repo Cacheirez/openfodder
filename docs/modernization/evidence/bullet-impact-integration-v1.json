@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "IN_PROGRESS; local catalog/composition/sanitizer regression PASS; real replay/H3/CI/launcher pending",
+  "scope": "CF1 type6/sheet0x96 F0..3 opt-in; all simulation handlers unchanged",
+  "implementation": [
+    "NativeImpactCatalog validates finite8slots/native provenance/resourceSHA/raster; OPENFODDER_IMPACT_CATALOG=1 plus player catalog/hybrid required",
+    "Only registry dispatch type6/0x96; flag off retains native classification; absent configured catalog errors when enabled",
+    "No directional metadata, owner attachment, shadow component or simulation changes"
+  ],
+  "candidates": {
+    "8": {
+      "assets": 485,
+      "slots": 8,
+      "bytes": 26948096,
+      "manifest_sha256": "3c12957da5afd9325db83032acc6ec173865e8a8460770dc10c090d2fc6f826f"
+    },
+    "12": {
+      "assets": 485,
+      "slots": 8,
+      "bytes": 60633216,
+      "manifest_sha256": "cff5e1e16cd416bbc502cbe500e5ae7836ba10ef3eeccd7283e62f9d6ffd6bed"
+    }
+  },
+  "local_checks": {
+    "win/test_native_impact_catalog": {
+      "summary": "PASS impact native catalog: 218 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "9426df7346db0a1583ef0223f74a40ebd2a47c163c615ba64fe6e3cfc722e84c"
+    },
+    "win/test_native_blood_catalog": {
+      "summary": "PASS blood native catalog: 210 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "df8a0f46a47d384841d53f681179bd0a0874a2e969b358ac67b281348ffb173a"
+    },
+    "win/test_blood_direction_integration": {
+      "summary": "PASS blood direction integration: 1240 checks; PC/Amiga8x/12x, birth/four-frame stability, common root, outside-native paint, zero/same-color occlusion, Save/Restore, two effects, signed edges/height/water crop, budget and invalid metadata",
+      "sha256": "b73590b80a10f6fe7b75a925499a9d04fa01b2f1db799f16903f659077217739"
+    },
+    "win/test_native_enemy_catalog": {
+      "summary": "PASS enemy native catalog: 18284 cases, 679 produced source slots at 8x/12x; verified classic gaps, resource-specific zero draws, owners and corruption rejection",
+      "sha256": "d462277008680b112868013efb6e22fa2cc8531ae58b7417ad2214f925685835"
+    },
+    "win/test_ordered_soldier_art": {
+      "summary": "PASS ordered compositor: 156 scenarios; PC/Amiga 1x/8x/12x, multiple/repeated bodies, alpha, water/top crop, destinations, same-color/zero/OR, Save/Restore/Clear, terrain/HUD, missing coverage, budget",
+      "sha256": "a02d52b0ffae4e10f4a9784d0d3b2b7acc3534502edd98035111078efcedb9c3"
+    },
+    "win/impact-8": {
+      "summary": "PASS impact candidate: density=8 slots=8 directions=1 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "1063288515385b559203f0cc31e43a4caa1d623d4a1e56f202bcea8a8e15ffe7"
+    },
+    "win/impact-12": {
+      "summary": "PASS impact candidate: density=12 slots=8 directions=1 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "03ff718db14e9b40279b2e78fb3e748668b9cb8cf55bedfb83ccd449e375ef2c"
+    },
+    "linux/test_native_impact_catalog": {
+      "summary": "PASS impact native catalog: 218 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "fa109b5e1c7e547a3c618b2e6eb62a200b52b81f8a2a4d33b8e8c9b817af52e0"
+    },
+    "linux/test_native_blood_catalog": {
+      "summary": "PASS blood native catalog: 210 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "ee772a3c2d89c68c508022338600d0e2214932e2cb6cbf1567f9d15a1c096a81"
+    },
+    "linux/test_blood_direction_integration": {
+      "summary": "PASS blood direction integration: 1240 checks; PC/Amiga8x/12x, birth/four-frame stability, common root, outside-native paint, zero/same-color occlusion, Save/Restore, two effects, signed edges/height/water crop, budget and invalid metadata",
+      "sha256": "3f0bb86b3c779efefd242773b62fb853b44de860accdd59d6643eed620a81bbb"
+    },
+    "linux/test_native_enemy_catalog": {
+      "summary": "PASS enemy native catalog: 18284 cases, 679 produced source slots at 8x/12x; verified classic gaps, resource-specific zero draws, owners and corruption rejection",
+      "sha256": "51ae6529c32f3f085d2edcffeacbedc243fbaa311ff74eac77870c9af7faf9d6"
+    },
+    "linux/test_ordered_soldier_art": {
+      "summary": "PASS ordered compositor: 156 scenarios; PC/Amiga 1x/8x/12x, multiple/repeated bodies, alpha, water/top crop, destinations, same-color/zero/OR, Save/Restore/Clear, terrain/HUD, missing coverage, budget",
+      "sha256": "e6e33e2905a6c16738d5a6bb8b345e5fe30fc177d8516b86155030d6cc22f666"
+    },
+    "linux/impact-8": {
+      "summary": "PASS impact candidate: density=8 slots=8 directions=1 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "d02c551544c39030a1ba5af345eeb6ea2166aeca0fa9d01923028bcf6eba1aa3"
+    },
+    "linux/impact-12": {
+      "summary": "PASS impact candidate: density=12 slots=8 directions=1 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "eedaf073133bfc4840028a03c295d1966332c3f1c6fdbb604c4c9291fbd4bf99"
+    }
+  },
+  "audit_tests": "104Python and static player inventory PASS",
+  "test_expectation_correction": "A fixture copied from blood expected global rejection of other sheet0x97; impact dispatch deliberately excludes other sheets. Corrected test proves registry does not replace and direct impact catalog rejects. No production classifier changed.",
+  "pending": [
+    "Real candidate replay/opt-in-off equivalence",
+    "Full H3 Windows/Linux against pinned reference",
+    "Relevant full CI",
+    "New private launcher then Miguel gameplay review"
+  ]
+}

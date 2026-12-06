@@ -6,6 +6,7 @@
 #include "NativePlayerCatalog.hpp"
 #include "NativeEnemyCatalog.hpp"
 #include "NativeBloodCatalog.hpp"
+#include "NativeImpactCatalog.hpp"
 #include "json.hpp"
 #include <fstream>
 #include <set>
@@ -17,6 +18,7 @@ class OrderedSoldierRegistry {
     std::shared_ptr<const NativePlayerCatalog> playerCatalog;
     std::shared_ptr<const NativeEnemyCatalog> enemyCatalog;
     std::shared_ptr<const NativeBloodCatalog> bloodCatalog;
+    std::shared_ptr<const NativeImpactCatalog> impactCatalog;
     static bool canKeepNativeAmiga8(const PreparedSpriteDraw& prepared,
                                    size_t targetWidth, size_t targetSize, bool classicEnemies) {
         const auto& state = prepared.soldier;
@@ -192,6 +194,10 @@ public:
             if(v!=4)throw std::invalid_argument("blood catalog manifest version");
             bloodCatalog=std::make_shared<const NativeBloodCatalog>(root.at("blood_catalog"),artwork,selectedDensity);
         }
+        if(root.contains("impact_catalog")){
+            if(v!=4)throw std::invalid_argument("impact catalog manifest version");
+            impactCatalog=std::make_shared<const NativeImpactCatalog>(root.at("impact_catalog"),artwork,selectedDensity);
+        }
         if(!root.at("bindings").is_array() || root.at("bindings").size()>8192)
             throw std::invalid_argument("ordered manifest version/size");
         for(const auto& row:root.at("bindings")){
@@ -235,6 +241,10 @@ public:
         OrderedSoldierAsset result;
         if(playerCatalog){
             if(!hybrid || !CF1PlayerCatalogEnabled())return result;
+            if(CF1ImpactCatalogEnabled() && p.soldier.type==6 && p.soldier.sheet==0x96){
+                if(!impactCatalog)throw std::invalid_argument("impact catalog not configured");
+                return impactCatalog->resolve(p,density,targetWidth,targetSize,artwork,*playerCatalog);
+            }
             if(CF1BloodCatalogEnabled() && p.soldier.type==23){
                 if(!bloodCatalog)throw std::invalid_argument("blood catalog not configured");
                 return bloodCatalog->resolve(p,density,targetWidth,targetSize,artwork,*playerCatalog);

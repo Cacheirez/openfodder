@@ -26,6 +26,10 @@ inline bool CF1BloodDirectionsEnabled() {
     const char* value=std::getenv("OPENFODDER_BLOOD_DIRECTIONS");
     return CF1BloodCatalogEnabled() && value && std::strcmp(value,"1")==0;
 }
+inline bool CF1ImpactCatalogEnabled() {
+    const char* value=std::getenv("OPENFODDER_IMPACT_CATALOG");
+    return CF1PlayerCatalogEnabled() && value && std::strcmp(value,"1")==0;
+}
 struct ResolvedSpriteResource {
     std::shared_ptr<const std::vector<uint8_t>> bytes;
     size_t offset = 0;

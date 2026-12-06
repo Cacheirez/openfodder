@@ -11,7 +11,7 @@ from ordered_soldier_coverage import report
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def run(exe, data, candidate, out, first_phase=False, control=False, directions=False, presentations=None):
+def run(exe, data, candidate, out, first_phase=False, control=False, directions=False, presentations=None, impacts=False):
     out.mkdir(parents=True, exist_ok=False)
     traces, logs = [], []
     env = {k: v for k, v in os.environ.items() if not k.startswith(('OPENFODDER_', 'SDL_'))}
@@ -26,6 +26,8 @@ def run(exe, data, candidate, out, first_phase=False, control=False, directions=
         env['PATH'] = str(data)+';'+env.get('PATH', '')
     if directions:
         env.update(OPENFODDER_BLOOD_DIRECTIONS='1', OPENFODDER_BLOOD_BIRTH_TRACE='1')
+    if impacts:
+        env['OPENFODDER_IMPACT_CATALOG'] = '1'
     if presentations is not None:
         env['OPENFODDER_TEST_MISSION_PRESENTATIONS'] = str(presentations)
     campaigns = [('Amiga The One', 'amiga')] if first_phase else [('PC Format', 'pc'), ('Amiga The One', 'amiga')]
@@ -74,6 +76,14 @@ def run(exe, data, candidate, out, first_phase=False, control=False, directions=
         blood_presentations=sum(s.get('published_presentations', 0) for s in blood),
         blood_states=blood, outcomes=outcomes, executable_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
         logs=[dict(file=str(p), sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in logs])
+    impact_states = [s for s in coverage['entity_states'] if s['type'] == 6 and s['sheet'] == 0x96]
+    if impacts and not no_presentations:
+        assert impact_states and {s['frame'] for s in impact_states} == {0, 1, 2, 3}, 'All impact frames required'
+        assert all(not s.get('resolution_keep', 0) and not s.get('resolution_missing', 0) for s in impact_states), 'Impact is not fully HD'
+    result['impacts'] = dict(enabled=impacts, states=impact_states,
+        published=sum(s.get('published_presentations', 0) for s in impact_states),
+        classic=sum(s.get('resolution_keep', 0) for s in impact_states),
+        missing=sum(s.get('resolution_missing', 0) for s in impact_states))
     if directions:
         births, draws = [], []
         for log in logs:
@@ -94,7 +104,9 @@ def run(exe, data, candidate, out, first_phase=False, control=False, directions=
             draw_records=len(draws),stable_drawn_effects=len(stable),births_sha256=hashlib.sha256(json.dumps(births,sort_keys=True).encode()).hexdigest(),presentations=presentations)
         if no_presentations:result['status']='PASS logical baseline and birth stability only; no HD publication exercised'
     (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
-    print(json.dumps({k: v for k, v in result.items() if k not in ('blood_states', 'logs')}))
+    summary = {k: v for k, v in result.items() if k not in ('blood_states', 'logs', 'impacts')}
+    summary['impacts'] = {k: v for k, v in result['impacts'].items() if k != 'states'}
+    print(json.dumps(summary))
 
 
 if __name__ == '__main__':
@@ -104,6 +116,7 @@ if __name__ == '__main__':
     p.add_argument('--first-phase', action='store_true', help='Qualified review scene M1P2 only')
     p.add_argument('--control', action='store_true', help='Unmodified previous executable; preserve all outcomes without claiming modern blood')
     p.add_argument('--directions', action='store_true')
+    p.add_argument('--impacts', action='store_true')
     p.add_argument('--presentations', type=int, choices=(0,1,5))
     a = p.parse_args()
-    run(a.exe.resolve(), a.data.resolve(), a.candidate.resolve(), a.out.resolve(), a.first_phase, a.control, a.directions, a.presentations)
+    run(a.exe.resolve(), a.data.resolve(), a.candidate.resolve(), a.out.resolve(), a.first_phase, a.control, a.directions, a.presentations, a.impacts)
