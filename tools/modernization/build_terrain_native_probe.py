@@ -18,4 +18,6 @@ if __name__=='__main__':
     with cmake.open('a',encoding='utf-8') as out:
         out.write('\nadd_executable(terrain_check "'+(root/'tools/modernization/check_terrain_native_snapshot.cpp').as_posix()+'")\n')
         out.write('target_include_directories(terrain_check PRIVATE "'+(root/'Source').as_posix()+'" "'+a.headers.resolve().as_posix()+'")\n')
+        out.write('add_executable(terrain_export "'+(root/'tools/modernization/export_terrain_sample.cpp').as_posix()+'")\n')
+        out.write('target_include_directories(terrain_export PRIVATE "'+(root/'Source').as_posix()+'" "'+a.headers.resolve().as_posix()+'")\n')
     print('Prepared diagnostic-only terrain copy; engine Source unchanged')

@@ -38,4 +38,12 @@ Para la futura integración, atlas indexado por banco/ID y densidad, reutilizado
 3. `E3.CONTINUITY.M1P3`: **AUTORIZADO expresamente por Miguel** al responder la consulta previa, usando actores/efectos existentes, sin arte nuevo, simulación ni relajar validaciones. Pendiente de activar como tarea única tras llevar la muestra a revisión; no se ejecuta en paralelo. Se parte del diagnóstico publicado, no de admitir solo un hash.
 4. Integración de terreno y contrato/medidas de cámara: **PROPUESTO / condicionado** a aprobación de muestra y a las puertas del plan. Scroll60Hz y16:9 siguen sin activación automática.
 
-Siguiente acción única: preparar la muestra. Fase B y producción masiva siguen sin autorización.
+## Puerta 2: muestra preparada (06-12-2026)
+
+Una generación ImageGen, sin correcciones posteriores del maestro:1254×1254RGB, SHA-256 `980726284e08c95ad200896703a7f783c207f776618d5825a615642c7e3bf5bb`. Referencia de estilo:C01, sin imagen nativa comercial como entrada. [Muestra y prompt](../../assets/modernization/terrain-grass-000-v1/README.md); [manifiesto](../../assets/modernization/terrain-grass-000-v1/manifest.json).
+
+**PASS técnico**: dos derivados opacos128×128/192×192,65.536/147.456bytes RGBA; PNG decodificado idéntico aRGBA por exportador independiente. Maestro íntegro, sin recorte/espejado/corrección de bordes. SHA-256 RGBA8× `42389e17e46513ea9c46ecb20211973587643032a1120e88cfdc49276c54fd56`,12× `d55fc0cc310f62c4367d19a8927ad4ac3644ad178307caae43f1abc4d1b3cb44`. La reproducción del exportador C++ contra los mismos maestros produjo bytes idénticos. No se repiten pruebas de juego de Source intacto.
+
+La lámina muestra repetición3×3 a12× y contraste con dos cuerpos y sombras existentes, verificados por hash; no es captura de motor ni prueba de oclusión. MAE RGB de uniones12×:2,319horizontal/3,314vertical; vecinos internos2,813/2,854. Métrica descriptiva, sin umbral de aceptación artística. La repetición y color deben valorarse visualmente.
+
+**PENDIENTE: revisión de Miguel.** No hay bindings, suelo HD efectivo, ejecutable o cambiosSource/CMake/presupuesto. Siguiente tarea única `PILOTO.TERRENO.M1P2.SAMPLE.REVIEW`: valorar la muestra antes de integrar/ampliar. `E3.CONTINUITY.M1P3` está autorizado y en cola, sin trabajo paralelo; no necesita una segunda autorización. Después se podrá activar como bloque único usando el diagnóstico ya publicado. Scroll/16:9 mantienen sus puertas de independencia lógica y medición. Fase B y producción masiva siguen sin autorización.
