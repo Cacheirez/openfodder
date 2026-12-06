@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "scope": "CF1 bullet blood impact type6/sheet0x96 F0..3 only",
+  "status": "PASS source/native-table audit; new art and integrated gameplay pending",
+  "native_evidence": {
+    "file": "docs\\modernization\\evidence\\blood-contract-v1.json",
+    "sha256": "70b8268886e8da74ba9ab254bed761e2684350101cd43ad1ac78dfa560ebcaf3",
+    "reuse": "Exactly the same sheet/frame resource as type23; reuse qualified bank signatures, no new commercial pixels in Git",
+    "frames": [
+      {
+        "format": 0,
+        "frame": 0,
+        "offset": 9088,
+        "width": 16,
+        "height": 6,
+        "palette": 176,
+        "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+        "signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+        "bbox": [
+          3,
+          4,
+          7,
+          6
+        ],
+        "nonzero": 6,
+        "counts": {
+          "0": 90,
+          "15": 5,
+          "14": 1
+        },
+        "colors": {
+          "14": "500000",
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 0,
+        "frame": 1,
+        "offset": 9096,
+        "width": 16,
+        "height": 6,
+        "palette": 176,
+        "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+        "signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+        "bbox": [
+          2,
+          3,
+          8,
+          6
+        ],
+        "nonzero": 5,
+        "counts": {
+          "0": 91,
+          "15": 5
+        },
+        "colors": {
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 0,
+        "frame": 2,
+        "offset": 9104,
+        "width": 16,
+        "height": 6,
+        "palette": 176,
+        "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+        "signature": "9614e67be992611a2b5cf0c1fa86ea32ef1159ee486dbca01371089fadb5b76e",
+        "bbox": [
+          1,
+          2,
+          9,
+          5
+        ],
+        "nonzero": 3,
+        "counts": {
+          "0": 93,
+          "15": 3
+        },
+        "colors": {
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 0,
+        "frame": 3,
+        "offset": 9112,
+        "width": 16,
+        "height": 6,
+        "palette": 176,
+        "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+        "signature": "67ddc8c6a8d788e7a27db2d8cefcd28c0428e54f1aab55ba4b04213f6a70a16d",
+        "bbox": [
+          0,
+          3,
+          11,
+          6
+        ],
+        "nonzero": 3,
+        "counts": {
+          "0": 93,
+          "14": 1,
+          "15": 2
+        },
+        "colors": {
+          "14": "500000",
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 1,
+        "frame": 0,
+        "offset": 2272,
+        "width": 16,
+        "height": 6,
+        "palette": 0,
+        "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+        "signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+        "bbox": [
+          3,
+          4,
+          7,
+          6
+        ],
+        "nonzero": 6,
+        "counts": {
+          "0": 90,
+          "15": 5,
+          "14": 1
+        },
+        "colors": {
+          "14": "500000",
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 1,
+        "frame": 1,
+        "offset": 2274,
+        "width": 16,
+        "height": 6,
+        "palette": 0,
+        "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+        "signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+        "bbox": [
+          2,
+          3,
+          8,
+          6
+        ],
+        "nonzero": 5,
+        "counts": {
+          "0": 91,
+          "15": 5
+        },
+        "colors": {
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 1,
+        "frame": 2,
+        "offset": 2276,
+        "width": 16,
+        "height": 6,
+        "palette": 0,
+        "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+        "signature": "9614e67be992611a2b5cf0c1fa86ea32ef1159ee486dbca01371089fadb5b76e",
+        "bbox": [
+          1,
+          2,
+          9,
+          5
+        ],
+        "nonzero": 3,
+        "counts": {
+          "0": 93,
+          "15": 3
+        },
+        "colors": {
+          "15": "f00000"
+        }
+      },
+      {
+        "format": 1,
+        "frame": 3,
+        "offset": 2278,
+        "width": 16,
+        "height": 6,
+        "palette": 0,
+        "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+        "signature": "67ddc8c6a8d788e7a27db2d8cefcd28c0428e54f1aab55ba4b04213f6a70a16d",
+        "bbox": [
+          0,
+          3,
+          11,
+          6
+        ],
+        "nonzero": 3,
+        "counts": {
+          "0": 93,
+          "14": 1,
+          "15": 2
+        },
+        "colors": {
+          "14": "500000",
+          "15": "f00000"
+        }
+      }
+    ]
+  },
+  "routes": {
+    "Sprite_Handle_Bullet": {
+      "file": "Source/Sprites/Sprite_Projectiles.cpp",
+      "line": 455,
+      "sha256": "ffbbce0649ae33f5911c632501d3afddad34c776eedd3ecbc4cb39518e884d0f"
+    },
+    "Sprite_Create_Bullet": {
+      "file": "Source/Sprites/Sprite_Projectiles.cpp",
+      "line": 1190,
+      "sha256": "d0e1ddc387bccd27d60e07bf46a1ff615a2e917a534814fafee8c2a2edf7ef76"
+    },
+    "Sprite_Projectile_Collision_Check": {
+      "file": "Source/Sprites/Sprite_Projectiles.cpp",
+      "line": 1525,
+      "sha256": "2880300cf9bb5b41f32a9b067544c8462c9d7b792ebce47dfb3fdd7ac0d1e487"
+    },
+    "Sprite_Handle_BloodTrail": {
+      "file": "Source/Sprites/Sprite_Effects.cpp",
+      "line": 252,
+      "sha256": "b27f0250ce775b8415947b90591c7940c0b4a1dc48f8f9d2a300a64336e7543b"
+    }
+  },
+  "contract": {
+    "identity": "The existing bullet sprite changes sheet; no new child blood sprite",
+    "entry": "Collision route with field_43=1; position minus(4,3), frame0 and OnTop; not every collision is a human/body hit",
+    "lifetime": "F0 at hit; subsequent logical handler calls advance F1,F2,F3 then destroy; no field_12 reset to1 as type23 does",
+    "height": "Bullet copies firing actor height then adds6 at creation; impact does not decrement height",
+    "owner": "Retained shooter owner; do not re-anchor to target or invent body attachment",
+    "geometry": "Native16x6; inherited signed geometry, height/crop and view clipping preserved",
+    "shadow": "No independent shadow created on audited bullet/impact path; native sheet contains only red indices14/15 and transparent0, no embedded ground shadow",
+    "layers": "Keep original OnTop command position in operation sequence, alpha/zero/same-colour occlusion and Save/Restore; no final-scene overlay",
+    "variants": "Single native sequence; no directional metadata or RNG changes proposed",
+    "exclusions": "Type6 sheets0x7f/0x9d, spear/vehicle handlers sharing0x96 and every type23 blood command stay outside impact scope"
+  },
+  "integration": {
+    "current": "NativeBloodCatalog only accepts type23; type6/0x96 is validated classic in hybrid resolver",
+    "proposed": "Dedicated opt-in type6/0x96 catalog using verified resource/provenance checks; no changes to simulation handlers",
+    "required": "Native/corrupt resource rejection, budgets, classic independence, ordered composition/edges/occlusions, H3 and pertinent sanitizers/CI; gameplay review separate"
+  },
+  "limits": [
+    "PC/Amiga verified metadata reused; commercial CD32 runtime not exercised",
+    "Ground/no-human impact branches and other projectile sheets remain classical",
+    "Static audit is not visual or full-campaign acceptance"
+  ]
+}
