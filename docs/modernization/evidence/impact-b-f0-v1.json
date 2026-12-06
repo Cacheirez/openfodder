@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "E3.IMPACT.B.F0: one alternate-cycle artistic reference, no runtime activation",
-  "status": "PASS technical export/standalone composition; Miguel artistic review PENDING",
+  "status": "PASS technical export/standalone composition; B.F0 artistic reference approved by Miguel",
   "sample": "assets/modernization/impact-b-f0-v1",
   "generator": "built-in image_gen",
   "prompt": "assets/modernization/impact-b-f0-v1/PROMPT.txt",
@@ -106,13 +106,13 @@
   "runtime_revision": "0488194d",
   "previous_h3_ci": "5/5 CI and11phases/11361state H3 of unchanged runtime retained; no redundant rerun for an unactivated sample",
   "pending": [
-    "Miguel artistic review of B.F0",
-    "B.F1\u20133 after approved reference, fixed cycle authoring registration",
-    "Actual logical onset/capture/catalog integration; H3/cadence/sanitizers/CI; gameplay review"
+    "Miguel gameplay review of integrated two-cycle prototype"
   ],
   "limits": [
     "Isolated selector contract qualifies9235checks per system but is not engine integration",
     "Variation A/B, not strict visible alternation",
     "Commercial CD32 runtime not exercised"
-  ]
+  ],
+  "artistic_approval": "s\u00ed, est\u00e1 bien",
+  "subsequent_integration": "impact-variants-integration-v1.json"
 }
