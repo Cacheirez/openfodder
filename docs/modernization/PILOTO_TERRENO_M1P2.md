@@ -1,5 +1,15 @@
 # Piloto limitado de terreno — Amiga The One M1P2
 
+## Fidelidad al original — criterio de Miguel (06-12-2026)
+
+Miguel: «en la recreación del terreno, intentar imitar o, al menos, interpretar, en hd los terrenos y mapas originales y los elementos que hay en ellos». Es un criterio de producto del piloto y de futuras recreaciones autorizadas; no amplía por sí mismo la producción a nuevas familias o mapas.
+
+La referencia de contenido es el **terreno original de la fase concreta**, sus tiles y su disposición real. C01 define el acabado pintado; no sustituye esa referencia. Conservar la identidad reconocible del bioma, colores dominantes, proporciones, siluetas y transiciones: trazado y anchura de caminos, contorno de orillas, zonas de vegetación y elementos realmente presentes, con su posición, orientación y huella originales. El detalle HD puede interpretar lo ambiguo de los píxeles, sin inventar obstáculos, accidentes, objetos o sombras ni rediseñar el mapa. IDs, coordenadas, colisiones y reglas nativas permanecen intactos.
+
+Antes de producir cada fragmento autorizado, contrastar sus referencias nativas y los tiles vecinos necesarios; después revisar el montaje en su disposición real junto al original, además de repetición y legibilidad con actores HD. Respetar uniones, capas, transparencias, sombras existentes y estados/animaciones donde proceda. Documentar cualquier ambigüedad y someter una interpretación que cambie la lectura del lugar a Miguel antes de extenderla. Referencias comerciales y comparaciones que las incluyan permanecen privadas.
+
+La muestra de hierba0 ya preparada demuestra acabado y contraste estático; **no acredita aún fidelidad de un fragmento completo ni aceptación del mapa**. Su revisión pendiente debe aplicar este criterio; no basta con que una textura genérica resulte agradable. No se regenera arte ni se activa terreno por esta actualización documental.
+
 ## Puerta 1: auditoría focalizada (06-12-2026)
 
 **PASS diagnóstico; sin integración HD ni aceptación visual.** Source sigue cualificado en `7c492c98`; no se altera el cargador, la cámara, la simulación ni el viewport. La autorización estratégica de Miguel permite esta auditoría y después una única muestra estilo C para su revisión. No equivale a producción de un escenario completo.
