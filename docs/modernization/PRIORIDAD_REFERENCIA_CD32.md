@@ -1,0 +1,30 @@
+# Prioridad de referencia CD32 — revisión de nieve 07-12-2026
+
+Miguel observa en la fase de nieve soldadosHD muy distintos/delgados, especialmente enemigos, y pide concentrar el esfuerzo en fases similares a AmigaCD32. Se aplica esa prioridad: **no dedicar más producción ni correcciones cosméticas a variantes particulares de demos sin comprobar primero su utilidad paraCD32**. No se interpreta el feedback como aceptación de nieve ni como autorización de nuevas familias/escenarios.
+
+## Qué acredita la sesión184800
+
+85metadatos y un banco nativo3e0bf624…99166e7c9, verificado porSHA, corresponden a la faseM1P3 cualificada.7759transacciones publicadas, cero comandos pendientes;42.114presentacionesHD de comandos, con29.527de protagonista y10.118de enemigo. Los JSON son exportaciones nativas, no screenshots del resultado final. El feedback visual de Miguel prevalece sobre el PASS técnico: **aspecto de nieve NO aceptado**.
+
+Los489activos registrados y sus hashesRGBA siguen siendo exactamente los del pilotoA/B anterior; también la asignación poractor/estado/dirección/frame. Las capturas de marcha tienen la misma geometría nativa16×14. Por tanto no hay evidencia de que se haya cargado otra colecciónHD. Esto no descarta un problema de pose, recorte, composición o presentación: no se ha identificado la causa de la delgadez con una captura visual. Como comprobación descriptiva, la anchura pintada media de las poses enemigas de marcha ponderada por sus usos es7,725píxeles lógicos en la sesión183223 y7,582en184800; esa pequeña diferencia de distribución **no explica por sí sola** el cambio apreciado ni invalida la observación de Miguel. No modificar anatomía, escalas o físicas a ciegas.
+
+## Motor, recursos y demo
+
+`Source/Versions.cpp::sGameVersion::GetGraphics` selecciona `cGraphics_Amiga` para CF1Amiga, incluyendo retailCD32 y TheOne. El rendererAmiga2 corresponde aCF2, no a otra fase/bioma de esta demo. `Graphics_Amiga.cpp::Map_Load_Resources` carga las hojasArmy/Copt correspondientes al mapa. `SetActiveSpriteSheet` usa tablas específicas para la ediciónTheOne. **En esta ruta no se cambia a otro motor gráfico al pasar de selva a nieve**; sí hay recursos y particularidades de edición que deben auditarse.
+
+El manifiesto conocidoCD32 contiene `icearmy.lbm`, `icebase.blk` y otros recursos de nieve, además de selva/desierto/etc. No excluir un bioma solo por su aspecto nevado ni asumir que una fase de selva de demo equivale aCD32.
+
+Comparación estática de `Versions_Files.hpp`:40nombres compartidos entreTheOne yCD32, solo3con identidad de archivo declarada igual. En ambos biomas coinciden las paletas base declaradas; difieren los archivosArmy/Copt, bloques base y los tres primeros mapas. **Son identidades de archivo declaradas, no una comparación de rasters decodificados**: un contenedor diferente puede tener gráficos comunes. No demuestra motores distintos ni que esos gráficos sean incompatibles.
+
+Para escoger una referencia, contrastar datosCD32 reales cuando estén disponibles: procedencia/hash, hojas y geometría, mapas/tiles, anclas, sombras, paletas y lectura reconocible del fragmento. Los datos comerciales y comparaciones que los incluyan permanecen privados. No se desactivan whitelist, firmas, límites o fallback para queCD32 publiqueHD sin cualificación. Las referenciasH3 públicas permanecen intocadas; una referencia comercial necesitaría su evidencia separada.
+
+## Orden operativo revisado
+
+1. **CD32.REFERENCE.SELECT — AUTORIZADO, pendiente de información:** localizar la carpeta de datosCD32 de Miguel y elegir una sola fase/fragmento representativo, con comparación de recursos. Se ha solicitado la ruta; el paquete `replay-data` actual contiene demos, sin `Amiga_CD` localizado. No buscar/descargar datos comerciales automáticamente.
+2. **CD32.REUSE.AUD — AUTORIZADO dentro de esa selección:** comprobar qué contratos, actores y terreno ya aprobados sirven para la referencia elegida; distinguir equivalencia demostrada de semejanza visual. Sin arte nuevo ni cambios del motor.
+3. **Piloto mínimo de terreno sobre referencia elegida — PROPUESTO:** concretar un fragmento fiel al original y revisar su montajeHD; la hierba actual sigue como referencia de acabado. No autorizar por esta nota la producción de todos los tiles o un escenario completo.
+4. **Delgadez de nieve — DIFERIDA por prioridad de Miguel:** conservar el fallo visual y su reproducción; retomarlo si afecta a la referenciaCD32 o al compositor común. No cerrar como aceptado ni seguir pidiendo jugar esa demo por rutina.
+
+Siguiente acción única: obtener la rutaCD32 para seleccionar referencia. No hace falta otra aprobación para la lectura/comparación acotada; falta información de ubicación. Source, arte, candidatos y lanzadores intactos; recuperación mediante pilotos anteriores. Escalado:NO. Nuevo hilo:no necesario. Scroll/16:9 y faseB mantienen sus puertas/autorizaciones; esta priorización no las activa.
+
+[Evidencia de sesión y comparación](evidence/m1p3-review-20261207-184800-cd32-scope.json).
