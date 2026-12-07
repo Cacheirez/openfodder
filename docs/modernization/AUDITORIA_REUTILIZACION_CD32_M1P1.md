@@ -1,5 +1,7 @@
 # Reutilización acotada — referencia CD32 M1P1
 
+**Autorización posterior07-12:**Miguel aprueba todos los tres pasos propuestos (piloto limitadoM1P1sin arte nuevo/terreno clásico, revisión jugable y fragmento mínimo de terrenoHD después de esa revisión) y pide continuar en hilo nuevo. El piloto pasa a **AUTORIZADO, NO INICIADO**; no se presume aceptación visual. Las etiquetas «propuesto» del cuerpo son el estado histórico de esta auditoría previa a la aprobación. Control operativo actualizado y [prompt de relevo](RELEVO_CD32_M1P1.txt).
+
 **CD32.REUSE.AUD completado07-12: PASS de auditoría, no de sustituciónHD ni de aceptación visual.** Se usa la primera de las dos copiasCD32 verificadas de Miguel, solo lectura. Referencia:campaña originalCannon Fodder, misión1/fase1, «IT'S A JUNGLE OUT THERE», `mapm1`,19×15tiles/304×240lógicos. Source, datos originales, arte, candidatos y lanzadores permanecen intactos.
 
 ## Qué coincide y qué requiere cualificación

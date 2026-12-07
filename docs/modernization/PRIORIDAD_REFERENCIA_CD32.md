@@ -1,5 +1,7 @@
 # Prioridad de referencia CD32 — revisión de nieve 07-12-2026
 
+**Decisión posterior deMiguel07-12:**«sí, autorizo a todo» respecto a los3pasos propuestos, y pide hilo nuevo. Piloto limitadoCD32M1P1con arte existente/terreno clásico, revisión jugable tras cualificación y fragmento mínimo de terrenoHD posterior quedan AUTORIZADOS, sin aceptación visual anticipada ni ampliación a campaña/familias/B/scroll/16:9. La decisión solicitada en las notas anteriores queda satisfecha; no pedirla otra vez. Plan/continuidad sincronizados; [relevo completo](RELEVO_CD32_M1P1.txt). Primera tarea:CD32.M1P1.PILOT.CENSUS en el nuevo hilo.
+
 **Auditoría de referencia/reutilización completada07-12:**dos copiasCD32 verificadas; elegidaM1P1original. Comparación de recursos con decodificadores reales/sanitizadores:hierba0 y paleta compartidas,270/285posiciones del mapa con tileidéntico; enemigos marcha24/24firmas conocidas, protagonista marcha24firmas nuevas con igual geometría. Existen5poses antes vacías con contenido y56cambios no-write enemigos; no activar catálogo completo. [Resultado y propuesta concreta](AUDITORIA_REUTILIZACION_CD32_M1P1.md), [evidencia](evidence/cd32-reuse-audit-v1.json). **Siguiente propuesto:pilotoCD32M1P1 con arte existente, sin terreno nuevo**, con censo/control clásico y cualificación propia antes de revisar jugando. Este bloque de lectura/comparación no entrega ni activa un piloto; esperar decisión sobre ese alcance. Las notas siguientes registran la selección y la prioridad anteriores.
 
 ## Referencia seleccionada tras recibir las rutas
