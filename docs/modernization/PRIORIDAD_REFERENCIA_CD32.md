@@ -1,5 +1,13 @@
 # Prioridad de referencia CD32 — revisión de nieve 07-12-2026
 
+## Referencia seleccionada tras recibir las rutas
+
+**CD32.REFERENCE.SELECT PASS07-12.** Las dos carpetas facilitadas por Miguel (`OpenFodder-base-H2/Data/Amiga_CD` y `prueba-windows-01/Data/Amiga_CD`) son idénticas:277archivos,266exigidos por `mAmigaCD32Files`, cero ausencias/discrepanciasMD5;11extras iguales, que no se convierten en requisitos del juego. Se utiliza la primera como referencia de lectura, conservando ambas intactas. No se publica ningún archivo comercial.
+
+Se elige **Cannon Fodder, misión1/fase1: IT'S A JUNGLE OUT THERE**, mapa `mapm1`,19×15tiles (304×240píxeles lógicos), `junbase.blk`+`junsub0.blk`. La identificación procede de la campaña original y el mapaCD32 reales, no de la numeración deTheOne. Es una referencia pequeña y directa de selva para contrastar recursos existentes. [Verificación reproducible](evidence/cd32-reference-selection-v1.json), `tools/modernization/verify_cd32_reference.py`.
+
+Esto comprueba distribución/identidad y selecciona fase; no acredita aún rasters decodificados, sustituciónHD ni aceptación jugando. Siguiente tarea única autorizada: **CD32.REUSE.AUD**, comparación acotada de hojas/poses, anclas/sombras y tiles de ese mapa con el trabajo aprobado. Sin ampliar producción artística ni cambiar Source, simulación, datos o lanzadores. La espera por la ubicación queda resuelta; las notas de espera siguientes se conservan como historial.
+
 Miguel observa en la fase de nieve soldadosHD muy distintos/delgados, especialmente enemigos, y pide concentrar el esfuerzo en fases similares a AmigaCD32. Se aplica esa prioridad: **no dedicar más producción ni correcciones cosméticas a variantes particulares de demos sin comprobar primero su utilidad paraCD32**. No se interpreta el feedback como aceptación de nieve ni como autorización de nuevas familias/escenarios.
 
 ## Qué acredita la sesión184800
