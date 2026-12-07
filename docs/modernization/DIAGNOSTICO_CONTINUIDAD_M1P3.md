@@ -1,5 +1,7 @@
 # Continuidad HD al cambiar de escena — diagnóstico acotado
 
+**Estado posterior07-12:**candidato nuevo cualificado y piloto separado preparado; [revisión y comando](REVISION_CONTINUIDAD_M1P3.md), [pruebas](evidence/m1p3-continuity-integration-v1.json). M1P3:5127publicaciones/0pendientes frente a5127interrupciones/70.249pendientes del control anterior,1710estados originales intactos; revisión deMiguel PENDIENTE. Source/arte/ejecutable anteriores intactos. El diagnóstico histórico siguiente explica el origen y no representa el estado del candidato nuevo.
+
 ## Actualización 07-12 — inventario autorizado completado
 
 Miguel autorizó «Sí, continuidad HD deM1P3» y, tras la muestra de terreno y su criterio de fidelidad, «ok, continúa». Se activa este bloque acotado, sin arte nuevo ni cambios de simulación. La muestra de terreno queda como referencia estática; no equivale a aceptación de un mapa integrado.
