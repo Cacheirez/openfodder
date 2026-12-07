@@ -1,5 +1,7 @@
 # Prioridad de referencia CD32 — revisión de nieve 07-12-2026
 
+**Auditoría de referencia/reutilización completada07-12:**dos copiasCD32 verificadas; elegidaM1P1original. Comparación de recursos con decodificadores reales/sanitizadores:hierba0 y paleta compartidas,270/285posiciones del mapa con tileidéntico; enemigos marcha24/24firmas conocidas, protagonista marcha24firmas nuevas con igual geometría. Existen5poses antes vacías con contenido y56cambios no-write enemigos; no activar catálogo completo. [Resultado y propuesta concreta](AUDITORIA_REUTILIZACION_CD32_M1P1.md), [evidencia](evidence/cd32-reuse-audit-v1.json). **Siguiente propuesto:pilotoCD32M1P1 con arte existente, sin terreno nuevo**, con censo/control clásico y cualificación propia antes de revisar jugando. Este bloque de lectura/comparación no entrega ni activa un piloto; esperar decisión sobre ese alcance. Las notas siguientes registran la selección y la prioridad anteriores.
+
 ## Referencia seleccionada tras recibir las rutas
 
 **CD32.REFERENCE.SELECT PASS07-12.** Las dos carpetas facilitadas por Miguel (`OpenFodder-base-H2/Data/Amiga_CD` y `prueba-windows-01/Data/Amiga_CD`) son idénticas:277archivos,266exigidos por `mAmigaCD32Files`, cero ausencias/discrepanciasMD5;11extras iguales, que no se convierten en requisitos del juego. Se utiliza la primera como referencia de lectura, conservando ambas intactas. No se publica ningún archivo comercial.
