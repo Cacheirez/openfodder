@@ -1,5 +1,19 @@
 # Continuidad HD al cambiar de escena — diagnóstico acotado
 
+## Actualización 07-12 — inventario autorizado completado
+
+Miguel autorizó «Sí, continuidad HD deM1P3» y, tras la muestra de terreno y su criterio de fidelidad, «ok, continúa». Se activa este bloque acotado, sin arte nuevo ni cambios de simulación. La muestra de terreno queda como referencia estática; no equivale a aceptación de un mapa integrado.
+
+El diagnóstico inicial de un banco era insuficiente para un candidato: el censo antes del primer rechazo encuentra **229 metadatos de comandos y dos bancos Amiga**, segmento0 `3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9` (53.760bytes/layout336) y segmento1 `8e20d6f4c1135341a8215fa7fbcb0709ab9a614d4673bd51033ea4d905f62476` (40.960bytes/layout256). Son recursos retenidos por el motor del replay público de M1P3, con SHA y extensiones nativas completos comprobados. Ninguno está admitido por el candidato actual. No extrapolar a otras fases o versiones comerciales.
+
+Observados:61metadatos de protagonista,63enemigos,2sombras propias,6sombras enemigas y97asociados/efectos clásicos. No son cantidades de actores distintos ni garantía de todas las posibilidades de la fase. Cero discrepancias entre geometría/segmento/offset/paleta/rol capturados y sus contratos fuente. Se examinan510slots de los catálogos existentes sobre esos bancos:170protagonista/asociados y340enemigos/sombras,441firmas nuevas,69ya conocidas. No cambia la clasificación vacía/no-write de los slots con arte/contratos de invisibilidad.
+
+Los patrones nativos no son idénticos: hay137máscaras distintas en el segmento0 de protagonistas y241en enemigos. No tratarlo como un mero cambio de color ni deducir intercambiabilidad a partir del hash. La futura reutilización mantiene las identidades de estado/dirección/frame elegidas por las mismas tablas fuente, sus dimensiones y anclas, con comprobación semántica y de composición; no cambia el arte para perseguir píxeles de cada banco. Las representaciones nativas conservadas para inspección permanecen privadas.
+
+**PASS de inventario y origen**, no de continuidadHD: replay1710estados canónicos idénticos a referencia; resolver/candidato originales siguen rechazando los recursos. [Evidencia](evidence/m1p3-scene-inventory-v1.json). `build_scene_native_probe.py` instrumenta una copia privada antes de la resolución individual, de modo que un rechazo temprano no oculte el resto de la escena. `audit_m1p3_scene.py` comprueba hashes, contratos y firmas, sin modificar catálogos ni publicar rasters/paletas.
+
+Siguiente tarea única autorizada: candidato privado aislado con recursos/firmas explícitos y arte existente; después composición, rechazo/corrupción y replays pertinentes Windows/Linux, conservando el candidato anterior. Solo se entregará piloto tras cualificación técnica; aceptación jugando de Miguel pendiente. Las secciones siguientes conservan el diagnóstico histórico previo a la autorización.
+
 Miguel valora favorablemente A/B («está bien, sigue como consideres») y entrega la sesión `impactos-variantes-snapshots-20261206-154031`. El efecto cumple su revisión en el alcance observado:43impactos,25A/18B,516presentacionesHD y ningún cambio de variante dentro de un impacto. Esto no acredita una sesión completa sin recuperación:9186composiciones publicadas,148interrumpidas y981comandos pendientes de resolver.
 
 Tras cambiar de escena aparece `ordered-invalid-resource`. Las exportaciones contienen un segundo atlas Amiga segmento0, SHA256 `3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9`, que no está en la lista de recursos del candidato. Mide53.760bytes, formato Amiga4planos/layout336. Su hash y sus bytes coinciden con referencias nativas antiguas de marcha, apuntado y granadas; no es una creación de A/B.
