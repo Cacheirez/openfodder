@@ -37,9 +37,12 @@ variantes posibles de una partida.
 
 La ruta diagnóstica usa el candidato antiguo solo para activar la captura antes
 del rechazo. Los bancos CD32 continúan rechazados por ese catálogo. No hay HD
-CD32 cualificado. La conservación de asociados en `OrderedSoldierRegistry.hpp`
-todavía exige Copt de 256 filas: el siguiente candidato necesita tratar la
-procedencia CD32 y sus 337 filas expresamente, sin aceptar alturas arbitrarias.
+CD32 cualificado. **Corrección tras seguir la ruta activa:** el límite de 256 filas de
+`OrderedSoldierRegistry::canKeepNativeAmiga8` pertenece a la ruta legacy. El
+piloto actual resuelve a través de `NativePlayerCatalog`, cuya validación usa
+la altura real, las cotas completas y las identidades de banco/pose. No hace
+falta modificar Source por ese límite. La admisión acotada de bancos y firmas
+CD32 y sus pruebas siguen pendientes.
 
 ## Recuperación y reproducción
 
@@ -59,3 +62,13 @@ No incorporar esos archivos comerciales a Git.
 Siguiente única: `CD32.M1P1.PILOT.CONTRACT`, dentro del piloto autorizado.
 Después: cualificación técnica focalizada, lanzador independiente, revisión
 jugable de Miguel y, tras su puerta visual, fragmento mínimo de terreno HD.
+
+## Bloqueo de continuación
+
+El entorno cualificado `openfodder-d3-crops` ya no está en la ruta del relevo.
+`OpenFodderD3` está registrado, pero no arranca por ausencia de su disco
+`linux-wsl/ext4.vhdx`. Ubuntu arranca sin compilador C++ ni CMake. La carpeta
+Windows `win23` tampoco existe; el clang 19.1.5 de Visual Studio no acredita
+el runtime ASan23 anterior. Dos vías existentes comprobadas, sin repetirlas
+ni instalar infraestructura. El candidato queda sin preparar; detener para
+localizar/restaurar el entorno. [Evidencia y recuperación](evidence/cd32-m1p1-environment-block-v1.json).

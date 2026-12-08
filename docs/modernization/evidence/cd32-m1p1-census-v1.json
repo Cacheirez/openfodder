@@ -37,7 +37,7 @@
     "Only actually observed commands checked, not the entire static catalog",
     "No independent shadow, water or airborne case observed in these inputs",
     "Input-only bounded observation; no successful retail mission replay available",
-    "No bank/signature added to HD registry; Copt 337-row compatibility pending"
+    "No bank/signature added to HD registry; CD32 bank/pose admission pending, actual layout already supported in active path"
   ],
   "task": "CD32.M1P1.PILOT.CENSUS",
   "source_head": "7dd452322469cd7faa2a1b9b167337e55006fded",
@@ -95,5 +95,6 @@
   "census_executable_sha256": "84d5a8f05908d0d1df723ab182f52f42bd221e32f23651a1e9c7b8874ccafa23",
   "publication_preflight": "git push --dry-run succeeded; remote HEAD equals source_head; PR1 open/draft/unmerged",
   "runtime_source_changed": false,
-  "next_task": "CD32.M1P1.PILOT.CONTRACT: bounded candidate for observed native contracts, including verified Copt 337-row provenance; retain rejection of unknown/corrupt resources"
+  "next_task": "CD32.M1P1.PILOT.CONTRACT: bounded candidate for observed native contracts, including verified Copt 337-row provenance; retain rejection of unknown/corrupt resources",
+  "inspection_correction": "256-row legacy branch is not used by current NativePlayerCatalog; actual bounded layout already supported. No Source change required by that finding."
 }
