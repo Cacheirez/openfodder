@@ -2,6 +2,22 @@
 
 Recetas técnicas; el estado y próximo trabajo están en [CONTINUIDAD.md](CONTINUIDAD.md). Los workflows vigentes son la autoridad para flags/dependencias y cobertura de CI.
 
+## Entorno local persistente y recuperación
+
+Separar lo permanente (herramientas, compiladores, runtimes, dependencias, discos de distribuciones WSL, referencias privadas y candidatos recuperables) de lo desechable (capturas, temporales y resultados intermedios). No instalar toolchains ni importar discos WSL dentro de `.codex/visualizations`, carpetas de un hilo o `%TEMP%`. Elegir con Miguel una ubicación local estable, con espacio suficiente, fuera del checkout y de carpetas sujetas a limpieza; guardar allí la receta y las versiones efectivas y conservar copia de recuperación cuando corresponda. No mover, desregistrar, borrar o sobrescribir una distribución, disco o candidato existente para resolver un bloqueo sin autorización.
+
+Como convención operativa local (no son opciones nuevas del motor), guardar en variables de usuario de Windows o en una configuración privada fuera de Git:
+- `OPENFODDER_DEV_ROOT`: raíz permanente del entorno de desarrollo y pruebas.
+- `OPENFODDER_CD32_DATA`: ruta verificada de solo lectura al directorio `Data/Amiga_CD` de la copia **OpenFodder-base-H2** suministrada por Miguel el 07-12. No publicar la ruta absoluta ni los datos; no crear symlinks o copiar datos comerciales al checkout. Si falta configuración, comprobar primero la copia conocida sin búsquedas indiscriminadas, y pedir solo el dato que falte.
+- Identidad efectiva de la distribución WSL, rutas de herramientas, versiones, flags y receta de compilación/validación en un registro local del entorno; no se exige otro gestor de configuración.
+
+En PowerShell, una vez comprobadas las ubicaciones reales, se pueden persistir para nuevos hilos/procesos con `[Environment]::SetEnvironmentVariable('OPENFODDER_DEV_ROOT', $devRoot, 'User')` y `[Environment]::SetEnvironmentVariable('OPENFODDER_CD32_DATA', $cd32Data, 'User')`, donde ambas variables contienen rutas verificadas. En el proceso actual utilizar `$env:OPENFODDER_DEV_ROOT = $devRoot` y `$env:OPENFODDER_CD32_DATA = $cd32Data`. Comprobar `Test-Path -LiteralPath` y hashes/manifiesto CD32; pasar las rutas explícitamente a las herramientas que lo requieran. No asumir que el motor o los scripts consumen automáticamente esas variables.
+
+**Recuperación ante falta de entorno:** primero verificar directorios/configuración y `wsl -l -v`; conservar los intentos previos y no repetirlos sin cambios. Si la instalación conocida no se puede recuperar, proponer una alternativa estándar de las recetas/workflows vigentes, reutilizando VS/WSL y dependencias disponibles. No exigir exactamente LLVM23 si una versión soportada sirve y se cualifica; tampoco atribuir a la alternativa los PASS del runtime histórico. Solicitar conformidad antes de instalar/reconstruir herramientas, importar discos o cambiar configuración global. Registrar versiones y flags, compilar el mínimo caso pertinente, contrastar controles conocidos y ejecutar las pruebas Windows/Linux/sanitizadores que cubran las diferencias; no reconstruir LLVM por rutina. CI pública puede verificar el código con demos/fixtures públicos, no sustituye pruebas privadas CD32 ni debe recibir sus datos. Actualizar el plan y continuidad solo cuando exista evidencia de recuperación/validación real.
+
+**Criterio de coste de pruebas:** reutilizar resultados válidos por identidad y alcance; reservar reejecución completa H3/CI para cambios de motor, configuración o regresiones que la justifiquen. No bloquear un piloto limitado por no disponer de replays ganados de toda la campaña: documentar el alcance de controles acotados, fallos y pendientes, y exigir la composición/rechazo/equivalencia focalizados y revisión jugable correspondientes. No relajar protección, sanitizadores pertinentes ni referencias para obtener PASS.
+
+
 ## Recuperar y reproducir
 
 Requisitos: Git con historial, C++14, CMake, Python 3; Windows con VS 2022 C++ x64, Linux con GCC/Ninja. Las recetas completas y las opciones vigentes están en [.github/workflows/windows-build.yml](../../.github/workflows/windows-build.yml), [linux-build.yml](../../.github/workflows/linux-build.yml) y CMakeLists.txt. Linux necesita además las bibliotecas de desarrollo listadas allí. No confundir compilación headless de análisis con paquete jugable.
