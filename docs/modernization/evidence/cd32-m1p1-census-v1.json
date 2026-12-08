@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "PASS observed CD32 census contracts; HD qualification pending",
+  "metadata": 32,
+  "counts": {
+    "role_0": 18,
+    "new_or_associated_signature": 28,
+    "role_1": 10,
+    "role_2": 4,
+    "signature_known": 4
+  },
+  "banks": [
+    {
+      "segment": 0,
+      "sha256": "a719cea74bca20ceffe0f7eeac16a2bb24b08f97b689f7d157281477e85bf215",
+      "bytes": 53760,
+      "layout_height": 336
+    },
+    {
+      "segment": 1,
+      "sha256": "5def56ebf92634cbc2472d4bce87000f48638e9a50d1261df807ec8f9ebe63bb",
+      "bytes": 53920,
+      "layout_height": 337
+    }
+  ],
+  "effective_types": [
+    0,
+    5,
+    6,
+    13,
+    14,
+    21,
+    66
+  ],
+  "independent_shadow_commands": 0,
+  "limitations": [
+    "Only actually observed commands checked, not the entire static catalog",
+    "No independent shadow, water or airborne case observed in these inputs",
+    "Input-only bounded observation; no successful retail mission replay available",
+    "No bank/signature added to HD registry; Copt 337-row compatibility pending"
+  ],
+  "task": "CD32.M1P1.PILOT.CENSUS",
+  "source_head": "7dd452322469cd7faa2a1b9b167337e55006fded",
+  "private_root": "C:\\Users\\migue\\.codex\\visualizations\\2026\\12\\08\\01a25345-c821-7bd3-a8be-554a9d8c5a2d",
+  "edition": {
+    "campaign": "Cannon Fodder",
+    "mission": 1,
+    "phase": 1,
+    "map": "mapm1",
+    "retail_data_directory": "Amiga_CD",
+    "competing_retail_editions_staged": 0,
+    "profile_search_isolated": true
+  },
+  "observations": [
+    {
+      "private_folder": "cd32-m1p1-census-v1",
+      "profile": "CD32 M1P1 mapm1, neutral 600-tick input fixture",
+      "fixture_sha256": "f3638ab138cbd80db67be201071fb8b0f76e7606778ad6d1f7600903826ce83e",
+      "samples": 699,
+      "native_metadata": 14,
+      "classic_census_state_equivalence": "PASS",
+      "mission_victory": false,
+      "exit_code_both": 4294967295,
+      "expected_abort_reason": "Private input exhaustion, not a successful mission test",
+      "trace_sha256": {
+        "classic": "a90b4b20e6b109691f9c6eb0d30625627bc86b3271289a26ae0f2b79aebe8af4",
+        "census": "a90b4b20e6b109691f9c6eb0d30625627bc86b3271289a26ae0f2b79aebe8af4"
+      },
+      "log_sha256": {
+        "classic": "6abb5c147dcf270f85eb0e830aaad8823a500dd6dd21bf48bd86ace658668c04",
+        "census": "25f3972b461eff5ff0bd6f49468707c04673bb1dc693168e778424b84040b2b5"
+      }
+    },
+    {
+      "private_folder": "cd32-m1p1-active-census-v1",
+      "profile": "CD32 M1P1 mapm1, input-only sweep",
+      "fixture_sha256": "94057edc601c1938710fe3039e0ff0b805dcb80139660d2205ab1da3d0cf7171",
+      "samples": 1899,
+      "native_metadata": 32,
+      "classic_census_state_equivalence": "PASS",
+      "mission_victory": false,
+      "exit_code_both": 4294967295,
+      "expected_abort_reason": "Private input exhaustion, not a successful mission test",
+      "trace_sha256": {
+        "classic": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+        "census": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f"
+      },
+      "log_sha256": {
+        "classic": "d32624eb3d45ad83e73a9e2adbea4577f10234bee21802530a716a336612cca8",
+        "census": "64791e57822a97fc062ba923808b2a08f115b5a6f434a1b9f0dfc37c6d14ead2"
+      }
+    }
+  ],
+  "classic_executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+  "census_executable_sha256": "84d5a8f05908d0d1df723ab182f52f42bd221e32f23651a1e9c7b8874ccafa23",
+  "publication_preflight": "git push --dry-run succeeded; remote HEAD equals source_head; PR1 open/draft/unmerged",
+  "runtime_source_changed": false,
+  "next_task": "CD32.M1P1.PILOT.CONTRACT: bounded candidate for observed native contracts, including verified Copt 337-row provenance; retain rejection of unknown/corrupt resources"
+}
