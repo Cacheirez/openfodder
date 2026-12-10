@@ -72,3 +72,22 @@ Windows `win23` tampoco existe; el clang 19.1.5 de Visual Studio no acredita
 el runtime ASan23 anterior. Dos vías existentes comprobadas, sin repetirlas
 ni instalar infraestructura. El candidato queda sin preparar; detener para
 localizar/restaurar el entorno. [Evidencia y recuperación](evidence/cd32-m1p1-environment-block-v1.json).
+
+### Actualización del 10 de diciembre
+
+Miguel no encuentra copia recuperable del entorno anterior. La asociación de
+WSL en el registro identifica el disco de 3.353.346.048 bytes de AppData como
+**Ubuntu**; OpenFodderD3 conserva una ruta distinta cuyo disco sigue ausente.
+No se ha montado el VHDX, arrancado distribuciones, reasignado registros ni
+instalado herramientas durante esta comprobación.
+
+La propuesta es preparar un entorno mínimo sustituto en Ubuntu y reutilizar las
+herramientas Windows disponibles, con pruebas y sanitizadores cualificados.
+Recuperar exactamente LLVM23 o los antiguos nombres de carpetas no es una
+garantía del juego: sí lo son las pruebas exigidas y la evidencia de sus límites.
+Las herramientas y sus recetas deben residir en una raíz local permanente
+elegida con Miguel, fuera del checkout, visualizaciones y temporales; rutas y
+configuración de máquina permanecen privadas.
+Esta preparación de infraestructura requiere decisión de Miguel conforme al
+bloqueo registrado; el alcance del piloto ya está autorizado.
+[Identificación y propuesta](evidence/cd32-wsl-disk-identification-v1.json).
