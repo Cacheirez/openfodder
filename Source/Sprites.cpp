@@ -784,6 +784,9 @@ const std::vector<std::vector<int16>> mSoldier_Squad_Fire_RotationOrder = {
 };
 
 void sSprite::Clear() {
+    mPresentationGeneration = openfodder::NextPresentationSerial();
+    openfodder::blood_direction::clear(mBloodPresentation);
+    openfodder::impact_variant::clear(mImpactPresentation);
 	mPosX = -32768;
 	mPosXFrac = 0;
 	mPosY = 0;

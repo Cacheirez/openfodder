@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.SWIM.D1",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 75,
+    "derivatives": 150
+  },
+  "poses": [
+    {
+      "sheet": 91,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-5b-f0/manifest.json"
+    },
+    {
+      "sheet": 91,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-5b-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-swim-d1/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.SWIM.D2 \u2014 nataci\u00f3n5C/F0,F1 perfil izquierdo; m\u00e1scaras limitadas a casco/ropa y guardas de agua/espuma, conservar recorte/alfa y ausencia de suelo a\u00f1adido, revisar y publicar antes de D3. Dentro del inventario autorizado."
+}

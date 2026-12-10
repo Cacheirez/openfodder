@@ -1,0 +1,88 @@
+Continúa la modernización de Cannon Fodder 1 / OpenFodder desde este relevo.
+
+REPOSITORIO Y ARRANQUE
+C:\Users\migue\Projects\openfodder
+Repositorio Cacheirez/openfodder; rama modernization/windows-foundation.
+PR #1 ABIERTA, EN BORRADOR y SIN FUSIONAR. Nunca modificar master.
+Trabaja en español de España y respeta las reglas permanentes de AGENTS.md.
+No usar subagentes ni cambiar de modelo sin permiso explícito.
+
+Comprueba git status --short, HEAD y PR. Los últimos hitos de auditoría publicados son d244f1e4 y c6ad00ec; hay un commit posterior de autorización/relevo: consulta HEAD, no lo restablezcas a esos SHA. Conserva cualquier cambio local. El ZIP sin seguimiento OpenFodder_recuperacion_10a2d6c_20261106.zip es anterior y no se toca ni se añade a Git.
+
+Lee el control operativo vigente y su «Siguiente tarea única» en docs/modernization/PLAN_TRABAJO.md y «Arranque rápido» de docs/modernization/CONTINUIDAD.md. El plan es la única autoridad sobre la siguiente tarea; la continuidad contiene evidencias/recuperación. No releas documentos históricos completos. Amplía por fichero/fragmento cuando sea necesario.
+
+AUTORIZACIÓN VIGENTE DE MIGUEL (07-12-2026)
+Miguel: «sí, autorizo a todo. Vamos a continuar desde aquí en un hilo nuevo. Prepara un prompt para continuar en otro hilo con todo lo necesario».
+Se refiere a estos tres pasos propuestos y ahora AUTORIZADOS:
+1. Piloto limitado a la primera fase ORIGINAL CD32, con los personajes/efectos ya aprobados y terreno clásico; sin arte nuevo en ese piloto.
+2. Revisión jugando de Miguel después de la cualificación técnica. La autorización no sustituye su aceptación visual/jugable.
+3. Después de esa puerta visual, un fragmento mínimo de terreno HD fiel a la misma referencia, priorizando la hierba y recursos ya aprobados. No un escenario completo ni producción masiva.
+No vuelvas a pedir autorización para esos pasos dentro de este alcance. Una tarea activa, microbloques consecutivos autónomos, con commit/push y actualización del plan/continuidad al verificar cada uno. Detente cuando haga falta juicio visual/jugable de Miguel, ante un bloqueo real o una ampliación de alcance. No iniciar automáticamente toda CD32/campaña, nuevas familias/lotes, fase B, scroll, 16:9, subagentes o cambio de modelo.
+
+PRIORIDAD Y PRODUCTO
+CD32 es el destino principal. Miguel pide dejar de dedicar tiempo a particularidades de demos que no sean representativas del destino. El terreno HD debe imitar o interpretar los mapas y elementos originales: conservar trazados, proporciones, orillas, vegetación, posición/huella/orientación y lectura reconocible; no inventar obstáculos o sombras ni rediseñar mapas.
+Estilo C — Pintado moderado, C01 aprobado; enemigos azul oscuro aprobados, tamaños de nado y sangre/impactos aprobados en sus alcances anteriores. No regenerar esos assets por rutina.
+La nieve M1P3 de The One NO está aceptada visualmente: Miguel ve soldados muy delgados, especialmente enemigos. Se comprobó HD real y mismos archivos porpose, pero la causa visual sigue sin resolver. Investigación específica de esa demo DIFERIDA. CD32 también tiene nieve: no excluir un bioma solo por su aspecto. No atribuir el problema a motores distintos: CF1 Amiga retail/CD32 y The One usan cGraphics_Amiga; cambian recursos y tablas de edición. Evaluar las proporciones en el destino real; no prometer que cambiar de datos resuelva el problema.
+
+DATOS CD32 REALES VERIFICADOS — SOLO LECTURA
+Primera copia, referencia elegida:
+C:\Users\migue\Documents\Cannon Fodder 2026\Git\OpenFodder-base-H2\Data\Amiga_CD
+Segunda copia, respaldo idéntico:
+C:\Users\migue\Documents\Cannon Fodder 2026\Git\prueba-windows-01\Data\Amiga_CD
+Ambas: 277 archivos idénticos; los 266 exigidos por mAmigaCD32Files coinciden con sus MD5, cero ausencias/discrepancias, 11 extras iguales. No repetir esta verificación salvo cambios. No modificar ninguna copia, partidas o configuraciones originales ni usar ejecutables antiguos de esos checkouts como si estuvieran cualificados.
+Campaña de referencia:
+C:\Users\migue\Documents\Cannon Fodder 2026\Git\OpenFodder-base-H2\Campaigns\Cannon Fodder.ofc
+Campaña «Cannon Fodder», misión 1/fase 1: «IT'S A JUNGLE OUT THERE».
+Mapa mapm1: 19×15 tiles, 304×240 píxeles lógicos, junbase.blk + junsub0.blk.
+Preparar copia privada de trabajo de los datos necesarios y demostrar que el motor selecciona Amiga_CD, no otra edición disponible. No asumir flags o numeración de The One; inspecciona el CLI/carga de versión si es necesario.
+
+RESULTADOS YA COMPROBADOS — NO SON HD CD32 CUALIFICADO
+Lee docs/modernization/AUDITORIA_REUTILIZACION_CD32_M1P1.md y sus dos evidencias focalizadas:
+- docs/modernization/evidence/cd32-reference-selection-v1.json
+- docs/modernization/evidence/cd32-reuse-audit-v1.json
+
+Se decodificaron 8 recursos CD32/TheOne con los cuerpos reales DecodeIFF/fileDeRNC/rnc_crc y el RNC acotado: Linux ASan/UBSan/LSan PASS. El control reproduce los bancos/atlas de demo retenidos por el motor. No hace falta repetirlo sin cambios.
+CD32 Army: 320×336, 4 planos, 53760 bytes, SHA-256 a719cea74bca20ceffe0f7eeac16a2bb24b08f97b689f7d157281477e85bf215.
+CD32 Copt: 320×337, 4 planos, 53920 bytes, SHA-256 5def56ebf92634cbc2472d4bce87000f48638e9a50d1261df807ec8f9ebe63bb.
+IMPORTANTE: Copt de demo es 320×256; no copiar su altura/layout a CD32.
+Protagonista: 170 slots examinados, 105 firmas conocidas/65 nuevas. Marcha:24 firmas nuevas con igual geometría16×14;16 máscaras iguales/8 difieren en1–2px.
+Enemigos/sombras:340 slots,261 firmas conocidas/79 nuevas. Marcha enemiga24/24 firmas ya conocidas.
+Cinco poses CC/F0–4 consideradas vacías en la demo tienen dibujo CD32;56 slots enemigos cambian clasificación vacío/no-write. NO admitir todo el catálogo, añadir solo SHA, relajar firmas o declarar esas poses vacías para obtener PASS.
+Terreno:399 tiles;238 idénticos porID. En mapm1,270 de285 posiciones usan tiles idénticos. Hierba0 y paleta base reales idénticas a la referencia de la muestraHD;17apariciones. Las15posiciones diferentes usan IDs7,38,46,58,66,86: referenciaCD32 propia, no sustituir por el dibujo de demo.
+SPT inicial:2 actores tipo0,3 tipo5 y uno de cada tipo13/14/66; no es un censo de todos los estados/actores creados durante el juego. No abrir nuevas familias para esos objetos; conservar clásico válido y su orden/sombras.
+
+ESTADO DEL MOTOR/ARTE Y GARANTÍAS
+Source del motor sigue siendo el cualificado en 7c492c98a8cdced4b42625736d539f01776418b5. CI anterior5/5 y H3 público11fases/11361estados por sistema constan en docs/modernization/evidence/impact-variants-ci-v1.json. No afirmar que eso valida CD32 ni que la CI de commits nuevos haya finalizado. No repetir pruebas largas del mismo código sin cambio pertinente; si cambias presentación/Source, ejecutar las pruebas pertinentes y nueva cualificación que corresponda.
+Base clásica independiente e intocable:5e6a4f3834a0a491468ea659f45f8e5f4fb785a8. No alterar referenciasH3 públicas para crear un PASS comercial. Control/referencias/trazas CD32 propios y privados, con muestras reales >0 y edición/campaña/fase explícitas; no dar PASS si un test omite esa campaña.
+No alterar reglas, RNG, colisiones, reloj lógico, facing/frame elegidos por el motor, mWasDrawn ni visibilidad lógica. Conservar modo clásico independiente, fallback completo ante fallos reales, límites y comprobaciones de recurso/ruta/hash/firma/overflow. Falta de arteHD no es corrupción; recurso desconocido no es automáticamente válido.
+Composición en el orden nativo, con anclas, transparencia, cero/igual color, recortes/bordes, Save/Restore y sombras independientes; no superponer HD sobre captura clásica final. Ninguna sombra inventada o fusionada por conveniencia.
+No subir presupuestos a ciegas:64MiB actual es preflight de RGBA de personajes; estos489activos requieren60854400bytes a12× y27046400 a8×. Política exploratoria de memoria está en el plan, no implica cambiar el techo en este piloto.
+
+RECURSOS Y HERRAMIENTAS DISPONIBLES
+Raíz privada nueva donde están las extraccionesCD32:
+C:\Users\migue\.codex\visualizations\2026\12\02\01a23701-65bc-7362-8cd6-05889c1e3f47\cd32-resource-audit-v1
+Contiene decoded-metadata.json, cd32/demo-*.bin, pose-details.json, extractor audit-v2, fuentes/logs. Datos comerciales y derivados nativos siempre privados; Git solo código/texto/evidencia pequeña. Nunca volcar binarios/Base64/JSON/logs completos.
+
+Raíz privada anterior W:
+C:\Users\migue\.codex\visualizations\2026\11\19\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3
+CandidatoHD existente: W\m1p3-continuity-candidate-v1\8x y12x;489activos por densidad. Revisión W\m1p3-continuity-review-v1\candidate.
+EjecutableWindows reutilizable/cualificado: W\m1p3-continuity-review-v1\native_probe.exe, SHA-256181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62; SDL3.dll a su lado. Verificarlo antes de reutilizar.
+EjecutableLinux anterior: W\impact-variants-probe-linux-build\native_probe, SHA-256cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e. Source idéntico cualificado, no un replayCD32 ya probado.
+Muestra de hierba: assets/modernization/terrain-grass-000-v1 (maestro, prompt,8×/12× y manifiesto). No regenerarla.
+
+Herramientas focalizadas en tools/modernization:
+verify_cd32_reference.py, build_amiga_resource_audit.py, audit_cd32_reuse.py.
+Para censo previo al primer rechazo: build_scene_native_probe.py + scene_native_probe.hpp (copia diagnóstica, Source del juego intacto). No confundir capturas nativas/JSON con screenshots.
+Ya existe una copia diagnóstica de censo en W\m1p3-scene-inventory-v1\build\Release\native_probe.exe, SHA-25684d5a8f05908d0d1df723ab182f52f42bd221e32f23651a1e9c7b8874ccafa23. Reutilizable como instrumento si se verifica procedencia/configuración; antes se comprobó su equivalencia lógica en M1P3, no en CD32. El hook usa OPENFODDER_NATIVE_SCENE_OUT y captura antes del rechazo por banco desconocido; no declara HD cualificado. No asumir que captura con HD desactivado: inspecciona el punto del hook y mantén un control clásico independiente.
+Preparadores/validadores/replays M1P3 anteriores sirven de referencia, pero contienen hardcodes de otros bancos/526entradas/fases2–3: NO ejecutarlos sobre CD32 sin adaptar el contrato. DESARROLLO.md contiene recetas. Reutilizar Windows/WSL/toolchains ya disponibles; no descargar/reconstruir LLVM por avisos. Runtime ASan23 usado correctamente en ...openfodder-d3-crops/win23, no confundirlo con runtimes antiguos.
+Presupuesto de intentos de AGENTS:caso mínimo/registros acotados, sin bucles; tras dos hipótesis sin progreso detener y documentar. No escalar modelo sin permiso.
+
+PRIMERA TAREA ÚNICA AL ARRANCAR
+CD32.M1P1.PILOT.CENSUS, AUTORIZADA y NO INICIADA:
+1. Tras comprobar el relevo/HEAD, preparar copia privada y obtener censo real/control clásico de la única fase seleccionada, sin tocar originales. Identificar versión/bancos/poses/estados/sombras efectivos, con evidencia de muestras reales.
+2. Al verificar ese microbloque, publicar evidencia/commit y actualizar control operativo/arranque rápido. Continuar autónomamente con candidato acotado basado en arte existente: no cualificar todas las variantesCD32 por comodidad.
+3. Pruebas focalizadas de composición/rechazo/corrupción/bordes/oclusiones/sombras y equivalencia lógica Windows/Linux; sanitizadores pertinentes. Conservar candidatos/lanzadores anteriores y garantías reales. Todavía no hay replay ni lanzadorHDCD32 cualificado.
+4. Preparar lanzadorCD32 independiente cuando pase sus criterios y detener para revisión jugando de Miguel, especialmente proporciones/continuidad. No declarar aceptación visual por métricas.
+5. Tras esa puerta visual, avanzar al fragmento mínimo de terrenoHD ya autorizado, fiel a esta fase; volver a parar si hace falta nueva valoración artística. No pedir por rutina «continúa» entre microbloques ya autorizados.
+
+Entrega actual:solo relevo publicado; no comenzar de nuevo las auditorías ya acabadas ni volver a perseguir nieveTheOne. Tu primera acción debe ser comprobar el plan/estado y comenzar el censoCD32 autorizado.

@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.CORPSE.D7.ALIAS",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 147,
+    "derivatives": 294
+  },
+  "poses": [
+    {
+      "sheet": 47,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-2f-f0/manifest.json"
+    },
+    {
+      "sheet": 47,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-2f-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-corpse-d7-alias/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.FALL.D0 \u2014 ca\u00edda frontalB0/F0 yB8/F0 existentes, mismo maestro con contratos propios de persona; m\u00e1scara selectiva, conservar altura y sombras independientes sin suelo a\u00f1adido, alfa/recortes exactos, revisar y publicar antes de D1. Da\u00f1o/cuerpos60poses/120derivados terminados. Dentro del inventario autorizado."
+}

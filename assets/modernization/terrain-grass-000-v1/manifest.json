@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "status": "PASS technical export only; Miguel visual review pending",
+  "sample": {
+    "format": "Amiga",
+    "tile_id": 0,
+    "logical_size": [
+      16,
+      16
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "family": "low grass"
+  },
+  "source": {
+    "file": "source.png",
+    "sha256": "980726284e08c95ad200896703a7f783c207f776618d5825a615642c7e3bf5bb",
+    "size": [
+      1254,
+      1254
+    ],
+    "generator": "built-in image_gen",
+    "provenance": "New texture; C01 style reference only. No native commercial graphics input."
+  },
+  "prompt": {
+    "file": "prompt.txt",
+    "sha256": "92e9f62af2be61425cf9cedcae144d2e5ebd693ccf9ccfd50d1ac4dc03ce9443"
+  },
+  "export": {
+    "policy": "Integer box average over entire immutable opaque master; no crop/edge edits",
+    "tool": "tools/modernization/export_terrain_sample.cpp",
+    "assets": [
+      {
+        "density": 8,
+        "file": "grass-000-8x.rgba",
+        "height": 16,
+        "id": "grass-000-8x",
+        "sha256": "42389e17e46513ea9c46ecb20211973587643032a1120e88cfdc49276c54fd56",
+        "width": 16,
+        "png_sha256": "a87f954853fb13aa1dc77be0116e41f3b09ae17eb1eb8cc50a8f2b6b37dafad2",
+        "opaque": true,
+        "edge_rgb_mae": {
+          "horizontal_wrap": 2.49,
+          "vertical_wrap": 3.414,
+          "horizontal_internal": 3.134,
+          "vertical_internal": 3.395
+        }
+      },
+      {
+        "density": 12,
+        "file": "grass-000-12x.rgba",
+        "height": 16,
+        "id": "grass-000-12x",
+        "sha256": "d55fc0cc310f62c4367d19a8927ad4ac3644ad178307caae43f1abc4d1b3cb44",
+        "width": 16,
+        "png_sha256": "a5f4220efb847a1f69448a2e5c77510ba47b97761381f9b747873d03cc6d16d9",
+        "opaque": true,
+        "edge_rgb_mae": {
+          "horizontal_wrap": 2.319,
+          "vertical_wrap": 3.314,
+          "horizontal_internal": 2.813,
+          "vertical_internal": 2.854
+        }
+      }
+    ]
+  },
+  "contrast": {
+    "file": "contrast-12x.png",
+    "size": [
+      1176,
+      576
+    ],
+    "sha256": "e56e3ad55e3730a71d4d34fe85b6d5b8d9b70316324a82f333a327f10e488f43",
+    "assets": [
+      {
+        "density": 12,
+        "file": "s7-f0-12.rgba",
+        "height": 14,
+        "id": "s7-f0-12",
+        "sha256": "0f0eddee8f6d9dc6216e0672a82707c8e32e008f16d6742a8889bac98e4657b5",
+        "width": 16,
+        "ground_shadow": {
+          "asset": "ground-shadow-9x3-12x",
+          "x_quarters": 18,
+          "y_quarters": 51,
+          "owner_type": 0
+        }
+      },
+      {
+        "density": 12,
+        "file": "ground-shadow-7x3-12x.rgba",
+        "height": 3,
+        "id": "ground-shadow-7x3-12x",
+        "sha256": "648960c54fd4fa5d6246f21e2aad053a2c5275e7b83b51a196f5263c85504734",
+        "width": 7
+      },
+      {
+        "id": "ground-shadow-9x3-12x",
+        "file": "paint-9x3-12x.rgba",
+        "width": 9,
+        "height": 3,
+        "density": 12,
+        "sha256": "555b105d7424b3fbb6ce03dbdb064c5fa63f274758c5071c09eb35b508760af5"
+      },
+      {
+        "density": 12,
+        "file": "enemy-v2-walk-42-f0-12x.rgba",
+        "height": 14,
+        "id": "enemy-v2-walk-42-f0-12x",
+        "sha256": "0a9cc3800e35e4f445e8f0c3e6318421c85e83b56d26addb930276bd91af6617",
+        "width": 16,
+        "ground_shadow": {
+          "asset": "ground-shadow-7x3-12x",
+          "x_quarters": 21,
+          "y_quarters": 52,
+          "owner_type": 5
+        }
+      }
+    ],
+    "meaning": "Two 3x3 repetitions at exact 12x; right has approved body/shadow assets. Static diagram, not an engine screenshot."
+  },
+  "limitations": [
+    "No runtime bindings, terrain replacement, performance claims or playable acceptance",
+    "Border MAE is descriptive, not proof of invisible repetition/seams",
+    "Only grass sample; no new paths/water/obstacles",
+    "Scroll/16:9/memory caps unchanged"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "runtime_commit": "60680918",
+  "status": "Read-only V2 review and feasibility; directional prototype not implemented or authorized by this report",
+  "log_sha256": "c6b628e62df5df2822d22c07a41869e9779193436f8036361b4acc37a80957ec",
+  "snapshots": {
+    "json_count": 126,
+    "bin_count": 1,
+    "limit": "Native resource metadata, not visual gameplay screenshots"
+  },
+  "transactions": 19736,
+  "outcomes": {
+    "published": 19736
+  },
+  "unresolved": 0,
+  "bleeding_hd": 6322,
+  "impact_classic": 1116,
+  "slots": [
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 13318,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 1486,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 4,
+      "published_presentations": 0,
+      "resolution_keep": 2166,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 5,
+      "published_presentations": 0,
+      "resolution_keep": 2164,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 6,
+      "published_presentations": 0,
+      "resolution_keep": 2166,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 7,
+      "published_presentations": 0,
+      "resolution_keep": 2165,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 279,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 1,
+      "published_presentations": 0,
+      "resolution_keep": 279,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 2,
+      "published_presentations": 0,
+      "resolution_keep": 279,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 279,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 783,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 1,
+      "published_presentations": 0,
+      "resolution_keep": 362,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 2,
+      "published_presentations": 0,
+      "resolution_keep": 321,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 156,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 4,
+      "published_presentations": 0,
+      "resolution_keep": 154,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 5,
+      "published_presentations": 0,
+      "resolution_keep": 138,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 6,
+      "published_presentations": 0,
+      "resolution_keep": 186,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 7,
+      "published_presentations": 0,
+      "resolution_keep": 279,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 0,
+      "published_presentations": 930,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 1,
+      "published_presentations": 1803,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 2,
+      "published_presentations": 1795,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 3,
+      "published_presentations": 1794,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    }
+  ],
+  "source_contract": {
+    "bleeding": "type23 sheet96; multiple troop damage/death paths, not only wounded stationary soldier",
+    "impact": "type6 bullet changes to sheet96 F0..3 at collision; remains distinct native actor",
+    "sources": [
+      "Source/Sprites/Sprite_Troop.cpp:899",
+      "Source/Sprites/Sprite_Troop.cpp:926",
+      "Source/Sprites/Sprite_Troop.cpp:956",
+      "Source/Sprites/Sprite_Troop.cpp:1051",
+      "Source/Sprites/Sprite_Projectiles.cpp:574",
+      "Source/Sprites/Sprite_Core.cpp:278"
+    ],
+    "direction_sources": [
+      "Source/Sprites.cpp:786",
+      "Source/Sprites/Sprite_Core.cpp:2414",
+      "Source/Utils/NativeBloodCatalog.hpp:48",
+      "Source/Utils/OrderedSoldierArt.hpp:169",
+      "Source/Utils/SoldierSemantic.hpp:7",
+      "Source/Surface.hpp:66"
+    ]
+  },
+  "feedback": {
+    "date": "2026-12-04",
+    "user": "V2 blood is better; asks whether it can shoot from the body in different directions",
+    "acceptance": "Improvement reported; directional behavior and global gameplay acceptance remain pending"
+  },
+  "next": "Miguel decision on bounded two-direction presentation prototype; preserve V2 pilot",
+  "findings": [
+    "Sprite_Create_BloodTrail copies position/fractions and height, then adds(3,-8); it does not retain parent facing or owner link",
+    "Sprite_Handle_BloodTrail decrements height and advances native F0..3; it does not move XY or select visual direction",
+    "NativeBloodCatalog selects one asset per format/frame; V2 therefore has one fixed painted orientation",
+    "Current 16x6 body artwork must match native geometry; V2 root lies near left/bottom of its paint box, leaving insufficient room for an equally sized leftward/downward jet at the same origin",
+    "Presentation generation is an identity only: NextPresentationSerial also serves recording intervals and coverage; do not use its value to choose orientation if cadence-independent selection is required",
+    "Snapshot folder contains native resource metadata, not visual blood screenshots; origin correctness still needs a visual prototype review"
+  ],
+  "proposal": {
+    "status": "PROPOSED; scope/visual choice pending",
+    "first_prototype": "Two painted directions: reuse current rightward stream; author leftward reference first, then its remaining frames",
+    "selection": "Choose once per successful emission using presentation-only birth metadata derived from logical event data; keep direction for F0..3",
+    "anchor": "Freeze native emission origin; add validated HD paint origin/extent so both directions emerge from the same point without squeezing or moving the command",
+    "guarantees": "Native XY/height/timing/order/RNG and optional classic mode unchanged; no live owner pointer or nearest-soldier inference; no shadow-field repurposing",
+    "art": "Dedicated painted direction with coherent lighting, not a reflected copy",
+    "tests": "Direction stable across frames/repeated presentations/cadences; two effects, recycling, bounds, occlusion, Save/Restore, budget, fallback, H3/Windows-Linux/sanitizers after runtime changes",
+    "exclusions": [
+      "Real projectile/particle physics",
+      "Hit-dependent trajectory or wound location",
+      "Type6 bullet impacts",
+      "Other families and phaseB"
+    ]
+  }
+}

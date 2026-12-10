@@ -1,0 +1,113 @@
+{
+  "status": "Left F0 approved by Miguel as reference; full direction and engine integration pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-left-96-f0-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-left-96-f0-8x",
+      "sha256": "94e23c28b50c2015d3dba2e0d819f5c699a832bc511e9ae96fce63de5afdec58",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-left-96-f0-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-left-96-f0-12x",
+      "sha256": "94a3bc6c00f5d213ca81f60078074388d007be855e6a6488d0aadf49f91bcfdf",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "60cc041b99df574bed9d4349810a3a7f55f1b6789d23f8e3385e60383799e016",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      236,
+      156,
+      1316,
+      752
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      3,
+      4,
+      7,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 1,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel05-12: two-direction prototype",
+    "contract": "16x6 asset; left paint x1..13; proposed offset(-10,0) preserves root(3,6). Not engine-integrated.",
+    "cast_shadow": "none",
+    "direction": "left",
+    "local_root": [
+      13,
+      6
+    ],
+    "proposed_hd_offset": [
+      -10,
+      0
+    ],
+    "common_root": [
+      3,
+      6
+    ]
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        8,
+        0,
+        104,
+        48
+      ],
+      "alpha_area": 26.494
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        12,
+        0,
+        156,
+        72
+      ],
+      "alpha_area": 26.521
+    }
+  ],
+  "review": {
+    "date": "2026-12-05",
+    "feedback": "s\u00ed, adelante",
+    "scope": "reference for left F1..3 and authorized two-direction prototype; not gameplay acceptance"
+  }
+}

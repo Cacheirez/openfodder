@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "Reviewed session; M1P3 gameplay gate remains pending",
+  "user_feedback": "Played but noticed no difference; asks what should be tested",
+  "snapshot_metadata": 53,
+  "distinct_walk_pose_keys": 24,
+  "native_banks": [
+    {
+      "sha256": "7a44b4a6dafa1350da974825ea1e2028fd5d3d946f415781966ea1cadc9bb134",
+      "bytes": 53760,
+      "hash_verified": true
+    }
+  ],
+  "scenes": [
+    186
+  ],
+  "outcomes": {
+    "published": 7251
+  },
+  "unresolved": 0,
+  "hd_command_presentations": 33824,
+  "effect_presentations": {
+    "6": 180,
+    "23": 1521
+  },
+  "deduplicated_hd_reasons": {
+    "missing-audit-interval density=12": 1,
+    "black-palette density=12": 1,
+    "ordered-published density=12": 1,
+    "ordered-invalid-audit density=12": 1
+  },
+  "log_sha256": "b1baf1ea3e26b72a6200f2bb42f297dd04040c1731b65a52958168e94f9348fc",
+  "interpretation": "Only bank 7a44 from qualified M1P2 and one scene observed. No 3e0 M1P3 bank or scene transition evidenced; log does not explicitly label phase. No M1P3 gameplay acceptance inferred.",
+  "limitations": [
+    "Snapshots retain player walk sources, not screenshots or full command census",
+    "7251 published transactions does not mean every attempted screen presentation was HD: startup/black-palette and an ordered-invalid-audit reason occur outside counted transactions; reasons are deduplicated and are not frequency counters",
+    "No new ordered-invalid-resource reason; do not confuse audit reason with previous native bank rejection"
+  ],
+  "next": "Open new pilot directly in M1P3, omit -Fase 2. Check existing HD soldiers and effects remain present; terrain unchanged."
+}

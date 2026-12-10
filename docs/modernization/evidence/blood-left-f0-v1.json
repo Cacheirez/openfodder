@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS exact export and numeric anchor contract only; artistic review pending",
+  "sample": "assets/modernization/blood-left-f0-v1",
+  "source_sha256": "60cc041b99df574bed9d4349810a3a7f55f1b6789d23f8e3385e60383799e016",
+  "master_alpha_unchanged": true,
+  "method": "Built-in ImageGen new left master; no reflection operation performed; C++ crop/filter export",
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        8,
+        0,
+        104,
+        48
+      ],
+      "common_root_hd": [
+        24,
+        48
+      ],
+      "alpha_area": 26.494,
+      "right_reference_alpha_area": 22.516,
+      "area_ratio": 1.1767,
+      "sha256": "94e23c28b50c2015d3dba2e0d819f5c699a832bc511e9ae96fce63de5afdec58"
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        12,
+        0,
+        156,
+        72
+      ],
+      "common_root_hd": [
+        36,
+        72
+      ],
+      "alpha_area": 26.521,
+      "right_reference_alpha_area": 22.525,
+      "area_ratio": 1.1774,
+      "sha256": "94a3bc6c00f5d213ca81f60078074388d007be855e6a6488d0aadf49f91bcfdf"
+    }
+  ],
+  "runtime_source_unchanged": true,
+  "engine_integrated": false,
+  "existing_V2_pilot_unchanged": true,
+  "cast_shadow": "none",
+  "limitations": [
+    "Left paint is about18percent more opaque area than the approved right F0, same12x6 intended painted box; artistic equivalence not assumed",
+    "Nominal root and proposed offset proven numerically; real engine capture/offset/occlusion/Save-Restore/H3/CI after integration pending",
+    "Only F0; do not activate mixed-direction/frame gameplay before remaining left frames are complete"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS exact artwork export; not engine integrated",
+  "frames": 4,
+  "assets": 8,
+  "shared_crop": [
+    176,
+    139,
+    1316,
+    753
+  ],
+  "approved_F0_master_unchanged": true,
+  "checks": [
+    {
+      "frame": 0,
+      "density": 8,
+      "sha256": "187763dbf6dbe99dbd6f580696ce3b63b8005e932785d615b09101f2b394b760",
+      "alpha_area": 24.357
+    },
+    {
+      "frame": 0,
+      "density": 12,
+      "sha256": "494397eb379e4476455f9738e5b7866f89facb45553e0fa29a51d9276d920d6a",
+      "alpha_area": 24.362
+    },
+    {
+      "frame": 1,
+      "density": 8,
+      "sha256": "6fe0941ef7514aacfd92fe5e0a9c477719aac041246ee7ab930802a399993cfe",
+      "alpha_area": 25.312
+    },
+    {
+      "frame": 1,
+      "density": 12,
+      "sha256": "b0603cf24573a52a3451a9fea29be7fa50c661f41a294895f0b5eed67ea86aee",
+      "alpha_area": 25.32
+    },
+    {
+      "frame": 2,
+      "density": 8,
+      "sha256": "e770d604b8df38879c05c361c0c61d84a62107b2511aeb830b7ca27fddfd1901",
+      "alpha_area": 13.77
+    },
+    {
+      "frame": 2,
+      "density": 12,
+      "sha256": "3937e261cd0d39ca5728538347609045c67bbd073f848a97e42e09183ce4f00c",
+      "alpha_area": 13.758
+    },
+    {
+      "frame": 3,
+      "density": 8,
+      "sha256": "a6aea608472908316ba60ead39784e676aec18340fe6c31e4077fa03a72210e4",
+      "alpha_area": 10.588
+    },
+    {
+      "frame": 3,
+      "density": 12,
+      "sha256": "6001924e4642fe795ca601468b35d625f65912eb5fe3c54ec53a293f7313ba12",
+      "alpha_area": 10.579
+    }
+  ],
+  "F2_correction": "Nonzero-alpha white/halo candidate rejected; built-in image edit corrected background; master original preserved; no manual alpha edits",
+  "gameplay_acceptance": "PENDING"
+}

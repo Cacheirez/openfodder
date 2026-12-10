@@ -21,6 +21,9 @@
  */
 
 #include "stdafx.hpp"
+#include <cstdlib>
+#include <cstring>
+#include <cstdio>
 
 void cFodder::Sprite_Bullet_SetData() {
     if (mSprite_TroopsAlive[0] == INVALID_SPRITE_PTR || mSprite_TroopsAlive[0] == 0)
@@ -583,6 +586,23 @@ loc_19D3C:;
 
     pSprite->mSheetIndex = 0x96;
     pSprite->mFrameIndex = 0;
+    // Frozen presentation metadata only, captured at the successful native hit
+    // even when zero HD frames are presented. Native fields and RNG unchanged.
+    if (mSprites.size() < 65535) {
+        size_t emitter=mSprites.size(), effect=mSprites.size();
+        for (size_t slot=0;slot<mSprites.size();++slot) {
+            if (&mSprites[slot]==pSprite->mOwnerSprite) emitter=slot;
+            if (&mSprites[slot]==pSprite) effect=slot;
+        }
+        pSprite->mImpactPresentation=openfodder::impact_variant::create({
+            uint16_t(mMission_EngineTicks),uint16_t(emitter),uint16_t(effect),
+            pSprite->mPosX,pSprite->mPosY});
+        const char* trace=std::getenv("OPENFODDER_IMPACT_BIRTH_TRACE");
+        if (trace && std::strcmp(trace,"1")==0)
+            std::fprintf(stderr,"IMPACT_BIRTH: tick=%u emitter=%zu effect=%zu x=%d y=%d variant=%u\n",
+                unsigned(uint16_t(mMission_EngineTicks)),emitter,effect,int(pSprite->mPosX),int(pSprite->mPosY),
+                unsigned(pSprite->mImpactPresentation.variant));
+    }
     return;
 
 loc_19DB0:;

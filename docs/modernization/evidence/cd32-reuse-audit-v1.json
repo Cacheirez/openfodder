@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "status": "PASS bounded comparison; CD32 HD runtime NOT qualified",
+  "decoded_resources": [
+    {
+      "width": 320,
+      "height": 336,
+      "planes": 4,
+      "bytes": 53760,
+      "edition": "cd32",
+      "file": "junarmy.lbm",
+      "sha256": "a719cea74bca20ceffe0f7eeac16a2bb24b08f97b689f7d157281477e85bf215"
+    },
+    {
+      "width": 320,
+      "height": 337,
+      "planes": 4,
+      "bytes": 53920,
+      "edition": "cd32",
+      "file": "juncopt.lbm",
+      "sha256": "5def56ebf92634cbc2472d4bce87000f48638e9a50d1261df807ec8f9ebe63bb"
+    },
+    {
+      "width": 0,
+      "height": 0,
+      "planes": 0,
+      "bytes": 30720,
+      "edition": "cd32",
+      "file": "junbase.blk",
+      "sha256": "f09e6b720b0e18d50003e9f0471b468980f91d0bc386c5422b11bee8a9b12e5d"
+    },
+    {
+      "width": 0,
+      "height": 0,
+      "planes": 0,
+      "bytes": 20352,
+      "edition": "cd32",
+      "file": "junsub0.blk",
+      "sha256": "2ef87e1fc6b6ec850b527eb71879f8fc999f015667e395e202a38b084a5bc3e8"
+    },
+    {
+      "width": 320,
+      "height": 336,
+      "planes": 4,
+      "bytes": 53760,
+      "edition": "demo",
+      "file": "junarmy.lbm",
+      "sha256": "7a44b4a6dafa1350da974825ea1e2028fd5d3d946f415781966ea1cadc9bb134"
+    },
+    {
+      "width": 320,
+      "height": 256,
+      "planes": 4,
+      "bytes": 40960,
+      "edition": "demo",
+      "file": "juncopt.lbm",
+      "sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11"
+    },
+    {
+      "width": 0,
+      "height": 0,
+      "planes": 0,
+      "bytes": 30720,
+      "edition": "demo",
+      "file": "junbase.blk",
+      "sha256": "e98e736a01ea6b37ef6a66538a6ad3fd3a1922efa32ff5f111125c8192469437"
+    },
+    {
+      "width": 0,
+      "height": 0,
+      "planes": 0,
+      "bytes": 20352,
+      "edition": "demo",
+      "file": "junsub0.blk",
+      "sha256": "4bd52691f2304df277e0a0fc285f38395b17535da76896265bc64e8a4a80f5eb"
+    }
+  ],
+  "decoder": "Exact extracted DecodeIFF/fileDeRNC/rnc_crc source bodies and bounded RNC decoder; Linux ASan/UBSan/LSan on all eight resources",
+  "decoder_control": "Two native demo bank hashes and retained terrain atlas hash reproduced exactly",
+  "catalogs": {
+    "player_catalog": {
+      "slots": 170,
+      "new_signature": 65,
+      "signature_known": 105,
+      "walking": {
+        "slots": 24,
+        "new_signature": 24,
+        "changed_transparency_mask": 8,
+        "maximum_mask_pixel_difference": 2,
+        "same_transparency_mask": 16
+      },
+      "hidden_assumptions_nonempty": [
+        {
+          "type": 0,
+          "sheet": 204,
+          "frame": 0
+        },
+        {
+          "type": 0,
+          "sheet": 204,
+          "frame": 1
+        },
+        {
+          "type": 0,
+          "sheet": 204,
+          "frame": 2
+        },
+        {
+          "type": 0,
+          "sheet": 204,
+          "frame": 3
+        },
+        {
+          "type": 0,
+          "sheet": 204,
+          "frame": 4
+        }
+      ],
+      "no_write_classification_changes": []
+    },
+    "enemy_catalog": {
+      "slots": 340,
+      "new_signature": 79,
+      "signature_known": 261,
+      "walking": {
+        "slots": 24,
+        "known": 24
+      },
+      "hidden_assumptions_nonempty": [],
+      "no_write_classification_changes": [
+        {
+          "type": 5,
+          "sheet": 220,
+          "frame": 0,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 41,
+          "sheet": 196,
+          "frame": 0,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 41,
+          "sheet": 196,
+          "frame": 1,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 41,
+          "sheet": 196,
+          "frame": 2,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 41,
+          "sheet": 196,
+          "frame": 3,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 0,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 1,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 2,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 3,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 4,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 5,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 6,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 7,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 8,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 9,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 10,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 11,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 12,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 13,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 14,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 15,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 16,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 17,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 18,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 19,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 20,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 21,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 22,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 216,
+          "frame": 23,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 0,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 1,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 2,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 3,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 4,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 5,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 6,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 7,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 8,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 9,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 10,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 11,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 12,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 13,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 14,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 15,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 16,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 17,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 18,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 19,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 20,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 21,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 22,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 217,
+          "frame": 23,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 218,
+          "frame": 0,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 218,
+          "frame": 1,
+          "cd32_empty": false,
+          "existing_art": false
+        },
+        {
+          "type": 106,
+          "sheet": 218,
+          "frame": 2,
+          "cd32_empty": false,
+          "existing_art": false
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "tile_logical_size": [
+      16,
+      16
+    ],
+    "atlas_tiles": 399,
+    "tiles_identical_by_index": 238,
+    "map_size_tiles": [
+      19,
+      15
+    ],
+    "map_cells": 285,
+    "distinct_ids": 109,
+    "cells_using_identical_tiles": 270,
+    "differing_used_ids": {
+      "7": 1,
+      "38": 7,
+      "46": 1,
+      "58": 1,
+      "66": 2,
+      "86": 3
+    },
+    "grass_0_identical": true,
+    "grass_0_occurrences": 17,
+    "native_cd32_grass_sha256": "990f6140aad1074b41151ba8516c4ca0fc09ae986490e6c37a742899b5655f80",
+    "base_palette_file_identical": true,
+    "base_palette_sha256": "c915b7bb7d2ab07516d981a98a02720da43a96c6f0eb5d34c344c33bdddf5fb0"
+  },
+  "initial_map_sprite_types": {
+    "0": 2,
+    "5": 3,
+    "13": 1,
+    "14": 1,
+    "66": 1
+  },
+  "limitations": [
+    "Finite existing catalog slots only; no live CD32 census or replay",
+    "Identical geometry/signatures do not grant bank admission or visual acceptance",
+    "Nonempty formerly-hidden poses and changed no-write slots prohibit blind whole-catalog reuse",
+    "Only original first jungle map selected; no snow/campaign coverage claimed",
+    "Original commercial data read only; native decoded files stay private; Source/art/launchers unchanged"
+  ],
+  "recommendation": "Prepare a separately qualified bounded CD32 M1P1 diagnostic/pilot with existing art; retain classic scenery and all real-error protections before terrain integration",
+  "diagnostic": {
+    "extracted_source_sha256": "9b9db62487ae20a5d4f912d9bb703514fb1ee0aa7cf953e3a6fefab3b8178558",
+    "private_binary_sha256": "29244fa39f6c0580393d025071d04dce3987cfdf6330ae3e17ffc37412d548dc",
+    "private_detail_sha256": "0f2ad01d839632643514f58e8a6e641fe106222ecc7490bc62e5faa47293b825",
+    "environment": "Existing WSL GCC; ASan/UBSan with halt-on-error and LSan enabled; all eight decoded inputs exited 0",
+    "attempt_note": "First isolated link missed rnc_crc; added exact existing source CRC function, no engine/toolchain changes. Known multi-character-literal warnings from original IFF body, no sanitizer failures.",
+    "private_evidence": "cd32-resource-audit-v1 under the writable 2026/12/02 visualization workspace"
+  }
+}

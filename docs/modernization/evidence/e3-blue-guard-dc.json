@@ -1,0 +1,24 @@
+{
+  "block": "E3.BLUE.GUARD.DC",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 192,
+    "derivatives": 384
+  },
+  "poses": [
+    {
+      "sheet": 220,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-dc-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-guard-dc/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.M0.72F0 \u2014 variante interna72/F0 existente, equivalente art\u00edstica exacta a ca\u00eddaD0; reutilizar azul solo por SHA y mantener contratos propiosPC/Amiga, sin activar rutas internas. Revisar una pose y publicar antes de72/F1. GuardiaDC soloPC terminada, Amiga no-write firmado conservado. Despu\u00e9s seguir72..79 por poses peque\u00f1as y l\u00edder existente; dentro del inventario autorizado."
+}

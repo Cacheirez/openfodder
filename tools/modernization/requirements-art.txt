@@ -1,0 +1,2 @@
+# Same Pillow version used to qualify the selective navy master pixels.
+Pillow==11.3.0

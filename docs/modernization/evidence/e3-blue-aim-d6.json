@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.AIM.D6",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 38,
+    "derivatives": 76
+  },
+  "poses": [
+    {
+      "sheet": 22,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-16-f0/manifest.json"
+    },
+    {
+      "sheet": 88,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-58-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-aim-d6/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.AIM.D7 \u2014 apuntado17/F0 y59/F0, frontal derecha; m\u00e1scaras, alfa y geometr\u00eda exactos, revisar y publicar para cerrar apuntado. Despu\u00e9s granadas existentes por direcci\u00f3n; sin reintentar4B/F0."
+}

@@ -1,0 +1,66 @@
+{
+  "block": "E3.SWIM.SCALE.P7",
+  "status": "Master/native/density invariants PASS; internal scale inspection PASS; final gameplay pending",
+  "counts": {
+    "poses": 32,
+    "derivatives": 64
+  },
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1f-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d7/f0/manifest.json",
+      "sheet": 31,
+      "frame": 0,
+      "source_sha256": "a74857026b8e78f1e0b18eefaa2c68fb9a39feba9cd1121dbbbb1891b161cdbb",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1f-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f0-8x",
+          "sha256": "62edbb18dc2527e8fac4ecf263d8c2b7f13f065174c8a3cbefc458a31c3c1f17",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1f-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f0-12x",
+          "sha256": "13080c20fc9f5d3810c343895a44370bbc4c6791333c7aa540857ce139794d8d",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-1f-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d7/f1/manifest.json",
+      "sheet": 31,
+      "frame": 1,
+      "source_sha256": "f91b65a59bbef5b7736fa46fc6f7b608e99db912570af5984abb7fcb21e45988",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-1f-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f1-8x",
+          "sha256": "5b8671ca651ddf7aa73602bd8600400249a753af197453075ba8898e3a26d49a",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-1f-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-1f-f1-12x",
+          "sha256": "dcafbdf9e606bce459660cdc93676465516dc9646732d7d3d898a1bf3762a16a",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ],
+  "review": "assets/modernization/swim-scale-player-d7/review.png",
+  "next": "E3.SWIM.SCALE.I \u2014 integrar32poses/64derivados de nataci\u00f3n existentes en candidato privado nuevo, preservando IDs/cat\u00e1logos/firmas, arte no acu\u00e1tico, fuentes, sombras, simulaci\u00f3n y candidato/lanzador anterior. Validar composici\u00f3n nativa8\u00d7/12\u00d7 Windows/Linux con sanitizadores existentes, reproducci\u00f3nM1P2 y presupuesto; preparar lanzador separado para revisi\u00f3n de Miguel. No nuevas familias, B ni escenarios."
+}

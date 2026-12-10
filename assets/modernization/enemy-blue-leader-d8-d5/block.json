@@ -1,0 +1,22 @@
+{
+  "block": "E3.BLUE.LEADER.D8.D5",
+  "family": "pose",
+  "sheet": 216,
+  "poses": [
+    {
+      "sheet": 216,
+      "frame": 15,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f15/manifest.json"
+    },
+    {
+      "sheet": 216,
+      "frame": 16,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f16/manifest.json"
+    },
+    {
+      "sheet": 216,
+      "frame": 17,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f17/manifest.json"
+    }
+  ]
+}

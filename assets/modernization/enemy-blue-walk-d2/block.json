@@ -1,0 +1,19 @@
+{
+  "block": "E3.BLUE.WALK.D2",
+  "family": "walk",
+  "sheet": 68,
+  "poses": [
+    {
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f0/manifest.json"
+    },
+    {
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f1/manifest.json"
+    },
+    {
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f2/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "status": "PASS technical qualification; Miguel gameplay review pending",
+  "scope": "Public Amiga The One M1P3 continuity with existing actors/effects, no new art",
+  "runtime_source": "7c492c98a8cdced4b42625736d539f01776418b5",
+  "source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "source_cmake_workflows_unchanged": true,
+  "ci_inherited": {
+    "status": "Qualified identical engine source; no claim that new helper commits have completed CI",
+    "evidence": "impact-variants-ci-v1.json",
+    "checks": "5/5 completed success on 7c492c98",
+    "h3": "11 phases /11361 states per system qualified previously; new focused M1P2/M1P3 replays below"
+  },
+  "candidates": [
+    {
+      "status": "PASS technical qualification; gameplay review pending",
+      "density": 8,
+      "assets": 489,
+      "rgba_bytes": 27046400,
+      "evidence_rows": 526,
+      "manifest_sha256": "919ce4f1b1225d27e0776756a1fc54dae15ef280ea2f334590a4c3c290930d20",
+      "artwork_unchanged": true,
+      "new_resources": [
+        {
+          "segment": 0,
+          "sha256": "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9"
+        },
+        {
+          "segment": 1,
+          "sha256": "8e20d6f4c1135341a8215fa7fbcb0709ab9a614d4673bd51033ea4d905f62476"
+        }
+      ]
+    },
+    {
+      "status": "PASS technical qualification; gameplay review pending",
+      "density": 12,
+      "assets": 489,
+      "rgba_bytes": 60854400,
+      "evidence_rows": 526,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "artwork_unchanged": true,
+      "new_resources": [
+        {
+          "segment": 0,
+          "sha256": "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9"
+        },
+        {
+          "segment": 1,
+          "sha256": "8e20d6f4c1135341a8215fa7fbcb0709ab9a614d4673bd51033ea4d905f62476"
+        }
+      ]
+    }
+  ],
+  "art_reuse": {
+    "unchanged_assets": 489,
+    "basis": "Same source-defined actor/state/direction/frame and anchors; no pose remapping or new art. All bytes frozen.",
+    "native_comparison": "Explicit pinned 7a44 M1P2 and 3e0 M1P3 banks: private eight player direction examples and three enemy examples. Raster masks are not identical; not treated as recolour-only.",
+    "native_comparison_sha256": "d778a427f03210d4dd858f14c12d8e3ed774db4c0066cc47ccb940de1ef9ed84"
+  },
+  "native_validation": {
+    "rows_per_density_system": 526,
+    "modern": 455,
+    "valid_classic_or_no_write": 71,
+    "ordered_compositions_per_density_system": 3185,
+    "negative_checks_per_density_system": 5,
+    "logs": [
+      {
+        "file": "linux-12x.log",
+        "sha256": "6599193968163a149ab8a6e9f5e8cc97b54616e5f986ff7a580a98b3eac541dd",
+        "result": "PASS M1P3 candidate density=12 slots=526 modern=455 classic=71 compositions=3185 bank/signature-rejections=5; not visual acceptance"
+      },
+      {
+        "file": "linux-8x.log",
+        "sha256": "6bd709c855a07e822c6229a392acfa738bcedff17143a0a80c077a8ce2c652ae",
+        "result": "PASS M1P3 candidate density=8 slots=526 modern=455 classic=71 compositions=3185 bank/signature-rejections=5; not visual acceptance"
+      },
+      {
+        "file": "windows-12x-runtime-corrected.log",
+        "sha256": "24c3d68608b16336bd65108eab206926534a60c59c18b9aa090a2b6d90579d0c",
+        "result": "PASS M1P3 candidate density=12 slots=526 modern=455 classic=71 compositions=3185 bank/signature-rejections=5; not visual acceptance"
+      },
+      {
+        "file": "windows-8x-runtime-corrected.log",
+        "sha256": "0a50a6f33939e8cbfbce69822b9a81d2fe7a7df5074e438c033a10c5fe6007a9",
+        "result": "PASS M1P3 candidate density=8 slots=526 modern=455 classic=71 compositions=3185 bank/signature-rejections=5; not visual acceptance"
+      }
+    ],
+    "fixtures": "Initial fixed edge coordinates put short shadow below native view. Corrected prepared top -1/230 and original xBias0; no game change.",
+    "windows_environment": "First shell quoting / runtime lookup attempts failed. Corrected shell call and used existing win23 ASan DLL. No toolchain download/modification.",
+    "coverage": "Windows ASan/UBSan; Linux ASan/UBSan/LSan; two densities. Independent C++ signatures, real registry, edges/crop/height, corrupt bank and each catalog signature rejection."
+  },
+  "replays": {
+    "linux-p2-12": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 2,
+      "density": 12,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 4635
+      },
+      "unresolved": 0,
+      "published_commands": 29268,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "log_sha256": "b6aa6fef07409543f4b6d872482bb3072c7136e03f130113fa70d0b9eebb6565",
+      "record_counts": {
+        "IMPACT_BIRTH": 25,
+        "IMPACT_VARIANT": 300,
+        "BLOOD_BIRTH": 85,
+        "BLOOD_DIRECTION": 1791
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4",
+        "BLOOD_BIRTH": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25"
+      },
+      "stable_impact_effects": 25
+    },
+    "linux-p3-12": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 12,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 5127
+      },
+      "unresolved": 0,
+      "published_commands": 20271,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "log_sha256": "bf75293ae8b9cfcdb643fbc48d26df64cb01abb4c61c37e3334848ccc6455cd8",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 264,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 1488
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 22
+    },
+    "linux-p3-8": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 8,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 5127
+      },
+      "unresolved": 0,
+      "published_commands": 20271,
+      "manifest_sha256": "919ce4f1b1225d27e0776756a1fc54dae15ef280ea2f334590a4c3c290930d20",
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "log_sha256": "43bf3e0ef4ef82219805f17e3617be93f83d621c40c344493366171f952c320c",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 264,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 1488
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 22
+    },
+    "windows-p2-12": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 2,
+      "density": 12,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 4635
+      },
+      "unresolved": 0,
+      "published_commands": 29268,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "log_sha256": "a0784d2d1b134335874671f8550553e81522d8de1e7a0568fc7e7579efcd83da",
+      "record_counts": {
+        "IMPACT_BIRTH": 25,
+        "IMPACT_VARIANT": 300,
+        "BLOOD_BIRTH": 85,
+        "BLOOD_DIRECTION": 1791
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4",
+        "BLOOD_BIRTH": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25"
+      },
+      "stable_impact_effects": 25
+    },
+    "windows-p3-12": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 12,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 5127
+      },
+      "unresolved": 0,
+      "published_commands": 20271,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "log_sha256": "971c8419899bf736259a82442f022455ce32098a23dbd6484c9b8fdf6eba133a",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 264,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 1488
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 22
+    },
+    "windows-p3-12-0": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 12,
+      "presentations": 0,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {},
+      "unresolved": 0,
+      "published_commands": 0,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "log_sha256": "d8285d001bdddfc460c14dd7a28133c363562db453c33c36909ca569c4522316",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 0,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 0
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 0
+    },
+    "windows-p3-12-5": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 12,
+      "presentations": 5,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 25635
+      },
+      "unresolved": 0,
+      "published_commands": 101355,
+      "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "log_sha256": "baa31841fe181f67596e950e957256e10f9a25e6a5c2eae1050618c5aa5c899b",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 1320,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 7440
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 22
+    },
+    "windows-p3-8": {
+      "status": "PASS technical; gameplay review pending",
+      "phase": 3,
+      "density": 8,
+      "presentations": null,
+      "variants": true,
+      "h3": "PASS: 1 demo phases, 1710 canonical states match pinned baseline",
+      "outcomes": {
+        "published": 5127
+      },
+      "unresolved": 0,
+      "published_commands": 20271,
+      "manifest_sha256": "919ce4f1b1225d27e0776756a1fc54dae15ef280ea2f334590a4c3c290930d20",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "log_sha256": "90d33aa365118d14b28f6995c4ad85b295577e6da6d79855b47886e5e5a20adc",
+      "record_counts": {
+        "IMPACT_BIRTH": 22,
+        "IMPACT_VARIANT": 264,
+        "BLOOD_BIRTH": 70,
+        "BLOOD_DIRECTION": 1488
+      },
+      "births_sha256": {
+        "IMPACT_BIRTH": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+        "BLOOD_BIRTH": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+      },
+      "stable_impact_effects": 22
+    }
+  },
+  "birth_equivalence": {
+    "status": "PASS across both systems/densities and Windows0/5",
+    "impacts": 22,
+    "blood": 70,
+    "impact_sha256": "8f4d68145a8ceb164c3fb79a52e215d1fd6c12197c2f4b94f7e4c2f4603f4144",
+    "blood_sha256": "308b125bd17e233b4bce4a9ce72766d5293c107cc4d6bda01c9a1e9116b4404b"
+  },
+  "m1p2_full_coverage_regression": "PASS exact complete coverage JSON equality against prior A/B candidate on Windows and Linux",
+  "m1p3_body_classic": "Only invisible native 0x7C/F1 markers among observed player/enemy/rocket states; no visible soldier body kept classic in this replay",
+  "prepared_review": {
+    "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "manifest_sha256": "33e20b90b4ae7f39d3f812bc303ed7f65bd329f412d09d11b3b231f11cbdac1b",
+    "launcher_sha256": "1b66690a92ef852b2aed7414e7854f542a030abd84166da1097aa9dccb14d7b3",
+    "assets": 489,
+    "phase_default": 3,
+    "optional_phase": 2,
+    "source_runtime": "7c492c98a8cdced4b42625736d539f01776418b5",
+    "unchanged": "Previous review/launchers, artwork, executable, classic data and Source intact"
+  },
+  "launcher_checks": [
+    "Hybrid phase3 -Comprobar PASS",
+    "Classic phase2 -Comprobar PASS"
+  ],
+  "limitations": [
+    "Gameplay acceptance pending, especially interactive M1P2 to M1P3 transition",
+    "No full campaign or commercial CD32 coverage claimed",
+    "Native scenery/effects outside existing HD scope remain valid classic",
+    "No terrain integration, scroll, native16:9 or resource-budget change"
+  ]
+}

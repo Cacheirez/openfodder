@@ -1,0 +1,24 @@
+{
+  "block": "E3.BLUE.M0.75F0",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 202,
+    "derivatives": 408
+  },
+  "poses": [
+    {
+      "sheet": 117,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-75-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-m0-75-f0/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.M0.75F1 \u2014 variante interna existente; conservar orientaci\u00f3n nativa, encuadres propiosPC/Amiga, alfa/anclas y contratos. Una pose, sin activar rutas internas; revisar y publicar antes de75/F2. Dentro del inventario autorizado."
+}

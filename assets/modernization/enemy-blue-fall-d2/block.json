@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.FALL.D2",
+  "family": "pose",
+  "sheet": 178,
+  "poses": [
+    {
+      "sheet": 178,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-b2-f0/manifest.json"
+    },
+    {
+      "sheet": 186,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-ba-f0/manifest.json"
+    }
+  ]
+}

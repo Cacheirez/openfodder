@@ -1,0 +1,96 @@
+{
+  "status": "Complete V2 animation artwork; F0 reference approved; gameplay acceptance pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-v2-96-f0-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f0-8x",
+      "sha256": "6d98e6bd060dd20623daf226d77245efc130a2a1b3adbc2da5f41645c5232e57",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-v2-96-f0-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f0-12x",
+      "sha256": "6c240f5a4237bda76f705be312da18683b47d22be97f188ca47b53d830dc38fe",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "057c73f79d099eafe6e1f4c9d9186d8ff0f4a6eb0fd0d090a15538551b80c583",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      463,
+      173,
+      1485,
+      751
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      3,
+      4,
+      7,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 3,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel04-12: more exaggerated comic bleeding, almost spurts",
+    "contract": "Native command origin, geometry, height, emission and logical clock unchanged; HD paint extent deliberately larger",
+    "cast_shadow": "none",
+    "shared_animation_crop": true
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        2,
+        119,
+        48
+      ],
+      "alpha_area": 22.516
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        3,
+        178,
+        72
+      ],
+      "alpha_area": 22.525
+    }
+  ]
+}

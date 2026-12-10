@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "PASS explicit static re-review; commercial vehicle runtime remains pending",
+  "previous": "9a607733",
+  "changes": [
+    {
+      "path": "Source/Sprites/Sprite_Core.cpp",
+      "before": "450dc4a267d0562a7996a5b505b36efc676b29c817577cd0a36791a40bdda80b",
+      "after": "66290fbf85dd8197e35a9bc2ae7020b3548d537c3cdbe830a8636a8b2cb79c53",
+      "functions": [
+        {
+          "name": "Sprite_Destroy",
+          "unchanged_sha256": "1cb6ce3e961c3ec1086bfaa5be559b2f66f694975389a9462616d39a4f6fd4b5"
+        },
+        {
+          "name": "Sprite_Get_Free_Max42",
+          "unchanged_sha256": "665afb0aae33b6324a9325d10cdfe3b3d2a1f3101955cf614a6ce8cc9b317c81"
+        },
+        {
+          "name": "Sprite_Animation_SlideOrDie",
+          "unchanged_sha256": "1e34ba6171347592161bbc9efa22dd3afc196d5fa1a648547c0e685d7f48eab4"
+        },
+        {
+          "name": "Sprite_Shadow_Update_From_Height",
+          "unchanged_sha256": "e07948462d7200eb5de25b8c2ad49266ce235bbd6894fa25821b78378361d096"
+        }
+      ]
+    },
+    {
+      "path": "Source/Sprites/Sprite_Projectiles.cpp",
+      "before": "2ea6ad6b45864fb686f0304e9e0fcdf8b19d02f11e3e66c6c7503955d1d2e832",
+      "after": "f48da2bd5c8b026a64a0f737e46f81cc8efd7537a9e88e615960f1ec9961aa8a",
+      "functions": [
+        {
+          "name": "Sprite_Create_MissileHoming",
+          "unchanged_sha256": "424cfe1cc0e212e1e50406c0e0d95bafee74d333b74755f106579508e7e17bdc"
+        },
+        {
+          "name": "Sprite_Create_Missile",
+          "unchanged_sha256": "e1c259c7a1b5dfc20967e9df8cb3d64eb19848b9a273a230c45b14127073b69c"
+        },
+        {
+          "name": "Sprite_Create_Grenade2",
+          "unchanged_sha256": "61769c7d499cf491922641f2d683635774de6f8969a691943b1bece1e646e4e9"
+        },
+        {
+          "name": "Sprite_Create_FireTrail",
+          "unchanged_sha256": "3768695878cc91f77a35604367673886ff1ef232dcc95a69a7a6490e74deae60"
+        }
+      ]
+    },
+    {
+      "path": "Source/Sprites.cpp",
+      "before": "db44d703e967f8b4ab2182542a599ec508d2969a4681e2fa82868de75b662479",
+      "after": "9563951675de2e541ea90c4a47fb6e9451427fb5deae6763f3c68e2dbf603560",
+      "functions": [
+        {
+          "name": "Sprite_Table_Setup",
+          "unchanged_sha256": "afdd2080eec9ba565f8f6958878deaae9063ba7a5ae48d5ea3e3fa260016581d"
+        }
+      ]
+    },
+    {
+      "path": "Source/Sprites.hpp",
+      "before": "ec5c1d29bc904089762dbac12ea1e29bfbb9406e99151bcfef182703dc245304",
+      "after": "f5aeda70e310858e525c12ea3785c66d64cd519401da5faf7cc884c5d56c683a",
+      "functions": []
+    }
+  ],
+  "player_catalog": "Only three source hashes differ; every state/route/hash/table/reachability/art field identical",
+  "invariant": "Removing only the explicitly reviewed metadata lines/block reproduces every preceding native source byte exactly. No named vehicle routine changed.",
+  "limits": "This is freshness evidence, not H3, native runtime acceptance or visual approval"
+}

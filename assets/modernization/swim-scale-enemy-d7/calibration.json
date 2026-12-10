@@ -1,0 +1,60 @@
+{
+  "actor": "enemy",
+  "direction": 7,
+  "target": "Miguel approved enemyD2 helmet width at native scale",
+  "frames": [
+    {
+      "frame": 0,
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f0/export/manifest.json",
+      "source_sha256": "ffaad2aa2353e0a61153b6a30d3546f996b5f061327db4e6944e91da1e17f424",
+      "helmet_source_bbox": [
+        729,
+        347,
+        1051,
+        606
+      ],
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.0167296786389414,
+      "crop": [
+        231,
+        287,
+        1068,
+        825
+      ],
+      "placement": [
+        1,
+        5,
+        14,
+        9
+      ],
+      "actual_helmet_width": 5.385902031063321
+    },
+    {
+      "frame": 1,
+      "original_manifest": "assets/modernization/enemy-blue-swim-d7/s61-f1/export/manifest.json",
+      "source_sha256": "1f2f0ae3a1f65fbd40a66bce6af76263bde6b9b12607ca76ec3a23d00e971ddb",
+      "helmet_source_bbox": [
+        732,
+        349,
+        1054,
+        606
+      ],
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.0167296786389414,
+      "crop": [
+        231,
+        287,
+        1068,
+        825
+      ],
+      "placement": [
+        1,
+        5,
+        14,
+        9
+      ],
+      "actual_helmet_width": 5.385902031063321
+    }
+  ],
+  "private_candidate": "C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/enemy-blue-review-v1/candidate"
+}

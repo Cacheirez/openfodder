@@ -1,0 +1,97 @@
+{
+  "status": "Complete right animation artwork; F0 reference approved; gameplay acceptance pending",
+  "pose": {
+    "type": 6,
+    "sheet": 150,
+    "frame": 3
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-impact-96-f3-8x.rgba",
+      "height": 6,
+      "id": "effect-impact-96-f3-8x",
+      "sha256": "cc783d9c05efbeeb4009a5afba1f933cf77fe8152317cc626bbeba119066408c",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-impact-96-f3-12x.rgba",
+      "height": 6,
+      "id": "effect-impact-96-f3-12x",
+      "sha256": "5aa70569d935437805d89ea7d05ecfda880a4b410641252a120eeafec3b7ee73",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "9bc204f3a37d9016bf592aff74d6d28cf9f3198ea8cbe687798f53c5379ca558",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      481,
+      111,
+      1424,
+      717
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      0,
+      3,
+      11,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 3,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel06-12: impact audit, first sample and integration after approved reference",
+    "contract": "Native type6/0x96 command geometry, position, height, OnTop order and one-frame-per-update clock retained; sample not integrated",
+    "cast_shadow": "none",
+    "native_contract": "docs/modernization/evidence/bullet-impact-contract-v1.json",
+    "shared_animation_crop": true
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        56,
+        8,
+        97,
+        36
+      ],
+      "alpha_area": 2.014
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        84,
+        12,
+        145,
+        54
+      ],
+      "alpha_area": 2.007
+    }
+  ]
+}
