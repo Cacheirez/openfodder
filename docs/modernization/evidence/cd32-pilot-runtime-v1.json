@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "task": "CD32.M1P1.PILOT.QUALIFY",
+  "status": "PASS bounded runtime and launcher preflight; Miguel gameplay review PENDING",
+  "runtime_source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "source_cmake_workflows_unchanged": true,
+  "runtimes": [
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 8,
+      "presentations": 1,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "6f5076c1338a55743cac3ff885ef358afb77b4d338cbfb5aeb5f61750d835790",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "13db24b7582e2bee51c3e8d009b6d0ac780c731fe900df18e23e31274c718a1c",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 1,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "4fb4e101917df1cdbba736e9016ece13e373876efa85ad8a7372b0d8ea5a74d9",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 0,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {},
+      "attempts": 0,
+      "published_commands": 0,
+      "verified_empty_intervals": 0,
+      "unresolved": 0,
+      "visible_body_states": 0,
+      "body_replacements": 0,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {},
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "9329f8e203f7e70958d36b8a5667c28ec4574b49f122fe4913cda574c3acf838",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 0,
+      "actors_by_type": {},
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 5,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 5,
+        "published": 9485
+      },
+      "attempts": 9490,
+      "published_commands": 47425,
+      "verified_empty_intervals": 5,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 47425,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "2a56e199089251dfa9019d5199e6d0faf876794468d9825c1d4e92e51b93073a",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 8,
+      "presentations": 1,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "6f5076c1338a55743cac3ff885ef358afb77b4d338cbfb5aeb5f61750d835790",
+      "executable_sha256": "b57954eb294d462191bfa7bb926daa09c794e0df187e73cff7d2bc4f59239baf",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "020a1939fd766b762c0cbb36a295c397bf8cf919641470f1c8408b7cfacfae46",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 1,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "b57954eb294d462191bfa7bb926daa09c794e0df187e73cff7d2bc4f59239baf",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "22d2a92ed7ceb1f46c510945ef182c5058eb910a2b2e373c83af9920062e2b62",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 0,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {},
+      "attempts": 0,
+      "published_commands": 0,
+      "verified_empty_intervals": 0,
+      "unresolved": 0,
+      "visible_body_states": 0,
+      "body_replacements": 0,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {},
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "b57954eb294d462191bfa7bb926daa09c794e0df187e73cff7d2bc4f59239baf",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "d901bb4ac965f35f5438f5493ccfa32479c43add10366fd534c2152be0a7f805",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 0,
+      "actors_by_type": {},
+      "actors_with_classic_or_missing": 0
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 5,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 5,
+        "published": 9485
+      },
+      "attempts": 9490,
+      "published_commands": 47425,
+      "verified_empty_intervals": 5,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 47425,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "executable_sha256": "b57954eb294d462191bfa7bb926daa09c794e0df187e73cff7d2bc4f59239baf",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "4446eb164036553fb208a7002d205baf80a3030d30fb1bcaa0ac654c06a0f4db",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ],
+      "observed_body_actors": 5,
+      "actors_by_type": {
+        "0": 2,
+        "5": 3
+      },
+      "actors_with_classic_or_missing": 0
+    }
+  ],
+  "first_harness_correction": {
+    "observed": "One zero-command no-body interval (expected/observed/replace/keep/missing all zero), 1897 published; initial all-published assertion too strict",
+    "action": "Require all five counters zero for no-body; continue rejecting incomplete transactions, missing variants, manifest/resource errors and any visible classic body. Re-run after harness correction; original logs preserved privately.",
+    "source_guarantees_changed": false
+  },
+  "review": {
+    "scope": "Original Cannon Fodder CD32 M1P1/mapm1, local review only",
+    "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "densities": {
+      "8": {
+        "manifest_sha256": "6f5076c1338a55743cac3ff885ef358afb77b4d338cbfb5aeb5f61750d835790",
+        "rgba_bytes": 26874368
+      },
+      "12": {
+        "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+        "rgba_bytes": 60467328
+      }
+    },
+    "native_data_files": 277,
+    "editions": [
+      "Amiga_CD",
+      "Plus"
+    ],
+    "tests_not_copied_to_review": true,
+    "preflight": {
+      "hybrid_12": "PASS",
+      "hybrid_8": "PASS",
+      "classic": "PASS",
+      "both_cmd_entrypoints": "PASS"
+    },
+    "launcher_sha256": {
+      "Probar-CD32-M1P1.ps1": "1b59affaac1009487855fb12c0d69328cfeabfd12c0f6a0d5cc116852aee1d8c",
+      "PROBAR_CD32_M1P1.cmd": "e7df2362415257a15d3affd1a4d604ac3a83de6a44c88ac3d0960151246160be",
+      "PROBAR_CD32_M1P1_CLASICO.cmd": "fb2ffaad30e6120f64303ea166152631cf49d6cb996d3a98a494fd63a5a496e1"
+    },
+    "session_location": "private/cd32-review-v1/sessions inside permanent private root",
+    "limitations": [
+      "No automated visual/gameplay acceptance",
+      "No sound, matching the qualified experimental binary",
+      "Close after first phase; subsequent campaign phases outside this pilot"
+    ]
+  },
+  "not_claimed": [
+    "Mission victory",
+    "Visual/gameplay acceptance",
+    "Water/airborne/independent-shadow gameplay coverage",
+    "Full campaign CD32 coverage",
+    "New full H3/CI qualification",
+    "Sanitized whole-game replay"
+  ],
+  "ci": "Reuse previously qualified identical Source; no new completed CI claim",
+  "next_task": "CD32.M1P1.PILOT.REVIEW: Miguel plays original first phase; existing authorization for minimal faithful HD terrain remains gated on that review"
+}
