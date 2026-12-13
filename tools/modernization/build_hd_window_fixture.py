@@ -67,7 +67,18 @@ struct cSurface {
     PresentationSurface CapturePresentation(){return scene.destinations[0].initial;}
     SDL_Texture* GetTexture(){return tex;}
 };
+enum class eRelease { Retail, Demo };
+struct FixtureGameVersion {
+    bool cf1=false,amiga=false; eRelease mRelease=eRelease::Demo;std::string mDataPath;
+    bool isCannonFodder1()const{return cf1;}bool isAmiga()const{return amiga;}
+};
+struct FixtureMap {size_t getWidth()const{return 19;}size_t getHeight()const{return 15;}};
 struct cFodder {
+    FixtureGameVersion version;FixtureGameVersion* mVersionCurrent=&version;
+    struct {struct {std::string getName()const{return "fixture";}} mCampaign;
+        int mMission_Number=1,mMission_Phase=1;} mGame_Data;
+    FixtureMap map;FixtureMap* mMapLoaded=&map;
+    std::shared_ptr<std::vector<uint8_t>> mMap=std::make_shared<std::vector<uint8_t>>();
     cSurface* mSurface=nullptr; cSurface* mSurfaceFinal=nullptr; cSurface* mSurface2=nullptr;
     bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mInterruptCallback=false;
     uint64_t mPresentationScene=1;
