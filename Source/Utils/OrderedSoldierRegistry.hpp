@@ -19,6 +19,7 @@ class OrderedSoldierRegistry {
     std::shared_ptr<const NativeEnemyCatalog> enemyCatalog;
     std::shared_ptr<const NativeBloodCatalog> bloodCatalog;
     std::shared_ptr<const NativeImpactCatalog> impactCatalog;
+    CD32TerrainFragment terrainFragment;
     static bool canKeepNativeAmiga8(const PreparedSpriteDraw& prepared,
                                    size_t targetWidth, size_t targetSize, bool classicEnemies) {
         const auto& state = prepared.soldier;
@@ -185,6 +186,16 @@ public:
         const unsigned selectedDensity=v==4?unsigned(integer(root,"density",12)):0;
         if(selectedDensity && selectedDensity!=8 && selectedDensity!=12)throw std::invalid_argument("ordered selected density");
         if(v==2 || v==3 || v==4)loadArtwork(root.at("assets"),directory,selectedDensity);
+        if(root.contains("terrain_fragment")){
+            const auto& config=root.at("terrain_fragment");
+            if(v!=4 || !config.is_object() || config.size()!=2 || config.at("version")!=1)
+                throw std::invalid_argument("CD32 terrain manifest");
+            const auto& art=artwork.at(config.at("asset").get<std::string>());
+            if(art.width!=16 || art.height!=16 || art.groundShadow.pixels)
+                throw std::invalid_argument("CD32 terrain asset");
+            terrainFragment.density=art.density;terrainFragment.pixels=art.pixels;
+            ValidateCD32TerrainArt(terrainFragment);
+        }
         if(v==3 || v==4)playerCatalog=std::make_shared<const NativePlayerCatalog>(root.at("player_catalog"),artwork,selectedDensity);
         if(root.contains("enemy_catalog")){
             if(v!=4)throw std::invalid_argument("enemy catalog manifest version");
@@ -233,6 +244,7 @@ public:
         const auto slash=path.find_last_of("/\\");
         return OrderedSoldierRegistry(root,slash==std::string::npos?"":path.substr(0,slash+1));
     }
+    const CD32TerrainFragment& cd32TerrainFragment() const { return terrainFragment; }
     // The Window census derives key from the complete frozen resource and the
     // current palette. Composition still validates the draw before rasterizing.
     OrderedSoldierAsset resolve(const PreparedSpriteDraw& p,const std::string& key,unsigned density,

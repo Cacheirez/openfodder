@@ -26,6 +26,7 @@ struct TerrainTile {
     uint16_t id;
     size_t x, y;
     uint16_t startX, startY;
+    int64_t mapByteOffset = -1; // Presentation identity; never used by native rasterization.
 };
 struct TerrainDraw {
     TerrainFormat format = TerrainFormat::PC;
@@ -53,7 +54,7 @@ inline TerrainDraw PrepareTerrain(const std::vector<uint8_t>& map, int64_t mapOf
             uint16_t id = (map[index] | (uint16_t(map[index + 1]) << 8)) & 0x1FF;
             if (id > (format == TerrainFormat::PC ? 0x1DF : 0x1C0)) id = 0;
             const uint16_t sx = col == 0 ? columnOffset : 0;
-            result.tiles.push_back({id, x, y, sx, sy});
+            result.tiles.push_back({id, x, y, sx, sy, index});
             index += 2;
             x += 16 - sx;
         }

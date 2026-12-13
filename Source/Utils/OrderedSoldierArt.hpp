@@ -1,6 +1,7 @@
 // GPL-3.0-or-later. Internal ordered compositor; not yet the SDL publication path.
 #pragma once
 #include "MissionLayers.hpp"
+#include "CD32TerrainFragment.hpp"
 #include <map>
 #include <functional>
 namespace openfodder {
@@ -73,6 +74,7 @@ struct OrderedSoldierFrame {
     std::vector<SoldierArtObservation> observations;
     unsigned density = 1;
     size_t replaced = 0, missing = 0, kept = 0;
+    size_t terrainReplaced = 0, terrainCroppedClassic = 0;
     bool complete() const { return replaced != 0 && missing == 0; }
 };
 inline uint32_t SoldierBlend(uint32_t src,uint32_t dst) {
@@ -97,20 +99,30 @@ inline void ApplyOrderedPauseText(OrderedSoldierFrame& frame,const PresentationT
 inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& scene,
         const PresentationDestinationId& id,unsigned density,
         const std::function<OrderedSoldierAsset(const PreparedSpriteDraw&)>& resolve,
-        size_t maxCellBytes=64u*1024u*1024u) {
+        size_t maxCellBytes=64u*1024u*1024u,const CD32TerrainFragment* terrainArt=nullptr) {
     OrderedSoldierFrame out;
-    out.background=RasterizeMissionLayers(scene,id); // independent classic validation
     if(density!=1 && density!=8 && density!=12)throw std::invalid_argument("ordered art density");
     const MissionLayerDestination* destination=nullptr;
     for(const auto& d:scene.destinations)if(d.initial.destination==id)destination=&d;
     if(!destination)throw std::invalid_argument("ordered art destination");
     auto surface=destination->initial;
     const auto w=surface.indexed.width,h=surface.indexed.height;
+    if(terrainArt)for(const auto& l:scene.layers)
+        if(l.destination==id && l.operation==MissionLayerOperation::Terrain){
+            ValidateCD32TerrainAtlas(l.terrain);
+            if(l.terrain.tiles.size()>1024)throw std::invalid_argument("ordered terrain command limit");
+            for(const auto& tile:l.terrain.tiles)
+                ReplayCD32TerrainTile(l.terrain,tile,w,w*h,[](size_t,uint8_t){});
+        }
+    out.background=RasterizeMissionLayers(scene,id); // independent classic validation
     if(surface.backing.stride!=w || surface.backing.width!=w || surface.backing.height!=h ||
        surface.indexed.indices->size()!=w*h)throw std::invalid_argument("ordered art extents/pitch");
     auto indices=*surface.indexed.indices,saved=*destination->saved.pixels;
     std::map<size_t,std::vector<uint32_t>> savedCells;
     out.density=density;
+    if(terrainArt && (terrainArt->density!=density || !terrainArt->pixels ||
+       terrainArt->pixels->size()!=256u*density*density))
+        throw std::invalid_argument("ordered terrain art geometry");
     auto color=[&](size_t n){const auto v=indices[n];return v && v<surface.indexed.colors.size()?surface.indexed.colors[v]:0u;};
     auto visible=[&](size_t n){return n/w>=size_t(surface.indexed.skipY)&&n%w>=size_t(surface.indexed.skipX);};
     auto budget=[&](size_t active,size_t savedCount){
@@ -138,6 +150,33 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
             continue;
         }
         if(l.operation==MissionLayerOperation::Terrain){
+            if(terrainArt){
+                ValidateCD32TerrainAtlas(l.terrain);
+                // Native Amiga clear precedes all tiles, once, in this turn.
+                std::fill(indices.begin(),indices.end(),0);out.cells.clear();
+                for(const auto& tile:l.terrain.tiles){
+                    ReplayCD32TerrainTile(l.terrain,tile,w,indices.size(),
+                        [&](size_t n,uint8_t value){write({ptrdiff_t(n),value,true});});
+                    if(tile.mapByteOffset!=192)continue;
+                    if(tile.id!=0)throw std::invalid_argument("ordered terrain cell identity");
+                    // Its first cropped row consumes a different native planar
+                    // layout. Keep that valid operation classic, never fake HD.
+                    if(tile.startY){++out.terrainCroppedClassic;continue;}
+                    for(size_t y=0;y<16;++y)for(size_t x=tile.startX;x<16;++x){
+                        const size_t n=(tile.y+y)*w+tile.x+x;
+                        if(tile.x+x>=w || !visible(n))continue;
+                        auto found=out.cells.find(n);
+                        if(found==out.cells.end()){
+                            budget(out.cells.size()+1,savedCells.size());
+                            found=out.cells.emplace(n,std::vector<uint32_t>(density*density)).first;
+                        }
+                        for(size_t py=0;py<density;++py)for(size_t px=0;px<density;++px)
+                            found->second[py*density+px]=(*terrainArt->pixels)[(y*density+py)*16*density+x*density+px];
+                    }
+                    ++out.terrainReplaced;
+                }
+                continue;
+            }
             // Two distinct sentinels reveal writes of zero AND same-color writes;
             // comparing the result with the old image alone loses occlusions.
             std::vector<uint8_t> a(w*h,0),b(w*h,255);

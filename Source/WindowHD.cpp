@@ -176,9 +176,28 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
             }
             // Census first; reject incomplete intervals before CPU/GPU work.
             if(missing){coverage.finish("missing-variant");return classic("ordered-missing-variant");}
+            openfodder::CD32TerrainFragment terrain;
+            const char* terrainOption=std::getenv("OPENFODDER_CD32_TERRAIN_FRAGMENT");
+            const auto& game=g_Fodder->mGame_Data;
+            const bool terrainScope=g_Fodder->mVersionCurrent->isCannonFodder1() &&
+                g_Fodder->mVersionCurrent->isAmiga() && g_Fodder->mVersionCurrent->mRelease==eRelease::Retail &&
+                g_Fodder->mVersionCurrent->mDataPath=="Amiga_CD" && game.mCampaign.getName()=="Cannon Fodder" &&
+                game.mMission_Number==1 && game.mMission_Phase==1;
+            const bool terrainEnabled=terrainOption && std::strcmp(terrainOption,"1")==0 && terrainScope;
+            if(terrainEnabled){
+                if(g_Fodder->mMapLoaded->getWidth()!=19 || g_Fodder->mMapLoaded->getHeight()!=15 ||
+                   g_Fodder->mMap->size()!=666 || openfodder::SoldierSHA256(*g_Fodder->mMap)!=openfodder::CD32TerrainMapSHA()){
+                    coverage.finish("terrain-map-unqualified");return classic("terrain-map-unqualified");
+                }
+                terrain=registry->cd32TerrainFragment();
+                if(!terrain.pixels){coverage.finish("terrain-art-missing");return classic("terrain-art-missing");}
+                openfodder::ValidateCD32TerrainPalette(paletteReference);
+                if(paletteTransition)terrain.pixels=paletteArt.pixels(terrain.pixels);
+            }
             size_t commandIndex=0;
             auto frame=openfodder::ComposeOrderedSoldierArt(scene,current.destination,density,
-                [&](const openfodder::PreparedSpriteDraw&){return resolvedCommands.at(commandIndex++);});
+                [&](const openfodder::PreparedSpriteDraw&){return resolvedCommands.at(commandIndex++);},
+                64u*1024u*1024u,terrainEnabled?&terrain:nullptr);
             if(frozenPause)openfodder::ApplyOrderedPauseText(frame,
                 openfodder::RasterizePresentationSurface(g_Fodder->mSurface2->CapturePresentation()));
             if(!frame.complete()){coverage.finish("no-body");return classic("ordered-no-body");}
@@ -187,6 +206,12 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
             coverage.finish(replaced?"published":drawn?"classic-recovered":"recovery-failed");
             if(!replaced)report(drawn?"sdl-error-classic-recovered":"sdl-error-recovery-failed");
             if(replaced)report("ordered-published");
+            if(replaced && terrainEnabled){
+                const char* diagnostics=std::getenv("OPENFODDER_HD_DIAGNOSTICS");
+                if(diagnostics && std::strcmp(diagnostics,"1")==0)
+                    std::fprintf(stderr,"TERRAIN_FRAGMENT_RESULT: applied=%zu cropped_classic=%zu cells_total=%zu\n",
+                        frame.terrainReplaced,frame.terrainCroppedClassic,frame.cells.size());
+            }
             if(replaced && frozenPause)report("ordered-pause-published");
             return drawn?1:0;
         }

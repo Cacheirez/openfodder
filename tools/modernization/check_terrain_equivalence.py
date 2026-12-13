@@ -20,6 +20,7 @@ def main():
         return function(text, signature)
     harness = r'''
 #include "Utils/TerrainDraw.hpp"
+#include "Utils/CD32TerrainFragment.hpp"
 #include <iostream>
 #include <array>
 using namespace openfodder;
@@ -95,6 +96,15 @@ int main(){
   cSurface pure;
   for(int i=0;i<3;++i)RasterizeTerrain(retained,pure.pixels.data(),pure.GetWidth(),pure.pixels.size());
   if(pure.pixels!=before.pixels || !pure.events.empty())return 3;
+  if(amiga && size==1 && offset==290){
+   // New checked OR replay versus the independent, pre-modernization native
+   // MapTiles_Draw, for every camera crop. No commercial fixture is involved.
+   std::vector<uint8> checked(pure.pixels.size(),0);
+   for(const auto& tile:retained.tiles)
+    ReplayCD32TerrainTile(retained,tile,pure.GetWidth(),checked.size(),
+     [&](size_t n,uint8 v){checked[n]|=v;});
+   if(checked!=before.pixels)return 10;
+  }
   ++count;
  }
  // Atlas contents and tile IDs outlive map edits, reloads and producer teardown.

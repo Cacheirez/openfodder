@@ -51,6 +51,9 @@ def check(a):
         terrain_out = out/'terrain-native'
         terrain_out.mkdir()
         env['OPENFODDER_TERRAIN_NATIVE_OUT'] = str(terrain_out)
+    if a.terrain_fragment:
+        assert manifest['terrain_fragment']['version'] == 1
+        env['OPENFODDER_CD32_TERRAIN_FRAGMENT'] = '1'
     if os.name == 'nt':
         env['PATH'] = str(exe.parent)+';'+env.get('PATH','')
         (out/'profile').mkdir()
@@ -102,9 +105,22 @@ def check(a):
         if line.startswith('SOLDIER_HD_REASON: '):
             reasons[line.split()[1]] += 1
     assert not any('manifest-invalid' in k or 'invalid-resource' in k for k in reasons), reasons
+    terrain_rows=[]
+    for line in log.read_text().splitlines():
+        if line.startswith('TERRAIN_FRAGMENT_RESULT: '):
+            terrain_rows.append({k:int(v) for k,v in
+                (part.split('=',1) for part in line.split(': ',1)[1].split())})
+    if a.terrain_fragment and a.presentations:
+        assert len(terrain_rows) == coverage['outcomes']['published']
+        assert all(r['applied'] == 1 and r['cropped_classic'] == 0 for r in terrain_rows), terrain_rows[:2]
+        assert not any('terrain-' in k for k in reasons), reasons
+    else:
+        assert not terrain_rows
     summary = dict(schema=1,status='PASS bounded state equivalence/publication; no mission victory or visual acceptance',
         platform=actual_meta['platform'],density=a.density,presentations=a.presentations,
         alternate_mouse=a.alternate_mouse,
+        terrain_fragment=a.terrain_fragment,terrain_applied=sum(r['applied'] for r in terrain_rows),
+        terrain_max_total_cells=max((r['cells_total'] for r in terrain_rows),default=0),
         samples=len(actual),exit_code=proc.returncode,outcomes=coverage['outcomes'],
         attempts=coverage['attempts'],published_commands=coverage['published_command_presentations'],
         verified_empty_intervals=empty_intervals,
@@ -130,4 +146,6 @@ if __name__ == '__main__':
     parser.add_argument('--alternate-mouse',action='store_true')
     parser.add_argument('--terrain-snapshot',action='store_true',
         help='Export one private native terrain diagnostic when supported by the probe')
+    parser.add_argument('--terrain-fragment',action='store_true',
+        help='Enable and require effective publication of the single CD32 grass cell')
     check(parser.parse_args())
