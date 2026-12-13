@@ -25,6 +25,17 @@ rediseñar el mapa ni cambiar las reglas para limitarla. Sonido desactivado, com
 en el ejecutable experimental cualificado. No se han tocado las instalaciones
 originales, partidas ni lanzadores anteriores que siguen disponibles.
 
+## Tamaño de ventana
+
+Los dos modos permiten redimensionar y usar el botón cuadrado de **maximizar**
+de la barra de título (también doble clic en esa barra). Volver a abrir con el
+mismo CMD para aplicar la opción. Se conserva la proporción mediante bandas;
+no se amplía el campo lógico ni se activa un viewport 16:9. El ajuste utiliza
+la posición absoluta del ratón y la transformación inversa ya existente.
+
+[Pruebas del ajuste](evidence/cd32-resizable-launcher-v1.json). La confirmación
+de maximización y la revisión jugando de Miguel siguen pendientes.
+
 ## Qué valorar jugando
 
 Proporciones y legibilidad de aliados/enemigos azules sobre el CD32 real; escala

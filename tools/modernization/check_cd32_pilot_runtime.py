@@ -54,6 +54,8 @@ def check(a):
     log = out/'engine.log'
     cmd = [str(exe),'--appveyor','--unit-test','--nosound','--window','--amiga',
            '--campaign','Cannon Fodder','--mission','1','--phase','1','--skipbriefing']
+    if a.alternate_mouse:
+        cmd.append('--alternate-mouse')
     with log.open('w') as stream:
         proc = subprocess.run(cmd,cwd=data,env=env,stdout=stream,
             stderr=subprocess.STDOUT,check=False,timeout=180)
@@ -98,6 +100,7 @@ def check(a):
     assert not any('manifest-invalid' in k or 'invalid-resource' in k for k in reasons), reasons
     summary = dict(schema=1,status='PASS bounded state equivalence/publication; no mission victory or visual acceptance',
         platform=actual_meta['platform'],density=a.density,presentations=a.presentations,
+        alternate_mouse=a.alternate_mouse,
         samples=len(actual),exit_code=proc.returncode,outcomes=coverage['outcomes'],
         attempts=coverage['attempts'],published_commands=coverage['published_command_presentations'],
         verified_empty_intervals=empty_intervals,
@@ -120,4 +123,5 @@ if __name__ == '__main__':
         parser.add_argument('--'+key,type=Path,required=True)
     parser.add_argument('--density',type=int,choices=(8,12),required=True)
     parser.add_argument('--presentations',type=int,choices=(0,1,5),default=1)
+    parser.add_argument('--alternate-mouse',action='store_true')
     check(parser.parse_args())

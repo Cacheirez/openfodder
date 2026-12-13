@@ -86,6 +86,10 @@ $env:SDL_RENDER_DRIVER = 'software'
 $env:USERPROFILE = Join-Path $session 'profile'
 $env:OPENFODDER_TRACE_DIR = Join-Path $session 'traces'
 $env:OPENFODDER_SOLDIER_HD = '0'
+# Fitted presentation requires absolute mouse input for safe inverse mapping.
+# Enable the existing resizable-window path in both hybrid and classic modes.
+$env:OPENFODDER_MISSION_SCREEN_TRANSFORM = '1'
+$env:OPENFODDER_MISSION_SCREEN_FIT = '1'
 if ($Modo -eq 'hibrido') {
     foreach ($flag in 'PLAYER_CATALOG','ENEMY_CATALOG','BLOOD_CATALOG','BLOOD_DIRECTIONS','IMPACT_CATALOG','IMPACT_VARIANTS',
         'PRESENT_MISSION_LAYERS','CAPTURE_SOLDIER','SOLDIER_ORDERED_HYBRID','ORDERED_COVERAGE','ORDERED_KEYS','HD_DIAGNOSTICS',
@@ -97,7 +101,7 @@ if ($Modo -eq 'hibrido') {
     $env:OPENFODDER_SOLDIER_ORDERED_MANIFEST = $manifest
     $env:OPENFODDER_NATIVE_WALK_OUT = Join-Path $session 'native'
 }
-$arguments = '--appveyor --nosound --window --window-scale 3 --amiga --campaign "Cannon Fodder" --mission 1 --phase 1 --skipbriefing'
+$arguments = '--appveyor --nosound --window --window-scale 3 --alternate-mouse --amiga --campaign "Cannon Fodder" --mission 1 --phase 1 --skipbriefing'
 @{mode=$Modo;density=$Densidad;scope='Original CD32 M1P1/mapm1';executable_sha256=$meta.executable_sha256;
   manifest_sha256=if($Modo -eq 'hibrido'){$qualified.manifest_sha256}else{$null};arguments=$arguments} |
     ConvertTo-Json | Set-Content -LiteralPath (Join-Path $session 'session.json') -Encoding UTF8
