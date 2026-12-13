@@ -4,6 +4,12 @@
 Campaña original «Cannon Fodder», misión 1/fase 1, `mapm1`, «IT'S A JUNGLE OUT THERE».
 Personajes y efectos existentes; terreno clásico. No es fase B ni paquete distribuible.
 
+**Corrección13-12:**los CMD usan el Windows PowerShell del sistema, sin depender
+de rutas versionadas de Codex ni modificar la política de ejecución. Preflight
+híbrido/clásico PASS y ventana híbrida M1P1 abierta realmente; Miguel la cerró
+accidentalmente antes de la captura. La revisión jugando sigue pendiente.
+[Diagnóstico y pruebas del lanzador](evidence/cd32-launcher-fix-v1.json).
+
 ## Cómo probar
 
 En la raíz permanente configurada por `OPENFODDER_DEV_ROOT`:

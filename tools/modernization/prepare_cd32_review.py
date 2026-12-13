@@ -13,6 +13,17 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def launcher_bytes():
+    # Isolate built-in Windows modules from a parent PowerShell 7/Codex host.
+    # setlocal changes this batch process only; execution policy is untouched.
+    return (b'@echo off\r\nsetlocal\r\n'
+        b'set "PSModulePath=%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\Modules"\r\n'
+        b'"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -File "%~dp0Probar-CD32-M1P1.ps1" %*\r\n'
+        b'set "pilotExit=%errorlevel%"\r\n'
+        b'if not "%pilotExit%"=="0" pause\r\n'
+        b'exit /b %pilotExit%\r\n')
+
+
 SCRIPT = r'''param(
     [ValidateSet('hibrido','clasico')][string] $Modo = 'hibrido',
     [ValidateSet(8,12)][int] $Densidad = 12,
@@ -95,10 +106,19 @@ Write-Output "Modo $Modo; registros: $session"
 $game = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $data -WindowStyle Normal -PassThru `
     -RedirectStandardOutput (Join-Path $session 'stdout.log') -RedirectStandardError (Join-Path $session 'engine.log') `
     -RedirectStandardInput (Join-Path $review 'empty-input.txt')
+# Retain the native handle before waiting: Windows PowerShell may otherwise
+# expose a null ExitCode after the child has already closed.
+$gameHandle = $game.Handle
 $game.WaitForExit()
-$game.ExitCode | Set-Content -LiteralPath (Join-Path $session 'exit-code.txt')
+$game.Refresh()
+$gameExit = $game.ExitCode
+if ($null -eq $gameExit) {
+    'unknown' | Set-Content -LiteralPath (Join-Path $session 'exit-code.txt')
+    throw 'No se pudo recuperar el codigo de salida; conservar registros de la sesion.'
+}
+$gameExit | Set-Content -LiteralPath (Join-Path $session 'exit-code.txt')
 Write-Output "Sesion finalizada. Revision visual/jugable pendiente; registros en $session"
-exit $game.ExitCode
+exit $gameExit
 '''
 
 
@@ -119,8 +139,6 @@ def prepare(root):
         for asset in manifest['assets']:
             assert Path(asset['file']).name == asset['file'] and sha(base/asset['file']) == asset['sha256']
         densities[str(density)] = dict(manifest_sha256=summary['manifest_sha256'],rgba_bytes=summary['rgba_bytes'])
-    shell = shutil.which('pwsh')
-    assert shell, 'Use the already available PowerShell 7; do not bypass execution policy'
     (out/'bin').mkdir(parents=True)
     for name in ('native_probe.exe','SDL3.dll'):
         shutil.copyfile(old/'classic'/name,out/'bin'/name)
@@ -148,7 +166,9 @@ def prepare(root):
     classic = root/'PROBAR_CD32_M1P1_CLASICO.cmd'
     assert not ps1.exists() and not cmd.exists() and not classic.exists()
     ps1.write_text(SCRIPT,encoding='utf-8')
-    cmd.write_bytes(('@echo off\r\n"'+shell+'" -NoLogo -NoProfile -File "%~dp0Probar-CD32-M1P1.ps1" %*\r\nif errorlevel 1 pause\r\n').encode('utf-8'))
+    # Do not freeze a versioned Codex dependency returned by PATH discovery.
+    # The script supports the Windows PowerShell 5.1 installed with Windows.
+    cmd.write_bytes(launcher_bytes())
     classic.write_bytes(
         b'@echo off\r\ncall "%~dp0PROBAR_CD32_M1P1.cmd" -Modo clasico %*\r\n')
     print('Prepared independent local CD32 review; run hybrid/classic -Comprobar before delivery')
