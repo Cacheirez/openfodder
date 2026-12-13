@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "task": "CD32.M1P1.PILOT.REVIEW",
+  "status": "Favourable user gameplay feedback received; approved gate for minimal terrain fragment",
+  "user": "Miguel",
+  "quote": "ya lo he probado y funciona todo bien, ¿cómo continuamos?",
+  "scope": "Pilot actually tried after launch/maximization fixes, original CD32 M1P1. Do not infer all animation states, full campaign coverage or global visual acceptance.",
+  "technical_evidence": [
+    "cd32-pilot-contract-v1.json",
+    "cd32-pilot-runtime-v1.json",
+    "cd32-launcher-fix-v1.json",
+    "cd32-resizable-launcher-v1.json"
+  ],
+  "runtime_source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "next_task": "CD32.M1P1.TERRAIN.CONTRACT: bounded actual terrain command census, select minimal faithful world-space grass-0 fragment using existing art; retain native order/anchors/shadows/clipping/Save-Restore and resource budgets",
+  "authorization": "Existing three-step authorization now passes the pilot review gate; no new scope authorization requested",
+  "not_authorized": [
+    "Full scene/campaign terrain production",
+    "New art families",
+    "Phase B package",
+    "Scroll/interpolation or native 16:9",
+    "Subagents/model change"
+  ]
+}

@@ -1,6 +1,6 @@
 # Revisión jugable — Cannon Fodder original CD32 M1P1
 
-**11 de diciembre de 2026. Cualificación técnica acotada PASS; valoración de Miguel PENDIENTE.**
+**Actualización 13 de diciembre de 2026: cualificación técnica acotada PASS y valoración favorable de Miguel del piloto probado.**
 Campaña original «Cannon Fodder», misión 1/fase 1, `mapm1`, «IT'S A JUNGLE OUT THERE».
 Personajes y efectos existentes; terreno clásico. No es fase B ni paquete distribuible.
 
@@ -94,3 +94,11 @@ censo y sus controles están conservados en `private`.
 reales dentro del alcance si aparecen. Tras esa puerta visual, el fragmento mínimo
 de terreno HD fiel a la misma fase ya está autorizado; no solicitar otra vez el
 alcance, ni iniciar campaña, familias nuevas, B, scroll o 16:9 por este cierre.
+
+## Valoración recibida el 13 de diciembre
+
+Miguel: «ya lo he probado y funciona todo bien, ¿cómo continuamos?». La puerta
+del piloto probado queda satisfecha para continuar con el fragmento mínimo de
+terreno ya autorizado; no es aceptación global de campaña/estados no vistos.
+La tarea vigente pasa a `CD32.M1P1.TERRAIN.CONTRACT`, según el control operativo.
+[Registro](evidence/cd32-pilot-user-review-20261213.json).
