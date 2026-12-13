@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PASS bounded local qualification; remote H3/CI and Miguel review pending",
+  "status": "PASS local H3 and bounded terrain qualification; remote CI and Miguel review pending",
   "commit": "1664dbe96c7bb0551239cc5469912f2cdd6519db",
   "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
   "runtime": [
@@ -391,6 +391,67 @@
     "external_commands": 256,
     "coverage_and_hybrid": "PASS",
     "SDL_recovery": "PASS",
-    "resolved_CI_build_failure": "Fixture lacked newly read version/map fields; updated stub, production Source unchanged"
+    "resolved_CI_build_failure": "Fixture lacked newly read version/map fields; updated stub, production Source unchanged",
+    "out_of_scope_opt_in": "PASS; real Window lifecycle/SDL recovery unchanged under requested terrain flag outside admitted edition/campaign"
+  },
+  "H3_local": {
+    "status": "PASS",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "per_platform_phases": 11,
+    "per_platform_states": 11361,
+    "two_runs_compared_per_campaign": true,
+    "pinned_baseline_unchanged": true,
+    "reports": [
+      {
+        "campaign": "PC Format",
+        "verdict": "PASS",
+        "compared_phases": 8,
+        "compared_ticks": 7956,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b"
+      },
+      {
+        "campaign": "Amiga The One",
+        "verdict": "PASS",
+        "compared_phases": 3,
+        "compared_ticks": 3405,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b"
+      },
+      {
+        "campaign": "PC Format",
+        "verdict": "PASS",
+        "compared_phases": 8,
+        "compared_ticks": 7956,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82"
+      },
+      {
+        "campaign": "Amiga The One",
+        "verdict": "PASS",
+        "compared_phases": 3,
+        "compared_ticks": 3405,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82"
+      }
+    ]
+  },
+  "private_neighbourhood_preview": {
+    "status": "Rendered and inspected",
+    "source": "Actual ordered compositor, one tile plus immediate original neighbours, 12x",
+    "not_a_game_screenshot": true,
+    "native_pixels_not_published": true,
+    "sha256": "3f71480ac0249e7074225344f0311e330828b0e61cc941a9180f35b4fa2e0864"
+  },
+  "CI_catalog_provenance_fix": {
+    "status": "Verified one-field change only",
+    "field": "sources/Source/WindowHD.cpp",
+    "old": "e4d11c1609c11613f3b5482706b0a65a3c983ab35071b8c04ae7852c65af223e",
+    "new": "617138519e623369451b90ffe3659099408c4a488a7981a942a0bd41cc169bfc",
+    "all_other_generated_fields_equal": true,
+    "H3_references_changed": false
   }
 }

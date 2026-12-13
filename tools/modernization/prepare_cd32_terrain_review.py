@@ -65,7 +65,10 @@ def prepare(root, ci):
     assert old_check in script;script=script.replace(old_check,new_check)
     hook="    $env:OPENFODDER_SOLDIER_HD = [string]$Densidad"
     script=script.replace(hook,hook+"\n    $env:OPENFODDER_CD32_TERRAIN_FRAGMENT = '1'")
-    script=script.replace('terreno clasico, sonido desactivado','una casilla de hierba HD (10,2), sonido desactivado')
+    message="Write-Output 'Piloto local CD32 M1P1: terreno clasico, sonido desactivado. Cierra al terminar esta primera fase.'"
+    assert script.count(message)==1
+    script=script.replace(message,"if ($Modo -eq 'hibrido') { Write-Output 'CD32 M1P1: una casilla de hierba HD (10,2). Cierra al terminar esta primera fase.' } else { "+message+" }")
+    script=script.replace("scope='Original CD32 M1P1/mapm1'","scope='Original CD32 M1P1/mapm1; grass cell (10,2)'")
     name='Probar-CD32-Terreno-M1P1.ps1';cmd='PROBAR_CD32_TERRENO_M1P1.cmd'
     assert not (root/name).exists() and not (root/cmd).exists()
     (root/name).write_text(script,encoding='utf-8')

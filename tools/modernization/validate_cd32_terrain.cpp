@@ -7,7 +7,7 @@ using Json=nlohmann::json;
 static void require(bool b,const char* why){if(!b)throw std::runtime_error(why);}
 template<class F>static void reject(F f){bool bad=false;try{f();}catch(const std::exception&){bad=true;}require(bad,"expected rejection");}
 int main(int argc,char** argv){try{
-    require(argc==3,"usage: validator candidate snapshot-directory");
+    require(argc==3 || argc==4,"usage: validator candidate snapshot-directory [private-preview.ppm]");
     const std::string dir=argv[2];std::ifstream input(dir+"/terrain-snapshot.json");Json j;input>>j;
     const std::string name=j.at("base_file");require(name.find_first_of("/\\")==std::string::npos,"native path");
     std::ifstream bytes(dir+"/"+name,std::ios::binary);
@@ -40,6 +40,23 @@ int main(int argc,char** argv){try{
         const auto& cell=modern.cells.at((48+y)*w+208+x);
         for(size_t py=0;py<d;++py)for(size_t px=0;px<d;++px)
             require(cell[py*d+px]==(*art.pixels)[(y*d+py)*16*d+x*d+px],"HD position/source");
+    }
+    if(argc==4){
+        require(!std::ifstream(argv[3]).good(),"preserve preview");
+        std::ofstream out(argv[3],std::ios::binary);
+        // Read actual composed cells, without building an overlay on a final
+        // classic screenshot. Three-by-three native neighbourhood, two panels.
+        out<<"P6\n"<<96*d<<' '<<48*d<<"\n255\n";
+        for(size_t y=0;y<48*d;++y)for(size_t panel=0;panel<2;++panel)for(size_t x=0;x<48*d;++x){
+            const auto& frame=panel?modern:classic;
+            const size_t n=(32+y/d)*w+192+x/d;
+            auto color=frame.background.pixels[n];const auto cell=frame.cells.find(n);
+            if(cell!=frame.cells.end())color=cell->second[(y%d)*d+x%d];
+            const char rgb[]={char(color>>16),char(color>>8),char(color)};out.write(rgb,3);
+        }
+        require(bool(out),"preview output");
+        std::cout<<"PASS private ordered-compositor neighbourhood diagnostic; not a game screenshot or visual acceptance\n";
+        return 0;
     }
     size_t compositions=2,kernels=0,rejections=0;
     // Every native crop pair, including original row wrapping and partial planes.
