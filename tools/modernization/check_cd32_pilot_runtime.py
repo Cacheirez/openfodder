@@ -47,6 +47,10 @@ def check(a):
         OPENFODDER_TRACE_DIR=str(out/'traces'),
         OPENFODDER_TRACE_REPLAY_SHA256=meta['replay_sha256'],
         OPENFODDER_TRACE_SETTINGS_SHA256=meta['settings_sha256'])
+    if a.terrain_snapshot:
+        terrain_out = out/'terrain-native'
+        terrain_out.mkdir()
+        env['OPENFODDER_TERRAIN_NATIVE_OUT'] = str(terrain_out)
     if os.name == 'nt':
         env['PATH'] = str(exe.parent)+';'+env.get('PATH','')
         (out/'profile').mkdir()
@@ -124,4 +128,6 @@ if __name__ == '__main__':
     parser.add_argument('--density',type=int,choices=(8,12),required=True)
     parser.add_argument('--presentations',type=int,choices=(0,1,5),default=1)
     parser.add_argument('--alternate-mouse',action='store_true')
+    parser.add_argument('--terrain-snapshot',action='store_true',
+        help='Export one private native terrain diagnostic when supported by the probe')
     check(parser.parse_args())

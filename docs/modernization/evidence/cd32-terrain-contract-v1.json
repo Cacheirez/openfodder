@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "PASS native contract only; HD runtime and Miguel review pending",
+  "scope": {
+    "edition": "Cannon Fodder CD32 original",
+    "campaign": "Cannon Fodder",
+    "mission": 1,
+    "phase": 1,
+    "map": "mapm1",
+    "map_width": 19,
+    "map_height": 15,
+    "map_sha256": "beaa98ceb501a08a0cb710dde361b9d7a7be16c08a411c229b15d7f18d27b13f"
+  },
+  "fragment": {
+    "tile_id": 0,
+    "map_offset_bytes": 192,
+    "map_x": 10,
+    "map_y": 2,
+    "logical_size": [
+      16,
+      16
+    ],
+    "first_observed": {
+      "id": 0,
+      "start_x": 0,
+      "start_y": 0,
+      "x": 208,
+      "y": 48,
+      "order": 82,
+      "map_offset_bytes": 192
+    },
+    "selection": "One fixed original grass cell; never all tile-0 instances"
+  },
+  "native": {
+    "atlas_sha256": "267c6e0b6dfce195e716eaa50be59b90feeb7876f1b1cfc802032097bc9bd8e6",
+    "atlas_bytes": 51072,
+    "atlas_full_tiles": 399,
+    "tile_planar_sha256": "990f6140aad1074b41151ba8516c4ca0fc09ae986490e6c37a742899b5655f80",
+    "tile_indices_sha256": "29a2bf8cd264eae6433ef6e277070a13d8e5d212151f7c65744555a82792352f",
+    "palette16_le32_sha256": "379d869ae3ebc1ce77ca59aa4f90a98ffcd7f06fb0eee7c562a36ffd19db7284",
+    "draws": 370,
+    "distinct_ids": 115,
+    "layer_order": 1,
+    "surface_size": [
+      352,
+      364
+    ]
+  },
+  "art": {
+    "manifest": "assets/modernization/terrain-grass-000-v1/manifest.json",
+    "reuse": true,
+    "new_art": false,
+    "source_sha256": "980726284e08c95ad200896703a7f783c207f776618d5825a615642c7e3bf5bb",
+    "rgba8_sha256": "42389e17e46513ea9c46ecb20211973587643032a1120e88cfdc49276c54fd56",
+    "rgba12_sha256": "d55fc0cc310f62c4367d19a8927ad4ac3644ad178307caae43f1abc4d1b3cb44",
+    "added_bytes8": 65536,
+    "added_bytes12": 147456,
+    "total_bytes8": 26939904,
+    "total_bytes12": 60614784
+  },
+  "rules": [
+    "Opt-in; original classic route independent",
+    "Native map byte identity plus edition/campaign/phase guard",
+    "Retain map byte offset in presentation commands; no simulation change",
+    "Native clear and every tile in original order; no final-image overlay",
+    "Later writes erase HD cells even for equal color/zero; Save/Restore retains them",
+    "No invented shadow; native actor/object shadow turns unchanged",
+    "Partially cropped first native row remains verified classic: its planar stepping differs from full canonical tile",
+    "Invalid resource/geometry/budget/SDL failure rejects to full classic scene",
+    "No increased memory cap; measure CPU-cell and resident-art costs",
+    "Compare 0/1/N presentation state traces and targeted composition/rejection sanitizers before review"
+  ],
+  "checks": {
+    "native_raster_equivalence": "PASS 370 draws / 128128 indices",
+    "sanitizers": "Linux Clang21.1.8 ASan/UBSan/LSan PASS",
+    "runtime": {
+      "samples": 1899,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "unresolved": 0,
+      "executable_sha256": "82dcbd42a0007d247cc8a73cdfd7889d314996bb2071ef3ef0a332841a0389be",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f"
+    },
+    "source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+    "source_changed": false,
+    "mission_victory": false
+  }
+}

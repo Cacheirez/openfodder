@@ -5,7 +5,8 @@
 #include "Utils/json.hpp"
 #include <fstream>
 namespace openfodder {
-inline void ExportTerrainNativeSnapshot(const MissionLayerSequence& scene) {
+inline void ExportTerrainNativeSnapshot(const MissionLayerSequence& scene,
+        const nlohmann::json& context = nullptr) {
     const char* dir=std::getenv("OPENFODDER_TERRAIN_NATIVE_OUT");
     static bool captured=false;
     if(!dir || !*dir || captured)return;
@@ -31,6 +32,7 @@ inline void ExportTerrainNativeSnapshot(const MissionLayerSequence& scene) {
             {"colors",dest->initial.indexed.colors},{"tiles",tiles},
             {"status","Original retained terrain and effective destination palette; diagnostic only"}};
         if(terrain.sub)result["sub_bytes"]=terrain.sub->size();
+        if(!context.is_null())result["context"]=context;
         std::ofstream out(prefix+"terrain-snapshot.json");out<<result.dump(2)<<'\n';
         if(!out)throw std::runtime_error("diagnostic terrain metadata output");
         captured=true;return;
