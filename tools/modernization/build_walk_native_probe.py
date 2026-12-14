@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NEEDLE = 'const auto key=openfodder::SoldierVariantKey(command,current.indexed.colors);'
+NEEDLE = 'const auto& command=scene.layers.at(prepared.order).soldier;'
 
 
 def build():
@@ -13,7 +13,7 @@ def build():
     if source.count(NEEDLE) != 1:
         raise ValueError('WindowHD resolver changed; inspect before generating diagnostic copy')
     return '#include "walk_native_probe.hpp"\n' + source.replace(NEEDLE, NEEDLE +
-        '\n                openfodder::ExportWalkNativeSnapshot(command,current.indexed.colors,key);')
+        '\n                openfodder::ExportWalkNativeSnapshot(command,current.indexed.colors,prepared.key);')
 
 
 def project(directory, headers):

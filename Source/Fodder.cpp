@@ -3276,7 +3276,7 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
         if (missionPresentation) input.window = mWindow->CaptureMissionWindowInput();
         return input;
     }();
-    if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, sealStart);
+    if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, hdInput, sealStart);
     for (int presentation = 0; presentation < presentations; ++presentation)
     {
         const auto consumeStart = openfodder::MissionFrameMetrics::get().now();

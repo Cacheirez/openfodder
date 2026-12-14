@@ -28,7 +28,7 @@ class MissionFrameMetrics {
         }
     } seal,consume,compose;
     std::weak_ptr<const MissionFrame> previous;
-    size_t inputPeak=0,sharedPeak=0,outputPeak=0,texturePayloadPeak=0;
+    size_t inputPeak=0,sharedPeak=0,resolvedArtPeak=0,outputPeak=0,texturePayloadPeak=0;
     uint64_t sealed=0,retainedBetweenCalls=0;
     bool active=false,incomplete=false;
     MissionFrameMetrics() {
@@ -41,7 +41,7 @@ public:
         return active?uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count()):0;
     }
-    void recordSeal(const SealedMissionFrame& frame,uint64_t start) noexcept {
+    void recordSeal(const SealedMissionFrame& frame,const MissionHDInput& input,uint64_t start) noexcept {
         if(!active || incomplete)return;
         try {
         seal.add(now()-start);
@@ -52,7 +52,8 @@ public:
         size_t owned=sizeof(MissionFrame)+sizeof(MissionHDInput)+
             frame->classic.pixels.capacity()*sizeof(uint32_t)+
             frame->orders.layers.capacity()*sizeof(MissionLayer)+
-            frame->orders.destinations.capacity()*sizeof(MissionLayerDestination);
+            frame->orders.destinations.capacity()*sizeof(MissionLayerDestination)+input.art.capacity()*sizeof(MissionArtCommand);
+        for(const auto& command:input.art)owned+=command.key.capacity()+1;
         size_t shared=0;std::set<const void*> seen;
         auto bytes=[&](const auto& ptr){
             if(ptr && seen.insert(ptr.get()).second)
@@ -66,6 +67,13 @@ public:
                 shared+=sizeof(SoldierPose)+l.pose->indices.capacity();bytes(l.pose->origin.resource.bytes);
             }
         }
+        size_t artBytes=0;
+        auto artwork=[&](const std::shared_ptr<const std::vector<uint32_t>>& ptr){
+            if(ptr && seen.insert(ptr.get()).second)artBytes+=ptr->capacity()*sizeof(uint32_t);
+        };
+        for(const auto& command:input.art){artwork(command.asset.pixels);artwork(command.asset.groundShadow.pixels);}
+        artwork(input.terrain.pixels);
+        resolvedArtPeak=std::max(resolvedArtPeak,artBytes);
         inputPeak=std::max(inputPeak,owned);sharedPeak=std::max(sharedPeak,shared);
         }catch(...){incomplete=true;}
     }
@@ -84,8 +92,8 @@ public:
     }
     ~MissionFrameMetrics() {
         if(!active)return;
-        std::fprintf(stderr,"H4_SEALED_METRICS: {\"incomplete\":%d,\"sealed\":%llu,\"retained_between_calls\":%llu,\"retained_at_exit\":%d,\"input_owned_peak_bytes\":%zu,\"input_shared_peak_bytes\":%zu,\"output_pixel_peak_bytes\":%zu,\"sdl_texture_payload_peak_bytes\":%zu,",
-            incomplete,(unsigned long long)sealed,(unsigned long long)retainedBetweenCalls,!previous.expired(),inputPeak,sharedPeak,outputPeak,texturePayloadPeak);
+        std::fprintf(stderr,"H4_SEALED_METRICS: {\"incomplete\":%d,\"sealed\":%llu,\"retained_between_calls\":%llu,\"retained_at_exit\":%d,\"input_owned_peak_bytes\":%zu,\"input_shared_peak_bytes\":%zu,\"resolved_art_payload_peak_bytes\":%zu,\"output_pixel_peak_bytes\":%zu,\"sdl_texture_payload_peak_bytes\":%zu,",
+            incomplete,(unsigned long long)sealed,(unsigned long long)retainedBetweenCalls,!previous.expired(),inputPeak,sharedPeak,resolvedArtPeak,outputPeak,texturePayloadPeak);
         seal.print("seal");std::fprintf(stderr,",");consume.print("consume");std::fprintf(stderr,",");compose.print("compose");std::fprintf(stderr,"}\n");
     }
 };

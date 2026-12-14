@@ -10,16 +10,24 @@ class OrderedSoldierCoverage {
     const MissionLayerSequence& scene;
     PresentationDestinationId destination;
     unsigned density;
-    bool enabled;
+    bool enabled,bloodDirections,impactVariants;
     uint64_t attempt = 0;
     const char* outcome = "interrupted";
     std::vector<Row> rows;
+    static bool coverageEnabled(){
+        const char* option=std::getenv("OPENFODDER_ORDERED_COVERAGE");
+        return option && std::string(option)=="1";
+    }
 public:
     OrderedSoldierCoverage(const MissionLayerSequence& input,
             PresentationDestinationId target,unsigned scale)
-        :scene(input),destination(target),density(scale) {
-        const char* option=std::getenv("OPENFODDER_ORDERED_COVERAGE");
-        enabled=option && std::string(option)=="1";
+        :OrderedSoldierCoverage(input,target,scale,
+            coverageEnabled(),
+            CF1BloodDirectionsEnabled(),CF1ImpactVariantsEnabled()) {}
+    OrderedSoldierCoverage(const MissionLayerSequence& input,
+            PresentationDestinationId target,unsigned scale,bool logEnabled,bool blood,bool impact)
+        :scene(input),destination(target),density(scale),enabled(logEnabled),
+         bloodDirections(blood),impactVariants(impact) {
         if(enabled)attempt=NextPresentationSerial();
     }
     void resolved(size_t order,const std::string& key,SoldierArtDecision decision) {
@@ -43,13 +51,13 @@ public:
                 (unsigned long long)attempt,(unsigned long long)s.scene,(unsigned long long)s.interval,
                 row.order,s.slot,(unsigned long long)s.generation,int(s.type),int(s.sheet),int(s.frame),
                 row.key.c_str(),decision,density);
-            if(s.type==23 && s.blood.valid && CF1BloodDirectionsEnabled())
+            if(s.type==23 && s.blood.valid && bloodDirections)
                 std::fprintf(stderr,"BLOOD_DIRECTION: attempt=%llu order=%zu slot=%zu generation=%llu frame=%d direction=%u "
                     "birth_tick=%u emitter_slot=%u effect_slot=%u x=%d y=%d\n",
                     (unsigned long long)attempt,row.order,s.slot,(unsigned long long)s.generation,int(s.frame),unsigned(s.blood.direction),
                     unsigned(s.blood.birth.logicalTick),unsigned(s.blood.birth.emitterSlot),unsigned(s.blood.birth.effectSlot),
                     int(s.blood.birth.nativeX),int(s.blood.birth.nativeY));
-            if(s.type==6 && s.sheet==0x96 && s.impact.valid && CF1ImpactVariantsEnabled())
+            if(s.type==6 && s.sheet==0x96 && s.impact.valid && impactVariants)
                 std::fprintf(stderr,"IMPACT_VARIANT: attempt=%llu order=%zu slot=%zu generation=%llu frame=%d variant=%u "
                     "birth_tick=%u emitter_slot=%u effect_slot=%u x=%d y=%d\n",
                     (unsigned long long)attempt,row.order,s.slot,(unsigned long long)s.generation,int(s.frame),unsigned(s.impact.variant),

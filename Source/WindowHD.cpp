@@ -98,7 +98,10 @@ openfodder::MissionHDInput cWindow::PrepareMissionHD(cSurface* image,
     input.traceKeys=flag("OPENFODDER_ORDERED_KEYS");
     input.batch=flag("OPENFODDER_SOLDIER_BATCH");
     input.hybrid=openfodder::HybridMissionArtEnabled();
-    auto reject=[&](const char* reason){input.rejection=reason;return input;};
+    input.coverageEnabled=flag("OPENFODDER_ORDERED_COVERAGE");
+    input.bloodDirections=openfodder::CF1BloodDirectionsEnabled();
+    input.impactVariants=openfodder::CF1ImpactVariantsEnabled();
+    auto reject=[&](const char* reason){input.rejection=reason;return std::move(input);};
     if(flag("OPENFODDER_SOLDIER_ART"))return reject("native-art-enabled");
     if(!cSurface::MissionPublicationEnabled())return reject("publication-disabled");
     if(image!=g_Fodder->mSurface)return reject("not-mission-surface");
@@ -138,11 +141,14 @@ openfodder::MissionHDInput cWindow::PrepareMissionHD(cSurface* image,
         if(paletteDestination!=current.destination || paletteScene!=g_Fodder->mPresentationScene){
             paletteDestination=current.destination;paletteScene=g_Fodder->mPresentationScene;referenceValid=false;
         }
+        // The temporary recolour cache lives only in this adapter. Returned
+        // commands retain their pixel buffers without a mutable consumer cache.
+        openfodder::MissionPaletteArt paletteArt;
         if(input.paletteTransition){
             const auto target=image->missionPaletteTarget();
-            if(input.paletteArt.transfer.build(target,current.indexed.colors)){
+            if(paletteArt.transfer.build(target,current.indexed.colors)){
                 paletteReference=target;referenceValid=true;
-            }else if(!referenceValid || !input.paletteArt.transfer.build(paletteReference,current.indexed.colors))
+            }else if(!referenceValid || !paletteArt.transfer.build(paletteReference,current.indexed.colors))
                 return reject("palette-transition");
         }else {paletteReference=current.indexed.colors;referenceValid=true;}
         input.paletteReference=paletteReference;
@@ -160,17 +166,35 @@ openfodder::MissionHDInput cWindow::PrepareMissionHD(cSurface* image,
                         openfodder::OrderedSoldierRegistry::Load(orderedPath));
                     registry=std::move(next);loadedPath=orderedPath;
                 }
-                input.registry=registry;
-            }catch(const std::exception&){return reject("ordered-manifest-invalid");}
+            }catch(const std::exception&){input.coverageOutcome="manifest-invalid";return reject("ordered-manifest-invalid");}
             const auto& game=g_Fodder->mGame_Data;
             input.terrainEnabled=flag("OPENFODDER_CD32_TERRAIN_FRAGMENT") &&
                 g_Fodder->mVersionCurrent->isCannonFodder1() && g_Fodder->mVersionCurrent->isAmiga() &&
                 g_Fodder->mVersionCurrent->mRelease==eRelease::Retail &&
                 g_Fodder->mVersionCurrent->mDataPath=="Amiga_CD" && game.mCampaign.getName()=="Cannon Fodder" &&
                 game.mMission_Number==1 && game.mMission_Phase==1;
-            if(input.terrainEnabled)input.terrainMapValid=g_Fodder->mMapLoaded->getWidth()==19 &&
+            if(input.terrainEnabled)input.terrainMapValid=g_Fodder->mMapLoaded && g_Fodder->mMap && g_Fodder->mMapLoaded->getWidth()==19 &&
                 g_Fodder->mMapLoaded->getHeight()==15 && g_Fodder->mMap->size()==666 &&
                 openfodder::SoldierSHA256(*g_Fodder->mMap)==openfodder::CD32TerrainMapSHA();
+            // Resolve configuration-dependent catalogues once, before any consumer.
+            // Assets own their pixels; the consumer never re-enters a catalogue.
+            for(size_t order=0;order<scene.layers.size();++order){
+                const auto& layer=scene.layers[order];
+                if(layer.destination!=current.destination || layer.operation!=openfodder::MissionLayerOperation::Soldier)continue;
+                const auto key=openfodder::SoldierVariantKey(layer.soldier,current.indexed.colors);
+                auto art=registry->resolve(layer.soldier,key,input.density,input.hybrid,
+                    current.indexed.width,current.indexed.indices->size(),scene.classicEnemies);
+                if(input.paletteTransition)art=paletteArt.apply(std::move(art));
+                input.missing|=art.decision==openfodder::SoldierArtDecision::Missing;
+                input.art.push_back({order,key,std::move(art)});
+            }
+            if(input.terrainEnabled && !input.missing){
+                if(!input.terrainMapValid){input.coverageOutcome="terrain-map-unqualified";return reject("terrain-map-unqualified");}
+                input.terrain=registry->cd32TerrainFragment();
+                if(!input.terrain.pixels){input.coverageOutcome="terrain-art-missing";return reject("terrain-art-missing");}
+                openfodder::ValidateCD32TerrainPalette(input.paletteReference);
+                if(input.paletteTransition)input.terrain.pixels=paletteArt.pixels(input.terrain.pixels);
+            }
             if(frozenPause)input.pauseText=openfodder::RasterizePresentationSurface(g_Fodder->mSurface2->CapturePresentation());
         }
         return input;
@@ -195,8 +219,14 @@ int cWindow::RenderSealedMissionHD(cSurface* image,const SDL_FRect& src,const SD
     };
     auto classic=[&](const char* reason){report(reason);return -1;};
     if(input.rejection){
-        if(input.ordered && std::strcmp(input.rejection,"ordered-manifest-invalid")==0 && input.frame)
-            openfodder::OrderedSoldierCoverage(input.frame->orders,input.current.destination,input.density).finish("manifest-invalid");
+        if(input.ordered && input.frame)try {
+            openfodder::OrderedSoldierCoverage coverage(input.frame->orders,input.current.destination,input.density,
+                input.coverageEnabled,input.bloodDirections,input.impactVariants);
+            for(const auto& command:input.art)coverage.resolved(command.order,command.key,command.asset.decision);
+            if(input.coverageOutcome)coverage.finish(input.coverageOutcome);
+        } catch(const std::bad_alloc&) {
+            // Optional census allocation cannot prevent independent classic recovery.
+        }
         return classic(input.rejection);
     }
     // Destination/interval checks are sink guards, not world reclassification.
@@ -204,52 +234,27 @@ int cWindow::RenderSealedMissionHD(cSurface* image,const SDL_FRect& src,const SD
     if(const auto* reason=MissionHDRendererRejection(mRenderer))return classic(reason);
     const auto& scene=input.frame->orders;
     const auto& current=input.current;
-    auto paletteArt=input.paletteArt; // Per-consumer recolour cache; sealed input stays immutable.
-    const auto& paletteReference=input.paletteReference;
     const bool paletteTransition=input.paletteTransition, frozenPause=input.frozenPause;
     try {
         const auto compositionStart=openfodder::MissionFrameMetrics::get().now();
         if(input.ordered){
-            const bool hybrid=input.hybrid;
             const unsigned density=input.density;
-            const auto& registry=input.registry;
-            openfodder::OrderedSoldierCoverage coverage(scene,current.destination,density);
-            const bool traceKeys=input.traceKeys;
+            openfodder::OrderedSoldierCoverage coverage(scene,current.destination,density,
+                input.coverageEnabled,input.bloodDirections,input.impactVariants);
             static std::set<std::string> reportedKeys;
-            std::vector<openfodder::OrderedSoldierAsset> resolvedCommands;
-            bool missing=false;
-            for(size_t order=0;order<scene.layers.size();++order){
-                const auto& layer=scene.layers[order];
-                if(layer.destination!=current.destination || layer.operation!=openfodder::MissionLayerOperation::Soldier)continue;
-                const auto& command=layer.soldier;
-                const auto key=openfodder::SoldierVariantKey(command,current.indexed.colors);
-                auto resolved=registry->resolve(command,key,density,hybrid,
-                    current.indexed.width,current.indexed.indices->size(),scene.classicEnemies);
-                if(paletteTransition)resolved=paletteArt.apply(std::move(resolved));
-                coverage.resolved(order,key,resolved.decision);
-                if(traceKeys && reportedKeys.size()<8192 && reportedKeys.insert(key).second)
+            for(const auto& prepared:input.art){
+                const auto& command=scene.layers.at(prepared.order).soldier;
+                coverage.resolved(prepared.order,prepared.key,prepared.asset.decision);
+                if(input.traceKeys && reportedKeys.size()<8192 && reportedKeys.insert(prepared.key).second)
                     std::fprintf(stderr,"SOLDIER_ORDERED_KEY: key=%s type=%d sheet=%d frame=%d decision=%d\n",
-                        key.c_str(),command.soldier.type,command.soldier.sheet,command.soldier.frame,int(resolved.decision));
-                missing|=resolved.decision==openfodder::SoldierArtDecision::Missing;
-                resolvedCommands.push_back(resolved);
+                        prepared.key.c_str(),command.soldier.type,command.soldier.sheet,command.soldier.frame,int(prepared.asset.decision));
             }
-            // Census first; reject incomplete intervals before CPU/GPU work.
-            if(missing){coverage.finish("missing-variant");return classic("ordered-missing-variant");}
-            openfodder::CD32TerrainFragment terrain;
+            if(input.missing){coverage.finish("missing-variant");return classic("ordered-missing-variant");}
             const bool terrainEnabled=input.terrainEnabled;
-            if(terrainEnabled){
-                if(!input.terrainMapValid){
-                    coverage.finish("terrain-map-unqualified");return classic("terrain-map-unqualified");
-                }
-                terrain=registry->cd32TerrainFragment();
-                if(!terrain.pixels){coverage.finish("terrain-art-missing");return classic("terrain-art-missing");}
-                openfodder::ValidateCD32TerrainPalette(paletteReference);
-                if(paletteTransition)terrain.pixels=paletteArt.pixels(terrain.pixels);
-            }
             size_t commandIndex=0;
             auto frame=openfodder::ComposeOrderedSoldierArt(scene,current.destination,density,
-                [&](const openfodder::PreparedSpriteDraw&){return resolvedCommands.at(commandIndex++);},
-                64u*1024u*1024u,terrainEnabled?&terrain:nullptr);
+                [&](const openfodder::PreparedSpriteDraw&){return input.art.at(commandIndex++).asset;},
+                64u*1024u*1024u,terrainEnabled?&input.terrain:nullptr);
             openfodder::MissionFrameMetrics::get().recordComposition(frame,compositionStart);
             if(frozenPause)openfodder::ApplyOrderedPauseText(frame,
                 input.pauseText);

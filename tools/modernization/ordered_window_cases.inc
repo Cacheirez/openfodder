@@ -50,6 +50,29 @@ for(const char* density:{"8","12"}){
     auto oracle=texture(renderer,expanded,96*d,64*d);SDL_FRect full{0,0,96.f*d,64.f*d};
     clear(renderer);assert(SDL_RenderTexture(renderer,oracle,&full,&dst));auto expected=read(renderer);
     clear(renderer);assert(win.TryRenderMissionHD(&image,src,dst)==1);assert(read(renderer)==expected);
+    // A prepared census is the complete source of art decisions. Mutating all
+    // live options and removing the world must not alter any output pixel.
+    auto held=std::make_shared<MissionFrame>();held->orders=image.scene;
+    held->classic.destination=body.destination;held->interval=image.interval;
+    auto frozen=win.PrepareMissionHD(&image,held);
+    assert(!frozen.rejection && !frozen.missing && frozen.art.size()==2);
+    frozen.coverageEnabled=false;frozen.traceKeys=false; // Separate probe, not a counted coverage transaction.
+    const char* names[]={"OPENFODDER_SOLDIER_HD","OPENFODDER_PLAYER_CATALOG","OPENFODDER_ENEMY_CATALOG",
+        "OPENFODDER_BLOOD_CATALOG","OPENFODDER_BLOOD_DIRECTIONS","OPENFODDER_IMPACT_CATALOG",
+        "OPENFODDER_IMPACT_VARIANTS","OPENFODDER_SOLDIER_ORDERED_HYBRID","OPENFODDER_SOLDIER_ORDERED_MANIFEST"};
+    std::vector<std::string> options;
+    for(auto name:names){const auto* v=std::getenv(name);options.push_back(v?v:"");env(name,"0");}
+    auto* world=g_Fodder;g_Fodder=nullptr;
+    for(int repeat=0;repeat<5;++repeat){
+        clear(renderer);assert(win.RenderSealedMissionHD(&image,src,dst,frozen)==1);
+        assert(read(renderer)==expected);
+    }
+    auto incomplete=frozen;incomplete.art.pop_back();
+    clear(renderer);const auto untouched=read(renderer);
+    assert(win.RenderSealedMissionHD(&image,src,dst,incomplete)==-1 && read(renderer)==untouched);
+    g_Fodder=world;
+    for(size_t i=0;i<options.size();++i)env(names[i],options[i].c_str());
+    std::cout<<"PASS frozen ordered decisions: five exact images with options/world absent; truncated census rejected before SDL writes\n";
     SDL_DestroyTexture(oracle);
     image.scene.layers[1].soldier.soldier.frame=1;
     clear(renderer);const auto before=read(renderer);assert(win.TryRenderMissionHD(&image,src,dst)==-1);assert(read(renderer)==before);
