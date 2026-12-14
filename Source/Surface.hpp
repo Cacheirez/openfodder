@@ -384,10 +384,16 @@ public:
         frame->interval = recording->interval;
         return frame;
     }
-    bool ApplyRecordedMission(const openfodder::SealedMissionFrame& frame) {
+    bool MissionFrameCurrent(const openfodder::SealedMissionFrame& frame) const {
         if (!frame) return false;
         const auto recording = std::atomic_load(&mMissionAudit);
-        if (!recording || recording->interval != frame->interval) return false;
+        const auto& target=frame->classic;
+        return recording && recording->interval == frame->interval &&
+            PresentationDestinationMatches(target.destination,target.width,target.height,
+                target.stride,target.pixels.size());
+    }
+    bool ApplyRecordedMission(const openfodder::SealedMissionFrame& frame) {
+        if (!MissionFrameCurrent(frame)) return false;
         if (!ApplyPresentation(frame->classic)) return false;
         static std::atomic<bool> announced{false};
         if (!announced.exchange(true))

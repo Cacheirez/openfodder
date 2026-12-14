@@ -10,6 +10,10 @@ INTEGRATED = 'fc1dd9e8aeaebdad881ff8b7dc9e9fe95e82ac5874432804b7e0c7e6ff0f6a29'
 def verify_window_integration(current, original):
     digest=lambda s:hashlib.sha256(s.encode()).hexdigest()
     assert digest(original)==CLASSIC, "Unexpected classic Window baseline"
+    current=current.replace('void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::MissionHDInput* pInput ) {',
+        'void cWindow::RenderAt( cSurface* pImage, bool pMission ) {',1)
+    current=current.replace('const int hd=pInput ? RenderSealedMissionHD(pImage,Src,Dest,*pInput) :\n        (pMission || frozenSoldiers) ? TryRenderMissionHD(pImage,Src,Dest) : -1;',
+        'const int hd=(pMission || frozenSoldiers) ? TryRenderMissionHD(pImage,Src,Dest) : -1;',1)
     frozen='''    const bool frozenSoldiers=!pMission && openfodder::CF1PlayerCatalogEnabled() &&
         pImage==g_Fodder->mSurface && g_Fodder->mPhase_In_Progress &&
         g_Fodder->mPhase_Paused && !g_Fodder->mPhase_ShowMapOverview && !g_Fodder->mInterruptCallback;

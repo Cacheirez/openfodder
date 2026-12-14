@@ -21,6 +21,7 @@
  */
 
 #include "Utils/ScreenTransform.hpp"
+#include "Utils/MissionHDInput.hpp"
 #include <mutex>
 #include <atomic>
 
@@ -57,6 +58,8 @@ class cWindow {
 		virtual				~cWindow();
 
         int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&);
+        openfodder::MissionHDInput PrepareMissionHD(cSurface*,const openfodder::SealedMissionFrame&);
+        int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const openfodder::MissionHDInput&);
         struct PresentationState {
             int x=0, y=0, w=0, h=0, scaler=1, previousScaler=1;
             bool fullscreen=false, maximized=false, resizable=false, relative=false;
@@ -85,7 +88,7 @@ class cWindow {
 			
 		virtual void		PositionWindow();
 
-		virtual void		RenderAt( cSurface* pImage, bool pMission = false );
+		virtual void		RenderAt( cSurface* pImage, bool pMission = false, const openfodder::MissionHDInput* pInput = nullptr );
 		virtual void		RenderShrunk( cSurface* pImage );
 
 		void				WindowIncrease();

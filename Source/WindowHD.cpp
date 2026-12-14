@@ -76,73 +76,82 @@ openfodder::NativeAmiga8Frame cSurface::CaptureNativeAmiga8Frame(
         state.scene, state.generation, state.slot, prepared.resource.generation, prepared.resource.bytes};
 }
 
-int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_FRect& dst) {
-    const char* option=std::getenv("OPENFODDER_SOLDIER_HD");
-    if(!option || (std::string(option)!="8" && std::string(option)!="12"))return -1;
-    // Opt-in, bounded diagnostics: each distinct reason once per process.
-    auto report=[&](const char* reason){
-        const char* trace=std::getenv("OPENFODDER_HD_DIAGNOSTICS");
-        if(!trace || std::string(trace)!="1")return;
-        static const char* seen[40]={};static unsigned count=0;
-        for(unsigned i=0;i<count;++i)if(std::strcmp(seen[i],reason)==0)return;
-        if(count<40){seen[count++]=reason;std::fprintf(stderr,
-            "SOLDIER_HD_REASON: %s density=%s\n",reason,option);
-            if(std::strncmp(reason,"sdl-error",9)==0)std::fprintf(stderr,"SOLDIER_HD_SDL_ERROR: %s\n",SDL_GetError());}
-    };
-    auto classic=[&](const char* reason){report(reason);return -1;};
-    const char* native=std::getenv("OPENFODDER_SOLDIER_ART");
-    if(native && std::string(native)=="1")return classic("native-art-enabled");
-    if(!cSurface::MissionPublicationEnabled())return classic("publication-disabled");
-    if(image!=g_Fodder->mSurface)return classic("not-mission-surface");
-    if(!g_Fodder->mPhase_In_Progress)return classic("outside-mission");
-    const bool frozenPause=g_Fodder->mPhase_Paused && openfodder::CF1PlayerCatalogEnabled();
-    if(g_Fodder->mPhase_Paused && !frozenPause)return classic("paused");
-    if(frozenPause && (!g_Fodder->mSurface2 || g_Fodder->mSurface2==image))return classic("missing-pause-text");
-    if(g_Fodder->mPhase_ShowMapOverview)return classic("map-overview");
-    if(g_Fodder->mInterruptCallback)return classic("scene-callback");
-    if(image->isLoadedImage())return classic("loaded-image");
-    const bool paletteTransition=image->isPaletteAdjusting() && !image->paletteMatchesTarget();
-    if(paletteTransition && !openfodder::CF1PlayerCatalogEnabled())return classic("palette-transition");
-    if(!image->MissionAuditActive() && !frozenPause)return classic("missing-audit-interval");
+static const char* MissionHDRendererRejection(SDL_Renderer* renderer) {
     float sx=0,sy=0;int w=0,h=0;
     SDL_RendererLogicalPresentation logical=SDL_LOGICAL_PRESENTATION_DISABLED;
-    if(SDL_GetRenderTarget(mRenderer))return classic("renderer-target");
-    if(SDL_RenderClipEnabled(mRenderer))return classic("renderer-clip");
-    if(!SDL_GetRenderScale(mRenderer,&sx,&sy) || sx!=1 || sy!=1)return classic("renderer-scale");
-    if(!SDL_GetRenderLogicalPresentation(mRenderer,&w,&h,&logical) ||
-       logical!=SDL_LOGICAL_PRESENTATION_DISABLED)return classic("renderer-logical-presentation");
+    if(SDL_GetRenderTarget(renderer))return "renderer-target";
+    if(SDL_RenderClipEnabled(renderer))return "renderer-clip";
+    if(!SDL_GetRenderScale(renderer,&sx,&sy) || sx!=1 || sy!=1)return "renderer-scale";
+    if(!SDL_GetRenderLogicalPresentation(renderer,&w,&h,&logical) ||
+       logical!=SDL_LOGICAL_PRESENTATION_DISABLED)return "renderer-logical-presentation";
+    return nullptr;
+}
+
+openfodder::MissionHDInput cWindow::PrepareMissionHD(cSurface* image,
+        const openfodder::SealedMissionFrame& sealed) {
+    openfodder::MissionHDInput input;
+    auto flag=[](const char* name){const auto* v=std::getenv(name);return v && std::strcmp(v,"1")==0;};
+    const auto* option=std::getenv("OPENFODDER_SOLDIER_HD");
+    if(!option || (std::strcmp(option,"8") && std::strcmp(option,"12")))return input;
+    input.density=std::strcmp(option,"12")==0?12:8;
+    input.diagnostics=flag("OPENFODDER_HD_DIAGNOSTICS");
+    input.traceKeys=flag("OPENFODDER_ORDERED_KEYS");
+    input.batch=flag("OPENFODDER_SOLDIER_BATCH");
+    input.hybrid=openfodder::HybridMissionArtEnabled();
+    auto reject=[&](const char* reason){input.rejection=reason;return input;};
+    if(flag("OPENFODDER_SOLDIER_ART"))return reject("native-art-enabled");
+    if(!cSurface::MissionPublicationEnabled())return reject("publication-disabled");
+    if(image!=g_Fodder->mSurface)return reject("not-mission-surface");
+    if(!g_Fodder->mPhase_In_Progress)return reject("outside-mission");
+    const bool frozenPause=g_Fodder->mPhase_Paused && openfodder::CF1PlayerCatalogEnabled();
+    input.frozenPause=frozenPause;
+    if(g_Fodder->mPhase_Paused && !frozenPause)return reject("paused");
+    if(frozenPause && (!g_Fodder->mSurface2 || g_Fodder->mSurface2==image))return reject("missing-pause-text");
+    if(g_Fodder->mPhase_ShowMapOverview)return reject("map-overview");
+    if(g_Fodder->mInterruptCallback)return reject("scene-callback");
+    if(image->isLoadedImage())return reject("loaded-image");
+    input.paletteTransition=image->isPaletteAdjusting() && !image->paletteMatchesTarget();
+    if(input.paletteTransition && !openfodder::CF1PlayerCatalogEnabled())return reject("palette-transition");
+    if(!image->MissionAuditActive() && !frozenPause)return reject("missing-audit-interval");
     try {
-        // Verify the current interval and late palette before any SDL write.
-        // Oracle mismatches still propagate as runtime errors.
-        const auto scene=image->VerifyMissionAudit(g_Fodder->mSurfaceFinal,nullptr,frozenPause);
-        if(scene.destinations.empty())return classic(frozenPause?"ordered-pause-invalid-audit":"ordered-invalid-audit");
-        const auto current=image->CapturePresentation();
+        // Synchronous adapter only. Active mission reuses the already verified
+        // input; legacy pause still captures at its original publication point.
+        if(sealed) input.frame=sealed;
+        else {
+            auto frame=std::make_shared<openfodder::MissionFrame>();
+            frame->orders=image->VerifyMissionAudit(g_Fodder->mSurfaceFinal,nullptr,frozenPause);
+            input.frame=frame;
+        }
+        const auto& scene=input.frame->orders;
+        if(scene.destinations.empty())return reject(frozenPause?"ordered-pause-invalid-audit":"ordered-invalid-audit");
+        if(sealed) {
+            const auto destination=sealed->classic.destination;
+            for(const auto& source:scene.destinations)
+                if(source.initial.destination==destination)input.current=source.initial;
+            if(!input.current.destination)return reject("ordered-invalid-audit");
+        }else input.current=image->CapturePresentation();
+        const auto& current=input.current;
         bool nonBlack=false;for(auto color:current.indexed.colors)nonBlack|=(color&0xffffffu)!=0;
-        if(!nonBlack)return classic("black-palette");
-        // Retain only a palette from this presentation scene. No simulation or
-        // fade step is advanced here; unknown/non-monotone transitions reject.
+        if(!nonBlack)return reject("black-palette");
         static openfodder::PresentationDestinationId paletteDestination;static uint64_t paletteScene=0;
         static std::array<uint32_t,255> paletteReference{};static bool referenceValid=false;
         if(paletteDestination!=current.destination || paletteScene!=g_Fodder->mPresentationScene){
             paletteDestination=current.destination;paletteScene=g_Fodder->mPresentationScene;referenceValid=false;
         }
-        openfodder::MissionPaletteArt paletteArt;
-        if(paletteTransition){
+        if(input.paletteTransition){
             const auto target=image->missionPaletteTarget();
-            if(paletteArt.transfer.build(target,current.indexed.colors)){
+            if(input.paletteArt.transfer.build(target,current.indexed.colors)){
                 paletteReference=target;referenceValid=true;
-            }else if(!referenceValid || !paletteArt.transfer.build(paletteReference,current.indexed.colors))
-                return classic("palette-transition");
+            }else if(!referenceValid || !input.paletteArt.transfer.build(paletteReference,current.indexed.colors))
+                return reject("palette-transition");
         }else {paletteReference=current.indexed.colors;referenceValid=true;}
+        input.paletteReference=paletteReference;
         for(const auto& layer:scene.layers)
             if(layer.operation==openfodder::MissionLayerOperation::Soldier &&
-               layer.soldier.soldier.scene!=g_Fodder->mPresentationScene)return classic("stale-scene");
-        const char* orderedPath=std::getenv("OPENFODDER_SOLDIER_ORDERED_MANIFEST");
+               layer.soldier.soldier.scene!=g_Fodder->mPresentationScene)return reject("stale-scene");
+        const auto* orderedPath=std::getenv("OPENFODDER_SOLDIER_ORDERED_MANIFEST");
         if(orderedPath && *orderedPath){
-            const bool hybrid=openfodder::HybridMissionArtEnabled();
-            const unsigned density=std::string(option)=="12"?12:8;
-            openfodder::OrderedSoldierCoverage coverage(scene,current.destination,density);
-            // Exclusive route: missing bindings never fall into the pilot.
+            input.ordered=true;
             static std::string loadedPath;
             static std::shared_ptr<const openfodder::OrderedSoldierRegistry> registry;
             try {
@@ -151,11 +160,60 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
                         openfodder::OrderedSoldierRegistry::Load(orderedPath));
                     registry=std::move(next);loadedPath=orderedPath;
                 }
-            } catch(const std::exception&) {
-                coverage.finish("manifest-invalid");return classic("ordered-manifest-invalid");
-            }
-            const char* trace=std::getenv("OPENFODDER_ORDERED_KEYS");
-            const bool traceKeys=trace && std::string(trace)=="1";
+                input.registry=registry;
+            }catch(const std::exception&){return reject("ordered-manifest-invalid");}
+            const auto& game=g_Fodder->mGame_Data;
+            input.terrainEnabled=flag("OPENFODDER_CD32_TERRAIN_FRAGMENT") &&
+                g_Fodder->mVersionCurrent->isCannonFodder1() && g_Fodder->mVersionCurrent->isAmiga() &&
+                g_Fodder->mVersionCurrent->mRelease==eRelease::Retail &&
+                g_Fodder->mVersionCurrent->mDataPath=="Amiga_CD" && game.mCampaign.getName()=="Cannon Fodder" &&
+                game.mMission_Number==1 && game.mMission_Phase==1;
+            if(input.terrainEnabled)input.terrainMapValid=g_Fodder->mMapLoaded->getWidth()==19 &&
+                g_Fodder->mMapLoaded->getHeight()==15 && g_Fodder->mMap->size()==666 &&
+                openfodder::SoldierSHA256(*g_Fodder->mMap)==openfodder::CD32TerrainMapSHA();
+            if(frozenPause)input.pauseText=openfodder::RasterizePresentationSurface(g_Fodder->mSurface2->CapturePresentation());
+        }
+        return input;
+    } catch(const std::bad_alloc&) {return reject("allocation-failed");}
+      catch(const std::invalid_argument&) {return reject("ordered-invalid-resource");}
+      catch(const std::out_of_range&) {return reject("ordered-resource-bounds");}
+      catch(const std::length_error&) {return reject("ordered-budget-exceeded");}
+}
+
+int cWindow::RenderSealedMissionHD(cSurface* image,const SDL_FRect& src,const SDL_FRect& dst,
+        const openfodder::MissionHDInput& input) {
+    if(!input.density)return -1;
+    const char* option=input.density==12?"12":"8";
+    // Opt-in, bounded diagnostics: each distinct reason once per process.
+    auto report=[&](const char* reason){
+        if(!input.diagnostics)return;
+        static const char* seen[40]={};static unsigned count=0;
+        for(unsigned i=0;i<count;++i)if(std::strcmp(seen[i],reason)==0)return;
+        if(count<40){seen[count++]=reason;std::fprintf(stderr,
+            "SOLDIER_HD_REASON: %s density=%s\n",reason,option);
+            if(std::strncmp(reason,"sdl-error",9)==0)std::fprintf(stderr,"SOLDIER_HD_SDL_ERROR: %s\n",SDL_GetError());}
+    };
+    auto classic=[&](const char* reason){report(reason);return -1;};
+    if(input.rejection){
+        if(input.ordered && std::strcmp(input.rejection,"ordered-manifest-invalid")==0 && input.frame)
+            openfodder::OrderedSoldierCoverage(input.frame->orders,input.current.destination,input.density).finish("manifest-invalid");
+        return classic(input.rejection);
+    }
+    // Destination/interval checks are sink guards, not world reclassification.
+    if(input.frame->interval && !image->MissionFrameCurrent(input.frame))return classic("stale-scene");
+    if(const auto* reason=MissionHDRendererRejection(mRenderer))return classic(reason);
+    const auto& scene=input.frame->orders;
+    const auto& current=input.current;
+    auto paletteArt=input.paletteArt; // Per-consumer recolour cache; sealed input stays immutable.
+    const auto& paletteReference=input.paletteReference;
+    const bool paletteTransition=input.paletteTransition, frozenPause=input.frozenPause;
+    try {
+        if(input.ordered){
+            const bool hybrid=input.hybrid;
+            const unsigned density=input.density;
+            const auto& registry=input.registry;
+            openfodder::OrderedSoldierCoverage coverage(scene,current.destination,density);
+            const bool traceKeys=input.traceKeys;
             static std::set<std::string> reportedKeys;
             std::vector<openfodder::OrderedSoldierAsset> resolvedCommands;
             bool missing=false;
@@ -177,16 +235,9 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
             // Census first; reject incomplete intervals before CPU/GPU work.
             if(missing){coverage.finish("missing-variant");return classic("ordered-missing-variant");}
             openfodder::CD32TerrainFragment terrain;
-            const char* terrainOption=std::getenv("OPENFODDER_CD32_TERRAIN_FRAGMENT");
-            const auto& game=g_Fodder->mGame_Data;
-            const bool terrainScope=g_Fodder->mVersionCurrent->isCannonFodder1() &&
-                g_Fodder->mVersionCurrent->isAmiga() && g_Fodder->mVersionCurrent->mRelease==eRelease::Retail &&
-                g_Fodder->mVersionCurrent->mDataPath=="Amiga_CD" && game.mCampaign.getName()=="Cannon Fodder" &&
-                game.mMission_Number==1 && game.mMission_Phase==1;
-            const bool terrainEnabled=terrainOption && std::strcmp(terrainOption,"1")==0 && terrainScope;
+            const bool terrainEnabled=input.terrainEnabled;
             if(terrainEnabled){
-                if(g_Fodder->mMapLoaded->getWidth()!=19 || g_Fodder->mMapLoaded->getHeight()!=15 ||
-                   g_Fodder->mMap->size()!=666 || openfodder::SoldierSHA256(*g_Fodder->mMap)!=openfodder::CD32TerrainMapSHA()){
+                if(!input.terrainMapValid){
                     coverage.finish("terrain-map-unqualified");return classic("terrain-map-unqualified");
                 }
                 terrain=registry->cd32TerrainFragment();
@@ -199,7 +250,7 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
                 [&](const openfodder::PreparedSpriteDraw&){return resolvedCommands.at(commandIndex++);},
                 64u*1024u*1024u,terrainEnabled?&terrain:nullptr);
             if(frozenPause)openfodder::ApplyOrderedPauseText(frame,
-                openfodder::RasterizePresentationSurface(g_Fodder->mSurface2->CapturePresentation()));
+                input.pauseText);
             if(!frame.complete()){coverage.finish("no-body");return classic("ordered-no-body");}
             bool replaced=false;
             const bool drawn=openfodder::RenderOrderedSoldierHD(mRenderer,frame,image->GetTexture(),src,dst,replaced);
@@ -207,8 +258,7 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
             if(!replaced)report(drawn?"sdl-error-classic-recovered":"sdl-error-recovery-failed");
             if(replaced)report("ordered-published");
             if(replaced && terrainEnabled){
-                const char* diagnostics=std::getenv("OPENFODDER_HD_DIAGNOSTICS");
-                if(diagnostics && std::strcmp(diagnostics,"1")==0)
+                if(input.diagnostics)
                     std::fprintf(stderr,"TERRAIN_FRAGMENT_RESULT: applied=%zu cropped_classic=%zu cells_total=%zu\n",
                         frame.terrainReplaced,frame.terrainCroppedClassic,frame.cells.size());
             }
@@ -222,8 +272,7 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
             openfodder::SoldierArtPixels12().begin(),openfodder::SoldierArtPixels12().end());
         const bool high=std::string(option)=="12";
         openfodder::SoldierArtHDAsset asset;asset.density=high?12:8;asset.pixels=high?a12:a8;
-        const char* batch=std::getenv("OPENFODDER_SOLDIER_BATCH");
-        const bool useBatch=batch && std::string(batch)=="1";
+        const bool useBatch=input.batch;
         if(useBatch){
             asset=openfodder::SelectSoldierBatch(scene,current.destination,high?12:8);
             if(!asset.pixels)return classic("no-eligible-batch-key");
@@ -239,8 +288,7 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
         const bool drawn=openfodder::RenderSoldierHD(mRenderer,frame,image->GetTexture(),src,dst,replaced);
         if(!replaced)report(drawn?"sdl-error-classic-recovered":"sdl-error-recovery-failed");
         if(replaced){
-            const char* diagnostics=std::getenv("OPENFODDER_HD_DIAGNOSTICS");
-            if(useBatch && diagnostics && std::string(diagnostics)=="1"){
+            if(useBatch && input.diagnostics){
                 static uint64_t published[6]={};
                 const int key=(asset.sheet==2?0:3)+asset.frame;
                 const auto count=++published[key];
@@ -258,4 +306,10 @@ int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_F
       catch(const std::invalid_argument&) {return classic("ordered-invalid-resource");}
       catch(const std::out_of_range&) {return classic("ordered-resource-bounds");}
       catch(const std::length_error&) {return classic("ordered-budget-exceeded");}
+}
+
+int cWindow::TryRenderMissionHD(cSurface* image,const SDL_FRect& src,const SDL_FRect& dst) {
+    // Legacy callers (notably pause) retain their synchronous capture point.
+    if(MissionHDRendererRejection(mRenderer))return -1;
+    return RenderSealedMissionHD(image,src,dst,PrepareMissionHD(image,{}));
 }

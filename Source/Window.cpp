@@ -426,7 +426,7 @@ void cWindow::WindowDecrease() {
 	SetWindowSize( mScaler - 1 );
 }
 
-void cWindow::RenderAt( cSurface* pImage, bool pMission ) {
+void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::MissionHDInput* pInput ) {
     {
         std::lock_guard<std::mutex> lock(mScreenTransformMutex);
         mPendingScreenTransform = {};
@@ -520,7 +520,8 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission ) {
     const bool frozenSoldiers=!pMission && openfodder::CF1PlayerCatalogEnabled() &&
         pImage==g_Fodder->mSurface && g_Fodder->mPhase_In_Progress &&
         g_Fodder->mPhase_Paused && !g_Fodder->mPhase_ShowMapOverview && !g_Fodder->mInterruptCallback;
-    const int hd=(pMission || frozenSoldiers) ? TryRenderMissionHD(pImage,Src,Dest) : -1;
+    const int hd=pInput ? RenderSealedMissionHD(pImage,Src,Dest,*pInput) :
+        (pMission || frozenSoldiers) ? TryRenderMissionHD(pImage,Src,Dest) : -1;
     const bool drawn=hd<0 ? SDL_RenderTexture(mRenderer,pImage->GetTexture(),&Src,&Dest) : hd==1;
     if(drawn && fitPause && transform.valid && g_Fodder->mStartParams->mUnitTesting) {
         static bool reportedPause=false;

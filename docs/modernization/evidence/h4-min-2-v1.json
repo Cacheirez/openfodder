@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.2",
+  "date": "2026-12-14",
+  "status": "PASS focused; H4.MIN.3 qualification pending",
+  "base_commit": "0110110a",
+  "source_sha256": {
+    "Source/Fodder.cpp": "2169128b8ab11ca5e8a8a29043fdfb29149e3f4a75646063a98af33d75009add",
+    "Source/Surface.hpp": "5b628e32fba34b7c61e31f87f1fb17f5f3758faa35e3bb76c6b3a9d863324fb0",
+    "Source/Window.cpp": "f7d7bf97e1803e9d1429ade5c55a5ce9bec8a5e57afc49ba83d350a6c14267c3",
+    "Source/Window.hpp": "a68a3c1b0c12fa3261aed1f65bdb6ff3df228b1d2f6a443dcb74cef02df926a2",
+    "Source/WindowHD.cpp": "12b27083eb3d55b36afa1eb7a3cd3180c2ad82c0d2e1f692f931059ad5812c1f",
+    "Source/Utils/MissionHDInput.hpp": "b7109edc05aca06ddb48933b581f2de1226ed248c8a1a6e7a3e95895c367ec15"
+  },
+  "checks": {
+    "windows_hd": [
+      "MSVC ASan /MD SDL software",
+      "Clang UBSan /MT SDL software"
+    ],
+    "linux_hd": "Clang21 ASan/UBSan/LSan SDL software",
+    "sealed_hd": "world pointer null; source command vector mutated; no recapture/oracle; repeated publication; obsolete interval rejected",
+    "coverage": [
+      "ordered integration PASS",
+      "hybrid 8x/12x with two HD actors, classic tree/rank and complete recovery PASS",
+      "external assets 128 intervals / 256 commands / 96 density-variant entries PASS"
+    ],
+    "recording": "192 scenarios / 384 transitions per compiler; digest 15155017350506417091",
+    "screen": "544000 coordinates, 228 mission fit / 216 overview / 72 pause transitions; 864 common GUI cases",
+    "python_tests": 104,
+    "engine_builds": [
+      "Windows MSVC Release PASS",
+      "Linux Clang Release PASS"
+    ],
+    "catalog": "only Fodder.cpp and WindowHD.cpp provenance hashes changed; all other catalog content equal"
+  },
+  "logs": {
+    "min2-window.log": {
+      "recovery": "workspace build/h4-min/min2-window.log",
+      "sha256": "3fbd3d0ec432562ae91234f991a1b17e013797b8fdc28788fc9cd12973f199f0"
+    },
+    "min2-hd-win-asan.log": {
+      "recovery": "workspace build/h4-min/min2-hd-win-asan.log",
+      "sha256": "f857226453c25a8101fcd58cc8a4dbf45e957ada5fed25610578b8f0a0d5e090"
+    },
+    "min2-hd-win-ubsan.log": {
+      "recovery": "workspace build/h4-min/min2-hd-win-ubsan.log",
+      "sha256": "f857226453c25a8101fcd58cc8a4dbf45e957ada5fed25610578b8f0a0d5e090"
+    },
+    "min2-recording.log": {
+      "recovery": "workspace build/h4-min/min2-recording.log",
+      "sha256": "6a36da295b217cea64dece3d4e4f29c901cded320cc94c1ea154990970da040f"
+    },
+    "min2-screen.log": {
+      "recovery": "workspace build/h4-min/min2-screen.log",
+      "sha256": "36502d7431061c7a04370c9f2c881abc6370d973da389a79ac8157510794e533"
+    },
+    "min2-coverage.log": {
+      "recovery": "workspace build/h4-min/min2-coverage.log",
+      "sha256": "b45314c8eb0edd93c5e2e151df7a51506930d7b2a5902f9c8e7554871281b1dd"
+    },
+    "min2-hybrid.log": {
+      "recovery": "workspace build/h4-min/min2-hybrid.log",
+      "sha256": "4725b1fda59f871ec3407ec49706a07a2672bdc09697b3a8b2d337e5e12ddaca"
+    },
+    "min2-external.log": {
+      "recovery": "workspace build/h4-min/min2-external.log",
+      "sha256": "b20a299f17b4c445c7ddd2d7a907d25e78302dd94541bd1edcea88e089218184"
+    },
+    "min2-python.log": {
+      "recovery": "workspace build/h4-min/min2-python.log",
+      "sha256": "0d3ec97db90d598e270a016e3930813e63d4a7061ddcb81cba0388af454ef2ff"
+    },
+    "min2-linux-build.log": {
+      "recovery": "workspace build/h4-min/min2-linux-build.log",
+      "sha256": "93f7ae24d09b982afdf572ca8f1f9822ed1df2a41b422e091b8cb00bd01ebd43"
+    },
+    "min2-win-build.log": {
+      "recovery": "workspace build/h4-min/min2-win-build.log",
+      "sha256": "e1069082e930bd254a2371391ce2facb187157bc68c2c842625ed8347abeeb7c"
+    },
+    "min2-player-catalog.log": {
+      "recovery": "workspace build/h4-min/min2-player-catalog.log",
+      "sha256": "41babf1ac1fb9d93bf93dfb7e93a66de950a190a1384445c6d6afe8ab80d87f2"
+    },
+    "min2-recording-win-asan.log": {
+      "recovery": "workspace build/h4-min/min2-recording-win-asan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    },
+    "min2-recording-win-ubsan.log": {
+      "recovery": "workspace build/h4-min/min2-recording-win-ubsan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    }
+  },
+  "limitations": [
+    "Software SDL/doubles are not manual GPU or gameplay acceptance",
+    "H3, real CD32 0/1/5, final CI and measured cost pending MIN.3",
+    "Legacy pause capture point preserved; no new render clock, interpolation or wider viewport",
+    "Compiler warnings are recorded in build logs; no sanitizer diagnostic found in final executions"
+  ],
+  "next": "H4.MIN.3 authorized: full candidate qualification, measured cost and independent review copy"
+}

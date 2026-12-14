@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, json
 ROOT=Path(__file__).resolve().parents[2]
 def build():
-    method=(ROOT/'Source/WindowHD.cpp').read_text().split('int cWindow::TryRenderMissionHD',1)[1]
+    method=(ROOT/'Source/WindowHD.cpp').read_text().split('static const char* MissionHDRendererRejection',1)[1]
     matrix=json.loads((ROOT/'docs/modernization/evidence/soldier-coverage-matrix.json').read_text())
     tables=[]
     for platform in ('PC','Amiga'):
@@ -53,11 +53,16 @@ def build():
 #include "Utils/OrderedSoldierRegistry.hpp"
 #include "Utils/OrderedSoldierCoverage.hpp"
 #include "Utils/PaletteTransfer.hpp"
+#include "Utils/MissionHDInput.hpp"
 #include "native_walk_snapshot.hpp"
 #include <set>
 #undef OPENFODDER_HD_WINDOW_FIXTURE
 struct cSurface {
     MissionLayerSequence scene;bool active=true,adjusting=false,loaded=false,suspended=true;SDL_Texture* tex=nullptr;int verified=0;
+    uint64_t interval=1;
+    bool MissionFrameCurrent(const SealedMissionFrame& frame)const{
+        return frame && frame->interval==interval && frame->classic.destination==scene.destinations[0].initial.destination;
+    }
     std::array<uint32_t,255> paletteTarget{};
     static bool MissionPublicationEnabled(){return std::string(std::getenv("OPENFODDER_PRESENT_MISSION_LAYERS"))=="1";}
     bool MissionAuditActive(){return active;}bool isLoadedImage(){return loaded;}bool isPaletteAdjusting(){return adjusting;}
@@ -83,8 +88,10 @@ struct cFodder {
     bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mInterruptCallback=false;
     uint64_t mPresentationScene=1;
 } fodder; cFodder* g_Fodder=&fodder;
-struct cWindow {SDL_Renderer* mRenderer=nullptr;int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&);};
-'''+'int cWindow::TryRenderMissionHD'+method+r'''
+struct cWindow {SDL_Renderer* mRenderer=nullptr;int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&);
+    MissionHDInput PrepareMissionHD(cSurface*,const SealedMissionFrame&);
+    int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const MissionHDInput&);};
+'''+'static const char* MissionHDRendererRejection'+method+r'''
 static void env(const char* k,const char* v){
 #ifdef _WIN32
     _putenv_s(k,v);
@@ -165,6 +172,22 @@ int main(){
         image.scene.layers[0].soldier.resource.offset++;assert(win.TryRenderMissionHD(&image,src,dst)==-1);
     }
     env("OPENFODDER_SOLDIER_BATCH","0");image.scene.layers={body};
+    env("OPENFODDER_SOLDIER_HD","12");
+    auto sealed=std::make_shared<MissionFrame>();sealed->orders=image.scene;
+    sealed->classic.destination=image.scene.destinations[0].initial.destination;sealed->interval=image.interval;
+    const auto frozen=win.PrepareMissionHD(&image,sealed);
+    assert(!frozen.rejection && frozen.frame==sealed);
+    const auto originalScene=image.scene;
+    image.scene.layers.clear();image.adjusting=true;
+    auto* savedFodder=g_Fodder;g_Fodder=nullptr;
+    const int verifiedBefore=image.verified;
+    assert(win.RenderSealedMissionHD(&image,src,dst,frozen)==1);
+    assert(image.verified==verifiedBefore); // No recapture, oracle or world reads.
+    ++image.interval;assert(win.RenderSealedMissionHD(&image,src,dst,frozen)==-1);--image.interval;
+    g_Fodder=savedFodder;image.scene=originalScene;image.adjusting=false;
+    assert(win.RenderSealedMissionHD(&image,src,dst,frozen)==1);
+    std::cout<<"PASS sealed HD: live world absent, source orders mutated, no recapture, stale interval rejected\n";
+
     for(const char* d:{"0","bad","9"}){env("OPENFODDER_SOLDIER_HD",d);assert(win.TryRenderMissionHD(&image,src,dst)==-1);}
     #include "ordered_window_cases.inc"
 #endif

@@ -42,6 +42,7 @@ def build():
 #include <atomic>
 #include <stdexcept>
 #include "Utils/ScreenTransform.hpp"
+#include "Utils/MissionHDInput.hpp"
 #include "Utils/PresentationOptions.hpp"
 #include "Utils/ResolvedSpriteResource.hpp"
 using int16=int16_t;
@@ -82,7 +83,8 @@ struct cWindow{
  cDimension GetWindowSize(){return {640,mScreenSize.mHeight*2};}
  int hdCalls=0;
  int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&){++hdCalls;return -1;}
- void BeginVideoPresentation();void RenderAt(cSurface*,bool=false);void RenderShrunk(cSurface*);void FrameEnd();void InvalidateScreenTransform();
+ int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const openfodder::MissionHDInput&){++hdCalls;return -1;}
+ void BeginVideoPresentation();void RenderAt(cSurface*,bool=false,const openfodder::MissionHDInput* =nullptr);void RenderShrunk(cSurface*);void FrameEnd();void InvalidateScreenTransform();
  openfodder::ScreenMouseResult MapMissionMouse(int,int,int16&,int16&);
 };
 struct Params{
