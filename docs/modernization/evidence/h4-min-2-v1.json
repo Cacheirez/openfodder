@@ -75,7 +75,7 @@
       "sha256": "93f7ae24d09b982afdf572ca8f1f9822ed1df2a41b422e091b8cb00bd01ebd43"
     },
     "min2-win-build.log": {
-      "recovery": "workspace build/h4-min/min2-win-build.log",
+      "recovery": "Build log superseded during MIN.3 rebuild; original hash retained, reconstruct from commit 123f0d5f. Final candidate log: workspace build/h4-min/min3-win-build.log.",
       "sha256": "e1069082e930bd254a2371391ce2facb187157bc68c2c842625ed8347abeeb7c"
     },
     "min2-player-catalog.log": {

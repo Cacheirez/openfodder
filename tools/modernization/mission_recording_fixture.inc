@@ -1,4 +1,5 @@
 #include "Utils/MissionHDInput.hpp"
+#include "Utils/MissionFrameMetrics.hpp"
 // GPL-3.0-or-later. Actual methods appended by the Python driver.
 #include "Utils/ResolvedSpriteResource.hpp"
 #include <functional>

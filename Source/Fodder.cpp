@@ -3258,6 +3258,7 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
         ? cSurface::MissionPresentationRepeats(mStartParams->mUnitTesting) : 1;
     // Seal once at the old conversion point, including zero presentations.
     // Production, late fades, Save/Restore and events remain in their old places.
+    const auto sealStart = openfodder::MissionFrameMetrics::get().now();
     openfodder::SealedMissionFrame missionFrame;
     openfodder::PresentationTarget classicFrame;
     if (missionPresentation) {
@@ -3271,8 +3272,10 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
     // HD consumes this context, never the live world between presentations.
     const auto hdInput = missionPresentation
         ? mWindow->PrepareMissionHD(pSurface, missionFrame) : openfodder::MissionHDInput{};
+    if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, sealStart);
     for (int presentation = 0; presentation < presentations; ++presentation)
     {
+        const auto consumeStart = openfodder::MissionFrameMetrics::get().now();
         if (missionPresentation)
         {
             if (missionFrame) {
@@ -3295,6 +3298,7 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
             mWindow->RenderAt(pSurface, missionPresentation, missionPresentation ? &hdInput : nullptr);
         }
         mWindow->FrameEnd();
+        if (missionPresentation) openfodder::MissionFrameMetrics::get().recordConsume(consumeStart);
     }
 
     // if(pRestoreSurface)

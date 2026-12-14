@@ -22,6 +22,7 @@
 
 #include "Utils/ScreenTransform.hpp"
 #include "Utils/MissionHDInput.hpp"
+#include "Utils/MissionFrameMetrics.hpp"
 #include <mutex>
 #include <atomic>
 

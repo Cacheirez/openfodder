@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 
 from compare_gameplay_traces import read_trace, diff_value, META_FIELDS
 from ordered_soldier_coverage import report
@@ -63,10 +64,22 @@ def check(a):
            '--campaign','Cannon Fodder','--mission','1','--phase','1','--skipbriefing']
     if a.alternate_mouse:
         cmd.append('--alternate-mouse')
+    if getattr(a,'h4_metrics',False): env['OPENFODDER_H4_METRICS']='1'
+    started=time.perf_counter()
     with log.open('w') as stream:
         proc = subprocess.run(cmd,cwd=data,env=env,stdout=stream,
             stderr=subprocess.STDOUT,check=False,timeout=180)
-    (out/'execution.json').write_text(json.dumps(dict(exit_code=proc.returncode,
+    elapsed=time.perf_counter()-started
+    if getattr(a,'h4_metrics',False):
+        rows=[json.loads(line.split(': ',1)[1]) for line in log.read_text().splitlines() if line.startswith('H4_SEALED_METRICS: ')]
+        assert len(rows)==1,'Expected bounded H4 metrics'
+        metrics=rows[0]
+        assert not metrics['incomplete'] and metrics['sealed']>0
+        assert metrics['retained_between_calls']==metrics['retained_at_exit']==0
+        assert metrics['consume']['count']==metrics['seal']['count']*a.presentations
+        assert all(metrics[k]['count']==metrics[k]['samples'] for k in ('seal','consume','compose')), 'Metrics sample cap reached'
+        (out/'h4-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
+    (out/'execution.json').write_text(json.dumps(dict(exit_code=proc.returncode,elapsed_seconds=elapsed,
         executable_sha256=sha(exe),manifest_sha256=sha(candidate/'candidate-manifest.json')),indent=2)+'\n')
     trace = out/'traces'/reference.name
     actual_meta, actual = read_trace(trace)
@@ -144,6 +157,7 @@ if __name__ == '__main__':
     parser.add_argument('--density',type=int,choices=(8,12),required=True)
     parser.add_argument('--presentations',type=int,choices=(0,1,5),default=1)
     parser.add_argument('--alternate-mouse',action='store_true')
+    parser.add_argument('--h4-metrics',action='store_true',help='Require complete bounded seal/consume/composition metrics and no retained input')
     parser.add_argument('--terrain-snapshot',action='store_true',
         help='Export one private native terrain diagnostic when supported by the probe')
     parser.add_argument('--terrain-fragment',action='store_true',

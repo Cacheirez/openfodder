@@ -54,6 +54,7 @@ def build():
 #include "Utils/OrderedSoldierCoverage.hpp"
 #include "Utils/PaletteTransfer.hpp"
 #include "Utils/MissionHDInput.hpp"
+#include "Utils/MissionFrameMetrics.hpp"
 #include "native_walk_snapshot.hpp"
 #include <set>
 #undef OPENFODDER_HD_WINDOW_FIXTURE

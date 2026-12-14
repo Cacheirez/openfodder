@@ -10890,11 +10890,11 @@
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",
-    "Source/Fodder.cpp": "9b8339b9fa7c498df18d49725e68c8ffb8dd4e21ed69c395400b95ae8579777e",
+    "Source/Fodder.cpp": "ae52ba61eec8de5a9442a9f50f70b567ff6581685b5b1b4ebc53f550352504c8",
     "Source/Fodder.hpp": "6683f25d1b3e46fc17fec137a6c43df7d9911bcf059bc2252b3e3969f838fbe9",
     "Source/Squad.cpp": "4fea7633314978cf1f6aeb2284144890c006a334d41e2460450e54093cbf4061",
     "Source/CampaignSelect.cpp": "0bc4d210f07a0a7ae0e4c880837ff2b30f0c9ab6567f3dfffe9d80ea11390078",
-    "Source/WindowHD.cpp": "283540790b0463606934fb9fb79d2bd39a5b4a962cb66182feeb4ad78fa74477",
+    "Source/WindowHD.cpp": "47b731275fde74a19d8d9a9bf9e429513ad9ad05bf9dddca02875e33175f12fa",
     "Source/Map/Original.cpp": "6c241a5c1b7f717c50b6497346d4c1a37a084ea84c7ef39a93cffc99fd1a0d0f",
     "Source/Map/MapRuntime.cpp": "05438b8fecad85b219c169d90db0867cfb750d59f14be150ae5b0b2afc2902f6"
   },

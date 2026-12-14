@@ -378,11 +378,15 @@ public:
                 std::fprintf(stderr, "MISSION_LAYER_PRESENT: classic fallback (missing or incompatible interval)\n");
             return {};
         }
-        auto frame = std::make_shared<openfodder::MissionFrame>();
-        frame->orders = VerifyMissionAudit(other, &frame->classic);
-        if (frame->orders.destinations.empty()) return {};
-        frame->interval = recording->interval;
-        return frame;
+        try {
+            auto frame = std::make_shared<openfodder::MissionFrame>();
+            frame->orders = VerifyMissionAudit(other, &frame->classic);
+            if (frame->orders.destinations.empty()) return {};
+            frame->interval = recording->interval;
+            return frame;
+        } catch (const std::bad_alloc&) {
+            return {}; // Extra retained-input allocation failed; classic stays independent.
+        }
     }
     bool MissionFrameCurrent(const openfodder::SealedMissionFrame& frame) const {
         if (!frame) return false;

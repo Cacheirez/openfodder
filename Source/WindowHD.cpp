@@ -208,6 +208,7 @@ int cWindow::RenderSealedMissionHD(cSurface* image,const SDL_FRect& src,const SD
     const auto& paletteReference=input.paletteReference;
     const bool paletteTransition=input.paletteTransition, frozenPause=input.frozenPause;
     try {
+        const auto compositionStart=openfodder::MissionFrameMetrics::get().now();
         if(input.ordered){
             const bool hybrid=input.hybrid;
             const unsigned density=input.density;
@@ -249,6 +250,7 @@ int cWindow::RenderSealedMissionHD(cSurface* image,const SDL_FRect& src,const SD
             auto frame=openfodder::ComposeOrderedSoldierArt(scene,current.destination,density,
                 [&](const openfodder::PreparedSpriteDraw&){return resolvedCommands.at(commandIndex++);},
                 64u*1024u*1024u,terrainEnabled?&terrain:nullptr);
+            openfodder::MissionFrameMetrics::get().recordComposition(frame,compositionStart);
             if(frozenPause)openfodder::ApplyOrderedPauseText(frame,
                 input.pauseText);
             if(!frame.complete()){coverage.finish("no-body");return classic("ordered-no-body");}
