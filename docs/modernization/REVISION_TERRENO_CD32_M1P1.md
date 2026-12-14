@@ -1,10 +1,10 @@
 # Revisión del fragmento de terreno CD32 M1P1
 
-**En preparación; CI y preflight pendientes.** La valoración favorable de Miguel del piloto de personajes con suelo clásico permite este fragmento mínimo, ya autorizado. Este documento no declara aceptación visual del terreno ni entrega un candidato pendiente de cualificar.
+**PASS técnico; revisión visual/jugable de Miguel pendiente.** CI 5/5 del commit `23e7208d`, Source `5fb52c2f6fe3069c4480928b150c919c6430f071`; H3 Windows/Linux y ocho controles CD32 pasan. La valoración favorable del piloto de personajes con suelo clásico permite este fragmento mínimo ya autorizado. No se declara aceptación visual por esos resultados.
 
 Se reutiliza la hierba existente a 8×/12× en **una única casilla del mapa original**, coordenadas (10, 2), de 16×16 lógicos. Está en la parte superior del claro, por encima de la vegetación central. Conserva su posición y sus vecinos; no sustituye todas las apariciones del tile 0. Personajes y efectos usan el candidato CD32 ya probado.
 
-El lanzador previsto es `PROBAR_CD32_TERRENO_M1P1.cmd`, en la raíz permanente indicada por `OPENFODDER_DEV_ROOT`. Se prepara por separado cuando pasen las pruebas requeridas. El piloto anterior `PROBAR_CD32_M1P1.cmd` conserva personajes HD y terreno clásico para comparar; el control completamente clásico sigue disponible. Ventana maximizable y sonido desactivado, como en la revisión anterior.
+El lanzador previsto es `PROBAR_CD32_TERRENO_M1P1.cmd`, en la raíz permanente indicada por `OPENFODDER_DEV_ROOT`. Está preparado por separado; preflight híbrido 8×/12× y clásico PASS. El piloto anterior `PROBAR_CD32_M1P1.cmd` conserva personajes HD y terreno clásico para comparar; el control completamente clásico sigue disponible. Ventana maximizable y sonido desactivado, como en la revisión anterior.
 
 ## Prueba de Miguel, después de la cualificación
 
@@ -21,7 +21,7 @@ La composición procesa clear, tiles y escrituras OR en sus turnos nativos; cons
 
 La primera fila parcialmente recortada del tile tiene un recorrido nativo de planos distinto: en ese caso se mantiene el dibujo clásico válido de esa casilla. Un mapa modificado cuya identidad no esté cualificada provoca recuperación segura; no se atribuye cobertura a variantes de destrucción no probadas. Los intervalos iniciales sin cuerpos siguen clásicos. Estas limitaciones deben distinguirse de un defecto nuevo.
 
-Evidencia: [contrato real](evidence/cd32-terrain-contract-v1.json), [cualificación local](evidence/cd32-terrain-local-qualification-v1.json). El PASS técnico, incluidas las publicaciones HD, no sustituye la valoración jugando de Miguel.
+Evidencia: [contrato real](evidence/cd32-terrain-contract-v1.json), [cualificación local](evidence/cd32-terrain-local-qualification-v1.json), [CI 5/5](evidence/cd32-terrain-ci-v1.json) y [preflight](evidence/cd32-terrain-review-v1.json). El PASS técnico, incluidas las publicaciones HD, no sustituye la valoración jugando de Miguel.
 
 ## Reproducción técnica y recuperación
 

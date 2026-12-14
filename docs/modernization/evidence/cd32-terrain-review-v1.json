@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "scope": "Original CD32 M1P1/mapm1, one grass cell (10,2)",
+  "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82",
+  "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+  "densities": {
+    "8": {
+      "manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "rgba_bytes": 26939904
+    },
+    "12": {
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "rgba_bytes": 60614784
+    }
+  },
+  "campaign_sha256": "b99ca76b38f86b7c061e74d97fa7783cd7ba1417e9e2965fbdd673897fa766a2",
+  "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
+  "ci_commit": "23e7208d5800289d46c0a66589c52c3f12378cdd",
+  "limitations": [
+    "No visual acceptance inferred",
+    "No sound",
+    "Close after M1P1; later phases outside scope",
+    "Native partially cropped first row of the selected cell remains classic"
+  ],
+  "status": "PASS technical preparation and preflight; Miguel visual/gameplay review pending",
+  "preflight": {
+    "hybrid_8x": "PASS",
+    "hybrid_12x": "PASS",
+    "classic": "PASS",
+    "accepted_previous_actor_pilot": "PASS",
+    "game_opened_automatically": false
+  },
+  "launcher": {
+    "cmd": "PROBAR_CD32_TERRENO_M1P1.cmd",
+    "script": "Probar-CD32-Terreno-M1P1.ps1",
+    "cmd_sha256": "cd7a6d8454783c9b46156e73e4e84a5acaafe2abc55986fba558f4263c4a059a",
+    "script_sha256": "bf117db66f707f22a553c962a36155b94d0285ce43e708401d96b33578af4ffe"
+  },
+  "private_data": "277 original CD32 files checked by launcher; no commercial data or native preview published"
+}

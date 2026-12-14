@@ -74,10 +74,19 @@ int main(int argc,char** argv){try{
     }
     MissionLayer write;write.destination=dest.initial.destination;write.operation=MissionLayerOperation::Pixels;
     const auto at=48*w+208;
-    for(uint8_t value:{uint8_t(0),uint8_t(7)})for(bool bitOr:{false,true}){
+    auto nativeIndices=indices;RasterizeTerrain(draw,nativeIndices.data(),w,nativeIndices.size());
+    for(uint8_t value:{uint8_t(0),nativeIndices[at]})for(bool bitOr:{false,true}){
         auto s=scene;write.pixels.writes={{ptrdiff_t(at),value,bitOr}};s.layers.push_back(write);
         require(compose(s,&art).cells.count(at)==0,"later zero/equal/OR write erases HD");++compositions;
     }
+    auto overlap=scene;
+    overlap.layers[0].terrain.tiles.push_back({0,208,48,0,0,-1});
+    const auto covered=compose(overlap,&art);
+    for(size_t y=0;y<16;++y)for(size_t x=0;x<16;++x){
+        const auto n=(48+y)*w+208+x;
+        require(covered.cells.count(n)==size_t(nativeIndices[n]==0),"later equal native terrain OR erases HD exactly on its writes");
+    }
+    require(covered.background.pixels==classic.background.pixels,"overlap preserves native indexed result");++compositions;
     MissionLayer save;save.destination=dest.initial.destination;save.operation=MissionLayerOperation::Save;
     MissionLayer restore=save;restore.operation=MissionLayerOperation::Restore;
     auto s=scene;s.layers.push_back(save);s.layers.push_back(write);s.layers.push_back(restore);

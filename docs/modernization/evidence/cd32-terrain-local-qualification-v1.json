@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PASS local H3 and bounded terrain qualification; remote CI and Miguel review pending",
+  "status": "PASS technical qualification; remote CI 5/5 and preflight PASS; Miguel visual/gameplay review pending",
   "commit": "1664dbe96c7bb0551239cc5469912f2cdd6519db",
   "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
   "runtime": [
@@ -331,10 +331,11 @@
     "runs": 6,
     "per_run": {
       "crop_kernels": 256,
-      "compositions": 520,
+      "compositions": 521,
       "rejections": 7
     },
-    "palette": "RGB24 identity; SDL target FF alpha equals indexed 00 alpha; altered RGB rejected"
+    "palette": "RGB24 identity; SDL target FF alpha equals indexed 00 alpha; altered RGB rejected",
+    "native_equal_color_occlusion": "PASS: overwrite/OR zero and actual equal native index; later identical native terrain tile erases precisely its OR-write footprint, preserves indexed oracle"
   },
   "classic_terrain_equivalence": {
     "status": "PASS",
@@ -453,5 +454,13 @@
     "new": "617138519e623369451b90ffe3659099408c4a488a7981a942a0bd41cc169bfc",
     "all_other_generated_fields_equal": true,
     "H3_references_changed": false
-  }
+  },
+  "CI": {
+    "status": "PASS",
+    "runs": 5,
+    "commit": "23e7208d5800289d46c0a66589c52c3f12378cdd",
+    "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
+    "evidence": "cd32-terrain-ci-v1.json"
+  },
+  "review": "cd32-terrain-review-v1.json"
 }
