@@ -74,14 +74,43 @@ int main(){
   for(auto& layer:invalidScene.layers) if(layer.operation==openfodder::MissionLayerOperation::Soldier) {layer.soldier.soldier.generation=0;break;}
   bool invalidRejected=false;try{openfodder::ComposeMissionLayers(invalidScene);}catch(const std::invalid_argument&){invalidRejected=true;}
   assert(invalidRejected);
+  // Freeze the input before destroying producer resources. A later source write
+  // must not change its private composition, and stale intervals cannot publish.
+  const auto sealed = a.SealRecordedMission(&b);
+  if(publishing) {
+   assert(sealed && sealed->classic.pixels==expected.pixels);
+   assert(openfodder::RasterizeMissionLayers(sealed->orders,a.mPresentationDestination).pixels==expected.pixels);
+  } else assert(!sealed);
   const auto logicalBefore=logical(a);const int effects=engine.effects,requests=engine.requests;
-  for(int i=0;i<n;++i){engine.Video_SurfaceRender();frames+=repeats;if(repeats)assert(window.pixels.back()==expected.pixels);}
+  static cSurface* boundarySource=nullptr;
+  static int consumed=0;
+  if(publishing && repeats==5 && n>0) {
+   boundarySource=&a; consumed=0;
+   // Simulate a source mutation between consumers. The fifth consumer must use
+   // the same sealed image; production is restored before the next call.
+   window.afterFrame=[](){
+    ++consumed;
+    if(consumed==1 || consumed==5) boundarySource->GetSurfaceBuffer()[40*80+70]^=1;
+   };
+  }
+  for(int i=0;i<n;++i){engine.Video_SurfaceRender();window.afterFrame=nullptr;frames+=repeats;if(repeats)assert(window.pixels.back()==expected.pixels);}
+  if(publishing && repeats==5 && n>0)assert(consumed==5);
   assert(window.frames==n*repeats);
   for(const auto& pixels:window.pixels)assert(pixels==expected.pixels);
   assert(logical(a)==logicalBefore&&engine.effects==effects&&engine.requests==requests);
   std::fill(engine.sprite.begin(),engine.sprite.end(),0);engine.sprite.clear();engine.sprite.shrink_to_fit();
   engine.mTile_BaseBlk.reset();engine.mTile_SubBlk.reset();ag.mBlkData.reset();sidebar.clear();
   assert(openfodder::RasterizeMissionLayers(scene,a.mPresentationDestination).pixels==expected.pixels);
+  if(sealed) {
+   a.GetSurfaceBuffer()[40*80+70]^=1;
+   assert(openfodder::RasterizeMissionLayers(sealed->orders,a.mPresentationDestination).pixels==expected.pixels);
+   assert(sealed->classic.pixels==expected.pixels);
+   a.GetSurfaceBuffer()[40*80+70]^=1;
+   cSurface otherDestination(80,64); fill(otherDestination,99,false);
+   const auto beforeOther=otherDestination.CaptureRGBLayer();
+   assert(!otherDestination.ApplyRecordedMission(sealed));
+   assert(*beforeOther.pixels==*otherDestination.CaptureRGBLayer().pixels);
+  }
   a.Restore();a.VerifyMissionAudit(&b); // real Restore registered, including zero presentations
   // Deliberate untracked write must be detected, not patched from a pixel diff.
   a.GetSurfaceBuffer()[40*80+70]^=1;bool rejected=false;
@@ -89,6 +118,11 @@ int main(){
   a.GetSurfaceBuffer()[40*80+70]^=1;
   auto prior=a.mMissionAudit;
   a.BeginMissionAudit(&b,true);assert(a.mMissionAudit!=prior&&a.mMissionAudit->scene.layers.empty());
+  if(sealed) {
+   const auto beforeStale=a.CaptureRGBLayer();
+   assert(!a.ApplyRecordedMission(sealed));
+   assert(*beforeStale.pixels==*a.CaptureRGBLayer().pixels);
+  }
   a.clearBuffer(17);a.Restore();a.VerifyMissionAudit(&b);
   // Pause/unsupported scenes discard the diagnostic interval; re-entry takes fresh state.
   a.BeginMissionAudit(&b,false);assert(!a.MissionAuditActive()&&!b.MissionAuditActive());

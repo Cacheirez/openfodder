@@ -1,6 +1,6 @@
 # Propuesta H4 mínimo — entrada de presentación cerrada
 
-14-12-2026. **PROPUESTO; implementación NO autorizada.** Preparación solicitada por Miguel tras completar el piloto CD32 y la casilla de terreno. Plan 2.74 vigente; no cierra H4 global ni autoriza scroll, 16:9, arte, escenarios nuevos o fase B.
+14-12-2026. **Autorizado por Miguel tras presentar esta propuesta: H4.MIN.1–3 hasta revisión visual/jugable.** El texto siguiente conserva la delimitación sometida a autorización; el estado vigente lo fija el control operativo del plan. Preparación solicitada por Miguel tras completar el piloto CD32 y la casilla de terreno. Plan 2.74 vigente; no cierra H4 global ni autoriza scroll, 16:9, arte, escenarios nuevos o fase B.
 
 ## Objetivo y alcance que se somete a autorización
 

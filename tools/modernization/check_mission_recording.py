@@ -1,7 +1,7 @@
 """Actual producer adapters and coordinator hooks under shadow recording.
 Synthetic resources, simulation and SDL. Not a real-video engine replay.
 """
-import os, re, subprocess, tempfile
+import argparse, os, re, subprocess, tempfile
 from pathlib import Path
 from audit_contract import without_audit, without_soldier_hook, HOOKS
 from check_final_timer_equivalence import function
@@ -9,6 +9,10 @@ from check_pause_presentation import build_code
 BASELINE='fb44314e6baedd17691e7ac9c9ac9fedab495994'
 
 def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--emit',type=Path,help='Emit the real C++ fixture for another compiler')
+ parser.add_argument('--exe',type=Path,help='Run an already-built fixture with the complete mode matrix')
+ args=parser.parse_args()
  root=Path(__file__).resolve().parents[2]
  paths=['Source/Graphics.cpp','Source/PC/Graphics_PC.cpp','Source/Amiga/Graphics_Amiga.cpp','Source/Surface.cpp','Source/Fodder.cpp']
  current={p:(root/p).read_text() for p in paths}
@@ -38,9 +42,12 @@ def main():
  for name in ('Interrupt_Redraw','Video_SurfaceRender','Phase_Paused'):
   code+=raw('Source/Fodder.cpp','void cFodder::'+name+'(')+'\n'
  code+=(root/'tools/modernization/mission_recording_cases.inc').read_text()
+ if args.emit:
+  args.emit.write_text(code);return
  with tempfile.TemporaryDirectory(prefix='mission-recording-') as td:
   src=Path(td)/'test.cpp';exe=Path(td)/'test';src.write_text(code)
-  subprocess.run(['g++','-std=c++14','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all','-pthread','-I',str(root/'Source'),str(src),'-o',str(exe)],check=True)
+  if args.exe: exe=args.exe.resolve()
+  else: subprocess.run(['g++','-std=c++14','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all','-pthread','-I',str(root/'Source'),str(src),'-o',str(exe)],check=True)
   digests=[]
   for pose, publication, schedule in [(pose,pub,n) for pose in ('0','1') for pub,n in [('0','5'),('1','0'),('1','1'),('1','5')]]:
    result=subprocess.run([str(exe)],check=True,text=True,stdout=subprocess.PIPE,env={**os.environ,'OPENFODDER_AUDIT_MISSION_LAYERS':'1' if publication=='0' else '0','OPENFODDER_PRESENT_MISSION_LAYERS':publication,'OPENFODDER_REPLACE_SOLDIER_POSE':pose,'OPENFODDER_TEST_MISSION_PRESENTATIONS':schedule,'ASAN_OPTIONS':os.environ.get('ASAN_OPTIONS','detect_leaks=0')})

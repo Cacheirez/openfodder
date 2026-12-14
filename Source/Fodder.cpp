@@ -3256,22 +3256,27 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
         !pSurface->isLoadedImage();
     const int presentations = missionPresentation
         ? cSurface::MissionPresentationRepeats(mStartParams->mUnitTesting) : 1;
-    // Omission skips conversion/upload/SDL presentation, never production or events.
-    // The oracle must still run at the late-palette point for a zero-frame test.
-    if (presentations == 0) pSurface->VerifyMissionAudit(mSurfaceFinal);
+    // Seal once at the old conversion point, including zero presentations.
+    // Production, late fades, Save/Restore and events remain in their old places.
+    openfodder::SealedMissionFrame missionFrame;
+    openfodder::PresentationTarget classicFrame;
+    if (missionPresentation) {
+        missionFrame = pSurface->SealRecordedMission(mSurfaceFinal);
+        if (!missionFrame) {
+            pSurface->VerifyMissionAudit(mSurfaceFinal);
+            classicFrame = openfodder::RasterizeMissionPresentation(
+                {pSurface->CapturePresentation()});
+        }
+    }
     for (int presentation = 0; presentation < presentations; ++presentation)
     {
         if (missionPresentation)
         {
-            // Capture at the old conversion point, not at Interrupt_Redraw: the
-            // main cycle can still change sprites and the effective palette.
-            // All producers, Save/Restore and their logical effects stay in place.
-            if (!pSurface->PresentRecordedMission(mSurfaceFinal))
-            {
-                pSurface->VerifyMissionAudit(mSurfaceFinal);
-                const openfodder::MissionPresentation scene{pSurface->CapturePresentation()};
-                const auto presented = openfodder::RasterizeMissionPresentation(scene);
-                pSurface->ApplyPresentation(presented);
+            if (missionFrame) {
+                if (!pSurface->ApplyRecordedMission(missionFrame))
+                    throw std::runtime_error("mission publication: sealed destination or interval changed");
+            } else if (!pSurface->ApplyPresentation(classicFrame)) {
+                throw std::runtime_error("mission publication: classic destination changed");
             }
         }
         else

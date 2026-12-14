@@ -25,6 +25,7 @@
 #include "Utils/PausePresentation.hpp"
 #include "Utils/MissionPresentation.hpp"
 #include "Utils/MissionLayers.hpp"
+#include "Utils/MissionFrame.hpp"
 #include "Utils/SoldierArt.hpp"
 #include <cstdlib>
 #include <mutex>
@@ -351,8 +352,8 @@ public:
             std::fprintf(stderr, "MISSION_LAYER_AUDIT: verified real producer interval\n");
         return scene;
     }
-    bool PresentRecordedMission(cSurface* other) {
-        if (!MissionPublicationEnabled()) return false;
+    openfodder::SealedMissionFrame SealRecordedMission(cSurface* other) {
+        if (!MissionPublicationEnabled()) return {};
         const auto recording = std::atomic_load(&mMissionAudit);
         bool compatible = bool(recording);
         if (recording) {
@@ -375,16 +376,26 @@ public:
             static std::atomic<bool> announced{false};
             if (!announced.exchange(true))
                 std::fprintf(stderr, "MISSION_LAYER_PRESENT: classic fallback (missing or incompatible interval)\n");
-            return false;
+            return {};
         }
-        openfodder::PresentationTarget target;
-        if (VerifyMissionAudit(other, &target).destinations.empty()) return false;
-        if (!ApplyPresentation(target))
-            throw std::runtime_error("mission publication: destination changed after verification");
+        auto frame = std::make_shared<openfodder::MissionFrame>();
+        frame->orders = VerifyMissionAudit(other, &frame->classic);
+        if (frame->orders.destinations.empty()) return {};
+        frame->interval = recording->interval;
+        return frame;
+    }
+    bool ApplyRecordedMission(const openfodder::SealedMissionFrame& frame) {
+        if (!frame) return false;
+        const auto recording = std::atomic_load(&mMissionAudit);
+        if (!recording || recording->interval != frame->interval) return false;
+        if (!ApplyPresentation(frame->classic)) return false;
         static std::atomic<bool> announced{false};
         if (!announced.exchange(true))
             std::fprintf(stderr, "MISSION_LAYER_PRESENT: published verified orders\n");
         return true;
+    }
+    bool PresentRecordedMission(cSurface* other) {
+        return ApplyRecordedMission(SealRecordedMission(other));
     }
     openfodder::PresentationSurface CapturePresentation() const;
     bool isLoadedImage() const { return mIsLoadedImage; }
