@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.3",
+  "date": "2026-12-14",
+  "status": "BLOCKED launcher preflight by Windows security; technical qualification PASS",
+  "candidate_commit": "adf3ece2fc673537ee5c8d6659a7a65acbe95965",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "technical_ci": "PASS 5/5",
+  "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+  "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+  "review": "permanent environment private/cd32-h4-minimum-review-v1",
+  "launcher": "PROBAR_CD32_H4_MINIMO.cmd",
+  "launcher_cmd_sha256": "d9fa8339c80dd25700417658b49d0c6eeb103e16f2e0df0ce7b4db364d6f85a2",
+  "launcher_ps1_sha256": "dbfbd96426288892636593a9d6147eb20cb1952e8a1208f081c27f24f9d61d5b",
+  "attempt": {
+    "command": "PROBAR_CD32_H4_MINIMO.cmd -Comprobar",
+    "exit_code": 1,
+    "expected": "PASS hash/scope/budget preflight, without launching game",
+    "observed": [
+      "Error en la comprobacion de AuthorizationManager",
+      "SecurityError / UnauthorizedAccess"
+    ],
+    "log_recovery": "workspace build/h4-min/min3c-review-preflight-12x.log",
+    "log_sha256": "fdd893ef05323cc6af0867c221e5feca93dd7205707b68c0f1e0741d0a420e3a"
+  },
+  "preflight": {
+    "12x_hybrid": "BLOCKED before script execution",
+    "8x_hybrid": "PENDING; not attempted after security rejection",
+    "classic": "PENDING; not attempted after security rejection"
+  },
+  "guards": {
+    "review_qualified": false,
+    "review_technical_qualified": true,
+    "launch_ready": false,
+    "game_launched": false,
+    "sessions_created": 0,
+    "policy_changes": false,
+    "bypass": false,
+    "retry_after_rejection": false
+  },
+  "recovery": "Original pilot/terrain review and launchers intact; two earlier H4 binaries retained privately with their metadata; Source and focused evidence in Git",
+  "next": "Miguel resolves or authorizes execution through the permitted Windows security path; after explicit unblock, restore technical-qualified launch gate and run normal 12x/8x/classic preflight before asking visual/gameplay review"
+}

@@ -1,0 +1,46 @@
+# Revisión jugable de H4 mínimo — CD32 M1P1
+
+14-12-2026. **PASS técnico local y CI 5/5; preflight BLOQUEADO por Windows (`AuthorizationManager / UnauthorizedAccess`).** La ejecución de `PROBAR_CD32_H4_MINIMO.cmd -Comprobar` terminó con código 1 antes de ejecutar el script. Se detuvo sin reintento, bypass ni cambio de políticas; no se abrió el juego y no se creó ninguna sesión. La copia permanece `qualified=false / launch_ready=false`, aunque `technical_qualified=true`. Hace falta intervención de Miguel por la vía autorizada de seguridad de Windows; después se retomará el preflight normal 12×/8×/clásico. Aceptación visual/jugable pendiente. [CI](evidence/h4-min-3-ci-v1.json), [bloqueo y recuperación](evidence/h4-min-3-review-v1.json).
+
+## Qué aporta
+
+La presentación recibe una entrada retenida: órdenes, identidades, recursos, paleta tardía, contexto HD, decisiones de catálogos y opciones de ventana/ratón. Se prepara una vez y se consume sin volver a consultar el mundo para componer la misión o calcular su transformación de salida. Los destinos y SDL siguen validándose antes de publicar; la entrada del usuario conserva sus protecciones de escena vigente.
+
+El aspecto esperado es el del piloto ya probado: personajes/efectos existentes y una casilla de hierba HD en (10,2). Este incremento prepara la arquitectura para una propuesta posterior de scroll; conserva la cadencia y las decisiones nativas de la simulación. H4 global sigue abierto. Scroll, 60 Hz, 16:9, nuevas familias/terreno/escenarios y fase B conservan sus autorizaciones separadas.
+
+## Cómo probar después del desbloqueo y del preflight
+
+En la raíz permanente `OpenFodderDev`, abrir `PROBAR_CD32_H4_MINIMO.cmd`. Usa por defecto modo híbrido y densidad 12×, con la misma ventana redimensionable del piloto. Admite los mismos parámetros:
+
+```bat
+PROBAR_CD32_H4_MINIMO.cmd -Densidad 8
+PROBAR_CD32_H4_MINIMO.cmd -Modo clasico
+PROBAR_CD32_H4_MINIMO.cmd -Comprobar
+```
+
+El último comando solo verifica archivos, hashes, alcance y presupuesto; no abre el juego. La copia nueva está en `private/cd32-h4-minimum-review-v1`, con ejecutable, SDL, datos y candidato propios. Los lanzadores y la revisión anteriores se conservan para comparar o recuperar. No se modifican los datos originales ni las partidas del usuario.
+
+1. Abrir y maximizar; comprobar proporciones y que el ratón seleccione y dé órdenes en el lugar indicado. Probar también el cambio de tamaño habitual.
+2. Mover ambos soldados, disparar y pasar por la casilla de hierba. Observar continuidad, sombras, recortes y oclusiones que aparezcan durante ese recorrido.
+3. Pausar y reanudar; comprobar que imagen, cursor y órdenes vuelvan a funcionar. Comunicar cualquier salto, desplazamiento, cambio de aspecto o recuperación clásica inesperada, junto con la acción que lo produjo.
+4. Cerrar al terminar **esta primera fase**. La campaña original sigue completa: no existe una barrera automática que impida avanzar. Las fases posteriores quedan fuera de esta revisión.
+
+La valoración necesaria es concreta: si la experiencia del piloto se mantiene correcta al mover, disparar, pausar, maximizar y usar el ratón. Informar de los casos no vistos; no hace falta recorrer una campaña ni aceptar terrenos nuevos. La hierba lisa conserva la aceptación acotada como una variedad, con la variedad futura ligada al mapa original.
+
+## Evidencia técnica y límites
+
+Candidato `adf3ece2`, Source `d5760c5dcac517660fdf97cc52f0c2b865ab5a05`. [Cualificación local](evidence/h4-min-3-local-v1.json): ocho controles CD32 Windows/Linux, 1899 estados exactos por control, 0/1/5 presentaciones; H3 original 11 fases/11.361 estados por sistema, dos pasadas por campaña. Los controles CD32 terminan por agotamiento de entrada: no acreditan victoria de misión.
+
+Los ocho informes de cobertura también coinciden exactamente con los del piloto de terreno anterior: decisiones por actor/estado/variante y número de publicaciones. Para compararlos solo se eliminó la ruta de cada log y se ordenaron las filas de sus tablas.
+
+Las fixtures ejecutan los cuerpos reales de registro, publicación, compositor HD y ventana con simulación/entrada controladas y SDL software/dobles donde corresponde. Retención independiente, cinco consumos sin mundo vivo, paletas tardías, orden/recortes, Save/Restore, pausa, destinos sustituidos y recuperación comprobados dentro de sus casos. ASan/UBSan Windows por separado y ASan/UBSan/LSan Linux pertinentes; 104 pruebas Python y el inventario de `mWasDrawn` intactos. Esto no sustituye la observación jugando ni demuestra todos los estados de CD32 o GPU real.
+
+En 12×/una presentación, el sellado p99 es 1,91 ms en Windows y 1,19 ms en Linux; la composición p99 es 7,72/3,79 ms respectivamente. La carga útil máxima de entrada es aproximadamente 2,16 MiB y la de texturas SDL 1,28 MiB, separadas de la vista de arte seleccionado: 727.488 bytes de píxeles referenciados a 12×. Esta última vista se solapa con los 60.614.784 bytes RGBA del catálogo completo y no se suma de nuevo como residencia adicional. Se registran también picos de sellado de 292/806 ms: incluyen el preflight/carga inicial; el percentil no los oculta ni garantiza latencia de arranque. El pico RAM Linux observado por muestreo es 93.114.368 bytes; Windows no dispone de ese muestreo auxiliar.
+
+Las medidas opt-in retienen como máximo 16.384 muestras por métrica; en estos controles se conservan todas. La entrada cuenta capacidades propias y recursos compartidos una sola vez por identidad de buffer. La salida y las texturas se expresan como carga útil de píxeles, sin atribuirles VRAM física ni incluir todos los metadatos de asignador/driver o buffers internos temporales. Las medidas se toman con carga local concurrente y SDL software: no constituyen una promesa de 60 Hz ni un benchmark comparativo entre sistemas.
+
+El monitor auxiliar de pico de RAM Windows fue detenido tras un rechazo `AuthorizationManager`, sin reintento ni cambio de políticas. Se conservan las medidas internas en ambos sistemas y el pico de RAM observado por muestreo Linux, con sus límites. Los avisos de compilador e instrumentos se distinguen de los errores del juego; no se atribuye LSan a Windows.
+
+## Continuación y puerta humana
+
+La tarea única actual es resolver el bloqueo del preflight por una vía autorizada de Windows y completar las tres comprobaciones normales, sin cambiar políticas desde esta tarea ni buscar otro ejecutor para sortear el rechazo. Solo después se solicitará a Miguel la valoración jugando y se corregirá un defecto acotado si lo describe. Tras esa puerta, proponer por separado el scroll visual reversible a 60 Hz: identidad temporal, cobertura de bordes/terreno y una fase o fixture con recorrido suficiente, manteniendo reloj y visibilidad lógica clásicos. La pequeña M1P1 no se fuerza como escenario de cámara. El viewport 16:9 depende de esa evidencia y de su autorización propia.
