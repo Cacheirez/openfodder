@@ -3270,8 +3270,12 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
         }
     }
     // HD consumes this context, never the live world between presentations.
-    const auto hdInput = missionPresentation
-        ? mWindow->PrepareMissionHD(pSurface, missionFrame) : openfodder::MissionHDInput{};
+    const auto hdInput = [&] {
+        auto input = missionPresentation
+            ? mWindow->PrepareMissionHD(pSurface, missionFrame) : openfodder::MissionHDInput{};
+        if (missionPresentation) input.window = mWindow->CaptureMissionWindowInput();
+        return input;
+    }();
     if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, sealStart);
     for (int presentation = 0; presentation < presentations; ++presentation)
     {

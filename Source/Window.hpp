@@ -76,6 +76,7 @@ class cWindow {
         void SetMissionCursorInBand(bool outside) { mMissionCursorInBand.store(outside); }
         bool IsMissionCursorInBand() const;
         unsigned FittedInputScene() const;
+        openfodder::MissionWindowInput CaptureMissionWindowInput() const;
         void InvalidateScreenTransform();
         void BeginVideoPresentation();
         openfodder::ScreenMouseResult MapMissionMouse(int x, int y, int16& mappedX, int16& mappedY);

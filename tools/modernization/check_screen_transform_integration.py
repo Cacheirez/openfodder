@@ -79,6 +79,7 @@ struct cWindow{
  std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;
  void SetMissionCursorInBand(bool v){mMissionCursorInBand.store(v);}
  bool IsMissionCursorInBand() const;unsigned FittedInputScene() const;
+ openfodder::MissionWindowInput CaptureMissionWindowInput() const;
  SDL_Renderer* GetRenderer(){return mRenderer;}
  cDimension GetWindowSize(){return {640,mScreenSize.mHeight*2};}
  int hdCalls=0;
@@ -105,7 +106,7 @@ struct cFodder{
 const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
 '''
     code=prefix
-    for sig in ['void cWindow::RenderAt(', 'void cWindow::RenderShrunk(', 'void cWindow::FrameEnd(',
+    for sig in ['openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput(', 'void cWindow::RenderAt(', 'void cWindow::RenderShrunk(', 'void cWindow::FrameEnd(',
                 'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
         code+=function(window,sig)+'\n'
     code+='cWindow*g_Window=nullptr; struct cVideoMPEG{SDL_Texture*mTexture=nullptr;int mVideoWidth=640,mVideoHeight=480;void Render();};\n'
@@ -121,6 +122,18 @@ int main(){
  assert(win.MapMissionMouse(100,100,x,y)==R::Blocked); // pending is not presented
  win.FrameEnd();
  assert(drawnSource.x==16 && drawnSource.y==16 && drawnDestination.w==640);
+ // The active mission sink consumes captured options even with no live world.
+ openfodder::MissionHDInput sealed;sealed.window=win.CaptureMissionWindowInput();
+ const auto priorSource=drawnSource,priorDestination=drawnDestination;
+ auto* savedFodder=g_Fodder;g_Fodder=nullptr;
+ for(int i=0;i<5;++i){
+  win.RenderAt(&image,true,&sealed);
+  assert(drawnSource.x==priorSource.x && drawnSource.y==priorSource.y && drawnSource.w==priorSource.w && drawnSource.h==priorSource.h);
+  assert(drawnDestination.x==priorDestination.x && drawnDestination.y==priorDestination.y && drawnDestination.w==priorDestination.w && drawnDestination.h==priorDestination.h);
+ }
+ g_Fodder=savedFodder;win.FrameEnd();
+ printf("PASS sealed window: five real RenderAt calls without live world; source crop and output transform unchanged\n");
+
  // Exhaustive legacy quantization at every window coordinate, PC and Amiga.
  int points=0;
  for(int h:{200,225}){

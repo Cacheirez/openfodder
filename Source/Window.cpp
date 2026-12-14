@@ -426,6 +426,18 @@ void cWindow::WindowDecrease() {
 	SetWindowSize( mScaler - 1 );
 }
 
+openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput() const {
+    openfodder::MissionWindowInput input;
+    input.sourceWidth=float(mScreenSize.mWidth);input.sourceHeight=float(mScreenSize.mHeight);
+    input.integerScaling=g_Fodder->mParams->mIntegerScaling;
+    input.transform=g_Fodder->mStartParams->ScreenTransformEnabled();
+    input.fit=g_Fodder->mStartParams->ScreenFitEnabled();
+    input.alternate=g_Fodder->mStartParams->mMouseAlternative;
+    input.mouseLocked=g_Fodder->mParams->mMouseLocked;
+    input.scene=FittedInputScene();
+    return input;
+}
+
 void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::MissionHDInput* pInput ) {
     {
         std::lock_guard<std::mutex> lock(mScreenTransformMutex);
@@ -435,12 +447,12 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::Missi
     }
 	SDL_FRect Src, Dest;
 
-	Src.w = (float)mScreenSize.mWidth;
-	Src.h = (float)mScreenSize.mHeight;
+	Src.w = pInput ? pInput->window.sourceWidth : (float)mScreenSize.mWidth;
+	Src.h = pInput ? pInput->window.sourceHeight : (float)mScreenSize.mHeight;
 	Src.x = 16.0f;
 	Src.y = 16.0f;
 
-	if (g_Fodder->mParams->mIntegerScaling || mWindowMode) {
+	if ((pInput ? pInput->window.integerScaling : g_Fodder->mParams->mIntegerScaling) || mWindowMode) {
 		Dest.w = (float)GetWindowSize().mWidth;
 		Dest.h = (float)GetWindowSize().mHeight;
 	}
@@ -470,19 +482,20 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::Missi
 
     const SDL_FRect classicDestination=Dest;
     openfodder::ScreenTransform transform;
-    const bool flag = g_Fodder->mStartParams->ScreenTransformEnabled();
-    const bool fitFlag=g_Fodder->mStartParams->ScreenFitEnabled();
+    const bool flag = pInput ? pInput->window.transform : g_Fodder->mStartParams->ScreenTransformEnabled();
+    const bool fitFlag=pInput ? pInput->window.fit : g_Fodder->mStartParams->ScreenFitEnabled();
     // The existing pause loop presents the main mission surface with the
     // default pMission=false. Fit that scene without publishing world input.
     const bool fitPause=!pMission && fitFlag &&
         pImage==g_Fodder->mSurface && g_Fodder->mPhase_In_Progress &&
         g_Fodder->mPhase_Paused && !g_Fodder->mPhase_ShowMapOverview &&
         !g_Fodder->mInterruptCallback && !pImage->isLoadedImage();
-    const unsigned inputScene=FittedInputScene();
+    const unsigned inputScene=pInput ? pInput->window.scene : FittedInputScene();
     // FIT is a presentation policy for every RenderAt scene, not a list of
     // named screens. Preserve each source crop and share its inverse with GUI.
     if ((pMission || fitFlag) && flag && (mWindowMode || fitFlag) &&
-        g_Fodder->mStartParams->mMouseAlternative && !g_Fodder->mParams->mMouseLocked)
+        (pInput ? pInput->window.alternate : g_Fodder->mStartParams->mMouseAlternative) &&
+        !(pInput ? pInput->window.mouseLocked : g_Fodder->mParams->mMouseLocked))
     {
         int ww=0,wh=0,pw=0,ph=0,lw=0,lh=0;
         float sx=0,sy=0;
@@ -494,7 +507,7 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::Missi
             viewport.w==pw && viewport.h==ph && !SDL_RenderClipEnabled(mRenderer) &&
             SDL_GetRenderLogicalPresentation(mRenderer,&lw,&lh,&logicalMode) &&
             logicalMode==SDL_LOGICAL_PRESENTATION_DISABLED) {
-            const bool fit=g_Fodder->mStartParams->ScreenFitEnabled();
+            const bool fit=fitFlag;
             if(fit && ww>0 && wh>0 && pw>0 && ph>0) {
                 const auto rect=openfodder::ScreenTransform::FitSource(pw,ph,
                     {Src.x,Src.y,Src.w,Src.h});

@@ -6,7 +6,14 @@
 
 namespace openfodder {
 class OrderedSoldierRegistry;
+struct MissionWindowInput {
+    float sourceWidth=0,sourceHeight=0;
+    bool integerScaling=false,transform=false,fit=false,alternate=false,mouseLocked=false;
+    unsigned scene=0;
+};
 struct MissionHDInput {
+    MissionWindowInput window;
+
     SealedMissionFrame frame;
     PresentationSurface current;
     PresentationTarget pauseText;
