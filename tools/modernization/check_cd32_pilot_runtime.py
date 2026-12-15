@@ -62,6 +62,8 @@ def check(a):
     log = out/'engine.log'
     cmd = [str(exe),'--appveyor','--unit-test','--nosound','--window','--amiga',
            '--campaign','Cannon Fodder','--mission','1','--phase','1','--skipbriefing']
+    if getattr(a,'audio',False):
+        cmd.remove('--nosound')
     if a.alternate_mouse:
         cmd.append('--alternate-mouse')
     if getattr(a,'h4_metrics',False): env['OPENFODDER_H4_METRICS']='1'
@@ -70,6 +72,8 @@ def check(a):
         proc = subprocess.run(cmd,cwd=data,env=env,stdout=stream,
             stderr=subprocess.STDOUT,check=False,timeout=180)
     elapsed=time.perf_counter()-started
+    if getattr(a,'audio',False):
+        assert 'Audio Device Initialization failed' not in log.read_text(), 'SDL audio stream failed'
     if getattr(a,'h4_metrics',False):
         rows=[json.loads(line.split(': ',1)[1]) for line in log.read_text().splitlines() if line.startswith('H4_SEALED_METRICS: ')]
         assert len(rows)==1,'Expected bounded H4 metrics'
@@ -132,6 +136,7 @@ def check(a):
     summary = dict(schema=1,status='PASS bounded state equivalence/publication; no mission victory or visual acceptance',
         platform=actual_meta['platform'],density=a.density,presentations=a.presentations,
         alternate_mouse=a.alternate_mouse,
+        audio_enabled=getattr(a,'audio',False),audio_driver='dummy',
         terrain_fragment=a.terrain_fragment,terrain_applied=sum(r['applied'] for r in terrain_rows),
         terrain_max_total_cells=max((r['cells_total'] for r in terrain_rows),default=0),
         samples=len(actual),exit_code=proc.returncode,outcomes=coverage['outcomes'],
@@ -157,6 +162,7 @@ if __name__ == '__main__':
     parser.add_argument('--density',type=int,choices=(8,12),required=True)
     parser.add_argument('--presentations',type=int,choices=(0,1,5),default=1)
     parser.add_argument('--alternate-mouse',action='store_true')
+    parser.add_argument('--audio',action='store_true',help='Exercise native audio with the SDL dummy device; not an audible playback test')
     parser.add_argument('--h4-metrics',action='store_true',help='Require complete bounded seal/consume/composition metrics and no retained input')
     parser.add_argument('--terrain-snapshot',action='store_true',
         help='Export one private native terrain diagnostic when supported by the probe')

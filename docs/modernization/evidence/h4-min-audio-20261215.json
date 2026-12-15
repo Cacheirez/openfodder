@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.REVIEW.AUDIO",
+  "date": "2026-12-15",
+  "status": "IN PROGRESS; not installed",
+  "user_victory_feedback": "No classic recovery during victory celebration on new trial; narrow confirmation, not global H4 acceptance",
+  "audio_causes": [
+    "launcher --nosound",
+    "native OPENFODDER_NO_MIXER selected Null before Amiga SDL stream backend"
+  ],
+  "scope": "Native mixer-free Amiga/CD32 sound selection; preserve PC Null fallback and Emscripten; no dependency installations, art, gameplay or clock changes",
+  "tests": {
+    "windows_pcm_asan": "PASS: JON song0, JUNBASE song2, JUNBASE grenade pattern15; 131072 samples each; nonzero128834/128925/88014; peaks17162/638/1706",
+    "runtime": "PENDING",
+    "linux_sanitizers": "PENDING",
+    "windows_ubsan": "PENDING",
+    "h3": "PENDING",
+    "ci": "PENDING",
+    "audible_review": "PENDING"
+  },
+  "fixture_correction": "Initial diagnostic passed packed RNC bytes directly into RJP1 and failed ASan. Corrected diagnostic uses bounded RNC decompression and RJP signature checks like resource loading; final Windows ASan passes. Initial failure was in the diagnostic input path, not gameplay resource loading."
+}

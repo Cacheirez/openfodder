@@ -280,10 +280,12 @@ bool sGameVersion::CanUseAmigaSound() const {
 
 std::shared_ptr<cSound> sGameVersion::GetSound() const {
 
-#ifdef OPENFODDER_NO_MIXER
+#if defined(OPENFODDER_NO_MIXER) && defined(EMSCRIPTEN)
 	return std::make_shared<cSound_Null>();
 #endif
 
+	// Native Amiga/CD32 audio uses SDL streams, not SDL_mixer. A mixer-free
+	// native build must still select it; the PC fallback below remains silent.
 	// Check for JON.INS in the game data folder, this allows replacing PC audio with Amiga for both CF1 and CF2
 	if (CanUseAmigaSound())
 		return std::make_shared<cSound_Amiga>();
