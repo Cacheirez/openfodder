@@ -2,8 +2,8 @@
   "schema": 1,
   "block": "H4.MIN.REVIEW.AUDIO",
   "date": "2026-12-15",
-  "status": "PASS technical local/CI5/5; installed in independent review; audible and global visual/gameplay review PENDING Miguel",
-  "user_victory_feedback": "No classic recovery during victory celebration on new trial; narrow confirmation, not global H4 acceptance",
+  "status": "PASS technical local/CI5/5 and installed; music/FX and victory celebration confirmed by Miguel; overall H4 minimum review pending",
+  "user_victory_feedback": "User reconfirms no classic recovery during victory celebration on the supplied audio-enabled review; narrow confirmation, not global H4 acceptance",
   "audio_causes": [
     "launcher --nosound",
     "native OPENFODDER_NO_MIXER selected Null before Amiga SDL stream backend"
@@ -368,7 +368,7 @@
         }
       ]
     },
-    "audible_review": "PENDING",
+    "audible_review": "PASS user-confirmed music and FX, 2026-12-15; see h4-min-user-review-20261215.json",
     "native_sdl_device_output": {
       "status": "PASS actual native Amiga SDL stream emits non-silent device data",
       "driver": "disk",
@@ -415,5 +415,5 @@
     "No raw audio, commercial data or assets published",
     "Dummy/disk SDL device testing cannot establish audible default Windows output; Miguel review required"
   ],
-  "next": "H4.MIN.REVIEW: Miguel closes/reopens existing launcher and checks native music/ambience and FX; record human decision before any later hito"
+  "next": "H4.MIN.REVIEW.FINAL: remaining window/mouse/visual-continuity/pause criteria and overall human decision"
 }

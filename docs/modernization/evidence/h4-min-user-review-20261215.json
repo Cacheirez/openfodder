@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "block": "H4.MIN.REVIEW",
+  "status": "Audio and victory corrections confirmed by Miguel; overall H4 minimum review pending",
+  "user_statement": "Ahora se escuchan la música y los FX y la celebración sigue sin volver al clásico. Registra el resultado y dime cuál es el siguiente paso.",
+  "provenance": "Direct user report in this chat; no new automated run or independent recording of this play session",
+  "candidate_under_review": {
+    "source_commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+    "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+    "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+    "installed_binary_identity_rechecked": true
+  },
+  "human_results": {
+    "music_audible": "PASS user-confirmed",
+    "sound_effects_audible": "PASS user-confirmed",
+    "victory_celebration_no_classic_recovery": "PASS user-confirmed",
+    "window_maximize_resize_and_proportions": "NOT REPORTED",
+    "mouse_selection_and_orders": "NOT REPORTED",
+    "visual_continuity_shadows_clipping_occlusion_during_play": "NOT REPORTED as an overall acceptance",
+    "pause_resume_image_cursor_and_orders": "NOT REPORTED",
+    "overall_h4_minimum_acceptance": "PENDING Miguel"
+  },
+  "technical_validation": "Reuse qualified b072bab1 Source, unchanged executable/art/data/configuration: Windows/Linux CD32 and H3, relevant sanitizers and CI5/5 already PASS; no rebuild or test rerun for this documentation update",
+  "next_unique_task": "H4.MIN.REVIEW.FINAL: Miguel reports the remaining overall review criteria, or identifies cases not observed; reuse observations already made rather than requiring another full playthrough",
+  "after_review": "Record the decision and close H4 minimum only if accepted. Then propose the scope and exit criteria of reversible visual scroll at 60 Hz with classic logical clock/visibility and a suitable phase or fixture; implementation requires specific authorization.",
+  "authorization": "Current pilot review and recording are authorized; global H4, scroll, 16:9, phase B and new art remain outside this confirmation"
+}
