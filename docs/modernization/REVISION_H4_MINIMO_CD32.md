@@ -2,6 +2,12 @@
 
 14-12-2026. **PASS técnico local y CI 5/5; preflight BLOQUEADO por Windows (`AuthorizationManager / UnauthorizedAccess`).** La ejecución de `PROBAR_CD32_H4_MINIMO.cmd -Comprobar` terminó con código 1 antes de ejecutar el script. Se detuvo sin reintento, bypass ni cambio de políticas; no se abrió el juego y no se creó ninguna sesión. La copia permanece `qualified=false / launch_ready=false`, aunque `technical_qualified=true`. Hace falta intervención de Miguel por la vía autorizada de seguridad de Windows; después se retomará el preflight normal 12×/8×/clásico. Aceptación visual/jugable pendiente. [CI](evidence/h4-min-3-ci-v1.json), [bloqueo y recuperación](evidence/h4-min-3-review-v1.json).
 
+## Diagnóstico de autorización — 15-12
+
+El archivo conserva su hash, está sin firmar y no tiene `Zone.Identifier`. En PowerShell 7 la política efectiva es `RemoteSigned`; una consulta de política al Windows PowerShell nativo desde el entorno de herramientas falla por acceso denegado al Registro. No se conoce aún la política efectiva de ese proceso ni la causa exacta de `AuthorizationManager`; no corresponde recomendar cambios de política o `Unblock-File` con estos datos.
+
+La tarea siguiente es abrir Windows PowerShell del sistema normalmente desde el escritorio, sin administrador, y consultar versión, `Get-ExecutionPolicy -List` y `Get-ExecutionPolicy`. Después se comparará el resultado con el entorno de herramientas y se elegirá una resolución autorizada. No ejecutar todavía el lanzador: conserva además su guarda interna hasta completar la investigación y el preflight. [Evidencia](evidence/h4-launcher-authorization-diagnostic-20261215.json).
+
 ## Qué aporta
 
 La presentación recibe una entrada retenida: órdenes, identidades, recursos, paleta tardía, contexto HD, decisiones de catálogos y opciones de ventana/ratón. Se prepara una vez y se consume sin volver a consultar el mundo para componer la misión o calcular su transformación de salida. Los destinos y SDL siguen validándose antes de publicar; la entrada del usuario conserva sus protecciones de escena vigente.
