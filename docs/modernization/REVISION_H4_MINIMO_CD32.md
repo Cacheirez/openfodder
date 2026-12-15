@@ -1,18 +1,30 @@
 # Revisión jugable de H4 mínimo — CD32 M1P1
 
+15-12-2026. **Revisión HABILITADA: PASS técnico local/CI5/5 y preflights12×/8×/clásico confirmados por Miguel.** Los PASS son declaración del usuario en su consola normal, sin logs brutos aportados. Source/binario/SDL/script se han revalidado; `qualified=true`, `technical_qualified=true` y `launch_ready=true`. Las herramientas no han abierto el juego. La siguiente tarea única es la valoración visual/jugable de Miguel; H4 mínimo sigue pendiente de esa aprobación. [Evidencia de habilitación](evidence/h4-min-user-preflight-and-review-ready-20261215.json).
+
+Para abrir desde la misma ventana de Windows PowerShell donde pasaron las comprobaciones:
+
+```powershell
+& 'C:\Users\migue\OpenFodderDev\Probar-CD32-H4-Minimo.ps1'
+```
+
+La variante 8× añade `-Densidad 8`; el control clásico añade `-Modo clasico`. El CMD conservado también apunta a esta revisión, pero su wrapper no ha sido ejecutado desde las herramientas. Cerrar al terminar M1P1; las instrucciones de prueba y límites se detallan más abajo.
+
+## Antecedente del bloqueo — 14-12
+
 14-12-2026. **PASS técnico local y CI 5/5; preflight BLOQUEADO por Windows (`AuthorizationManager / UnauthorizedAccess`).** La ejecución de `PROBAR_CD32_H4_MINIMO.cmd -Comprobar` terminó con código 1 antes de ejecutar el script. Se detuvo sin reintento, bypass ni cambio de políticas; no se abrió el juego y no se creó ninguna sesión. La copia permanece `qualified=false / launch_ready=false`, aunque `technical_qualified=true`. Hace falta intervención de Miguel por la vía autorizada de seguridad de Windows; después se retomará el preflight normal 12×/8×/clásico. Aceptación visual/jugable pendiente. [CI](evidence/h4-min-3-ci-v1.json), [bloqueo y recuperación](evidence/h4-min-3-review-v1.json).
 
-## Avance de autorización — 15-12
+## Antecedente de autorización — antes de los tres PASS del 15-12
 
 Miguel ha mostrado la política efectiva `RemoteSigned` en Windows PowerShell 5.1.26100.10248 y su ejecución normal del PS1 ha alcanzado la guarda interna de cualificación (línea 13). Esto demuestra ejecución del script en ese intento; no acredita el contexto de herramientas ni el wrapper CMD. La identidad técnica se ha revalidado y se permite `-Comprobar`, mientras una guarda separada `launch_ready=false` impide abrir el juego. El script previo está respaldado; el único cambio es esa guarda y su AST es válido. No se han cambiado políticas.
 
-La tarea única ahora es recoger los tres preflights de esa misma consola: `-Comprobar -Densidad 12`, `-Comprobar -Densidad 8` y `-Comprobar -Modo clasico`. Siguen PENDIENTES; después de los tres PASS se podrá habilitar la revisión visual. [Evidencia](evidence/h4-launcher-desktop-authorization-20261215.json).
+En ese punto, la tarea era recoger los tres preflights de esa misma consola: `-Comprobar -Densidad 12`, `-Comprobar -Densidad 8` y `-Comprobar -Modo clasico`. Entonces estaban PENDIENTES; la confirmación posterior de los tres PASS y la habilitación vigentes figuran al principio de esta guía. [Evidencia](evidence/h4-launcher-desktop-authorization-20261215.json).
 
-## Diagnóstico de autorización — 15-12
+## Antecedente de diagnóstico — 15-12
 
 El archivo conserva su hash, está sin firmar y no tiene `Zone.Identifier`. En PowerShell 7 la política efectiva es `RemoteSigned`; una consulta de política al Windows PowerShell nativo desde el entorno de herramientas falla por acceso denegado al Registro. No se conoce aún la política efectiva de ese proceso ni la causa exacta de `AuthorizationManager`; no corresponde recomendar cambios de política o `Unblock-File` con estos datos.
 
-La tarea siguiente es abrir Windows PowerShell del sistema normalmente desde el escritorio, sin administrador, y consultar versión, `Get-ExecutionPolicy -List` y `Get-ExecutionPolicy`. Después se comparará el resultado con el entorno de herramientas y se elegirá una resolución autorizada. No ejecutar todavía el lanzador: conserva además su guarda interna hasta completar la investigación y el preflight. [Evidencia](evidence/h4-launcher-authorization-diagnostic-20261215.json).
+La tarea siguiente de ese diagnóstico era abrir Windows PowerShell del sistema normalmente desde el escritorio, sin administrador, y consultar versión, `Get-ExecutionPolicy -List` y `Get-ExecutionPolicy`. Después se comparará el resultado con el entorno de herramientas y se elegirá una resolución autorizada. En ese punto el lanzador conservaba su guarda interna hasta completar la investigación y el preflight; el estado vigente figura al principio de esta guía. [Evidencia](evidence/h4-launcher-authorization-diagnostic-20261215.json).
 
 ## Qué aporta
 
@@ -20,7 +32,7 @@ La presentación recibe una entrada retenida: órdenes, identidades, recursos, p
 
 El aspecto esperado es el del piloto ya probado: personajes/efectos existentes y una casilla de hierba HD en (10,2). Este incremento prepara la arquitectura para una propuesta posterior de scroll; conserva la cadencia y las decisiones nativas de la simulación. H4 global sigue abierto. Scroll, 60 Hz, 16:9, nuevas familias/terreno/escenarios y fase B conservan sus autorizaciones separadas.
 
-## Cómo probar después del desbloqueo y del preflight
+## Cómo realizar la revisión habilitada
 
 En la raíz permanente `OpenFodderDev`, abrir `PROBAR_CD32_H4_MINIMO.cmd`. Usa por defecto modo híbrido y densidad 12×, con la misma ventana redimensionable del piloto. Admite los mismos parámetros:
 
@@ -55,4 +67,4 @@ El monitor auxiliar de pico de RAM Windows fue detenido tras un rechazo `Authori
 
 ## Continuación y puerta humana
 
-La tarea única actual es resolver el bloqueo del preflight por una vía autorizada de Windows y completar las tres comprobaciones normales, sin cambiar políticas desde esta tarea ni buscar otro ejecutor para sortear el rechazo. Solo después se solicitará a Miguel la valoración jugando y se corregirá un defecto acotado si lo describe. Tras esa puerta, proponer por separado el scroll visual reversible a 60 Hz: identidad temporal, cobertura de bordes/terreno y una fase o fixture con recorrido suficiente, manteniendo reloj y visibilidad lógica clásicos. La pequeña M1P1 no se fuerza como escenario de cámara. El viewport 16:9 depende de esa evidencia y de su autorización propia.
+La tarea única actual es registrar la valoración visual/jugable de Miguel, incluidos los casos no observados. No confundir los PASS técnicos o la declaración de preflight con aceptación jugando. Corregir un defecto acotado si lo describe, conservando las garantías y el alcance autorizado. Tras esa puerta, proponer por separado el scroll visual reversible a 60 Hz: identidad temporal, cobertura de bordes/terreno y una fase o fixture con recorrido suficiente, manteniendo reloj y visibilidad lógica clásicos. La pequeña M1P1 no se fuerza como escenario de cámara. El viewport 16:9 depende de esa evidencia y de su autorización propia.
