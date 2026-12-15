@@ -2,6 +2,12 @@
 
 14-12-2026. **PASS técnico local y CI 5/5; preflight BLOQUEADO por Windows (`AuthorizationManager / UnauthorizedAccess`).** La ejecución de `PROBAR_CD32_H4_MINIMO.cmd -Comprobar` terminó con código 1 antes de ejecutar el script. Se detuvo sin reintento, bypass ni cambio de políticas; no se abrió el juego y no se creó ninguna sesión. La copia permanece `qualified=false / launch_ready=false`, aunque `technical_qualified=true`. Hace falta intervención de Miguel por la vía autorizada de seguridad de Windows; después se retomará el preflight normal 12×/8×/clásico. Aceptación visual/jugable pendiente. [CI](evidence/h4-min-3-ci-v1.json), [bloqueo y recuperación](evidence/h4-min-3-review-v1.json).
 
+## Avance de autorización — 15-12
+
+Miguel ha mostrado la política efectiva `RemoteSigned` en Windows PowerShell 5.1.26100.10248 y su ejecución normal del PS1 ha alcanzado la guarda interna de cualificación (línea 13). Esto demuestra ejecución del script en ese intento; no acredita el contexto de herramientas ni el wrapper CMD. La identidad técnica se ha revalidado y se permite `-Comprobar`, mientras una guarda separada `launch_ready=false` impide abrir el juego. El script previo está respaldado; el único cambio es esa guarda y su AST es válido. No se han cambiado políticas.
+
+La tarea única ahora es recoger los tres preflights de esa misma consola: `-Comprobar -Densidad 12`, `-Comprobar -Densidad 8` y `-Comprobar -Modo clasico`. Siguen PENDIENTES; después de los tres PASS se podrá habilitar la revisión visual. [Evidencia](evidence/h4-launcher-desktop-authorization-20261215.json).
+
 ## Diagnóstico de autorización — 15-12
 
 El archivo conserva su hash, está sin firmar y no tiene `Zone.Identifier`. En PowerShell 7 la política efectiva es `RemoteSigned`; una consulta de política al Windows PowerShell nativo desde el entorno de herramientas falla por acceso denegado al Registro. No se conoce aún la política efectiva de ese proceso ni la causa exacta de `AuthorizationManager`; no corresponde recomendar cambios de política o `Unblock-File` con estos datos.
