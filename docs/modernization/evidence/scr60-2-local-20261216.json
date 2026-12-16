@@ -157,11 +157,34 @@
       "enemy_changed_fields": 5,
       "allowed_changes": "code SHA and line references only",
       "poses_resources_signatures_art_changed": false
+    },
+    "additional_gates": {
+      "python_suite": "PASS 104 tests",
+      "vehicle_static_review": "PASS 12 sources, 7 scenarios, 3 components; runtime remains pending",
+      "vehicle_review_refresh": "Sprite_Core.cpp four reviewed functions and Graphics_Amiga.cpp Map_Load_Resources byte-identical to cc5c2980; only hashes refreshed",
+      "classic_resource_equivalence": "PASS 10944 original preparation/resource cases, Linux ASan/UBSan/LSan",
+      "actual_soldier_semantics": "PASS original scene/slot/generation/facing/guards, Linux sanitizers",
+      "mission_recording": "PASS 192 scenarios/384 transitions, 0/1/5; digest 15155017350506417091 unchanged",
+      "scope": "Legacy isolated fixtures explicitly OFF for SCR60; real SCR60 capture is exercised separately by the eight native controls and M2P1"
     }
   },
   "ci": {
-    "status": "PENDING after publication",
-    "required_before_next_block": true
+    "status": "PENDING corrected candidate publication and complete relevant rerun",
+    "required_before_next_block": true,
+    "first_candidate": "d20e765819ecd6353ab64550085dc7152b26533e",
+    "first_candidate_results": {
+      "Windows push 49797284208": "FAIL Test the audit gate: stale vehicle source hash",
+      "Linux push 49797284107": "FAIL isolated retained resource fixture: new capture hook API not registered",
+      "Windows PR 49797307618": "FAIL same stale static provenance",
+      "Linux PR 49797307695": "FAIL same isolated fixture",
+      "H6 49797307579": "PASS"
+    },
+    "corrections_proven_locally": [
+      "Static review source hashes only after exact comparison of all five reviewed functions; no vehicle execution claim",
+      "Four exact SCR60 recording envelopes added to canonical legacy isolation; complete original producer bodies still byte-compared",
+      "Legacy recording fixture gains read-only camera/map fields; legacy semantic scope OFF, actual capture ON covered by integrated controls",
+      "No baseline changes or relaxed negative assertions; complete 104-test suite and actual legacy resource/recording gates PASS"
+    ]
   },
   "guarantees": {
     "logic_changed": false,
@@ -183,7 +206,8 @@
     "accepted_h4_pilot": "preserved independently",
     "untracked_recovery_zip": "untouched",
     "raw_reports": "build/scr60/",
-    "next_unique_task": "Qualify relevant CI of this candidate before closing SCR60.2 and starting SCR60.3"
+    "next_unique_task": "Qualify relevant CI of this candidate before closing SCR60.2 and starting SCR60.3",
+    "source_rebuild_needed_for_fixture_fix": false
   },
   "local_attempts": [
     "Producer integration initially referenced destination in preparation helper; moved capture to the original draw wrapper; both builds and native controls then PASS",

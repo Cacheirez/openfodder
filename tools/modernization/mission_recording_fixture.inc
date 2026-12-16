@@ -6,7 +6,7 @@
 #include <mutex>
 using uint16=uint16_t;using int32=int32_t;using int64=int64_t;
 using Buffer=std::shared_ptr<std::vector<uint8>>;
-struct Map { size_t getWidth()const{return 8;} } map;
+struct Map { size_t getWidth()const{return 8;}size_t getHeight()const{return 8;} } map;
 struct Params {bool mUnitTesting=true;bool mDemoPlayback=false,mDemoRecord=false,mDisableVideo=false;};
 struct Recording {int ticks=0;void Tick(){++ticks;}};
 struct Game {Recording mDemoRecorded;};
@@ -46,6 +46,9 @@ struct cFodder {
  void eventsProcess(){++pauseEvents;if(pauseEvent)pauseEvent();}
  void Phase_Paused();
  bool mVideo_Done=false,mVideo_Ticked=false;
+ uint64_t mPresentationScene=1,mTemporalLogicSerial=0,mTemporalProducerSerial=0;
+ int32 mCameraX=0,mCameraY=0;int16 mMission_EngineTicks=0,mInterruptTick=0,mMapTile_DrawX=0,mMapTile_DrawY=0;
+ int getCameraWidth()const{return 48;}int getCameraHeight()const{return 32;}
  std::function<void()> mInterruptCallback;
  Buffer mMap,mTile_BaseBlk,mTile_SubBlk;Map* mMapLoaded=&map;
  int32 mMapTile_Ptr=0;uint16 mMapTile_RowOffset=0,mMapTile_ColumnOffset=0;

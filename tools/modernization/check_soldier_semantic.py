@@ -23,6 +23,7 @@ struct cPosition { cPosition(int,int){} };
 #include "Sprites.hpp"
 #include "SpriteSheet.hpp"
 #include "Utils/ResolvedSpriteResource.hpp"
+#include "Utils/MissionTemporalData.hpp"
 struct Params { size_t mSpritesMax=3; };
 struct cFodder {
  Params params;Params* mParams=&params;
@@ -80,7 +81,7 @@ int main(){
     with tempfile.TemporaryDirectory(prefix='soldier-semantic-') as td:
         source=Path(td)/'test.cpp';exe=Path(td)/'test';source.write_text(code)
         subprocess.run(['g++','-std=c++14','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all','-I',str(root/'Source'),str(source),'-o',str(exe)],check=True)
-        subprocess.run([str(exe)],env={**os.environ,'OPENFODDER_CAPTURE_SOLDIER':'1','ASAN_OPTIONS':os.environ.get('ASAN_OPTIONS','detect_leaks=0')},check=True)
+        subprocess.run([str(exe)],env={**os.environ,'OPENFODDER_CAPTURE_SOLDIER':'1','OPENFODDER_SCR60_RETAIN':'0','ASAN_OPTIONS':os.environ.get('ASAN_OPTIONS','detect_leaks=0')},check=True)
 
 if __name__=='__main__':
     main()

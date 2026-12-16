@@ -30,7 +30,7 @@
     },
     {
       "path": "Source/Sprites/Sprite_Core.cpp",
-      "sha256": "66290fbf85dd8197e35a9bc2ae7020b3548d537c3cdbe830a8636a8b2cb79c53",
+      "sha256": "77b036383479d782556e8d4ba535783c8e55d6d4789a81be402b1efa9fd2b7d1",
       "functions": [
         "Sprite_Destroy",
         "Sprite_Get_Free_Max42",
@@ -83,7 +83,7 @@
     },
     {
       "path": "Source/Amiga/Graphics_Amiga.cpp",
-      "sha256": "52ecada50545a1806d9f17fdb0749fe2d66ef0508ff98afeb4ed3e664771539a",
+      "sha256": "4f253db48fc68d30e9a2c970003571e4294870f4a91dd7a35966396651fd1ed6",
       "functions": [
         "Map_Load_Resources"
       ]
@@ -248,5 +248,27 @@
     "previous": "9a607733",
     "evidence": "docs/modernization/evidence/impact-variant-source-review-v1.json",
     "status": "Presentation-only metadata; native fields and reviewed routines identical"
+  },
+  "scroll60_retention_source_review": {
+    "base_commit": "cc5c2980",
+    "implementation": "d20e7658",
+    "source": "Source/Sprites/Sprite_Core.cpp",
+    "reviewed_functions": [
+      "Sprite_Destroy",
+      "Sprite_Get_Free_Max42",
+      "Sprite_Animation_SlideOrDie",
+      "Sprite_Shadow_Update_From_Height"
+    ],
+    "reviewed_bodies_byte_identical": true,
+    "scope": "New opt-in capture in draw wrapper/semantic snapshot; no changes to these four vehicle functions, components or scenarios",
+    "runtime_coverage": "pending; no new vehicle/family qualification",
+    "additional_source": {
+      "path": "Source/Amiga/Graphics_Amiga.cpp",
+      "reviewed_functions": [
+        "Map_Load_Resources"
+      ],
+      "reviewed_bodies_byte_identical": true,
+      "change_outside_reviewed_function": "RecordTemporalTerrain call in MapTiles_Draw only"
+    }
   }
 }

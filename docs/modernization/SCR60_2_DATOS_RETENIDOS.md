@@ -109,3 +109,12 @@ Los catálogos de estados actualizan únicamente SHA de código y números de l�
 (player: 11 campos; enemy: 5); poses, firmas, recursos y arte permanecen iguales.
 Sus dos checks y 19 pruebas focalizadas pasan. El target CTest
 `mission_temporal_retained` usa datos generados y no requiere CD32 en CI.
+
+CI inicial de `d20e7658`: cuatro fallos de validadores (huella estática de
+vehículos y fixture aislado de recursos), H6 PASS. Corregida la dependencia tras
+comprobar idénticas las cinco funciones revisadas; escenarios de vehículos siguen
+pendientes. El aislamiento clásico registra cuatro envolturas exactas nuevas,
+conserva la comparación completa de los productores originales y pasa 10.944
+casos de recursos y 192 escenarios/384 transiciones con huella anterior idéntica.
+104 Python PASS. Source del motor sigue `be6faf5f…6184`, por lo que se reutilizan
+sus controles y compilaciones válidos; CI corregida aún pendiente.
