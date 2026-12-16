@@ -1,6 +1,6 @@
 # Propuesta — scroll visual reversible a 60 Hz
 
-16-12-2026. **Preparación solicitada por Miguel; implementación PENDIENTE DE APROBACIÓN.** H4 mínimo queda completado con su [aprobación del piloto](evidence/h4-min-acceptance-20261216.json). Plan 2.74 vigente. Esta propuesta delimita un nuevo hito, `SCR60.1–4`; no inicia código ni cierra H4 global.
+16-12-2026. **SCR60.1–4 AUTORIZADOS explícitamente por Miguel:** «autorizo **SCR60.1–4**, prepara el prompt para continuarlo en un nuevo hilo». [Autorización y relevo](evidence/scr60-authorization-20261216.json), [prompt del nuevo hilo](PROMPT_SCR60_NUEVO_HILO.md). H4 mínimo queda completado con su [aprobación del piloto](evidence/h4-min-acceptance-20261216.json). Plan 2.74 vigente. Alcance aprobado del nuevo hito; implementación todavía NO INICIADA. No cierra H4 global.
 
 ## Resultado de producto y alcance
 
@@ -57,7 +57,7 @@ El terreno del recorrido puede permanecer clásico válido. La casilla HD actual
 
 ## Microbloques y puertas de salida
 
-Todos están **PROPUESTOS / REQUIEREN APROBACIÓN**. Se solicita autorización del hito `SCR60.1–4`, con una sola tarea activa, commits/evidencias y actualización del relevo por bloque; continuación autónoma solo si se cumple la puerta anterior dentro de este alcance.
+Todos están **AUTORIZADOS por Miguel el 16-12-2026**, con una sola tarea activa, commits/evidencias y actualización del relevo por bloque; continuación autónoma solo si se cumple la puerta anterior dentro de este alcance. El arranque del nuevo hilo es únicamente SCR60.1; los demás bloques dependen de sus puertas y no requieren una nueva autorización rutinaria.
 
 | Bloque | Objetivo y resultado verificable | Dependencia / puerta |
 | --- | --- | --- |
@@ -75,8 +75,8 @@ Todos están **PROPUESTOS / REQUIEREN APROBACIÓN**. Se solicita autorización d
 
 Las pruebas se eligen por el cambio y su puerta; se reutilizan evidencias válidas y se ejecutan las matrices completas exigidas antes de entregar el nuevo ejecutable. No se repiten builds o H3 por ajustes documentales. No se exige una campaña completa ni cobertura artística nueva para probar este desplazamiento.
 
-## Decisión solicitada y siguiente paso
+## Autorización registrada y siguiente paso
 
-**Decisión: autorizar o ajustar SCR60.1–4 con el alcance anterior.** Esa autorización incluiría seleccionar y usar diagnósticamente una única fase/fixture CD32 según estos criterios; no concede permiso para ampliar sus familias/recursos o aceptar otra misión. Primera tarea única, tras autorizar: **SCR60.1, contrato temporal y elección del fixture**.
+**Decisión recibida: SCR60.1–4 autorizados con el alcance anterior.** La autorización incluye seleccionar y usar diagnósticamente una única fase/fixture CD32 según estos criterios; no concede permiso para ampliar sus familias/recursos o aceptar otra misión. Primera tarea única del nuevo hilo: **SCR60.1, contrato temporal y elección del fixture**.
 
 Al cerrar SCR60.4 se espera la valoración de Miguel sobre fluidez, latencia, continuidad, entrada, pausa y recuperación. El viewport 16:9 y H4 global se valorarán después, con propuesta y autorización propias. Evitar entretanto lotes artísticos y un rediseño general: el punto de control útil es demostrar que el scroll visual desacoplado funciona dentro de estas garantías.
