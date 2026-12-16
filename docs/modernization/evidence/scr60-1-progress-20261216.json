@@ -2,7 +2,7 @@
   "schema": 1,
   "date": "2026-12-16",
   "block": "SCR60.1",
-  "status": "IN_PROGRESS_BLOCKED_NOT_QUALIFIED",
+  "status": "PASS_SCR60_1_CONTRACT_FIXTURE_NATIVE_CONTROL",
   "base_commit": "2f27210048e5b822b8a805a048d92171e4a99347",
   "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
   "pr": {
@@ -40,19 +40,30 @@
       "scope": "camera terrain diagnostic; no live SDL/actor/input/mission qualification"
     },
     "native_linux": {
-      "status": "NOT_RUN_BLOCKED",
-      "attempts": 1,
-      "error": "Wsl/E_ACCESSDENIED",
-      "stage": "before shell/compiler start",
-      "requested": "existing Ubuntu / clang++-21 / ASan UBSan LSan",
-      "new_logs_created": false,
-      "retried": false
+      "status": "PASS",
+      "compiler": "Clang 21.1.8",
+      "sanitizers": [
+        "ASan",
+        "UBSan",
+        "LSan"
+      ],
+      "samples": 17,
+      "rasters": 34,
+      "fnv64": "17886301863103188677",
+      "binary_sha256": "8df0705f3e8231bab76c0c9eba8ae683afe33092677cdb0fa49a2997f0796367",
+      "stdout": "PASS native camera fixture: 17 samples, 34 rasters, fnv64=17886301863103188677",
+      "original_denial_retained_as_history": true,
+      "intermediate_shell_path_failure": "fixture file bounds; direct argv with normalized private path passed"
     },
     "effective_native_cadence": {
-      "status": "PENDING",
-      "nominal_interrupt_ms": 20,
-      "nominal_interrupts_per_mission_step": 3,
-      "measured": false
+      "status": "PASS bounded diagnostic observation",
+      "evidence": "scr60-1-native-clocks-20261216.json",
+      "native_interrupt_p50_ms": 20.05329,
+      "native_logic_p50_ms": 59.889581,
+      "interrupts_per_logic_step": 3,
+      "pause_observations_with_frozen_counters": 207,
+      "production_source_edited": false,
+      "real_display_latency": "PENDING SCR60.3-4"
     },
     "temporal_pairs_borders_actors_input": {
       "status": "PENDING_NOT_IMPLEMENTED"
@@ -66,8 +77,8 @@
     "original_checkout_preserved": true,
     "untracked_recovery_zip_untouched": true,
     "local_logs": "build/scr60/",
-    "blocked_operation": "WSL execution",
-    "next_unique_task": "Restore permitted WSL access, then finish SCR60.1 before SCR60.2",
+    "blocked_operation": null,
+    "next_unique_task": "SCR60.2 retained data and borders; pure composition and exact endpoints",
     "requires_new_scr60_authorization": false,
     "installs_policy_changes_or_bypass": false
   },
@@ -75,15 +86,27 @@
     "First native link lacked rnc_crc; linked existing dernc.cpp, no dependency change",
     "First direct native launch lacked vcvars runtime environment; existing vcvars run exposed fixture atlas guard",
     "Fixture atlas initially omitted native base+sub concatenation; corrected from Tile_Prepare_Gfx, Windows ASan then PASS",
-    "WSL denied at platform boundary; stopped without retry, elevation or alternate context"
+    "WSL denied at platform boundary; stopped without retry, elevation or alternate context",
+    "User-authorized WSL probe passed; no global changes",
+    "Linux probe shell path with spaces failed; direct normalized argv passed",
+    "First clock driver timed out waiting for an interrupt-based resume during native pause",
+    "Corrected independent SDL resume at 400 ms passed with native counters frozen in pause"
   ],
   "limits": [
-    "Not a completed SCR60.1 gate",
-    "No 60 Hz implementation or human visual/gameplay acceptance",
+    "SCR60.1 technical gate only; temporal pairs/borders/input not implemented yet",
+    "No 60 Hz implementation, real display/latency claim, mission victory or human gameplay acceptance",
     "No new map/actor catalogue signatures admitted"
   ],
   "tool_hashes": {
     "tools/modernization/check_scr60_fixture.py": "87d26958d2f1e9372ea08c381409dbd9fd376d06ca7baaeb12ab5b39530ac54c",
-    "tools/modernization/validate_scr60_native.cpp": "ba77caf89f0988e8aca197910384fa2877f3c3195fad042b503129f1881a3716"
+    "tools/modernization/validate_scr60_native.cpp": "ba77caf89f0988e8aca197910384fa2877f3c3195fad042b503129f1881a3716",
+    "tools/modernization/measure_scr60_clocks.py": "d51d735359c8d0fbc76f42ffe37ea95830c6a4b7c82fa55671a4861b69060697"
+  },
+  "resumed_from": "19d96dd685a513d4edcf4800a0294e8fb9276f64",
+  "wsl_recovery": {
+    "user_desktop_result": "Ubuntu WSL2 / WSL_OK",
+    "authorization": "Miguel explicitly authorized isolated WSL execution with increased permissions, no global configuration or policy changes",
+    "agent_probe": "PASS WSL_OK",
+    "policy_or_global_config_changes": false
   }
 }

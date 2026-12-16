@@ -18,8 +18,22 @@ Este bloque fija dependencias; no activa interpolación ni modifica el piloto ac
 El delta inicial es 20 ms (`Parameters.hpp`). La espera de tres interrupciones da
 una cadencia nominal de misión de unos 60 ms; cámara/entrada pueden cambiar cada
 20 ms. Esto **no mide** su frecuencia efectiva: handshake, coste y SO la afectan.
-La medición efectiva de referencia nativa permanece PENDIENTE para el cierre de
-SCR60.1; SCR60.3–4 contrastarán después intervalos, backend y densidad identificados.
+Control nativo observado en CD32 M2P1, Linux WSL2/SDL dummy-software: 160
+interrupciones y 53 pasos, mediana 20,053/59,890 ms (p95 20,237/60,792 ms),
+siempre tres interrupciones por paso. Presentación nativa: mediana 20,185 ms.
+Durante 207 observaciones del bucle de pausa no cambió ninguno de los dos
+contadores. El trabajador puede esperar `mVideo_Done` durante la pausa: una
+reanudación no puede depender de que llegue otra interrupción. El controlador
+envía P/reanudación por SDL con temporizador independiente y finaliza con QUIT.
+[Evidencia de relojes](evidence/scr60-1-native-clocks-20261216.json).
+
+La medición utiliza copias diagnósticas de dos unidades, observadores monótonos
+y objetos del motor ya disponibles; Source/piloto permanecen intactos. Separa
+la pausa de las estadísticas activas y no acredita latencia ni display real.
+El replay CD32 aceptado previo contiene 1.899 estados con incremento observado
+de un demo tick entre estados, bajo el scheduler acelerado de tests: no sirve
+como reloj de la ruta nativa de tres interrupciones. No se repite ese replay.
+SCR60.3–4 medirán después la opción visual, backend real y densidades 8×/12×.
 Emscripten tiene adaptador propio y queda fuera de esta prueba de escritorio.
 
 ## Identidad y tiempo visual
@@ -154,7 +168,19 @@ salidas idénticas. No exporta píxeles ni datos. El script
 `check_scr60_fixture.py --data <CD32 verificada> --out <informe fuera de datos>`
 reproduce identidades/ruta. Compilar el probe C++14 con `-ISource` y
 `Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp`; ejecutarlo con el mismo
-directorio CD32 verificado. Hashes de código/salida y resultado en la evidencia.
+directorio CD32 verificado. Windows MSVC ASan y Linux Clang21
+ASan/UBSan/LSan: PASS, misma huella FNV64 `17886301863103188677`.
+Hash de código/salida y resultado en la evidencia. La primera llamada Linux
+mediante shell perdió la ruta con espacios; la ejecución directa con argv
+correcto pasó. No fue un fallo de datos ni de WSL.
+
+`measure_scr60_clocks.py --build <Ninja existente> --data <raíz privada de juego>
+--out <directorio nuevo>` reproduce el control de relojes sin editar Source ni
+configuración global, con perfil/configuración de ejecución separado. Reutiliza
+el enlace existente y recompila solo copias Fodder/Start. No se distribuye ni se
+instala ese ejecutable diagnóstico. El primer controlador agotó 45 s esperando
+reanudar desde la propia interrupción detenida; se conserva en `build/scr60/clock-native-v1`.
+La corrección comprobada usa un evento independiente a los 400 ms (`clock-native-v2`).
 
 El control de cámara no instancia soldados ni nuevos estados de M2P1. SCR60.2
 complementará con los controles ordenados ya existentes de varios actores,
@@ -168,12 +194,12 @@ ampliación de familia/firmas mantiene su puerta.
 SCR60.1 requiere contrato, identidad/ruta y control nativo reproducible,
 sin cambio de Source/arte/datos/piloto. No acredita todavía bordes completos,
 pareja temporal, imágenes intermedias, entrada reproyectada, 60 Hz ni aceptación
-de Miguel. **Estado: EN CURSO, cierre bloqueado por acceso WSL denegado desde este
-entorno (`Wsl/E_ACCESSDENIED`), sin reintento ni cambio de contexto.** Windows
-MSVC ASan: control nativo PASS; Linux: NO EJECUTADO. Falta completar el control
-multiplataforma y la referencia de cadencia efectiva, y revisar la suficiencia de
-los controles de actores/entrada antes de declarar la puerta. [Evidencia parcial](evidence/scr60-1-progress-20261216.json).
-La siguiente tarea única sigue siendo cerrar SCR60.1 tras restablecer el acceso.
-Después, SCR60.2 capturará región/operaciones
+de Miguel. **Estado: SCR60.1 COMPLETADO TÉCNICO.** Miguel comprobó WSL y autorizó
+expresamente su ejecución puntual con permisos ampliados, sin políticas ni
+configuración global; `WSL_OK` y el control Linux pasan. El rechazo inicial queda
+como antecedente, no bloqueo actual. [Evidencia y recuperación](evidence/scr60-1-progress-20261216.json).
+Las fórmulas/prioridades de entrada y captura de actores están fijadas arriba;
+su implementación/prueba pertenece a SCR60.2–3 y no se da por ejecutada.
+La siguiente tarea única AUTORIZADA es SCR60.2: capturar región/operaciones
 completas y demostrar extremos exactos y rechazos sin mundo vivo, antes de tocar
 planificación visual. H3/CI del piloto se reutilizan solo para su Source intacto.
