@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "block": "SCR60.1",
+  "status": "IN_PROGRESS_BLOCKED_NOT_QUALIFIED",
+  "base_commit": "2f27210048e5b822b8a805a048d92171e4a99347",
+  "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+  "pr": {
+    "number": 1,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "2f27210048e5b822b8a805a048d92171e4a99347",
+    "verification": "GitHub connector get_pr_info 2026-12-16"
+  },
+  "changes": {
+    "engine": false,
+    "art": false,
+    "private_data": false,
+    "accepted_pilot": false,
+    "documentation": true,
+    "diagnostic_tools": true
+  },
+  "contract": "docs/modernization/CONTRATO_SCR60_1.md",
+  "fixture_evidence": "docs/modernization/evidence/scr60-1-fixture-20261216.json",
+  "checks": {
+    "cd32_identity": {
+      "status": "PASS",
+      "resources": 266
+    },
+    "native_windows": {
+      "status": "PASS",
+      "toolchain": "MSVC 14.44.35207 x64, C++14, /Od /Zi /MD /fsanitize=address",
+      "samples": 17,
+      "rasters": 34,
+      "fnv64": "17886301863103188677",
+      "log": "build/scr60/native-run.log",
+      "log_sha256": "aa5df0c902e6c51103c82f4d7ac3f8a5ad777305834781e6b573b2e67930df1c",
+      "executable_sha256": "f195fc77a4235fd4977cd26a34b3f4dfc2bffd152f8cfbcd876306a6b59d817d",
+      "scope": "camera terrain diagnostic; no live SDL/actor/input/mission qualification"
+    },
+    "native_linux": {
+      "status": "NOT_RUN_BLOCKED",
+      "attempts": 1,
+      "error": "Wsl/E_ACCESSDENIED",
+      "stage": "before shell/compiler start",
+      "requested": "existing Ubuntu / clang++-21 / ASan UBSan LSan",
+      "new_logs_created": false,
+      "retried": false
+    },
+    "effective_native_cadence": {
+      "status": "PENDING",
+      "nominal_interrupt_ms": 20,
+      "nominal_interrupts_per_mission_step": 3,
+      "measured": false
+    },
+    "temporal_pairs_borders_actors_input": {
+      "status": "PENDING_NOT_IMPLEMENTED"
+    },
+    "h3_ci": {
+      "status": "NOT_RERUN",
+      "reason": "Source identical to accepted H4 minimum; not qualification of new diagnostics"
+    }
+  },
+  "recovery": {
+    "original_checkout_preserved": true,
+    "untracked_recovery_zip_untouched": true,
+    "local_logs": "build/scr60/",
+    "blocked_operation": "WSL execution",
+    "next_unique_task": "Restore permitted WSL access, then finish SCR60.1 before SCR60.2",
+    "requires_new_scr60_authorization": false,
+    "installs_policy_changes_or_bypass": false
+  },
+  "attempt_notes": [
+    "First native link lacked rnc_crc; linked existing dernc.cpp, no dependency change",
+    "First direct native launch lacked vcvars runtime environment; existing vcvars run exposed fixture atlas guard",
+    "Fixture atlas initially omitted native base+sub concatenation; corrected from Tile_Prepare_Gfx, Windows ASan then PASS",
+    "WSL denied at platform boundary; stopped without retry, elevation or alternate context"
+  ],
+  "limits": [
+    "Not a completed SCR60.1 gate",
+    "No 60 Hz implementation or human visual/gameplay acceptance",
+    "No new map/actor catalogue signatures admitted"
+  ],
+  "tool_hashes": {
+    "tools/modernization/check_scr60_fixture.py": "87d26958d2f1e9372ea08c381409dbd9fd376d06ca7baaeb12ab5b39530ac54c",
+    "tools/modernization/validate_scr60_native.cpp": "ba77caf89f0988e8aca197910384fa2877f3c3195fad042b503129f1881a3716"
+  }
+}
