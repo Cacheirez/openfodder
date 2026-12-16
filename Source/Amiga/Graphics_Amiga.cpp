@@ -771,6 +771,9 @@ openfodder::TerrainDraw cGraphics_Amiga::CaptureVisibleTerrain() {
 void cGraphics_Amiga::MapTiles_Draw() {
     mSurface->clearBuffer(); // Keep saved-buffer and SDL clearing at the classic point.
     const auto terrain = CaptureVisibleTerrain();
+    mSurface->RecordTemporalTerrain(*mFodder->mMap,mFodder->mMapLoaded->getWidth(),
+        mFodder->mMapLoaded->getHeight(),mFodder->mMapTile_Ptr,mFodder->getWindowRows(),
+        mFodder->getWindowColumns(),mFodder->mMapTile_RowOffset,mFodder->mMapTile_ColumnOffset);
     mSurface->RecordMissionTerrain(terrain);
     openfodder::RasterizeTerrain(terrain, mSurface->GetSurfaceBuffer(),
         mSurface->GetWidth(), mSurface->GetSurfaceBufferSize());

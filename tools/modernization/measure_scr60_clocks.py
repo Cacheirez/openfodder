@@ -108,6 +108,9 @@ def run(a):
     env={k:v for k,v in os.environ.items() if not k.startswith(('OPENFODDER_', 'SDL_'))}
     env.update(SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',SDL_RENDER_DRIVER='software',
                SCR60_CLOCK_DATA=str(data),SCR60_CLOCK_LOG=str(out/'events.csv'))
+    if a.retained:
+        env.update(OPENFODDER_PRESENT_MISSION_LAYERS='1',OPENFODDER_CAPTURE_SOLDIER='1',
+                   OPENFODDER_SCR60_RETAIN='1',OPENFODDER_SCR60_VALIDATE='1',OPENFODDER_H4_METRICS='1')
     cmd=[str(out/'clock-probe'),'--window','--amiga','--campaign','Cannon Fodder',
          '--mission','2','--phase','1','--skipbriefing','--skipintro','--nosound','--alternate-mouse']
     begin=time.monotonic()
@@ -131,10 +134,16 @@ def run(a):
     deltas=[b['interrupt']-a['interrupt'] for a,b in zip(active,active[1:])]
     if not deltas or set(deltas)!={3}:
         raise ValueError('native mission/interrupt cadence')
+    if a.retained and 'SCR60_RETAIN_VALIDATE: native endpoint verified' not in (out/'engine.log').read_text():
+        raise ValueError('no retained endpoint validation in mapm2')
+    sources={str(p.relative_to(ROOT)).replace('\\','/'):sha(p)
+             for p in (ROOT/'Source').rglob('*') if p.is_file() and p.suffix in ('.cpp','.hpp','.h')}
     report=dict(schema=1,status='PASS native clock observation; diagnostic executable only',
                 platform='Linux WSL2',backend='SDL dummy/software',mode='normal native CD32 M2P1 classic; 20 ms interrupt',
                 exit_code=proc.returncode,elapsed_s=time.monotonic()-begin,
-                source_tree=subprocess.check_output(['git','rev-parse','HEAD:Source'],cwd=ROOT,text=True).strip(),
+                source_tree_at_head=subprocess.check_output(['git','rev-parse','HEAD:Source'],cwd=ROOT,text=True).strip(),
+                working_source_files_sha256=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest(),
+                retained_native_endpoints=a.retained,
                 production_source_edited=False,probe_injections=['clock observations','private resource search path','SDL P at interrupt 40, P 400 ms later, QUIT at 160'],
                 clock='steady_clock',interrupt=stats('interrupt'),logic=stats('logic'),present=stats('present'),
                 mission_interrupt_deltas=sorted(set(deltas)),paused_observations=len(paused),paused_counters_constant=True,
@@ -152,4 +161,5 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('build','data','out'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--retained',action='store_true')
     run(p.parse_args())

@@ -87,7 +87,12 @@ void cFodder::Sprite_Sort_DrawList() {
 // Additional presentation must not call this stateful compatibility wrapper.
 void cFodder::Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, cSurface *pDestination) {
     openfodder::PreparedSpriteDraw prepared;
-    if (Sprite_PrepareLegacyFrame(pDi, pSpriteType, pFrame, prepared) && !mStartParams->mDisableVideo)
+    const bool visible=Sprite_PrepareLegacyFrame(pDi, pSpriteType, pFrame, prepared);
+    // The returned value input still owns the original pre-clip geometry.
+    // Capture before the pixel producer, without changing its visibility result.
+    if(openfodder::MissionTemporalRetentionEnabled())
+        (pDestination ? pDestination : mSurface)->RecordTemporalSprite(prepared);
+    if (visible && !mStartParams->mDisableVideo)
         mGraphics->Video_Draw_8_Resolved(prepared, pDestination);
 }
 
@@ -2414,8 +2419,9 @@ void cFodder::Sprite_Update_Direction_Anim(sSprite* pSprite) {
 void cFodder::CaptureSoldierSemantic(sSprite* sprite, int16 sheet, int16 frame,
         const openfodder::SpriteDrawInput& input, openfodder::PreparedSpriteDraw& prepared) {
     const char* enabled = std::getenv("OPENFODDER_CAPTURE_SOLDIER");
-    if (!enabled || std::string(enabled) != "1" || !mPhase_In_Progress || mPhase_Paused ||
-        mPhase_ShowMapOverview || !prepared.draw.visible || !mPresentationScene) return;
+    const bool temporal=openfodder::MissionTemporalRetentionEnabled();
+    if ((!temporal && (!enabled || std::string(enabled) != "1")) || !mPhase_In_Progress || mPhase_Paused ||
+        mPhase_ShowMapOverview || (!prepared.draw.visible && !temporal) || !mPresentationScene) return;
     for (size_t slot = 0; slot <= mSprites.size(); ++slot) {
         const auto& candidate = slot == mSprites.size() ? mSprite_Spare : mSprites[slot];
         if (&candidate != sprite) continue;

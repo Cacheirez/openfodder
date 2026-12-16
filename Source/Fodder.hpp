@@ -115,6 +115,7 @@ public:
     sSprite                 mSprite_Spare;
     uint64_t mPresentationScene = 0;
     void CaptureSoldierSemantic(sSprite*, int16, int16, const openfodder::SpriteDrawInput&, openfodder::PreparedSpriteDraw&);
+    uint64 mTemporalLogicSerial=0,mTemporalProducerSerial=0;
     std::vector<sSprite>    mSprites;
 
     const sSpriteSheet**    mSprite_SheetPtr;

@@ -37,7 +37,7 @@
     {
       "function": "Sprite_Handle_Enemy_Rocket",
       "file": "Source/Sprites/Sprite_Projectiles.cpp",
-      "line": 699,
+      "line": 719,
       "sha256": "0b6763bd1675327c4910630cffce4946e76c1733c7c4553c643dfe5edf8d79d1"
     },
     {
@@ -73,7 +73,7 @@
     {
       "function": "Sprite_Update_Follower_Target",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 2047,
+      "line": 2052,
       "sha256": "537eacfb6361dbf813cce7077278ddea65cdad8c811ee9321e99e6d16a93be3e"
     },
     {
@@ -85,7 +85,7 @@
     {
       "function": "Sprite_Create_Rocket",
       "file": "Source/Sprites/Sprite_Projectiles.cpp",
-      "line": 1637,
+      "line": 1657,
       "sha256": "5169ddcad152d006bfad7fa1c3ad6714ee2d1d8c46083ffbe7918f8575516c30"
     },
     {
@@ -109,7 +109,7 @@
     {
       "function": "Sprite_Update_Direction_Anim",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 2396,
+      "line": 2401,
       "sha256": "11f75cd8d856d2077837520c1990b3933f68a1234b0efab18c5e7cdf6d134887"
     },
     {
@@ -145,7 +145,7 @@
     {
       "function": "Sprite_Handle_Flashing_Light",
       "file": "Source/Sprites/Sprite_Effects.cpp",
-      "line": 499,
+      "line": 502,
       "sha256": "f88222788be19f94006ef60f45f7aacc2bc6a61932d0a0eab608c2302042fe41"
     }
   ],

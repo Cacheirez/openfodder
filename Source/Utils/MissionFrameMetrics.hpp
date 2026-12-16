@@ -60,6 +60,11 @@ public:
                 shared+=sizeof(*ptr)+ptr->capacity()*sizeof(typename std::decay<decltype(*ptr)>::type::value_type);
         };
         for(const auto& d:frame->orders.destinations){bytes(d.initial.indexed.indices);bytes(d.initial.backing.pixels);bytes(d.saved.pixels);}
+        if(frame->temporal) {
+            owned+=sizeof(MissionTemporalData)+frame->temporal->sprites.capacity()*sizeof(MissionTemporalSprite);
+            bytes(frame->temporal->map);
+            for(const auto& s:frame->temporal->sprites){bytes(s.prepared.resource.bytes);bytes(s.prepared.nativeAmiga8.bytes);}
+        }
         for(const auto& l:frame->orders.layers){
             owned+=l.pixels.writes.capacity()*sizeof(IndexedWrite)+l.terrain.tiles.capacity()*sizeof(TerrainTile);
             bytes(l.terrain.base);bytes(l.terrain.sub);bytes(l.sidebar.pixels);bytes(l.soldier.resource.bytes);bytes(l.soldier.nativeAmiga8.bytes);

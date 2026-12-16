@@ -26,6 +26,7 @@
 #include "Utils/MissionPresentation.hpp"
 #include "Utils/MissionLayers.hpp"
 #include "Utils/MissionFrame.hpp"
+#include "Utils/MissionTemporal.hpp"
 #include "Utils/SoldierArt.hpp"
 #include <cstdlib>
 #include <mutex>
@@ -71,6 +72,9 @@ protected:
         std::shared_ptr<const openfodder::SoldierPose> pose;
         bool replacePose = false;
         bool soldierArt = false;
+        std::shared_ptr<openfodder::MissionTemporalData> temporal;
+        std::shared_ptr<const openfodder::MissionTemporalData> sealedTemporal;
+        bool temporalAllocationFailed=false;
     };
     std::shared_ptr<MissionAuditRecording> mMissionAudit;
     std::shared_ptr<MissionAuditRecording> mSuspendedMissionAudit;
@@ -120,6 +124,57 @@ public:
         return repeats;
     }
     bool MissionAuditActive() const { return bool(std::atomic_load(&mMissionAudit)); }
+    void BeginMissionTemporal(const openfodder::MissionTemporalStamp& stamp) {
+        if(!openfodder::MissionTemporalRetentionEnabled())return;
+        const auto recording=std::atomic_load(&mMissionAudit);
+        if(!recording)return;
+        try {
+            const auto lease=openfodder::TryTemporalCaptureLease();
+            if(!lease)return; // Occupied by retained consumers: omit capture, never block simulation.
+            auto input=std::make_shared<openfodder::MissionTemporalData>();
+            input->lease=lease;
+            input->stamp=stamp;input->interval=recording->interval;
+            std::lock_guard<std::mutex> lock(recording->mutex);
+            recording->temporal=std::move(input);
+        } catch(const std::bad_alloc&) {recording->temporalAllocationFailed=true;}
+    }
+    void RecordTemporalTerrain(const std::vector<uint8_t>& map,size_t width,size_t height,
+            int64_t offset,int rows,int columns,uint16_t rowOffset,uint16_t columnOffset) {
+        const auto recording=std::atomic_load(&mMissionAudit);
+        if(!recording || !recording->temporal)return;
+        std::lock_guard<std::mutex> lock(recording->mutex);
+        auto& t=*recording->temporal;
+        if(t.hasTerrain){t.unavailable="multiple-terrain-producers";return;}
+        // The current diagnostic fixture is bounded; do not raise loader budgets.
+        if(width>4096 || height>4096 || map.size()>1024*1024){t.unavailable="temporal-map-budget";return;}
+        if(!width || !height || map.size()<96 || width*height>(map.size()-96)/2){t.unavailable="temporal-map-bounds";return;}
+        try {
+            t.map=std::make_shared<const std::vector<uint8_t>>(map);
+            t.mapWidth=width;t.mapHeight=height;t.mapOffset=offset;
+            t.rows=rows;t.columns=columns;t.rowOffset=rowOffset;t.columnOffset=columnOffset;
+            t.hasTerrain=true;
+        } catch(const std::bad_alloc&) {t.unavailable="temporal-map-allocation";}
+    }
+    void RecordTemporalSprite(const openfodder::PreparedSpriteDraw& prepared) {
+        const auto recording=std::atomic_load(&mMissionAudit);
+        if(!recording || !recording->temporal)return;
+        std::lock_guard<std::mutex> lock(recording->mutex);
+        auto& t=*recording->temporal;
+        if(!prepared.soldier.valid){t.unavailable="temporal-sprite-identity";return;}
+        if(t.sprites.size()>=4096){t.unavailable="temporal-sprite-budget";return;}
+        try {
+            openfodder::MissionTemporalSprite item;
+            item.beforeLayer=recording->scene.layers.size();item.prepared=prepared;
+            item.destination=mPresentationDestination;
+            item.nativeVisible=prepared.draw.visible;
+            item.prepared.soldier.interval=recording->interval;
+            item.prepared.soldier.geometry.source=nullptr;item.prepared.draw.source=nullptr;
+            // Native metadata/owner must be read here, at the original producer point.
+            if(openfodder::HybridMissionArtEnabled())
+                item.prepared.nativeAmiga8=CaptureNativeAmiga8Frame(item.prepared,recording->scene.classicEnemies);
+            t.sprites.push_back(std::move(item));
+        } catch(const std::bad_alloc&) {t.unavailable="temporal-sprite-allocation";}
+    }
     void RecordMissionLayer(openfodder::MissionLayer layer) {
         const auto recording = std::atomic_load(&mMissionAudit);
         if (!recording) return;
@@ -383,6 +438,27 @@ public:
             frame->orders = VerifyMissionAudit(other, &frame->classic);
             if (frame->orders.destinations.empty()) return {};
             frame->interval = recording->interval;
+            frame->temporalAllocationFailed=recording->temporalAllocationFailed;
+            if(recording->temporal || recording->sealedTemporal) {
+                // Transfer the producer alias once. Repeated seals of the same
+                // interval share the same immutable input, not another state.
+                std::lock_guard<std::mutex> lock(recording->mutex);
+                if(recording->temporal) {
+                    recording->sealedTemporal=recording->temporal;
+                    recording->temporal.reset();
+                }
+                frame->temporal=recording->sealedTemporal;
+            }
+            const char* temporalCheck=std::getenv("OPENFODDER_SCR60_VALIDATE");
+            if(frame->temporal && temporalCheck && std::strcmp(temporalCheck,"1")==0) {
+                const auto& stamp=frame->temporal->stamp;
+                const auto native=openfodder::RasterizeTemporalMission(*frame,stamp.mapX,stamp.mapY);
+                if(native.pixels!=frame->classic.pixels || native.destination!=frame->classic.destination ||
+                   native.width!=frame->classic.width || native.height!=frame->classic.height || native.stride!=frame->classic.stride)
+                    throw std::runtime_error("SCR60 retained native endpoint differs from producer");
+                static std::atomic<bool> announced{false};
+                if(!announced.exchange(true))std::fprintf(stderr,"SCR60_RETAIN_VALIDATE: native endpoint verified\n");
+            }
             return frame;
         } catch (const std::bad_alloc&) {
             return {}; // Extra retained-input allocation failed; classic stays independent.

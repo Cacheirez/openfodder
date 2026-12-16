@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "PASS native clock observation; diagnostic executable only",
+  "platform": "Linux WSL2",
+  "backend": "SDL dummy/software",
+  "mode": "normal native CD32 M2P1 classic; 20 ms interrupt",
+  "exit_code": 0,
+  "elapsed_s": 6.092639252999998,
+  "source_tree_at_head": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+  "working_source_files_sha256": "3678a50be63601be3d1d0899053ccf15b7496241c4d5c229d08db90059ee6101",
+  "retained_native_endpoints": true,
+  "production_source_edited": false,
+  "probe_injections": [
+    "clock observations",
+    "private resource search path",
+    "SDL P at interrupt 40, P 400 ms later, QUIT at 160"
+  ],
+  "clock": "steady_clock",
+  "interrupt": {
+    "count": 160,
+    "interval_count": 158,
+    "p50_ms": 20.064385,
+    "p95_ms": 20.59609,
+    "max_ms": 20.963499
+  },
+  "logic": {
+    "count": 53,
+    "interval_count": 51,
+    "p50_ms": 60.169131,
+    "p95_ms": 61.089273,
+    "max_ms": 61.296411
+  },
+  "present": {
+    "count": 160,
+    "interval_count": 158,
+    "p50_ms": 19.853717,
+    "p95_ms": 21.078192,
+    "max_ms": 21.498067
+  },
+  "mission_interrupt_deltas": [
+    3
+  ],
+  "paused_observations": 197,
+  "paused_counters_constant": true,
+  "event_log_sha256": "cee53bb5dfc067db5acd299be886a234a4471de1fdfbba6ddc93902f3a26687f",
+  "executable_sha256": "fe09db2494fba91a8ae24ddd93cc3face28baef1c0f999f1a85abfd05b3eea7a",
+  "generated_sources": {
+    "Fodder.cpp": "d863ab39b4465b4f7491bdfcc990278f4a4baa0a1d82db6fa8ecc9868cbf91ee",
+    "Start.cpp": "5c3d260f87388ab897b7c9cbbbf3dc40bc6c125e13823e02aef9cf985a4ae4d4"
+  },
+  "limitations": [
+    "Diagnostic observer adds overhead; not final cadence/latency acceptance",
+    "Classic fixture only; HD density/cost and real display pending SCR60.3-4",
+    "No replay/logic equivalence claim for diagnostic executable",
+    "No mission victory or human gameplay acceptance"
+  ]
+}

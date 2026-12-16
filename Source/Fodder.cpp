@@ -298,6 +298,7 @@ int16 cFodder::Phase_Cycle()
     }
 
     ++mMission_EngineTicks;
+    ++mTemporalLogicSerial; // Observes real mission steps; never a presentation counter.
     mPhase_InterruptTicks = 0;
 
     if (mStartParams->mDemoRecord && !mStartParams->mDemoRecordResumeCycle)
@@ -629,6 +630,19 @@ void cFodder::Interrupt_Redraw()
             mGame_Data.mDemoRecorded.Tick();
 
         Phase_Loop_Interrupt();
+
+        if(openfodder::MissionTemporalRetentionEnabled()) {
+            openfodder::MissionTemporalStamp stamp;
+            stamp.scene=mPresentationScene;stamp.logic=mTemporalLogicSerial;
+            stamp.producer=++mTemporalProducerSerial;
+            stamp.captureNs=std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()).count();
+            stamp.cameraX=mCameraX;stamp.cameraY=mCameraY;
+            stamp.nativeLogic=mMission_EngineTicks;stamp.nativeInterrupt=mInterruptTick;
+            stamp.mapX=mMapTile_DrawX;stamp.mapY=mMapTile_DrawY;
+            stamp.viewWidth=getCameraWidth();stamp.viewHeight=getCameraHeight();
+            mSurface->BeginMissionTemporal(stamp);
+        }
 
         if (mInterruptCallback)
         {
