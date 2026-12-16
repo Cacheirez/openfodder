@@ -77,4 +77,4 @@ El monitor auxiliar de pico de RAM Windows fue detenido tras un rechazo `Authori
 
 ## Continuación y puerta humana
 
-H4 minimo esta completado y aprobado2026-12-16. SCR60.1-4 estan autorizados; siguiente tarea unica: SCR60.1 en el nuevo hilo, conforme a PLAN_TRABAJO.md y PROMPT_SCR60_NUEVO_HILO.md. El piloto aceptado se conserva como control; no hay implementacion de scroll todavia. Las puertas de continuacion y revision humana estan en la propuesta autorizada.
+H4 mínimo está completado y aprobado el 16-12-2026. SCR60.1–4 están autorizados; siguiente tarea única: SCR60.1 en el nuevo hilo, conforme a PLAN_TRABAJO.md y PROMPT_SCR60_NUEVO_HILO.md. El piloto aceptado se conserva como control; la implementación de scroll todavía no ha empezado. Las puertas de continuación y revisión humana están en la propuesta autorizada.
