@@ -1,5 +1,7 @@
 # Propuesta H4 mínimo — entrada de presentación cerrada
 
+16-12-2026. **H4 mínimo COMPLETADO y aprobado explícitamente por Miguel.** [Cierre y alcance de aceptación](evidence/h4-min-acceptance-20261216.json). La propuesta y sus puertas siguientes se conservan como antecedentes; el control operativo del plan fija ahora la decisión sobre la propuesta de scroll visual reversible a 60 Hz.
+
 14-12-2026. **Autorizado por Miguel tras presentar esta propuesta: H4.MIN.1–3 hasta revisión visual/jugable.** El texto siguiente conserva la delimitación sometida a autorización; el estado vigente lo fija el control operativo del plan. Preparación solicitada por Miguel tras completar el piloto CD32 y la casilla de terreno. Plan 2.74 vigente; no cierra H4 global ni autoriza scroll, 16:9, arte, escenarios nuevos o fase B.
 
 ## Objetivo y alcance que se somete a autorización
