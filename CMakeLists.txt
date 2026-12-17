@@ -382,6 +382,13 @@ add_executable(openfodder_temporal_tests tools/modernization/validate_scr60_temp
     Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
 target_include_directories(openfodder_temporal_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_temporal_retained COMMAND $<TARGET_FILE:openfodder_temporal_tests>)
+add_executable(openfodder_visual_timeline_tests tools/modernization/test_visual_timeline.cpp)
+target_include_directories(openfodder_visual_timeline_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+add_test(NAME mission_visual_timeline COMMAND $<TARGET_FILE:openfodder_visual_timeline_tests>)
+add_executable(openfodder_visual_space_tests tools/modernization/test_visual_space.cpp
+    Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
+target_include_directories(openfodder_visual_space_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+add_test(NAME mission_visual_space COMMAND $<TARGET_FILE:openfodder_visual_space_tests>)
 add_executable(openfodder_player_catalog_tests tools/modernization/test_native_player_catalog.cpp)
 target_include_directories(openfodder_player_catalog_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source" "${CMAKE_CURRENT_BINARY_DIR}")
 add_dependencies(openfodder_player_catalog_tests openfodder_batch_assets openfodder_art_hd_tests)

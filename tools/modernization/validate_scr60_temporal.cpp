@@ -74,6 +74,7 @@ struct Fixture {
         f.classic=RasterizeMissionLayers(f.orders,dest.initial.destination);return f;
     }
 };
+#ifndef SCR60_TEMPORAL_FIXTURE_ONLY
 int main(int argc,char** argv){try{
     require(argc==1 || argc==2,"usage: temporal-fixture [verified-private-CD32-directory]");
     Fixture fixture(argc==2?argv[1]:"");size_t exact=0,shifted=0,rejected=0;
@@ -154,3 +155,4 @@ int main(int argc,char** argv){try{
     std::cout<<"PASS temporal retained fixture: endpoints="<<exact<<" shifted-oracles="<<shifted<<" rejections="<<rejected<<" leases=3/3 duplicate-presentations=5\n";
     return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL temporal retained fixture: "<<e.what()<<'\n';return 1;}}
+#endif

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "milestone": "SCR60.3",
+  "status": "IN_PROGRESS_PURE_COMPONENTS_LOCAL_PASS",
+  "base_commit": "4fd0d54098a3011dcfc7109263b2dbf511473c7a",
+  "game_activation": false,
+  "logical_scheduler_changed": false,
+  "fixture": "SCR60-CD32-MAPM2-CAMERA-v1",
+  "timeline": {
+    "logical_endpoints": 2,
+    "camera_samples_per_interval_max": 4,
+    "capture_identities_including_consumers_max": 3,
+    "rational_deadlines_in_one_second": 60,
+    "extrapolation": false,
+    "catchup_bursts": false,
+    "duplicate_publications_create_states": false,
+    "discontinuity_reset_and_real_error_release": "PASS",
+    "windows_msvc_asan": "PASS",
+    "linux_clang21_asan_ubsan_lsan": "PASS"
+  },
+  "visual_space": {
+    "native_endpoints_per_run": 22,
+    "fractional_samples_per_run": 99792,
+    "rejections_per_run": 6,
+    "densities": [1, 8, 12],
+    "explicit_zero_same_colour_or_zero_hd_and_typed_sidebar_cursor": "PASS",
+    "windows_msvc_asan_public_and_private": "PASS",
+    "windows_clang_ubsan_public": "PASS",
+    "linux_clang21_asan_ubsan_lsan_public_and_private": "PASS",
+    "unsupported_order_uses_native": true,
+    "private_runtime_actors_are_controlled_fixture_not_art_qualification": true
+  },
+  "regressions": {
+    "ordered_compositor_scenarios": 156,
+    "windows_msvc_asan": "PASS",
+    "linux_clang21_asan_ubsan_lsan": "PASS",
+    "python_tests": 104,
+    "python_result": "PASS",
+    "h3_baseline_modified": false
+  },
+  "reproduction": {
+    "cmake_tests": ["mission_visual_timeline", "mission_visual_space", "soldier_ordered_composition"],
+    "private_visual_space_argument": "verified private CD32 data directory selected by local-config.json",
+    "linux_flags": "-std=c++14 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ISource",
+    "linux_environment": "ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1",
+    "local_logs": "build/scr60/timeline-*, space-*, ordered-regression-*, visual-foundation-python.log"
+  },
+  "pending": ["candidate CI", "SDL publication and lineage", "video-thread scheduler integration", "published-image input inverse and actor selection", "compatible actor translations", "OFF/ON logical equivalence N=0/1/5/irregular", "SCR60.4 qualification and Miguel review"],
+  "visual_or_playable_acceptance": "PENDING"
+}

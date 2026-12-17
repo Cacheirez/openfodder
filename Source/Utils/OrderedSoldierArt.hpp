@@ -99,7 +99,8 @@ inline void ApplyOrderedPauseText(OrderedSoldierFrame& frame,const PresentationT
 inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& scene,
         const PresentationDestinationId& id,unsigned density,
         const std::function<OrderedSoldierAsset(const PreparedSpriteDraw&)>& resolve,
-        size_t maxCellBytes=64u*1024u*1024u,const CD32TerrainFragment* terrainArt=nullptr) {
+        size_t maxCellBytes=64u*1024u*1024u,const CD32TerrainFragment* terrainArt=nullptr,
+        std::shared_ptr<const std::vector<uint8_t>>* retainedIndices=nullptr) {
     OrderedSoldierFrame out;
     if(density!=1 && density!=8 && density!=12)throw std::invalid_argument("ordered art density");
     const MissionLayerDestination* destination=nullptr;
@@ -311,6 +312,7 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
     }
     surface.indexed.indices=std::make_shared<const std::vector<uint8_t>>(std::move(indices));
     out.background=RasterizePresentationSurface(surface);
+    if(retainedIndices)*retainedIndices=surface.indexed.indices;
     return out;
 }
 } // namespace openfodder
