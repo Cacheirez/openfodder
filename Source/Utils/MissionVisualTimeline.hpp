@@ -11,6 +11,15 @@ struct MissionVisualPlan {
     uint64_t visualNs=0,delayNs=0;
     bool ready=false;
 };
+template<class Birth>inline auto VisualBirthKey(const Birth& b) {
+    return std::make_tuple(b.logicalTick,b.emitterSlot,b.effectSlot,b.nativeX,b.nativeY);
+}
+inline auto VisualNativeKey(const NativeAmiga8Frame& n) {
+    return std::make_tuple(n.type,n.sheet,n.frame,n.segment,n.offset,n.columns,n.rows,n.modX,n.modY,
+        n.scene,n.generation,n.slot,n.resourceGeneration,n.bytes,n.cf1,n.role,n.layout.format,
+        n.layout.width,n.layout.height,n.layout.planes,n.palette,n.frameOffset,n.ownerSlot,
+        n.ownerGeneration,n.ownerType,n.ownerPerson,n.ownerX,n.ownerY,n.ownerHeight);
+}
 inline bool SameVisualScope(const MissionFrame& a,const MissionFrame& b) {
     const auto& x=TemporalData(a);const auto& y=TemporalData(b);
     if(x.stamp.scene!=y.stamp.scene || a.classic.destination!=b.classic.destination ||
@@ -34,14 +43,26 @@ inline bool SameLogicalVisualWorld(const MissionFrame& a,const MissionFrame& b) 
         const auto& g=s.geometry;const auto& h=t.geometry;
         // Camera/clipped geometry and ordinal layer indices can change within
         // one logical state; source identity, pose and world anchors cannot.
-        if(std::tie(s.scene,s.slot,s.generation,s.type,s.sheet,s.frame,s.animation,s.faceDirection,
+        if(x.sprites[i].destination!=y.sprites[i].destination || s.valid!=t.valid || s.segment!=t.segment ||
+           p.isCursor!=q.isCursor || p.suppressCursorPixels!=q.suppressCursorPixels ||
+           s.blood.valid!=t.blood.valid || s.blood.direction!=t.blood.direction ||
+           VisualBirthKey(s.blood.birth)!=VisualBirthKey(t.blood.birth) ||
+           s.impact.valid!=t.impact.valid || s.impact.variant!=t.impact.variant ||
+           VisualBirthKey(s.impact.birth)!=VisualBirthKey(t.impact.birth) ||
+           VisualNativeKey(p.nativeAmiga8)!=VisualNativeKey(q.nativeAmiga8) ||
+           std::tie(s.scene,s.slot,s.generation,s.type,s.sheet,s.frame,s.animation,s.faceDirection,
                     s.direction,s.personType,s.inVehicle,s.pendingDestroy,s.xFraction,s.yFraction,s.heightFraction)!=
            std::tie(t.scene,t.slot,t.generation,t.type,t.sheet,t.frame,t.animation,t.faceDirection,
                     t.direction,t.personType,t.inVehicle,t.pendingDestroy,t.xFraction,t.yFraction,t.heightFraction) ||
            std::tie(g.spriteX,g.spriteY,g.height,g.modX,g.modY,g.columns,g.rows,g.rowsToSkip,g.xBias,g.palette,g.format)!=
            std::tie(h.spriteX,h.spriteY,h.height,h.modX,h.modY,h.columns,h.rows,h.rowsToSkip,h.xBias,h.palette,h.format) ||
            p.resource.bytes!=q.resource.bytes || p.resource.offset!=q.resource.offset ||
-           p.resource.generation!=q.resource.generation || p.resource.palette!=q.resource.palette)
+           p.resource.generation!=q.resource.generation || p.resource.palette!=q.resource.palette ||
+           std::tie(p.resource.layout.format,p.resource.layout.width,p.resource.layout.height,p.resource.layout.planes)!=
+           std::tie(q.resource.layout.format,q.resource.layout.width,q.resource.layout.height,q.resource.layout.planes) ||
+           g.viewWidth!=h.viewWidth || g.viewHeight!=h.viewHeight ||
+           int(g.mapX)-x.stamp.mapX!=int(h.mapX)-y.stamp.mapX ||
+           int(g.mapY)-x.stamp.mapY!=int(h.mapY)-y.stamp.mapY)
             return false;
     }
     return true;

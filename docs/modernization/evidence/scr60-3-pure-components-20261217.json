@@ -16,6 +16,8 @@
     "catchup_bursts": false,
     "duplicate_publications_create_states": false,
     "discontinuity_reset_and_real_error_release": "PASS",
+    "frozen_metadata_discontinuities": 8,
+    "resource_layout_shadow_owner_and_visual_birth_changes": "PASS",
     "windows_msvc_asan": "PASS",
     "linux_clang21_asan_ubsan_lsan": "PASS"
   },

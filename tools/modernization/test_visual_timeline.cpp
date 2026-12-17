@@ -66,6 +66,27 @@ int main(){try{
     for(uint64_t i=2;i<=5;++i){c=frame(i,0,i*20,20);timeline.observe(c);c.reset();}
     require(!timeline.at(1300000000).ready,"camera capacity created logical pair");
     timeline.reset();
+    // Frozen presentation metadata can change without changing position/pose.
+    // These are discontinuities too: never reuse an old shadow owner, layout or
+    // birth choice merely because the logical serial happens to match.
+    a=frame(1,0,0,16);b=frame(2,0,20,16);
+    auto ta=std::const_pointer_cast<MissionTemporalData>(a->temporal);
+    auto tb=std::const_pointer_cast<MissionTemporalData>(b->temporal);
+    ta->sprites.resize(1);tb->sprites=ta->sprites;
+    require(SameLogicalVisualWorld(*a,*b),"identical frozen world rejected");
+    for(int change=0;change<8;++change){
+        tb->sprites=ta->sprites;auto& p=tb->sprites.front().prepared;
+        if(change==0)++p.resource.layout.planes;
+        if(change==1)++p.soldier.segment;
+        if(change==2)p.soldier.blood.direction=blood_direction::Direction::Left;
+        if(change==3)p.soldier.impact.variant=impact_variant::Variant::B;
+        if(change==4)++p.nativeAmiga8.ownerGeneration;
+        if(change==5)++p.nativeAmiga8.ownerHeight;
+        if(change==6)++p.soldier.geometry.mapX;
+        if(change==7)tb->sprites.front().destination=destination;
+        require(!SameLogicalVisualWorld(*a,*b),"changed frozen world accepted");
+    }
+    a.reset();b.reset();ta.reset();tb.reset();
     MissionVisualDeadline clock;size_t presents=0;
     for(uint64_t us=0;us<1000000;++us)if(clock.due(us*1000))++presents;
     require(presents==60,"not 60 rational deadlines in one second");
