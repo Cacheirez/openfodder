@@ -2,7 +2,7 @@
 
 16-12-2026. Hito SCR60 autorizado; depende de SCR60.1 publicado en `cc5c2980`.
 Este bloque no activa 60 Hz ni modifica el piloto aceptado. Estado/evidencia de
-salida: PASS local; CI del candidato pendiente antes de continuar.
+salida: **COMPLETADO TÉCNICO**, CI corregida 5/5 PASS comprobada el 17-12.
 [Evidencia local](evidence/scr60-2-local-20261216.json), [M2P1 nativa](evidence/scr60-2-mapm2-native-20261216.json).
 
 ## Captura y propiedad
@@ -118,3 +118,12 @@ conserva la comparación completa de los productores originales y pasa 10.944
 casos de recursos y 192 escenarios/384 transiciones con huella anterior idéntica.
 104 Python PASS. Source del motor sigue `be6faf5f…6184`, por lo que se reutilizan
 sus controles y compilaciones válidos; CI corregida aún pendiente.
+
+## Cierre comprobado — 17-12-2026
+
+`837d8f8f`, Source `be6faf5f…6184`: [CI 5/5 PASS](evidence/scr60-2-ci-20261217.json),
+incluidos Windows/Linux push y PR y H6. Se conservan las evidencias locales por
+identidad de Source/configuración/arte/datos; no se repiten por este relevo.
+SCR60.2 COMPLETADO TÉCNICO. Siguiente única AUTORIZADA: SCR60.3, presentación
+visual reversible hasta 60 Hz e inversa de entrada; sigue sin aceptación humana
+ni implementación de 60 Hz por este cierre.

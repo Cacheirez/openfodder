@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "verified_date": "2026-12-17",
+  "block": "SCR60.2",
+  "commit": "837d8f8ff3bc79fedb5621988d228fbb115915e8",
+  "source_tree": "be6faf5f2d6c4aaaacde1410d6746d9be0386184",
+  "status": "PASS 5/5",
+  "runs": [
+    {
+      "id": 49803376008,
+      "name": "linux-build",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49803376008"
+    },
+    {
+      "id": 49803376650,
+      "name": "Windows - modernization foundation",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49803376650"
+    },
+    {
+      "id": 49803399717,
+      "name": "H6 - offline density review",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49803399717"
+    },
+    {
+      "id": 49803399952,
+      "name": "Windows - modernization foundation",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49803399952"
+    },
+    {
+      "id": 49803399794,
+      "name": "linux-build",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49803399794"
+    }
+  ],
+  "scope": "Relevant Windows/Linux push+PR and H6; fixed H3 references and existing applicable sanitizers/gates unchanged",
+  "human_acceptance": "PENDING SCR60.4; no 60 Hz publication yet"
+}

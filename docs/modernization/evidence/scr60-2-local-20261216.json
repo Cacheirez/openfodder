@@ -2,7 +2,7 @@
   "schema": 1,
   "date": "2026-12-16",
   "block": "SCR60.2",
-  "status": "PASS_LOCAL_CI_PENDING",
+  "status": "PASS_SCR60_2",
   "base_commit": "cc5c2980",
   "source_tree": "be6faf5f2d6c4aaaacde1410d6746d9be0386184",
   "working_source_files_sha256": "3678a50be63601be3d1d0899053ccf15b7496241c4d5c229d08db90059ee6101",
@@ -169,7 +169,7 @@
     }
   },
   "ci": {
-    "status": "PENDING corrected candidate publication and complete relevant rerun",
+    "status": "PASS 5/5 corrected candidate",
     "required_before_next_block": true,
     "first_candidate": "d20e765819ecd6353ab64550085dc7152b26533e",
     "first_candidate_results": {
@@ -184,7 +184,10 @@
       "Four exact SCR60 recording envelopes added to canonical legacy isolation; complete original producer bodies still byte-compared",
       "Legacy recording fixture gains read-only camera/map fields; legacy semantic scope OFF, actual capture ON covered by integrated controls",
       "No baseline changes or relaxed negative assertions; complete 104-test suite and actual legacy resource/recording gates PASS"
-    ]
+    ],
+    "qualified_commit": "837d8f8ff3bc79fedb5621988d228fbb115915e8",
+    "verified_date": "2026-12-17",
+    "evidence": "scr60-2-ci-20261217.json"
   },
   "guarantees": {
     "logic_changed": false,
@@ -206,7 +209,7 @@
     "accepted_h4_pilot": "preserved independently",
     "untracked_recovery_zip": "untouched",
     "raw_reports": "build/scr60/",
-    "next_unique_task": "Qualify relevant CI of this candidate before closing SCR60.2 and starting SCR60.3",
+    "next_unique_task": "SCR60.3 reversible visual presentation up to 60 Hz with frozen input and coherent input inversion",
     "source_rebuild_needed_for_fixture_fix": false
   },
   "local_attempts": [
