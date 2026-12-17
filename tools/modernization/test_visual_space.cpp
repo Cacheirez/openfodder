@@ -94,9 +94,14 @@ int main(int argc,char** argv){try{
         }
     }
     auto reject=[&](auto action){mustReject(action);++rejections;};
-    reject([&]{PrepareMissionVisualLayers(fixture.frame(64,64),64,64);}); // interleaved diagnostic UI
+    auto unavailable=[&](auto action){bool caught=false;try{action();}catch(const TemporalUnavailable&){caught=true;}
+        require(caught,"unavailable presentation did not use native classification");++rejections;};
+    unavailable([&]{PrepareMissionVisualLayers(fixture.frame(64,64),64,64);}); // interleaved diagnostic UI
     auto bad=f;MissionLayer restore;restore.destination=f.classic.destination;restore.operation=MissionLayerOperation::Restore;
-    bad.orders.layers.push_back(restore);reject([&]{PrepareMissionVisualLayers(bad,64,64);});
+    bad.orders.layers.push_back(restore);unavailable([&]{PrepareMissionVisualLayers(bad,64,64);});
+    auto corrupt=std::make_shared<MissionTemporalData>(*f.temporal);auto invalid=f;invalid.temporal=corrupt;corrupt->mapWidth=0;
+    bool realError=false;try{ComposeMissionVisualImage(invalid,64.5,64,8,keep);}catch(const std::invalid_argument&){realError=true;}
+    require(realError,"bad map geometry hidden as missing temporal pair");++rejections;
     reject([&]{ComposeMissionVisualImage(f,std::numeric_limits<double>::infinity(),64,8,keep);});
     reject([&]{ComposeMissionVisualImage(f,432.5,64,8,keep);});
     reject([&]{ComposeMissionVisualImage(f,64,351.25,8,keep);});

@@ -103,12 +103,13 @@ inline MissionVisualImage ComposeMissionVisualImage(const MissionFrame& frame,do
         size_t maxCellBytes=64u*1024u*1024u) {
     if(!std::isfinite(mapX)||!std::isfinite(mapY)||mapX<16||mapY<0||mapX>32767||mapY>32767)
         throw std::invalid_argument("visual camera coordinate");
+    // Validate retained geometry before classifying a fractional camera outside
+    // a valid map as legitimate temporal unavailability.
+    auto layers=PrepareMissionVisualLayers(frame,int(std::floor(mapX)),int(std::floor(mapY)));
     const auto& temporal=TemporalData(frame);
-    if(!temporal.mapWidth || !temporal.mapHeight ||
-       mapX+temporal.stamp.viewWidth>double(temporal.mapWidth-1)*16 ||
+    if(mapX+temporal.stamp.viewWidth>double(temporal.mapWidth-1)*16 ||
        mapY+temporal.stamp.viewHeight>double(temporal.mapHeight)*16)
         throw TemporalUnavailable("fractional-visual-origin-outside-native-map");
-    auto layers=PrepareMissionVisualLayers(frame,int(std::floor(mapX)),int(std::floor(mapY)));
     MissionVisualImage image;image.fractionX=mapX-std::floor(mapX);image.fractionY=mapY-std::floor(mapY);
     image.screen=std::move(layers.screen);
     for(const auto& dest:layers.world.destinations)if(dest.initial.destination==frame.classic.destination){

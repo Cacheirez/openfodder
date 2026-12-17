@@ -24,7 +24,7 @@
   "visual_space": {
     "native_endpoints_per_run": 22,
     "fractional_samples_per_run": 99792,
-    "rejections_per_run": 10,
+    "rejections_per_run": 11,
     "densities": [
       1,
       8,
@@ -36,7 +36,8 @@
     "linux_clang21_asan_ubsan_lsan_public_and_private": "PASS",
     "unsupported_order_uses_native": true,
     "private_runtime_actors_are_controlled_fixture_not_art_qualification": true,
-    "optimized_raster_samples_per_run": 425784
+    "optimized_raster_samples_per_run": 425784,
+    "invalid_map_remains_real_error": "PASS"
   },
   "regressions": {
     "ordered_compositor_scenarios": 156,
@@ -81,6 +82,7 @@
     "checksum_both": 3470650449720,
     "default_scratch_payload_budget_bytes": 67108864,
     "actual_peak_ram_vram": "PENDING",
-    "reproduce": "cmake --build <configured-build> --target openfodder_visual_benchmark; run the resulting executable"
+    "reproduce": "cmake --build <configured-build> --target openfodder_visual_benchmark; run the resulting executable",
+    "measured_commit": "06c6f36ef173ce8ecc94b4f07a8f047c30e17425"
   }
 }
