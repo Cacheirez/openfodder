@@ -24,14 +24,19 @@
   "visual_space": {
     "native_endpoints_per_run": 22,
     "fractional_samples_per_run": 99792,
-    "rejections_per_run": 6,
-    "densities": [1, 8, 12],
+    "rejections_per_run": 10,
+    "densities": [
+      1,
+      8,
+      12
+    ],
     "explicit_zero_same_colour_or_zero_hd_and_typed_sidebar_cursor": "PASS",
     "windows_msvc_asan_public_and_private": "PASS",
     "windows_clang_ubsan_public": "PASS",
     "linux_clang21_asan_ubsan_lsan_public_and_private": "PASS",
     "unsupported_order_uses_native": true,
-    "private_runtime_actors_are_controlled_fixture_not_art_qualification": true
+    "private_runtime_actors_are_controlled_fixture_not_art_qualification": true,
+    "optimized_raster_samples_per_run": 425784
   },
   "regressions": {
     "ordered_compositor_scenarios": 156,
@@ -42,12 +47,40 @@
     "h3_baseline_modified": false
   },
   "reproduction": {
-    "cmake_tests": ["mission_visual_timeline", "mission_visual_space", "soldier_ordered_composition"],
+    "cmake_tests": [
+      "mission_visual_timeline",
+      "mission_visual_space",
+      "soldier_ordered_composition"
+    ],
     "private_visual_space_argument": "verified private CD32 data directory selected by local-config.json",
     "linux_flags": "-std=c++14 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -ISource",
     "linux_environment": "ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1",
     "local_logs": "build/scr60/timeline-*, space-*, ordered-regression-*, visual-foundation-python.log"
   },
-  "pending": ["candidate CI", "SDL publication and lineage", "video-thread scheduler integration", "published-image input inverse and actor selection", "compatible actor translations", "OFF/ON logical equivalence N=0/1/5/irregular", "SCR60.4 qualification and Miguel review"],
-  "visual_or_playable_acceptance": "PENDING"
+  "pending": [
+    "candidate CI",
+    "SDL publication and lineage",
+    "video-thread scheduler integration",
+    "published-image input inverse and actor selection",
+    "compatible actor translations",
+    "OFF/ON logical equivalence N=0/1/5/irregular",
+    "SCR60.4 qualification and Miguel review"
+  ],
+  "visual_or_playable_acceptance": "PENDING",
+  "cpu_preflight": {
+    "scope": "synthetic CPU only; not SDL cadence or art qualification",
+    "compiler": "Ubuntu clang++-21 -std=c++14 -O2",
+    "width": 1280,
+    "height": 900,
+    "hd_cells": 1000,
+    "preparation_runs": 10,
+    "sampling_runs_each": 5,
+    "preparation_mean_ms": 2.61044,
+    "scalar_sampling_mean_ms": 31.8014,
+    "optimized_sampling_mean_ms": 2.24066,
+    "checksum_both": 3470650449720,
+    "default_scratch_payload_budget_bytes": 67108864,
+    "actual_peak_ram_vram": "PENDING",
+    "reproduce": "cmake --build <configured-build> --target openfodder_visual_benchmark; run the resulting executable"
+  }
 }

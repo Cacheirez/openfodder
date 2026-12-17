@@ -75,6 +75,24 @@ int main(int argc,char** argv){try{
     image.screen[n].append({ptrdiff_t(n),0,true});
     const auto index=(*image.indices)[n];
     require(image.sample(80.25,80.25)==(index && index<image.colors.size()?image.colors[index]:0),"OR 0 did not erase HD in native turn");
+    // Optimized raster must match the independent scalar oracle at each output
+    // centre, including noninteger scaling, crops, UI and subcell HD samples.
+    size_t rasterSamples=0;
+    for(unsigned density:{1u,8u,12u})for(double fraction:{0.,.125,.5,.875}){
+        image.world.density=density;image.world.cells[n].resize(density*density,0xabcdef);
+        for(size_t sub=0;sub<density*density;++sub)image.world.cells[n][sub]=uint32_t(0x10203*sub);
+        // A second cell has no UI write and exercises its HD subpixel lookup.
+        image.world.cells[n+1]=image.world.cells[n];
+        image.fractionX=fraction;image.fractionY=fraction;
+        for(const auto& crop:{ScreenRect{16,16,320,225},ScreenRect{70.25,70.5,23.5,19.25}}){
+            const size_t width=157,height=113;
+            const auto raster=RasterizeMissionVisualImage(image,crop,width,height);
+            for(size_t y=0;y<height;++y)for(size_t x=0;x<width;++x){
+                const auto expected=image.sample(crop.x+(x+.5)*crop.w/width,crop.y+(y+.5)*crop.h/height);
+                require(raster.pixels[y*width+x]==expected,"optimized raster differs from scalar oracle");++rasterSamples;
+            }
+        }
+    }
     auto reject=[&](auto action){mustReject(action);++rejections;};
     reject([&]{PrepareMissionVisualLayers(fixture.frame(64,64),64,64);}); // interleaved diagnostic UI
     auto bad=f;MissionLayer restore;restore.destination=f.classic.destination;restore.operation=MissionLayerOperation::Restore;
@@ -82,7 +100,12 @@ int main(int argc,char** argv){try{
     reject([&]{ComposeMissionVisualImage(f,std::numeric_limits<double>::infinity(),64,8,keep);});
     reject([&]{ComposeMissionVisualImage(f,432.5,64,8,keep);});
     reject([&]{ComposeMissionVisualImage(f,64,351.25,8,keep);});
+    reject([&]{ComposeMissionVisualImage(f,64,64,8,[](const PreparedSpriteDraw&){return OrderedSoldierAsset{};});});
+    reject([&]{RasterizeMissionVisualImage(image,{16,16,320,225},1280,900,1024);});
+    reject([&]{RasterizeMissionVisualImage(image,{16,16,320,225},0,900);});
+    image.fractionX=image.fractionY=0;
+    reject([&]{RasterizeMissionVisualImage(image,{352,16,1e-300,1},1,1);});
     image.fractionX=1;reject([&]{image.sample(80,80);});
-    std::cout<<"PASS visual space: endpoints="<<endpoints<<" fractional-samples="<<samples
+    std::cout<<"PASS visual space: endpoints="<<endpoints<<" fractional-samples="<<samples<<" raster-samples="<<rasterSamples
              <<" fixed-zero/OR/HD=PASS rejections="<<rejections<<'\n';return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL visual space: "<<e.what()<<'\n';return 1;}}

@@ -2,6 +2,7 @@
 #pragma once
 #include "MissionTemporal.hpp"
 #include "OrderedSoldierArt.hpp"
+#include "ScreenTransform.hpp"
 #include <cmath>
 namespace openfodder {
 struct MissionScreenWrite {
@@ -76,6 +77,7 @@ struct MissionVisualImage {
     uint32_t sample(double x,double y) const {
         const auto w=world.background.width,h=world.background.height;
         const auto d=world.density;
+        if(d!=1&&d!=8&&d!=12)throw std::invalid_argument("visual sample density");
         if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(fractionX)||!std::isfinite(fractionY)||
            fractionX<0||fractionX>=1||fractionY<0||fractionY>=1||x<0||y<0||x>=w||y>=h||
            x+fractionX>=w||y+fractionY>=h || !indices || indices->size()!=w*h)
@@ -113,6 +115,70 @@ inline MissionVisualImage ComposeMissionVisualImage(const MissionFrame& frame,do
         image.colors=dest.initial.indexed.colors;image.skipX=dest.initial.indexed.skipX;image.skipY=dest.initial.indexed.skipY;
     }
     image.world=ComposeOrderedSoldierArt(layers.world,frame.classic.destination,density,resolve,maxCellBytes,nullptr,&image.indices);
+    if(image.world.missing)throw std::invalid_argument("unresolved visual world resource");
     return image;
+}
+// Bounded scratch lookups are borrowed only inside this call. No pointer escapes
+// or survives a move of image. The scalar sampler above remains the oracle.
+inline PresentationTarget RasterizeMissionVisualImage(const MissionVisualImage& image,
+        const ScreenRect& crop,size_t width,size_t height,size_t maxBytes=64u*1024u*1024u) {
+    const auto& bg=image.world.background;const size_t w=bg.width,h=bg.height;
+    const unsigned d=image.world.density;
+    if(!w||!h||w>4096||h>4096||bg.stride!=w||bg.pixels.size()!=w*h||
+       !image.indices||image.indices->size()!=w*h||(d!=1&&d!=8&&d!=12)||
+       !ScreenTransform::RectValid(crop)||crop.x<0||crop.y<0||
+       !std::isfinite(image.fractionX)||!std::isfinite(image.fractionY)||
+       image.fractionX<0||image.fractionX>=1||image.fractionY<0||image.fractionY>=1||
+       crop.x+crop.w+image.fractionX>w||crop.y+crop.h+image.fractionY>h||
+       image.skipX<0||image.skipY<0||!width||!height||width>16384||height>16384)
+        throw std::invalid_argument("visual raster extent");
+    struct Column {size_t source,target,sub;bool skipped;};
+    size_t remaining=maxBytes;
+    auto reserve=[&](size_t count,size_t item){
+        if(count>remaining/item)throw std::length_error("visual raster scratch budget");
+        remaining-=count*item;
+    };
+    reserve(width*height,sizeof(uint32_t));
+    reserve(w*h,sizeof(const std::vector<uint32_t>*));
+    reserve(w*h,sizeof(uint32_t));reserve(width,sizeof(Column));
+    std::vector<const std::vector<uint32_t>*> cells(w*h,nullptr);
+    for(const auto& cell:image.world.cells){
+        if(cell.first>=cells.size()||cell.second.size()!=size_t(d)*d)
+            throw std::invalid_argument("visual raster cell");
+        cells[cell.first]=&cell.second;
+    }
+    std::vector<uint32_t> ui(w*h,0);
+    for(const auto& item:image.screen){
+        if(item.first>=ui.size())throw std::out_of_range("visual raster screen write");
+        ui[item.first]=0x10000u|(uint32_t(item.second.keep)<<8)|item.second.value;
+    }
+    std::vector<Column> columns(width);
+    for(size_t x=0;x<width;++x){
+        const double target=crop.x+(x+.5)*crop.w/width,source=target+image.fractionX;
+        if(target<0||target>=w||source<0||source>=w)throw std::out_of_range("visual raster column rounding");
+        columns[x]={size_t(source),size_t(target),
+            std::min(size_t((source-std::floor(source))*d),size_t(d-1)),target<image.skipX};
+    }
+    PresentationTarget result;result.destination=bg.destination;
+    result.width=width;result.height=height;result.stride=width;result.pixels.resize(width*height);
+    auto output=result.pixels.data();const auto indices=image.indices->data();
+    for(size_t y=0;y<height;++y){
+        const double target=crop.y+(y+.5)*crop.h/height,source=target+image.fractionY;
+        if(target<0||target>=h||source<0||source>=h)throw std::out_of_range("visual raster row rounding");
+        const size_t sourceRow=size_t(source)*w,targetRow=size_t(target)*w;
+        const size_t subRow=std::min(size_t((source-std::floor(source))*d),size_t(d-1))*d;
+        if(target<image.skipY){std::fill_n(output,width,0);output+=width;continue;}
+        for(const auto& x:columns){
+            if(x.skipped){*output++=0;continue;}
+            const size_t n=sourceRow+x.source;
+            const auto code=ui[targetRow+x.target];
+            if(code){
+                const uint8_t v=uint8_t((indices[n]&uint8_t(code>>8))|uint8_t(code));
+                *output++=v&&v<image.colors.size()?image.colors[v]:0;
+            }else if(cells[n])*output++=(*cells[n])[subRow+x.sub];
+            else *output++=bg.pixels[n];
+        }
+    }
+    return result;
 }
 } // namespace openfodder
