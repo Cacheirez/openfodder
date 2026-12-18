@@ -10,6 +10,7 @@ struct MissionWindowInput {
     float sourceWidth=0,sourceHeight=0;
     bool integerScaling=false,transform=false,fit=false,alternate=false,mouseLocked=false;
     unsigned scene=0;
+    uint64_t nativeScene=0;
 };
 struct MissionArtCommand {
     size_t order=0;

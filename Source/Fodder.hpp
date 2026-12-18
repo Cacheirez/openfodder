@@ -180,6 +180,7 @@ public:
 
     int16           mMouse_Exit_Loop;
     cPosition       mMouse_EventLastPosition;
+    std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
     cPosition       mMouse_EventLastPositionRelative;
     uint32          mMouse_EventLastButtonsPressed;
     cPosition       mMouse_EventLastWheel;

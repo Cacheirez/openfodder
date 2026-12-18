@@ -91,7 +91,7 @@ void cFodder::Mouse_Cursor_Handle() {
         static bool blockedPress=false;
         int16 mappedX=0,mappedY=0;
         const auto mapping=mWindow->MapMissionMouse(mMouse_EventLastPosition.mX,
-            mMouse_EventLastPosition.mY,mappedX,mappedY);
+            mMouse_EventLastPosition.mY,mappedX,mappedY,mMouse_EventMissionInput);
         mWindow->SetMissionCursorInBand(mapping==openfodder::ScreenMouseResult::Band);
         if(mapping!=openfodder::ScreenMouseResult::Classic) {
             if(!mMouse_EventLastButtonsPressed)blockedPress=false;

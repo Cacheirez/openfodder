@@ -385,6 +385,10 @@ add_test(NAME mission_temporal_retained COMMAND $<TARGET_FILE:openfodder_tempora
 add_executable(openfodder_visual_timeline_tests tools/modernization/test_visual_timeline.cpp)
 target_include_directories(openfodder_visual_timeline_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_visual_timeline COMMAND $<TARGET_FILE:openfodder_visual_timeline_tests>)
+add_executable(openfodder_visual_input_tests tools/modernization/test_visual_input.cpp)
+target_include_directories(openfodder_visual_input_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+add_test(NAME mission_visual_input COMMAND $<TARGET_FILE:openfodder_visual_input_tests>)
+
 add_executable(openfodder_visual_permit_tests tools/modernization/test_visual_permit.cpp)
 target_include_directories(openfodder_visual_permit_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_visual_permit COMMAND $<TARGET_FILE:openfodder_visual_permit_tests>)

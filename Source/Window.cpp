@@ -154,6 +154,7 @@ void cWindow::EventCheck() {
 	while (SDL_PollEvent(&SysEvent)) {
 
 		cEvent Event;
+        if(openfodder::MissionVisualPresentationEnabled())Event.mMissionInput=PresentedMissionInput();
 
 		switch (SysEvent.type) {
         case SDL_EVENT_WINDOW_RESIZED:
@@ -352,6 +353,19 @@ void cWindow::FrameEnd() {
         mPresentedScreenTransform=presented ? mPendingScreenTransform : openfodder::ScreenTransform{};
         mPresentedScreenClassic=presented && mPendingScreenClassic;
         mPresentedScreenScene=presented ? mPendingScreenScene : 0;
+        if(openfodder::MissionVisualPresentationEnabled()) {
+            mPresentedMissionInput.reset();
+            if(presented && mPresentedScreenScene) {
+                try {
+                    auto input=std::make_shared<openfodder::MissionVisualInput>();
+                    input->screen=mPresentedScreenTransform;input->classic=mPresentedScreenClassic;
+                    input->epoch=mScreenEpoch;input->publication=++mScreenPublication;
+                    input->inputScene=mPresentedScreenScene;
+                    input->scene=mPendingMissionScene;
+                    mPresentedMissionInput=std::move(input);
+                } catch(const std::bad_alloc&) {} // No image token means blocked input.
+            }
+        }
         mPendingScreenTransform={};mPendingScreenClassic=false;mPendingScreenScene=0;
         // OS cursor follows the pointer through letterbox bands; presentation only.
         const bool systemCursor=mPresentedScreenTransform.valid && IsMissionCursorInBand();
@@ -435,6 +449,7 @@ openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput() const {
     input.alternate=g_Fodder->mStartParams->mMouseAlternative;
     input.mouseLocked=g_Fodder->mParams->mMouseLocked;
     input.scene=FittedInputScene();
+    input.nativeScene=g_Fodder->mPresentationScene;
     return input;
 }
 
@@ -550,6 +565,7 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::Missi
     mPendingScreenTransform = drawn && inputAllowed ? transform : openfodder::ScreenTransform{};
     mPendingScreenScene = drawn && inputAllowed ? inputScene : 0;
     mPendingScreenClassic = drawn && !transform.valid;
+    mPendingMissionScene = pInput ? pInput->window.nativeScene : g_Fodder->mPresentationScene;
 }
 
 void cWindow::RenderShrunk( cSurface* pImage ) {
@@ -794,12 +810,19 @@ bool cWindowNull::InitWindow(const std::string& pWindowTitle) {
 
 void cWindow::InvalidateScreenTransform() {
     std::lock_guard<std::mutex> lock(mScreenTransformMutex);
+    ++mScreenEpoch;mPresentedMissionInput.reset();
     mPendingScreenTransform={};mPresentedScreenTransform={};
     mPendingScreenClassic=false;mPresentedScreenClassic=false;
     mPendingScreenScene=0;mPresentedScreenScene=0;
 }
 
-openfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mappedX,int16& mappedY) {
+std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput() {
+    std::lock_guard<std::mutex> lock(mScreenTransformMutex);
+    return mPresentedMissionInput;
+}
+
+openfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mappedX,int16& mappedY,
+        const std::shared_ptr<const openfodder::MissionVisualInput>& confirmed) {
     using openfodder::ScreenMouseResult;
 #ifdef EMSCRIPTEN
     return ScreenMouseResult::Classic; // Browser presentation lifecycle is a separate adapter.
@@ -811,18 +834,27 @@ openfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mapped
         return ScreenMouseResult::Classic;
     if(!g_Fodder->mWindow_Focus)return ScreenMouseResult::Blocked;
     openfodder::ScreenTransform t;
+    const bool visual=openfodder::MissionVisualPresentationEnabled();
     {
         std::lock_guard<std::mutex> lock(mScreenTransformMutex);
-        if(mPresentedScreenClassic)return ScreenMouseResult::Classic;
-        if(mPresentedScreenScene!=FittedInputScene())return ScreenMouseResult::Blocked;
-        t=mPresentedScreenTransform;
+        if(visual) {
+            if(!confirmed || !mPresentedMissionInput ||
+               !confirmed->current(mScreenEpoch,FittedInputScene()) ||
+               (confirmed->inputScene==1 && confirmed->scene!=g_Fodder->mPresentationScene))return ScreenMouseResult::Blocked;
+            if(confirmed->classic)return ScreenMouseResult::Classic;
+            t=confirmed->screen;
+        } else {
+            if(mPresentedScreenClassic)return ScreenMouseResult::Classic;
+            if(mPresentedScreenScene!=FittedInputScene())return ScreenMouseResult::Blocked;
+            t=mPresentedScreenTransform;
+        }
     }
     // Unsupported renderer configuration retains classic input; an invalidated
     // snapshot must not reuse the geometry of a previous window/scene.
     if(!t.valid)return ScreenMouseResult::Blocked;
     int ww=0,wh=0,pw=0,ph=0;
-    if(!SDL_GetWindowSize(mWindow,&ww,&wh) || !SDL_GetRenderOutputSize(mRenderer,&pw,&ph) ||
-       ww!=t.windowW || wh!=t.windowH || pw!=t.outputW || ph!=t.outputH)
+    if(!visual && (!SDL_GetWindowSize(mWindow,&ww,&wh) || !SDL_GetRenderOutputSize(mRenderer,&pw,&ph) ||
+       ww!=t.windowW || wh!=t.windowH || pw!=t.outputW || ph!=t.outputH))
         return ScreenMouseResult::Blocked;
     openfodder::ScreenPoint canvas;
     if(!t.WindowToCanvas({double(x),double(y)},canvas)) {

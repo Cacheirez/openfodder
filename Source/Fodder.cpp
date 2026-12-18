@@ -2095,30 +2095,35 @@ void cFodder::eventProcess(const cEvent &pEvent)
 
     case eEvent_MouseLeftDown:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed |= 1;
         break;
 
     case eEvent_MouseRightDown:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed |= 2;
         break;
 
     case eEvent_MouseLeftUp:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed &= ~1;
         break;
 
     case eEvent_MouseRightUp:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed &= ~2;
         break;
 
     case eEvent_MouseMove:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         break;
 

@@ -21,6 +21,7 @@
  */
 
 #include "Utils/ScreenTransform.hpp"
+#include "Utils/MissionVisualInput.hpp"
 #include "Utils/MissionHDInput.hpp"
 #include "Utils/MissionFrameMetrics.hpp"
 #include <mutex>
@@ -37,6 +38,9 @@ class cWindow {
         openfodder::ScreenTransform mPendingScreenTransform, mPresentedScreenTransform;
         bool mPendingScreenClassic=false, mPresentedScreenClassic=false;
         unsigned mPendingScreenScene=0, mPresentedScreenScene=0;
+        uint64_t mScreenEpoch=1,mScreenPublication=0;
+        uint64_t mPendingMissionScene=0;
+        std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput;
         std::atomic<bool> mMissionCursorInBand{false};
         bool mSystemMissionCursorShown=false;
 
@@ -79,7 +83,9 @@ class cWindow {
         openfodder::MissionWindowInput CaptureMissionWindowInput() const;
         void InvalidateScreenTransform();
         void BeginVideoPresentation();
-        openfodder::ScreenMouseResult MapMissionMouse(int x, int y, int16& mappedX, int16& mappedY);
+        std::shared_ptr<const openfodder::MissionVisualInput> PresentedMissionInput();
+        openfodder::ScreenMouseResult MapMissionMouse(int x, int y, int16& mappedX, int16& mappedY,
+            const std::shared_ptr<const openfodder::MissionVisualInput>& confirmed = {});
         bool                Cycle();
 
         std::vector<cEvent>* EventGet();
