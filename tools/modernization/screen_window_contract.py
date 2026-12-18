@@ -4,6 +4,7 @@ hashes protect entire source files, not gameplay reference states.
 GPL-3.0-or-later.
 """
 import hashlib
+from scr60_input_contract import without_scr60_input
 CLASSIC = 'ba86d285726380e33855d5de583d9cae6f51ea9d7a2ca281e64c488e31ba1208'
 INTEGRATED = 'fc1dd9e8aeaebdad881ff8b7dc9e9fe95e82ac5874432804b7e0c7e6ff0f6a29'
 
@@ -12,6 +13,7 @@ SEALED_WINDOW_RENDER = 'void cWindow::RenderAt( cSurface* pImage, bool pMission,
 SEALED_WINDOW_CAPTURE = 'openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput() const {\n    openfodder::MissionWindowInput input;\n    input.sourceWidth=float(mScreenSize.mWidth);input.sourceHeight=float(mScreenSize.mHeight);\n    input.integerScaling=g_Fodder->mParams->mIntegerScaling;\n    input.transform=g_Fodder->mStartParams->ScreenTransformEnabled();\n    input.fit=g_Fodder->mStartParams->ScreenFitEnabled();\n    input.alternate=g_Fodder->mStartParams->mMouseAlternative;\n    input.mouseLocked=g_Fodder->mParams->mMouseLocked;\n    input.scene=FittedInputScene();\n    return input;\n}\n\n'
 
 def verify_window_integration(current, original):
+    current=without_scr60_input(current)
     current=current.replace(SEALED_WINDOW_CAPTURE, "").replace(SEALED_WINDOW_RENDER,PRE_SEALED_WINDOW_RENDER)
     digest=lambda s:hashlib.sha256(s.encode()).hexdigest()
     assert digest(original)==CLASSIC, "Unexpected classic Window baseline"

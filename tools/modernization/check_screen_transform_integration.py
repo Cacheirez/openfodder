@@ -18,7 +18,8 @@ def build():
         for api in re.findall(r'\b(SDL_Render(?:Texture\w*|Geometry\w*|Present))\s*\(',path.read_text()):
             key=(path.relative_to(ROOT).as_posix(),api)
             sinks[key]=sinks.get(key,0)+1
-    assert sinks=={('Source/Utils/SoldierArtSDL.hpp','SDL_RenderTexture'):4,
+    assert sinks=={('Source/Utils/MissionVisualSDL.hpp','SDL_RenderTexture'):2,
+                   ('Source/Utils/SoldierArtSDL.hpp','SDL_RenderTexture'):4,
                    ('Source/Utils/OrderedSoldierSDL.hpp','SDL_RenderTexture'):4,
                    ('Source/Window.cpp','SDL_RenderTexture'):2,
                    ('Source/Window.cpp','SDL_RenderPresent'):1,
@@ -42,6 +43,8 @@ def build():
 #include <atomic>
 #include <stdexcept>
 #include "Utils/ScreenTransform.hpp"
+#include "Utils/MissionVisualInput.hpp"
+#include "Utils/MissionTemporalData.hpp"
 #include "Utils/MissionHDInput.hpp"
 #include "Utils/PresentationOptions.hpp"
 #include "Utils/ResolvedSpriteResource.hpp"
@@ -52,9 +55,9 @@ enum SDL_RendererLogicalPresentation{SDL_LOGICAL_PRESENTATION_DISABLED,SDL_LOGIC
 struct SDL_DisplayMode{int w=1920,h=1080;};using SDL_DisplayID=int;
 int ww=640,wh=400,pw=640,ph=400;bool drawOK=true,presentOK=true,target=false,clip=false,sizeOK=true;
 float rendererScale=1;int viewportX=0;bool logical=false;
-SDL_FRect drawnSource{},drawnDestination{};int draws=0;
-bool SDL_GetWindowSize(SDL_Window*,int*w,int*h){*w=ww;*h=wh;return sizeOK;}
-bool SDL_GetRenderOutputSize(SDL_Renderer*,int*w,int*h){*w=pw;*h=ph;return sizeOK;}
+SDL_FRect drawnSource{},drawnDestination{};int draws=0,sizeQueries=0;
+bool SDL_GetWindowSize(SDL_Window*,int*w,int*h){++sizeQueries;*w=ww;*h=wh;return sizeOK;}
+bool SDL_GetRenderOutputSize(SDL_Renderer*,int*w,int*h){++sizeQueries;*w=pw;*h=ph;return sizeOK;}
 SDL_Texture* SDL_GetRenderTarget(SDL_Renderer*){static SDL_Texture t;return target?&t:nullptr;}
 bool SDL_GetRenderScale(SDL_Renderer*,float*x,float*y){*x=*y=rendererScale;return true;}
 bool SDL_GetRenderViewport(SDL_Renderer*,SDL_Rect*r){*r={viewportX,0,pw,ph};return true;}
@@ -76,6 +79,8 @@ struct cWindow{
  openfodder::ScreenTransform mPendingScreenTransform,mPresentedScreenTransform;
  bool mPendingScreenClassic=false,mPresentedScreenClassic=false;
  unsigned mPendingScreenScene=0,mPresentedScreenScene=0;
+ uint64_t mScreenEpoch=1,mScreenPublication=0,mPendingMissionScene=0;
+ std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput;
  std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;
  void SetMissionCursorInBand(bool v){mMissionCursorInBand.store(v);}
  bool IsMissionCursorInBand() const;unsigned FittedInputScene() const;
@@ -86,7 +91,8 @@ struct cWindow{
  int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&){++hdCalls;return -1;}
  int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const openfodder::MissionHDInput&){++hdCalls;return -1;}
  void BeginVideoPresentation();void RenderAt(cSurface*,bool=false,const openfodder::MissionHDInput* =nullptr);void RenderShrunk(cSurface*);void FrameEnd();void InvalidateScreenTransform();
- openfodder::ScreenMouseResult MapMissionMouse(int,int,int16&,int16&);
+ std::shared_ptr<const openfodder::MissionVisualInput> PresentedMissionInput();
+ openfodder::ScreenMouseResult MapMissionMouse(int,int,int16&,int16&,const std::shared_ptr<const openfodder::MissionVisualInput>& = {});
 };
 struct Params{
  bool mFitPresentation=false;
@@ -99,6 +105,8 @@ struct cFodder{
  cSurface* mSurfaceRecruit=nullptr;
  cSurface* mSurfaceMapOverview=nullptr; cSurface* mSurface=nullptr;
  bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mInterruptCallback=false,mWindow_Focus=true;
+ uint64_t mPresentationScene=1;
+ std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
  struct {int mX=0,mY=0;}mMouse_EventLastPosition;
  int16 mInputMouseX=0,mInputMouseY=0;int mMouse_EventLastButtonsPressed=0,mMouseButtonStatus=0;
  void HandleAlternate();
@@ -107,7 +115,7 @@ const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
 '''
     code=prefix
     for sig in ['openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput(', 'void cWindow::RenderAt(', 'void cWindow::RenderShrunk(', 'void cWindow::FrameEnd(',
-                'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
+                'std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput(', 'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
         code+=function(window,sig)+'\n'
     code+='cWindow*g_Window=nullptr; struct cVideoMPEG{SDL_Texture*mTexture=nullptr;int mVideoWidth=640,mVideoHeight=480;void Render();};\n'
     code+=function((ROOT/'Source/VideoMPEG.cpp').read_text(),'void cVideoMPEG::Render(')+'\n'
@@ -485,6 +493,34 @@ int main(){
  fodder.mPhase_In_Progress=false;win.BeginVideoPresentation();win.FrameEnd();
  assert(!win.mPresentedScreenTransform.valid && win.MapMissionMouse(10,10,x,y)==R::Classic);
  win.RenderAt(&image);win.FrameEnd();assert(win.MapMissionMouse(ww/2,wh/2,x,y)==R::Mapped);
+ // SCR60 uses the event's confirmed image, without worker-side SDL geometry.
+ setenv("OPENFODDER_SCR60_VISUAL","1",1);
+ fodder.mPhase_In_Progress=true;fodder.mInterruptCallback=false;
+ fodder.mPhase_Paused=false;fodder.mPhase_ShowMapOverview=false;
+ win.mWindowMode=true;presentOK=drawOK=sizeOK=true;
+ ww=640;wh=450;pw=1280;ph=900;
+ win.RenderAt(&image,true);win.FrameEnd();
+ auto confirmed=win.PresentedMissionInput();assert(confirmed && confirmed->scene==fodder.mPresentationScene);
+ assert(confirmed->epoch && confirmed->publication && !confirmed->visual);
+ auto point=confirmed->screen.CanvasToWindow({100.5,50.5});
+ const int px=int(point.x),py=int(point.y);
+ openfodder::ScreenPoint expected;assert(confirmed->screen.WindowToCanvas({double(px),double(py)},expected));
+ sizeOK=false;const int beforeQueries=sizeQueries;
+ assert(win.MapMissionMouse(px,py,x,y,confirmed)==R::Mapped && sizeQueries==beforeQueries);
+ assert(x==std::floor(expected.x)-32 && y==std::floor(expected.y)+4);
+ assert(win.MapMissionMouse(px,py,x,y)==R::Blocked); // No invented token.
+ sizeOK=true;win.RenderAt(&image,true);win.FrameEnd();
+ assert(win.PresentedMissionInput()->publication>confirmed->publication);
+ assert(win.MapMissionMouse(px,py,x,y,confirmed)==R::Mapped); // Earlier event remains tied to its image.
+ ++fodder.mPresentationScene;
+ assert(win.MapMissionMouse(px,py,x,y,confirmed)==R::Blocked);
+ --fodder.mPresentationScene;win.InvalidateScreenTransform();
+ assert(win.MapMissionMouse(px,py,x,y,confirmed)==R::Blocked);
+ win.RenderAt(&image,true);win.FrameEnd();confirmed=win.PresentedMissionInput();
+ presentOK=false;win.RenderAt(&image,true);win.FrameEnd();
+ assert(!win.PresentedMissionInput() && win.MapMissionMouse(px,py,x,y,confirmed)==R::Blocked);
+ presentOK=true;
+ puts("PASS SCR60 actual input: confirmed event token, no worker SDL geometry, scene/epoch/present failure rejection");
  printf("PASS: %d common GUI/window/F11/image cases and video-input transition\n",commonCases);
  puts("PASS: actual render/present/mouse methods; 544000 PC/Amiga coordinates; 228 mission fit + 216 overview + 72 pause transitions up to UHD, DPI, bands, held press, fallback and lifecycle");
 }

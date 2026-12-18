@@ -117,6 +117,18 @@ int main(int argc,char** argv){try{
         }
     }
     auto reject=[&](auto action){mustReject(action);++rejections;};
+    auto detached=CaptureMissionVisualScreen(f);
+    const auto splitScreen=PrepareMissionVisualLayers(f,64,64).screen;
+    require(detached.size()==splitScreen.size(),"transient UI size differs");
+    for(const auto& item:detached){const auto& other=splitScreen.at(item.first);
+        require(item.second.keep==other.keep && item.second.value==other.value,"transient UI operations differ");}
+    auto emptySidebar=f;MissionLayer extraSidebar;extraSidebar.destination=f.classic.destination;
+    extraSidebar.operation=MissionLayerOperation::Sidebar;emptySidebar.orders.layers.push_back(extraSidebar);
+    require(CaptureMissionVisualScreen(emptySidebar).size()==detached.size(),"empty sidebar rejected");
+    auto corruptSidebar=emptySidebar;auto& side=corruptSidebar.orders.layers.back().sidebar;
+    side.rows=2;side.destinationStride=f.classic.width;side.destinationOffset=std::numeric_limits<size_t>::max()-16;
+    side.pixels=std::make_shared<const std::vector<uint8_t>>(96);
+    reject([&]{CaptureMissionVisualScreen(corruptSidebar);});
     auto unavailable=[&](auto action){bool caught=false;try{action();}catch(const TemporalUnavailable&){caught=true;}
         require(caught,"unavailable presentation did not use native classification");++rejections;};
     unavailable([&]{PrepareMissionVisualLayers(fixture.frame(64,64),64,64);}); // interleaved diagnostic UI

@@ -21,47 +21,64 @@ inline bool MissionScreenLayer(const MissionLayer& l) {
          (l.role==MissionLayerRole::Sidebar || l.role==MissionLayerRole::Cursor)) ||
         (l.operation==MissionLayerOperation::Soldier && l.soldier.isCursor);
 }
+// Copy only the typed screen suffix of a verified native publication. In
+// particular this must not retain the transient temporal frame or its lease.
+inline std::map<size_t,MissionScreenWrite> CaptureMissionVisualScreen(const MissionFrame& frame,
+        const MissionLayerSequence* projected=nullptr) {
+    std::map<size_t,MissionScreenWrite> screen;
+    const auto id=frame.classic.destination;const size_t width=frame.classic.width,height=frame.classic.height;
+    if(!id || !width || !height || width>4096 || height>4096)throw std::invalid_argument("visual screen extent");
+    const auto& layers=projected?projected->layers:frame.orders.layers;
+    size_t terrain=layers.size(),lastWorld=terrain;
+    for(size_t i=0;i<layers.size();++i){const auto& l=layers[i];if(l.destination!=id)continue;
+        if(l.operation==MissionLayerOperation::Terrain)terrain=i;
+        if(l.operation==MissionLayerOperation::Terrain ||
+           (l.operation==MissionLayerOperation::Soldier && !l.soldier.isCursor))lastWorld=i;
+    }
+    if(terrain==layers.size())throw TemporalUnavailable("visual-no-world-background");
+    auto write=[&](const IndexedWrite& w){
+        if(w.offset<0 || size_t(w.offset)>=width*height)throw std::out_of_range("visual-screen-write");
+        screen[size_t(w.offset)].append(w);
+    };
+    bool started=false;
+    for(size_t i=terrain+1;i<layers.size();++i){const auto& l=layers[i];if(l.destination!=id)continue;
+        if(!MissionScreenLayer(l)){
+            if(started)throw TemporalUnavailable("visual-control-after-screen-writes");
+            continue;
+        }
+        if(i<lastWorld)throw TemporalUnavailable("visual-screen-before-world-complete");
+        started=true;
+        if(l.operation==MissionLayerOperation::Pixels)for(const auto& w:l.pixels.writes)write(w);
+        else if(l.operation==MissionLayerOperation::Sidebar){
+            if(!l.sidebar.rows)continue;
+            if(!l.sidebar.pixels || l.sidebar.rows>height || l.sidebar.destinationStride!=width ||
+               l.sidebar.pixels->size()<l.sidebar.rows*48 || l.sidebar.destinationOffset>=width*height ||
+               (l.sidebar.rows-1)*width+47>=width*height-l.sidebar.destinationOffset)
+                throw std::invalid_argument("visual screen sidebar");
+            for(size_t y=0;y<l.sidebar.rows;++y)for(size_t x=0;x<48;++x)
+                write({ptrdiff_t(l.sidebar.destinationOffset+y*width+x),(*l.sidebar.pixels)[y*48+x],false});
+        }else{
+            if(l.soldier.suppressCursorPixels)throw std::invalid_argument("suppressed cursor in recorded pixel commands");
+            auto draw=l.soldier.draw;draw.source=l.soldier.resource.source();
+            ValidateMissionSpriteRaster(draw,l.soldier.resource,width,width*height);
+            for(const auto& w:CaptureSprite8Producer(draw,l.soldier.resource.layout,width).writes)write(w);
+        }
+    }
+    return screen;
+}
 inline MissionVisualLayers PrepareMissionVisualLayers(const MissionFrame& frame,int mapX,int mapY) {
     MissionVisualLayers out;out.world=PrepareTemporalMission(frame,mapX,mapY);
     const auto id=frame.classic.destination;
     // Validate all source reads/writes before turning typed HUD/cursor commands
     // into an overlay. This is operation provenance, never an image difference.
     ComposeMissionLayers(out.world);
-    size_t terrain=out.world.layers.size(),lastWorld=terrain;
-    for(size_t i=0;i<out.world.layers.size();++i){const auto& l=out.world.layers[i];
-        if(l.destination!=id)continue; // Independent retained destinations do not paint this view.
-        if(l.operation==MissionLayerOperation::Terrain)terrain=i;
-        if(l.operation==MissionLayerOperation::Terrain ||
-           (l.operation==MissionLayerOperation::Soldier && !l.soldier.isCursor))lastWorld=i;
-    }
-    if(terrain==out.world.layers.size())throw TemporalUnavailable("visual-no-world-background");
-    const size_t width=frame.classic.width,height=frame.classic.height;
-    auto write=[&](const IndexedWrite& v){
-        if(v.offset<0 || size_t(v.offset)>=width*height)throw std::out_of_range("visual-screen-write");
-        out.screen[size_t(v.offset)].append(v);
-    };
+    out.screen=CaptureMissionVisualScreen(frame,&out.world);
+    size_t terrain=out.world.layers.size();
+    for(size_t i=0;i<out.world.layers.size();++i)
+        if(out.world.layers[i].destination==id && out.world.layers[i].operation==MissionLayerOperation::Terrain)terrain=i;
     std::vector<MissionLayer> world;world.reserve(out.world.layers.size());
-    bool screenStarted=false;
-    for(size_t i=0;i<out.world.layers.size();++i){const auto& l=out.world.layers[i];
-        if(l.destination!=id){world.push_back(l);continue;}
-        if(i<=terrain){world.push_back(l);continue;} // Amiga terrain clears the early cursor.
-        if(!MissionScreenLayer(l)){
-            if(screenStarted)throw TemporalUnavailable("visual-control-after-screen-writes");
-            world.push_back(l);continue;
-        }
-        // Moving UI across later world/Save/Restore operations would change
-        // occlusion or backing. Unsupported grammar returns to native rendering.
-        if(i<lastWorld)throw TemporalUnavailable("visual-screen-before-world-complete");
-        screenStarted=true;
-        if(l.operation==MissionLayerOperation::Pixels)for(const auto& v:l.pixels.writes)write(v);
-        else if(l.operation==MissionLayerOperation::Sidebar){
-            for(size_t y=0;y<l.sidebar.rows;++y)for(size_t x=0;x<48;++x)
-                write({ptrdiff_t(l.sidebar.destinationOffset+y*l.sidebar.destinationStride+x),(*l.sidebar.pixels)[y*48+x],false});
-        }else {
-            if(l.soldier.suppressCursorPixels)throw std::invalid_argument("suppressed cursor in recorded pixel commands");
-            auto draw=l.soldier.draw;draw.source=l.soldier.resource.source();
-            for(const auto& v:CaptureSprite8Producer(draw,l.soldier.resource.layout,width).writes)write(v);
-        }
+    for(size_t i=0;i<out.world.layers.size();++i){const auto& layer=out.world.layers[i];
+        if(layer.destination!=id || i<=terrain || !MissionScreenLayer(layer))world.push_back(layer);
     }
     out.world.layers=std::move(world);return out;
 }

@@ -385,6 +385,16 @@ add_test(NAME mission_temporal_retained COMMAND $<TARGET_FILE:openfodder_tempora
 add_executable(openfodder_visual_timeline_tests tools/modernization/test_visual_timeline.cpp)
 target_include_directories(openfodder_visual_timeline_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_visual_timeline COMMAND $<TARGET_FILE:openfodder_visual_timeline_tests>)
+add_executable(openfodder_visual_sdl_tests tools/modernization/test_visual_sdl.cpp
+    Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
+target_include_directories(openfodder_visual_sdl_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+target_link_libraries(openfodder_visual_sdl_tests PRIVATE SDL3::SDL3)
+add_test(NAME mission_visual_sdl COMMAND $<TARGET_FILE:openfodder_visual_sdl_tests>)
+if(WIN32)
+    add_custom_command(TARGET openfodder_visual_sdl_tests POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:openfodder_visual_sdl_tests> VERBATIM)
+endif()
+
 add_executable(openfodder_visual_input_tests tools/modernization/test_visual_input.cpp)
 target_include_directories(openfodder_visual_input_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_visual_input COMMAND $<TARGET_FILE:openfodder_visual_input_tests>)
