@@ -22,3 +22,17 @@ def without_scr60_input(current):
         assert current.count(reviewed) == 1, 'SCR60 input adapter changed; review real-method tests'
         current = current.replace(reviewed, parent, 1)
     return current
+
+
+def without_scr60_event_input(source):
+    store = '        mMouse_EventMissionInput = pEvent.mMissionInput;\n'
+    if store not in source:
+        return source
+    assert source.count(store) == 5, 'SCR60 event metadata stores changed; review actual event tests'
+    for event in ('MouseLeftDown', 'MouseRightDown', 'MouseLeftUp', 'MouseRightUp', 'MouseMove'):
+        block = ('    case eEvent_' + event + ':\n'
+                 '        mMouse_EventLastPosition = pEvent.mPosition;\n' + store +
+                 '        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;\n')
+        assert source.count(block) == 1, 'SCR60 event branch changed; review actual event tests'
+        source = source.replace(block, block.replace(store, ''), 1)
+    return source

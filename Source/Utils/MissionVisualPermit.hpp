@@ -7,6 +7,7 @@ struct MissionVisualScope {
     uint64_t interval=0;
     PresentationDestinationId destination;
     size_t width=0,height=0,stride=0;
+    std::array<uint32_t,255> colors{};
 };
 inline MissionVisualScope VisualScopeFor(const MissionFrame& frame) {
     const auto& t=TemporalData(frame);const auto& c=frame.classic;
@@ -14,11 +15,19 @@ inline MissionVisualScope VisualScopeFor(const MissionFrame& frame) {
        c.pixels.size()/c.height!=c.stride||c.pixels.size()%c.height!=0||t.stamp.viewWidth<=0||t.stamp.viewHeight<=0)
         throw std::invalid_argument("visual scope extent");
     if(c.width>4096||c.height>4096||c.stride!=c.width)throw TemporalUnavailable("visual-scope-layout-not-qualified");
-    return {t.stamp,frame.interval,c.destination,c.width,c.height,c.stride};
+    MissionVisualScope scope{t.stamp,frame.interval,c.destination,c.width,c.height,c.stride};
+    bool found=false;
+    for(const auto& destination:frame.orders.destinations)if(destination.initial.destination==c.destination){
+        if(found)throw std::invalid_argument("visual scope duplicate palette destination");
+        scope.colors=destination.initial.indexed.colors;found=true;
+    }
+    if(!found)throw std::invalid_argument("visual scope missing palette destination");
+    return scope;
 }
 inline bool SameVisualScopeExtent(const MissionVisualScope& a,const MissionVisualScope& b) {
     return a.destination==b.destination&&a.width==b.width&&a.height==b.height&&a.stride==b.stride&&
-        a.stamp.scene==b.stamp.scene&&a.stamp.viewWidth==b.stamp.viewWidth&&a.stamp.viewHeight==b.stamp.viewHeight;
+        a.stamp.scene==b.stamp.scene&&a.stamp.viewWidth==b.stamp.viewWidth&&a.stamp.viewHeight==b.stamp.viewHeight&&
+        a.colors==b.colors;
 }
 class MissionVisualGate {
     std::shared_ptr<const MissionVisualScope> current;

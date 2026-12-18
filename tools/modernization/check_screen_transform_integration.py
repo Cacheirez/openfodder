@@ -73,6 +73,11 @@ SDL_DisplayID SDL_GetDisplayForWindow(SDL_Window*){return 1;}SDL_DisplayID SDL_G
 const SDL_DisplayMode* SDL_GetCurrentDisplayMode(SDL_DisplayID){static SDL_DisplayMode m;return &m;}
 struct cDimension{int mWidth=320,mHeight=200;int getWidth()const{return mWidth;}int getHeight()const{return mHeight;}};
 struct cSurface{bool loaded=false;bool isLoadedImage()const{return loaded;}int width=352,height=232;SDL_Texture* GetTexture(){return nullptr;}int GetWidth(){return width;}int GetHeight(){return height;}};
+struct Position{int mX=0,mY=0;};
+enum eEventType{eEvent_None,eEvent_Focus,eEvent_MouseEnter,eEvent_MouseLeave,eEvent_KeyDown,eEvent_KeyUp,
+ eEvent_MouseLeftDown,eEvent_MouseRightDown,eEvent_MouseLeftUp,eEvent_MouseRightUp,eEvent_MouseMove,eEvent_MouseWheel,eEvent_Quit};
+struct cEvent{eEventType mType=eEvent_None;bool mHasFocus=false;int mButton=0;
+ Position mPosition,mPositionRelative;std::shared_ptr<const openfodder::MissionVisualInput> mMissionInput;};
 struct cWindow{
  SDL_Window*mWindow=nullptr;SDL_Renderer*mRenderer=nullptr;bool mWindowMode=true;
  cDimension mScreenSize;std::mutex mScreenTransformMutex;
@@ -107,8 +112,11 @@ struct cFodder{
  bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mInterruptCallback=false,mWindow_Focus=true;
  uint64_t mPresentationScene=1;
  std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
- struct {int mX=0,mY=0;}mMouse_EventLastPosition;
+ Position mMouse_EventLastPosition,mMouse_EventLastPositionRelative,mMouse_EventLastWheel;
  int16 mInputMouseX=0,mInputMouseY=0;int mMouse_EventLastButtonsPressed=0,mMouseButtonStatus=0;
+ bool mWindow_MouseInside=false;int keyCalls=0,exitCalls=0;
+ void keyProcess(int,bool){++keyCalls;}void Exit(int){++exitCalls;}
+ void eventProcess(const cEvent&);void eventProcessClassic(const cEvent&);
  void HandleAlternate();
 };cFodder fodder; cFodder*g_Fodder=&fodder;
 const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
@@ -117,6 +125,10 @@ const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
     for sig in ['openfodder::MissionWindowInput cWindow::CaptureMissionWindowInput(', 'void cWindow::RenderAt(', 'void cWindow::RenderShrunk(', 'void cWindow::FrameEnd(',
                 'std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput(', 'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
         code+=function(window,sig)+'\n'
+    events=(ROOT/'Source/Fodder.cpp').read_text()
+    classic_events=subprocess.check_output(['git','show','01d530d7:Source/Fodder.cpp'],cwd=ROOT,text=True)
+    code+=function(events,'void cFodder::eventProcess(',preserve_audit=True)+'\n'
+    code+=function(classic_events,'void cFodder::eventProcess(',preserve_audit=True).replace('::eventProcess(', '::eventProcessClassic(',1)+'\n'
     code+='cWindow*g_Window=nullptr; struct cVideoMPEG{SDL_Texture*mTexture=nullptr;int mVideoWidth=640,mVideoHeight=480;void Render();};\n'
     code+=function((ROOT/'Source/VideoMPEG.cpp').read_text(),'void cVideoMPEG::Render(')+'\n'
     code+='void cFodder::HandleAlternate(){const cDimension scale{2,2};mMouseButtonStatus=mMouse_EventLastButtonsPressed;'+block+'}\n'
@@ -520,6 +532,22 @@ int main(){
  presentOK=false;win.RenderAt(&image,true);win.FrameEnd();
  assert(!win.PresentedMissionInput() && win.MapMissionMouse(px,py,x,y,confirmed)==R::Blocked);
  presentOK=true;
+ int eventCases=0;
+ for(auto type:{eEvent_MouseLeftDown,eEvent_MouseRightDown,eEvent_MouseLeftUp,eEvent_MouseRightUp,eEvent_MouseMove})
+  for(int buttons=0;buttons<4;++buttons)for(bool hasToken:{false,true}){
+    cFodder actual,classic;actual.mMouse_EventLastButtonsPressed=classic.mMouse_EventLastButtonsPressed=buttons;
+    cEvent event;event.mType=type;event.mPosition={137,81};event.mPositionRelative={-3,7};
+    if(hasToken)event.mMissionInput=confirmed;
+    actual.eventProcess(event);classic.eventProcessClassic(event);
+    assert(actual.mMouse_EventMissionInput==event.mMissionInput);
+    assert(actual.mMouse_EventLastButtonsPressed==classic.mMouse_EventLastButtonsPressed);
+    assert(actual.mMouse_EventLastPosition.mX==classic.mMouse_EventLastPosition.mX &&
+      actual.mMouse_EventLastPosition.mY==classic.mMouse_EventLastPosition.mY);
+    assert(actual.mMouse_EventLastPositionRelative.mX==classic.mMouse_EventLastPositionRelative.mX &&
+      actual.mMouse_EventLastPositionRelative.mY==classic.mMouse_EventLastPositionRelative.mY);
+    ++eventCases;
+  }
+ printf("PASS SCR60 actual eventProcess: %d event/token/button cases equal classic, token retained\n",eventCases);
  puts("PASS SCR60 actual input: confirmed event token, no worker SDL geometry, scene/epoch/present failure rejection");
  printf("PASS: %d common GUI/window/F11/image cases and video-input transition\n",commonCases);
  puts("PASS: actual render/present/mouse methods; 544000 PC/Amiga coordinates; 228 mission fit + 216 overview + 72 pause transitions up to UHD, DPI, bands, held press, fallback and lifecycle");

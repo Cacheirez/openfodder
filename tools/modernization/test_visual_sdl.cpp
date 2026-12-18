@@ -85,6 +85,11 @@ int main(){try{
         afterUpload=[&]{gate.invalidate();};
         require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now)==MissionVisualDraw::Skipped&&live==0,
             "invalidated upload published or leaked");++rejections;afterUpload={};gate.publish(scope);
+        auto paletteChange=std::make_shared<MissionVisualScope>(*scope);paletteChange->colors[17]^=0x123456;
+        afterUpload=[&]{gate.publish(paletteChange);};calls=0;
+        require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now)==MissionVisualDraw::Skipped&&
+            calls==4&&live==0,"in-flight palette change painted an older palette");++rejections;
+        afterUpload={};gate.publish(scope);
         auto broken=pixels;broken.stride++;
         require(DrawMissionVisualSDL(renderer,broken,destination,classic,source,permit,gate,7,now)==MissionVisualDraw::ClassicRecovered&&
             read(renderer)==expectedClassic,"invalid payload was accepted");++rejections;

@@ -144,6 +144,7 @@ public:
             next->destination=mPresentationDestination;
             next->width=size_t(mSDLSurface->w);next->height=size_t(mSDLSurface->h);
             next->stride=size_t(mSDLSurface->pitch)/sizeof(uint32_t);
+            std::copy(mPaletteSDL,mPaletteSDL+next->colors.size(),next->colors.begin());
             auto gate=MissionVisualGate();
             if(!gate){gate=std::make_shared<openfodder::MissionVisualGate>();std::atomic_store(&mMissionVisualGate,gate);}
             gate->publish(next);

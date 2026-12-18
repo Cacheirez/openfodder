@@ -6,6 +6,14 @@ Usar HEAD actual del relevo, no retroceder a `01fd712f`: ese commit es la base p
 
 CI de `01d530d7` comprobada 18-12: **5/5 PASS**, [evidencia](evidence/scr60-3-ci-01d530d7-20261218.json). [Prompt completo para el nuevo hilo](PROMPT_SCR60_3_NUEVO_HILO.md). Confirmar estado/CI al reanudar; SCR60.3 sigue abierto.
 
+## Avance vigente 18-12
+
+Sobre HEAD posterior a `bcb31e7d`: entrada física ligada a token/época/escena de imagen confirmada, sin consultas de geometría SDL desde el trabajador en opt-in. Inversa de cámara pura: 144 casos, todavía sin aplicar al mundo/selección. Consumidor SDL transaccional aislado con 1.152.000 píxeles/40 rechazos-recuperaciones y permisos de paleta; UI desprendida sin retener captura. PASS sanitizados y dos controles CD32 de 1.899 estados, sin nueva aceptación ni 60 Hz. Ver las tres evidencias `scr60-3-input-token-20261218.json`, `scr60-3-sdl-suffix-20261218.json` y `scr60-3-palette-permit-20261218.json`.
+
+La primera CI de `60ebc03b` falló en el adaptador estático del ratón: corrección exacta y métodos reales OFF/ON + HUD/cursor PASS local en `bcb31e7d`; `bcb31e7d` superó HUD pero falló la guardia RGB por las cinco copias del token en Fodder. Se ha corregido su normalización exacta y probado eventProcess real/clásico (40 casos), RGB (27.648) y arnés192/384 con el digest original, sanitizados PASS locales. CI del candidato posterior pendiente. No cerrar SCR60.3. La única tarea continúa siendo integrar el consumidor SDL fuera del mutex y aplicar la inversa/selección; después traslaciones y matriz completa antes de SCR60.4. No repetir pruebas válidas por relevo documental.
+
+Las copias diagnósticas WindowHD.cpp siguen idénticas a Source: ese fichero no ha cambiado. Tras cambiar layout de MissionVisualScope se han recompilado motores Windows/Linux. Logs de este avance en build/scr60/input-token-*, visual-sdl-*, screen-suffix-* y palette-*. Un log antiguo de compilación space-build.log se sobrescribió por error; sus evidencias de ejecución previas se conservan y los controles actuales llevan nombres separados.
+
 ## Hecho y límites
 
 - Cronología: dos extremos lógicos, cuatro muestras pequeñas de cámara, tres capturas incluyendo consumo, plazos racionales 60 Hz sin extrapolación/ráfagas. Solo el destino principal determina continuidad; el auxiliar tiene dibujos tardíos del siguiente paso.
