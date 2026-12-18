@@ -6,6 +6,10 @@ Usar HEAD actual del relevo, no retroceder a `01fd712f`: ese commit es la base p
 
 CI de `01d530d7` comprobada 18-12: **5/5 PASS**, [evidencia](evidence/scr60-3-ci-01d530d7-20261218.json). [Prompt completo para el nuevo hilo](PROMPT_SCR60_3_NUEVO_HILO.md). Confirmar estado/CI al reanudar; SCR60.3 sigue abierto.
 
+## Comprobación vigente para el siguiente hilo
+
+Desde `27670bf0` o documental posterior, aplicar [prompt actualizado](PROMPT_SCR60_3_NUEVO_HILO.md). CI de `f55c6b2f` reconsultada el18-12: Windows PR, Linux push/PR y H6 PASS; Windows push cancelada. [Evidencia](evidence/scr60-3-ci-f55c6b2f-rechecked-20261218.json). No afirmar5/5 ni sustituir cancelación por fallo; comprobar cobertura pertinente al arrancar, sin reejecuciones por rutina. Los estados «pendiente» que siguen son historia del relevo anterior. SCR60.3 continúa abierto; SCR60.4 ya autorizado tras su puerta; detener al final para Miguel.
+
 ## Avance vigente 18-12
 
 Base publicada `f55c6b2f969f3b73fa580bbbc8f4ce0bc9765861`, Source `9faea6fd7fbc5130b62a6f7124a5180482ab4703`; conservar cualquier HEAD documental posterior. CI exacta: cinco controles en curso al relevar, [estado registrado](evidence/scr60-3-ci-f55c6b2f-20261218.json). Nuevo hilo recomendado por contexto acumulado; no es bloqueo técnico ni falta de autorización.
