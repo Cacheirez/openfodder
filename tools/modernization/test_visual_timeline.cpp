@@ -12,6 +12,7 @@ static SealedMissionFrame frame(uint64_t producer,uint64_t logic,uint64_t ms,int
     require(bool(t->lease),"three input leases exhausted");
     t->stamp.scene=1;t->stamp.producer=producer;t->stamp.logic=logic;t->stamp.captureNs=1000000000+ms*1000000;
     t->stamp.mapX=x;t->stamp.mapY=y;t->stamp.viewWidth=288;t->stamp.viewHeight=225;
+    t->stamp.cameraX=x*65536;t->stamp.cameraY=y*65536;
     t->interval=f->interval;t->map=mapBytes;t->mapWidth=46;t->mapHeight=36;t->hasTerrain=true;
     return f;
 }
@@ -66,13 +67,17 @@ int main(){try{
     for(uint64_t i=2;i<=5;++i){c=frame(i,0,i*20,20);timeline.observe(c);c.reset();}
     require(!timeline.at(1300000000).ready,"camera capacity created logical pair");
     timeline.reset();
+    a=frame(1,0,0,16);timeline.observe(a);a.reset();c=frame(2,0,20,20);
+    std::const_pointer_cast<MissionTemporalData>(c->temporal)->stamp.cameraX=19*65536;
+    require(!timeline.observe(c),"logical/drawn camera lag formed pair");c.reset();timeline.reset();
+    require(MissionVisualFixedInteger(-1)==-1&&MissionVisualFixedInteger(-65536)==-1,"signed fixed camera integer");
     // Frozen presentation metadata can change without changing position/pose.
     // These are discontinuities too: never reuse an old shadow owner, layout or
     // birth choice merely because the logical serial happens to match.
     a=frame(1,0,0,16);b=frame(2,0,20,16);
     auto ta=std::const_pointer_cast<MissionTemporalData>(a->temporal);
     auto tb=std::const_pointer_cast<MissionTemporalData>(b->temporal);
-    ta->sprites.resize(1);tb->sprites=ta->sprites;
+    ta->sprites.resize(1);ta->sprites.front().destination=destination;tb->sprites=ta->sprites;
     require(SameLogicalVisualWorld(*a,*b),"identical frozen world rejected");
     for(int change=0;change<8;++change){
         tb->sprites=ta->sprites;auto& p=tb->sprites.front().prepared;
@@ -83,9 +88,13 @@ int main(){try{
         if(change==4)++p.nativeAmiga8.ownerGeneration;
         if(change==5)++p.nativeAmiga8.ownerHeight;
         if(change==6)++p.soldier.geometry.mapX;
-        if(change==7)tb->sprites.front().destination=destination;
+        if(change==7)tb->sprites.front().destination=std::make_shared<const PresentationDestination>();
         require(!SameLogicalVisualWorld(*a,*b),"changed frozen world accepted");
     }
+    tb->sprites=ta->sprites;auto auxiliary=ta->sprites.front();
+    auxiliary.destination=std::make_shared<const PresentationDestination>();auxiliary.prepared.soldier.geometry.spriteX=99;
+    tb->sprites.push_back(auxiliary);
+    require(SameLogicalVisualWorld(*a,*b),"late auxiliary draw created a primary world step");
     a.reset();b.reset();ta.reset();tb.reset();
     MissionVisualDeadline clock;size_t presents=0;
     for(uint64_t us=0;us<1000000;++us)if(clock.due(us*1000))++presents;

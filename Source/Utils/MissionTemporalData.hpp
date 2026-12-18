@@ -4,9 +4,13 @@
 #include <array>
 #include <mutex>
 namespace openfodder {
+inline bool MissionVisualPresentationEnabled() {
+    const auto* p=std::getenv("OPENFODDER_SCR60_VISUAL");
+    return p && std::strcmp(p,"1")==0;
+}
 inline bool MissionTemporalRetentionEnabled() {
     const auto* p=std::getenv("OPENFODDER_SCR60_RETAIN");
-    return p && std::strcmp(p,"1")==0;
+    return (p && std::strcmp(p,"1")==0) || MissionVisualPresentationEnabled();
 }
 struct MissionTemporalStamp {
     uint64_t scene=0,logic=0,producer=0,captureNs=0;

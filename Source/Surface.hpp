@@ -27,6 +27,7 @@
 #include "Utils/MissionLayers.hpp"
 #include "Utils/MissionFrame.hpp"
 #include "Utils/MissionTemporal.hpp"
+#include "Utils/MissionVisualPermit.hpp"
 #include "Utils/SoldierArt.hpp"
 #include <cstdlib>
 #include <mutex>
@@ -78,6 +79,7 @@ protected:
     };
     std::shared_ptr<MissionAuditRecording> mMissionAudit;
     std::shared_ptr<MissionAuditRecording> mSuspendedMissionAudit;
+    std::shared_ptr<openfodder::MissionVisualGate> mMissionVisualGate;
     openfodder::PresentationDestinationId mPresentationDestination =
         std::make_shared<const openfodder::PresentationDestination>();
     bool PresentationDestinationMatches(const openfodder::PresentationDestinationId& identity,
@@ -124,6 +126,29 @@ public:
         return repeats;
     }
     bool MissionAuditActive() const { return bool(std::atomic_load(&mMissionAudit)); }
+    std::shared_ptr<openfodder::MissionVisualGate> MissionVisualGate() const {
+        return std::atomic_load(&mMissionVisualGate);
+    }
+    void InvalidateMissionVisualScope() {
+        const auto gate=MissionVisualGate();if(gate)gate->invalidate();
+    }
+    void PublishMissionVisualScope(bool eligible) {
+        const auto recording=std::atomic_load(&mMissionAudit);
+        if(!openfodder::MissionVisualPresentationEnabled()||!eligible||!recording||
+           !recording->temporal||!recording->temporal->hasTerrain||recording->temporalAllocationFailed||recording->temporal->unavailable||
+           !mSDLSurface||mSDLSurface->w<=0||mSDLSurface->h<=0||mSDLSurface->pitch<=0||
+           mSDLSurface->pitch%sizeof(uint32_t)!=0){InvalidateMissionVisualScope();return;}
+        try {
+            auto next=std::make_shared<openfodder::MissionVisualScope>();
+            next->stamp=recording->temporal->stamp;next->interval=recording->interval;
+            next->destination=mPresentationDestination;
+            next->width=size_t(mSDLSurface->w);next->height=size_t(mSDLSurface->h);
+            next->stride=size_t(mSDLSurface->pitch)/sizeof(uint32_t);
+            auto gate=MissionVisualGate();
+            if(!gate){gate=std::make_shared<openfodder::MissionVisualGate>();std::atomic_store(&mMissionVisualGate,gate);}
+            gate->publish(next);
+        }catch(const std::bad_alloc&){recording->temporalAllocationFailed=true;InvalidateMissionVisualScope();}
+    }
     void BeginMissionTemporal(const openfodder::MissionTemporalStamp& stamp) {
         if(!openfodder::MissionTemporalRetentionEnabled())return;
         const auto recording=std::atomic_load(&mMissionAudit);
@@ -240,6 +265,9 @@ public:
         RecordMissionLayer(std::move(layer));
     }
     void BeginMissionAudit(cSurface* other, bool eligible) {
+        // Keep the last committed scope during an eligible IRQ's input/paint
+        // transaction; replace it only at completion. Inactive modes invalidate.
+        if(!eligible||isLoadedImage())InvalidateMissionVisualScope();
         const auto previous = std::atomic_load(&mMissionAudit);
         // Keep the already-owned producer interval for an opt-in frozen pause.
         // A new eligible producer iteration releases it before allocating again.

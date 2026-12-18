@@ -18,7 +18,11 @@ HOOKS = ['                cUnitTesting::ProbeMissionPause();\n',
  '        pSurface->VerifyMissionAudit(mSurfaceFinal);\n',
  '        mSurface->VerifyMissionAudit(mSurfaceFinal);\n',
  '    prepared.isCursor = true;\n',
- '    mSurface->BeginMissionAudit(mSurfaceFinal, false);\n']
+ '    mSurface->BeginMissionAudit(mSurfaceFinal, false);\n',
+ '    InvalidateMissionVisualScope();\n',
+ '        if(openfodder::MissionVisualPresentationEnabled())\n'
+ '            mSurface->PublishMissionVisualScope(mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&\n'
+ '                !mInterruptCallback && !mPhase_Finished && !mSurface->isPaletteAdjusting());\n']
 
 PUBLICATION = '        if (!pSurface->PresentRecordedMission(mSurfaceFinal))\n        {\n            pSurface->VerifyMissionAudit(mSurfaceFinal);\n            const openfodder::MissionPresentation scene{pSurface->CapturePresentation()};\n            const auto presented = openfodder::RasterizeMissionPresentation(scene);\n            pSurface->ApplyPresentation(presented);\n        }'
 CLASSIC_PUBLICATION = '        const openfodder::MissionPresentation scene{pSurface->CapturePresentation()};\n        const auto presented = openfodder::RasterizeMissionPresentation(scene);\n        pSurface->ApplyPresentation(presented);'

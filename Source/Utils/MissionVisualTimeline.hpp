@@ -11,6 +11,10 @@ struct MissionVisualPlan {
     uint64_t visualNs=0,delayNs=0;
     bool ready=false;
 };
+inline int32_t MissionVisualFixedInteger(int32_t value) {
+    const auto whole=value/65536;
+    return whole-((value<0&&value%65536)?1:0);
+}
 template<class Birth>inline auto VisualBirthKey(const Birth& b) {
     return std::make_tuple(b.logicalTick,b.emitterSlot,b.effectSlot,b.nativeX,b.nativeY);
 }
@@ -36,14 +40,18 @@ inline bool SameVisualScope(const MissionFrame& a,const MissionFrame& b) {
 }
 inline bool SameLogicalVisualWorld(const MissionFrame& a,const MissionFrame& b) {
     const auto& x=TemporalData(a);const auto& y=TemporalData(b);
-    if(*x.map!=*y.map || x.sprites.size()!=y.sprites.size())return false;
-    for(size_t i=0;i<x.sprites.size();++i) {
-        const auto& p=x.sprites[i].prepared;const auto& q=y.sprites[i].prepared;
+    if(*x.map!=*y.map)return false;
+    size_t i=0,j=0;
+    for(;;) {
+        while(i<x.sprites.size()&&x.sprites[i].destination!=a.classic.destination)++i;
+        while(j<y.sprites.size()&&y.sprites[j].destination!=b.classic.destination)++j;
+        if(i==x.sprites.size()||j==y.sprites.size())return i==x.sprites.size()&&j==y.sprites.size();
+        const auto& p=x.sprites[i].prepared;const auto& q=y.sprites[j].prepared;
         const auto& s=p.soldier;const auto& t=q.soldier;
         const auto& g=s.geometry;const auto& h=t.geometry;
         // Camera/clipped geometry and ordinal layer indices can change within
         // one logical state; source identity, pose and world anchors cannot.
-        if(x.sprites[i].destination!=y.sprites[i].destination || s.valid!=t.valid || s.segment!=t.segment ||
+        if(s.valid!=t.valid || s.segment!=t.segment ||
            p.isCursor!=q.isCursor || p.suppressCursorPixels!=q.suppressCursorPixels ||
            s.blood.valid!=t.blood.valid || s.blood.direction!=t.blood.direction ||
            VisualBirthKey(s.blood.birth)!=VisualBirthKey(t.blood.birth) ||
@@ -64,8 +72,8 @@ inline bool SameLogicalVisualWorld(const MissionFrame& a,const MissionFrame& b) 
            int(g.mapX)-x.stamp.mapX!=int(h.mapX)-y.stamp.mapX ||
            int(g.mapY)-x.stamp.mapY!=int(h.mapY)-y.stamp.mapY)
             return false;
+        ++i;++j;
     }
-    return true;
 }
 class MissionVisualTimeline {
     SealedMissionFrame first,last;
@@ -95,6 +103,8 @@ public:
                 return bool(first); // A repeated presentation is never a clock observation.
             }
             if(!last || !SameVisualScope(*last,*frame) || observed.producer==std::numeric_limits<uint64_t>::max() ||
+               MissionVisualFixedInteger(stamp.cameraX)-stamp.mapX!=MissionVisualFixedInteger(observed.cameraX)-observed.mapX ||
+               MissionVisualFixedInteger(stamp.cameraY)-stamp.mapY!=MissionVisualFixedInteger(observed.cameraY)-observed.mapY ||
                stamp.producer!=observed.producer+1 || stamp.captureNs<=observed.captureNs ||
                stamp.logic<TemporalData(*last).stamp.logic || stamp.logic-TemporalData(*last).stamp.logic>1) {
                 start(frame);remember(frame);return false;

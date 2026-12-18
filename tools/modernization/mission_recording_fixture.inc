@@ -38,7 +38,7 @@ struct cGraphics_Amiga:cGraphics {
 struct cFodder {
  cSurface *mSurface,*mSurfaceFinal,*mSurface2=nullptr; cGraphics* mGraphics;Window* mWindow;
  Params *mParams,*mStartParams;Game mGame_Data;std::mutex mSurfaceMtx;
- bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false;
+ bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mPhase_Finished=false;
  bool mPhase_Aborted=true;
  int pausePrepares=0,pauseEvents=0;
  std::function<void()> pauseEvent;

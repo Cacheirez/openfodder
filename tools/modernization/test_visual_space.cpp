@@ -2,8 +2,8 @@
 #define SCR60_TEMPORAL_FIXTURE_ONLY
 #include "validate_scr60_temporal.cpp"
 #include "Utils/MissionVisualSpace.hpp"
-static MissionFrame scene(Fixture& fixture,int x,int y){
-    auto f=fixture.frame(x,y);
+static MissionFrame scene(Fixture& fixture,int x,int y,int viewWidth=288){
+    auto f=fixture.frame(x,y,1,viewWidth);
     // The diagnostic write in the original fixture is cancelled by Restore.
     // Remove that balanced probe to exercise the native terrain/world/UI grammar.
     f.orders.layers.erase(f.orders.layers.begin()+3,f.orders.layers.begin()+5);
@@ -51,6 +51,29 @@ int main(int argc,char** argv){try{
                 require(image.sample(101.01,91.01)==image.colors[51],"ordered UI OR moved with world");
             }
         }
+    }
+    // Native CD32 uses camera 272 + sidebar 48 = window 320, while the
+    // conservative original fixture retained a 288-wide map region. Exercise
+    // native right edge 448 too, without changing any engine dimensions.
+    const std::pair<int,int> nativePoints[]={{16,0},{31,0},{32,0},{64,0},{64,15},{64,16},{64,64},
+        {96,96},{128,128},{128,128},{96,96},{16,0},{432,0},{448,0},{448,351},{16,351},{16,0}};
+    for(const auto& point:nativePoints){
+        auto native=scene(fixture,point.first,point.second,272);
+        const auto auxiliary=target();native.orders.destinations.push_back(auxiliary);
+        auto temporal=std::make_shared<MissionTemporalData>(*native.temporal);native.temporal=temporal;
+        auto p=fixture.actors.front();p.soldier.geometry.spriteX=int16_t(point.first+80);
+        p.soldier.geometry.spriteY=int16_t(point.second+80);p.soldier.geometry.mapX=int16_t(point.first);
+        p.soldier.geometry.mapY=int16_t(point.second);p.draw=PrepareSpriteDraw(p.soldier.geometry);
+        MissionTemporalSprite raw;raw.beforeLayer=native.orders.layers.size();raw.prepared=p;
+        raw.destination=auxiliary.initial.destination;raw.nativeVisible=p.draw.visible;temporal->sprites.push_back(raw);
+        if(p.draw.visible){MissionLayer layer;layer.operation=MissionLayerOperation::Soldier;layer.destination=raw.destination;
+            layer.soldier=p;native.orders.layers.push_back(layer);}
+        MissionLayer auxUi;auxUi.destination=raw.destination;auxUi.role=MissionLayerRole::Sidebar;auxUi.pixels.put(40*352+40,0);
+        native.orders.layers.push_back(auxUi);
+        const auto expected=RasterizeMissionLayers(native.orders,native.classic.destination);
+        const auto image=ComposeMissionVisualImage(native,point.first,point.second,8,keep);
+        const auto actual=RasterizeMissionVisualImage(image,{0,0,352,364},352,364);
+        require(actual.pixels==expected.pixels,"native 272-wide endpoint/auxiliary target differs");++endpoints;
     }
     auto f=scene(fixture,64,64);
     MissionLayer sidebar;sidebar.destination=f.classic.destination;sidebar.operation=MissionLayerOperation::Sidebar;

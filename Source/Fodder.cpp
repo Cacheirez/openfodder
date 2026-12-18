@@ -662,6 +662,9 @@ void cFodder::Interrupt_Redraw()
             }
         }
         mSurface->VerifyMissionAudit(mSurfaceFinal);
+        if(openfodder::MissionVisualPresentationEnabled())
+            mSurface->PublishMissionVisualScope(mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
+                !mInterruptCallback && !mPhase_Finished && !mSurface->isPaletteAdjusting());
         mVideo_Done = false;
         mVideo_Ticked = true;
     }

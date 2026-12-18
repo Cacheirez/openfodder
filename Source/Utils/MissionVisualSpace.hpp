@@ -29,7 +29,7 @@ inline MissionVisualLayers PrepareMissionVisualLayers(const MissionFrame& frame,
     ComposeMissionLayers(out.world);
     size_t terrain=out.world.layers.size(),lastWorld=terrain;
     for(size_t i=0;i<out.world.layers.size();++i){const auto& l=out.world.layers[i];
-        if(l.destination!=id)throw TemporalUnavailable("visual-multiple-destinations");
+        if(l.destination!=id)continue; // Independent retained destinations do not paint this view.
         if(l.operation==MissionLayerOperation::Terrain)terrain=i;
         if(l.operation==MissionLayerOperation::Terrain ||
            (l.operation==MissionLayerOperation::Soldier && !l.soldier.isCursor))lastWorld=i;
@@ -43,6 +43,7 @@ inline MissionVisualLayers PrepareMissionVisualLayers(const MissionFrame& frame,
     std::vector<MissionLayer> world;world.reserve(out.world.layers.size());
     bool screenStarted=false;
     for(size_t i=0;i<out.world.layers.size();++i){const auto& l=out.world.layers[i];
+        if(l.destination!=id){world.push_back(l);continue;}
         if(i<=terrain){world.push_back(l);continue;} // Amiga terrain clears the early cursor.
         if(!MissionScreenLayer(l)){
             if(screenStarted)throw TemporalUnavailable("visual-control-after-screen-writes");

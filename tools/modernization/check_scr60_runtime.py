@@ -36,6 +36,10 @@ def check(a):
                OPENFODDER_TRACE_SETTINGS_SHA256=meta['settings_sha256'])
     if not a.off:
         env.update(OPENFODDER_SCR60_RETAIN='1',OPENFODDER_SCR60_VALIDATE='1')
+    scope_enabled=bool(getattr(a,'visual_scope',False))
+    if scope_enabled:
+        if a.off:raise ValueError('scope control requires retained capture')
+        env['OPENFODDER_SCR60_VISUAL']='1'
     if os.name=='nt':
         env['USERPROFILE']=str(out/'profile');env['PATH']=str(exe.parent)+';'+env.get('PATH','')
     cmd=[str(exe),'--appveyor','--unit-test','--nosound','--window','--amiga',
@@ -66,6 +70,7 @@ def check(a):
         raise ValueError('incomplete metrics or unexpected retention')
     r=dict(schema=1,status='PASS bounded state equivalence and retained native endpoints',
            platform=actual_meta['platform'],retained_capture=not a.off,presentations=a.presentations,
+           visual_scope=scope_enabled,visual_presentation_active=False,
            states=len(actual),execution=execution,metrics=metrics[0],
            limitations=['Classic presentation control; no new HD catalogue claim',
                         'M1P1 is regression only; mapm2 retained-region/occlusion controls separate',
@@ -79,4 +84,5 @@ if __name__=='__main__':
     for name in ('exe','data','reference','out'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--presentations',type=int,choices=(0,1,5),default=1)
     p.add_argument('--off',action='store_true')
+    p.add_argument('--visual-scope',action='store_true')
     check(p.parse_args())

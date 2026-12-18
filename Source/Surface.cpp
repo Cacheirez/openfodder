@@ -65,6 +65,7 @@ cSurface::cSurface(const cDimension& pDimension) : cSurface(pDimension.mWidth, p
 }
 
 cSurface::~cSurface() {
+    InvalidateMissionVisualScope();
 	delete[] mSurfaceBuffer;
 	delete[] mSurfaceBufferSaved;
 

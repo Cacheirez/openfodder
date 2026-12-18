@@ -59,12 +59,62 @@ def replace_once(text, old, new):
 
 def run(a):
     out, build, data = a.out.resolve(), a.build.resolve(), a.data.resolve()
+    scope_enabled=bool(getattr(a,'visual_scope',False))
+    if scope_enabled and not a.retained:
+        raise ValueError('visual scope observation requires retained inputs')
     if out.exists() or out.is_relative_to(data):
         raise ValueError('preserve previous runs and original data')
     out.mkdir(parents=True)
     commands = subprocess.check_output(['ninja', '-C', str(build), '-t', 'commands', 'native_probe'], text=True).splitlines()
     fodder = (ROOT/'Source/Fodder.cpp').read_text()
     fodder = replace_once(fodder, '#include "stdafx.hpp"', '#include "stdafx.hpp"\n'+PROBE)
+    if scope_enabled:
+        observer=r'''
+#include "Utils/MissionVisualSpace.hpp"
+static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
+        const std::shared_ptr<openfodder::MissionVisualGate>& gate) {
+    if(!frame || !frame->temporal)return;
+    const auto& t=*frame->temporal;
+    static uint64_t previous=0;
+    if(previous==t.stamp.producer)return;previous=t.stamp.producer;
+    const auto scope=gate?gate->snapshot():nullptr;
+    if(scope){
+        const auto own=openfodder::VisualScopeFor(*frame);
+        if(!openfodder::SameVisualScopeExtent(own,*scope)||own.interval!=scope->interval||
+           openfodder::VisualStampKey(own.stamp)!=openfodder::VisualStampKey(scope->stamp))
+            throw std::runtime_error("SCR60 native scope differs from sealed producer");
+    }
+    bool endpoint=false;
+    try{
+        const auto image=openfodder::ComposeMissionVisualImage(*frame,t.stamp.mapX,t.stamp.mapY,1,
+            [](const openfodder::PreparedSpriteDraw&){openfodder::OrderedSoldierAsset a;
+                a.decision=openfodder::SoldierArtDecision::KeepClassic;return a;});
+        const auto pixels=openfodder::RasterizeMissionVisualImage(image,
+            {0,0,double(frame->classic.width),double(frame->classic.height)},frame->classic.width,frame->classic.height);
+        if(pixels.pixels!=frame->classic.pixels)throw std::runtime_error("visual world/screen native endpoint differs");
+        endpoint=true;
+    }catch(const openfodder::TemporalUnavailable&){} // Explicit unsupported grammar, not data corruption.
+    static FILE* file=std::fopen(std::getenv("SCR60_SCOPE_INVENTORY"),"w");
+    if(!file)throw std::runtime_error("scope inventory file");
+    static openfodder::MissionVisualTimeline timeline;
+    const bool paired=timeline.observe(frame);
+    std::fprintf(file,"F,%llu,%llu,%d,%d,%d,%d,%d,%d,%zu,%zu,%zu,%zu,%d,%d,%zu,%zu,%zu,%d,%d,%d\n",
+        (unsigned long long)t.stamp.producer,(unsigned long long)t.stamp.logic,
+        int(t.stamp.cameraX),int(t.stamp.cameraY),int(t.stamp.mapX),int(t.stamp.mapY),
+        int(t.stamp.viewWidth),int(t.stamp.viewHeight),t.mapWidth,t.mapHeight,
+        frame->orders.layers.size(),t.sprites.size(),scope?1:0,endpoint?1:0,
+        frame->classic.width,frame->classic.height,frame->classic.stride,t.columns,t.rows,paired?1:0);
+    for(size_t i=0;i<frame->orders.layers.size();++i){const auto& layer=frame->orders.layers[i];
+        std::fprintf(file,"L,%llu,%zu,%d,%d,%d,%d\n",(unsigned long long)t.stamp.producer,i,
+            layer.destination==frame->classic.destination?1:0,int(layer.operation),int(layer.role),
+            layer.operation==openfodder::MissionLayerOperation::Soldier&&layer.soldier.isCursor?1:0);
+    }
+    std::fflush(file);
+}
+'''
+        fodder=replace_once(fodder,'#include "stdafx.hpp"','#include "stdafx.hpp"\n'+observer)
+        anchor='    if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, hdInput, sealStart);'
+        fodder=replace_once(fodder,anchor,anchor+'\n    if(missionPresentation)Scr60ScopeObserve(missionFrame,pSurface->MissionVisualGate());')
     fodder = replace_once(fodder, '    ++mMission_EngineTicks;',
         '    ++mMission_EngineTicks;\n    Scr60Observe("logic",mMission_EngineTicks,mInterruptTick,mPhase_Paused,mStartParams->mDemoPlayback);')
     fodder = replace_once(fodder, '        Phase_Loop_Interrupt();',
@@ -111,6 +161,8 @@ def run(a):
     if a.retained:
         env.update(OPENFODDER_PRESENT_MISSION_LAYERS='1',OPENFODDER_CAPTURE_SOLDIER='1',
                    OPENFODDER_SCR60_RETAIN='1',OPENFODDER_SCR60_VALIDATE='1',OPENFODDER_H4_METRICS='1')
+    if scope_enabled:
+        env.update(OPENFODDER_SCR60_VISUAL='1',SCR60_SCOPE_INVENTORY=str(out/'scope-inventory.csv'))
     cmd=[str(out/'clock-probe'),'--window','--amiga','--campaign','Cannon Fodder',
          '--mission','2','--phase','1','--skipbriefing','--skipintro','--nosound','--alternate-mouse']
     begin=time.monotonic()
@@ -153,6 +205,20 @@ def run(a):
                              'Classic fixture only; HD density/cost and real display pending SCR60.3-4',
                              'No replay/logic equivalence claim for diagnostic executable',
                              'No mission victory or human gameplay acceptance'])
+    if scope_enabled:
+        from collections import Counter
+        inventory=[line.split(',') for line in (out/'scope-inventory.csv').read_text().splitlines()]
+        frames=[row for row in inventory if row[0]=='F'];layers=[row for row in inventory if row[0]=='L']
+        qualified=sum(int(row[13]) for row in frames)
+        if not qualified:raise ValueError('no active visual scope matched a sealed native frame')
+        report['native_visual_scope']=dict(validated_frames=qualified,observed_frames=len(frames),
+            exact_visual_endpoints=sum(int(row[14]) for row in frames),
+            paired_logical_frames=sum(int(row[20]) for row in frames),
+            native_geometry=sorted({tuple(row[7:11]+row[15:20]) for row in frames}),
+            camera_minus_draw_offsets=sorted({(int(row[3])//65536-int(row[5]),int(row[4])//65536-int(row[6])) for row in frames}),
+            layer_counts=dict(Counter('primary='+row[3]+'/op='+row[4]+'/role='+row[5]+'/cursor='+row[6] for row in layers)),
+            inventory_sha256=sha(out/'scope-inventory.csv'),visual_presentation_active=False)
+        report['probe_injections'].append('native scope identity and operation inventory, no extra presentations')
     (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(report['status'], 'interrupt_p50_ms=',report['interrupt'].get('p50_ms'),
           'logic_p50_ms=',report['logic'].get('p50_ms'),'paused=',len(paused))
@@ -162,4 +228,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('build','data','out'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--retained',action='store_true')
+    p.add_argument('--visual-scope',action='store_true')
     run(p.parse_args())

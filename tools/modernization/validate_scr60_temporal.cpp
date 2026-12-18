@@ -48,12 +48,12 @@ struct Fixture {
             actors.push_back(p);
         }
     }
-    MissionFrame frame(int x,int y,uint64_t serial=1){
+    MissionFrame frame(int x,int y,uint64_t serial=1,int viewWidth=288){
         MissionFrame f;f.interval=10;f.orders.destinations={dest};
         auto temporal=std::make_shared<MissionTemporalData>();f.temporal=temporal;
         auto& t=*temporal;t.interval=10;t.stamp.scene=1;t.stamp.logic=1;t.stamp.producer=serial;t.stamp.captureNs=serial*20000000;
         t.stamp.mapX=x;t.stamp.mapY=y;t.stamp.cameraX=x*65536;t.stamp.cameraY=y*65536;
-        t.stamp.viewWidth=288;t.stamp.viewHeight=225;t.map=map;t.mapWidth=46;t.mapHeight=36;
+        t.stamp.viewWidth=int16_t(viewWidth);t.stamp.viewHeight=225;t.map=map;t.mapWidth=46;t.mapHeight=36;
         t.mapOffset=96-8-92+(x/16)*2+(y/16)*92;t.rows=16;t.columns=21;t.rowOffset=y%16;t.columnOffset=x%16;t.hasTerrain=true;
         auto emit=[&](MissionLayer layer){layer.destination=dest.initial.destination;f.orders.layers.push_back(std::move(layer));};
         auto operation=[&](MissionLayerOperation op){MissionLayer layer;layer.operation=op;emit(layer);};
