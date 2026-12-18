@@ -4,6 +4,8 @@ SCR60.1–2 completados técnicamente. SCR60.3 **EN CURSO**, no cerrado; SCR60.4
 
 Usar HEAD actual del relevo, no retroceder a `01fd712f`: ese commit es la base previa al protocolo nativo. Leer primero AGENTS y las entradas superiores de PLAN_TRABAJO/CONTINUIDAD. [Avance](SCR60_3_PRESENTACION.md), [evidencia nativa](evidence/scr60-3-native-scope-20261217.json). Un ZIP previo sin seguimiento se conserva.
 
+CI de `01d530d7` comprobada 18-12: **5/5 PASS**, [evidencia](evidence/scr60-3-ci-01d530d7-20261218.json). [Prompt completo para el nuevo hilo](PROMPT_SCR60_3_NUEVO_HILO.md). Confirmar estado/CI al reanudar; SCR60.3 sigue abierto.
+
 ## Hecho y límites
 
 - Cronología: dos extremos lógicos, cuatro muestras pequeñas de cámara, tres capturas incluyendo consumo, plazos racionales 60 Hz sin extrapolación/ráfagas. Solo el destino principal determina continuidad; el auxiliar tiene dibujos tardíos del siguiente paso.
