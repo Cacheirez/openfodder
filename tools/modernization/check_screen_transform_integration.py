@@ -126,7 +126,7 @@ const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
                 'std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput(', 'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
         code+=function(window,sig)+'\n'
     events=(ROOT/'Source/Fodder.cpp').read_text()
-    classic_events=subprocess.check_output(['git','show','01d530d7:Source/Fodder.cpp'],cwd=ROOT,text=True)
+    classic_events=subprocess.check_output(['git','show','7eeb6f777cc2ddfd9c615a2a94eef69bd3625c41:Source/Fodder.cpp'],cwd=ROOT,text=True)
     code+=function(events,'void cFodder::eventProcess(',preserve_audit=True)+'\n'
     code+=function(classic_events,'void cFodder::eventProcess(',preserve_audit=True).replace('::eventProcess(', '::eventProcessClassic(',1)+'\n'
     code+='cWindow*g_Window=nullptr; struct cVideoMPEG{SDL_Texture*mTexture=nullptr;int mVideoWidth=640,mVideoHeight=480;void Render();};\n'

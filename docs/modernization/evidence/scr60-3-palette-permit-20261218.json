@@ -13,7 +13,7 @@
     "tools/modernization/test_visual_sdl.cpp": "b7ef1eca5400b5e2011710b9bed75e9ee65b75296a8d075260e8e8cc6e8f0262",
     "tools/modernization/audit_contract.py": "e3db94e41d45f6538279998027e42c927c93308f327a1996d64e5850d1bf5374",
     "tools/modernization/scr60_input_contract.py": "c683fb70b78a5becf17c7c456f6c3f30608757478aa062bf5527b77e4e3fb77d",
-    "tools/modernization/check_screen_transform_integration.py": "7729412944d5544dc67df57b71c7d269bd0a190e3050c34f6b170cc7d159f1a7"
+    "tools/modernization/check_screen_transform_integration.py": "4bee163f2decfad1f2fa14e2828c929ac1c2b8a38914f3265c9aaae6ea9780b1"
   },
   "validation": {
     "visual_gate_rejections": 15,
@@ -50,7 +50,13 @@
     "actual_event_process": "PASS 40 actual/classic event/token/button cases, Linux ASan/UBSan",
     "surface_equivalence": "PASS 27648 cases, Linux ASan/UBSan/LSan; complete native palette/fade/Save/Restore comparison preserved",
     "recording": "PASS 192 scenarios/384 transitions, digest 15155017350506417091, Linux ASan/UBSan/LSan",
-    "python_tests": 104
+    "python_tests": 104,
+    "event_baseline_portability": {
+      "reference": "7eeb6f777cc2ddfd9c615a2a94eef69bd3625c41",
+      "reason": "Already required/fetched by existing Mouse baseline check; no new shallow-checkout fetch dependency",
+      "event_function_identical_to_01d530d7": true,
+      "event_function_sha256": "16e83184697d30b7d5a93a50ddc5acbdd2e943f2fc1e6eb873d123513c83a055"
+    }
   },
   "log_hashes": {
     "palette-permit-run-final.log": "7ab532de428f6196e8247bf682158eb3d004a524bc9258b058c186621df3efaa",
