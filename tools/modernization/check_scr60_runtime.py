@@ -47,6 +47,13 @@ def check(a):
             env['OPENFODDER_'+key]='1'
         env.update(OPENFODDER_SOLDIER_HD=str(manifest['density']),
             OPENFODDER_SOLDIER_ORDERED_MANIFEST=str(candidate/'candidate-manifest.json'))
+    fault=getattr(a,'fault',None)
+    if fault:
+        if a.off or not scope_enabled or not a.candidate:raise ValueError('fault requires temporal candidate')
+        if fault=='manifest':
+            broken=out/'broken-manifest.json';broken.write_text('{')
+            env['OPENFODDER_SOLDIER_ORDERED_MANIFEST']=str(broken)
+        else:env['SCR60_TEST_FAULT']=fault # Private SDL observer only, never production Source.
     if os.name=='nt':
         env['USERPROFILE']=str(out/'profile');env['PATH']=str(exe.parent)+';'+env.get('PATH','')
     cmd=[str(exe),'--appveyor','--unit-test','--nosound','--window','--amiga',
@@ -80,9 +87,15 @@ def check(a):
                  for line in logs.splitlines() if line.startswith('SCR60_RUNTIME: ')]
     visual_draws=sum(row.get('visual',0) for row in visual_runs)
     if scope_enabled and getattr(a,'candidate',None):
-        if 'SCR60_REJECT:' in logs:raise ValueError('real temporal preparation/publication rejection; inspect engine log')
-        if not visual_runs:raise ValueError('visual runtime not exercised')
-        if a.presentations and not visual_draws:raise ValueError('no effective temporal publication')
+        if fault=='manifest':
+            if 'SCR60_REJECT: HD preparation ordered-manifest-invalid' not in logs:raise ValueError('broken manifest not rejected')
+        elif fault:
+            if 'SCR60_FAULT: '+fault not in logs or sum(row.get('failures',0) for row in visual_runs)!=1 or visual_draws:
+                raise ValueError('SDL fault not exercised/recovered exactly once')
+        else:
+            if 'SCR60_REJECT:' in logs:raise ValueError('real temporal preparation/publication rejection; inspect engine log')
+            if not visual_runs:raise ValueError('visual runtime not exercised')
+            if a.presentations and not visual_draws:raise ValueError('no effective temporal publication')
         if not a.presentations and sum(row.get('published',0) for row in visual_runs):raise ValueError('N0 presented a temporal image')
         if any(row.get('retained_at_exit')!=0 for row in visual_runs):raise ValueError('visual runtime retained captures')
     r=dict(schema=1,status='PASS bounded state equivalence and retained native endpoints',
@@ -94,6 +107,7 @@ def check(a):
                         'Temporal image counts are not real 60 Hz cadence, mission victory or human acceptance'])
     audio_calls=[line for line in logs.splitlines() if line.startswith('SCR60_AUDIO_CALL: ')]
     r['audio_enabled']=bool(getattr(a,'audio',False))
+    r['expected_fault']=fault
     if audio_calls:r['audio_calls']=dict(count=len(audio_calls),sha256=hashlib.sha256('\n'.join(audio_calls).encode()).hexdigest())
     (out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
     print(r['status'],'platform=',r['platform'],'retained=',not a.off,'N=',a.presentations,'states=',len(actual))
@@ -107,4 +121,5 @@ if __name__=='__main__':
     p.add_argument('--visual-scope',action='store_true')
     p.add_argument('--candidate',type=Path,help='Existing qualified private art; never add signatures here')
     p.add_argument('--audio',action='store_true',help='Use native Amiga SDL audio with dummy device, not audible acceptance')
+    p.add_argument('--fault',choices=('manifest','upload','texture','draw'),help='Controlled failure; SDL cases require private observer binary')
     check(p.parse_args())

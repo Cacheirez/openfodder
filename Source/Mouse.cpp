@@ -453,6 +453,11 @@ bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
     const auto& input=mMouse_EventMissionInput;
     if(!openfodder::MissionVisualPresentationEnabled() || !input || !input->visual ||
        mParams->mDemoPlayback || mParams->mDemoRecord)return true;
+    // A stationary pointer is not a new world intention. An expired event must
+    // not repeatedly tear down the visual pair while no button is active.
+    if(mMissionVisualBlockedPress)return false; // One recovery, then wait for release.
+    if(!mMouse_EventLastButtonsPressed && !mButtonPressRight &&
+       mMouse_Button_Left_Toggle>=0 && !mMouse_Button_LeftRight_Toggle2)return true;
     auto reject=[&]{mMissionVisualBlockedPress|=mMouse_EventLastButtonsPressed!=0;
         mWindow->RequestMissionNativeInput();return false;};
     const auto confirmed=mWindow->PresentedMissionInput();

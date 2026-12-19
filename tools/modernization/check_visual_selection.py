@@ -21,8 +21,8 @@ struct sSprite{int16 mPosX=0,mPosY=0,mHeight=0,field_32=0;void* mMissionTroop=nu
 static sSprite* INVALID_SPRITE_PTR=reinterpret_cast<sSprite*>(uintptr_t(1));
 constexpr int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
 struct cWindow{
- std::shared_ptr<const openfodder::MissionVisualInput> input;bool requested=false;
- auto PresentedMissionInput(){return input;}void RequestMissionNativeInput(){requested=true;}
+ std::shared_ptr<const openfodder::MissionVisualInput> input;bool requested=false;int requests=0;
+ auto PresentedMissionInput(){return input;}void RequestMissionNativeInput(){requested=true;++requests;}
  struct Size{int getWidth()const{return 320;}int getHeight()const{return 225;}};
  Size GetScreenSize(){return {};}
 };
@@ -101,11 +101,20 @@ int main(){using namespace openfodder;size_t cases=0;
  token->roster.allies[0].x=100;token->roster.allies[0].y=100;engine.mMouse_EventLastPosition={176,122};
  engine.mSprites[0].mPresentationGeneration++;
  assert(!engine.ReprojectMissionVisualMouse(px,py)&&engine.window.requested&&engine.mMissionVisualBlockedPress);
- engine.mSprites[0].mPresentationGeneration--;engine.mButtonPressRight=true;
+ engine.mSprites[0].mPresentationGeneration--;engine.mMissionVisualBlockedPress=false;engine.mButtonPressRight=true; // Physical release before new fire intention.
  assert(engine.ReprojectMissionVisualMouse(px,py)&&px==56&&py==65); // Fire retains ground intention.
  engine.mButtonPressRight=false;auto newer=std::make_shared<MissionVisualInput>(*token);newer->epoch=2;engine.window.input=newer;
  assert(!engine.ReprojectMissionVisualMouse(px,py));
- engine.window.input=token;token->expiresNs=0;assert(!engine.ReprojectMissionVisualMouse(px,py));
+ engine.window.input=token;token->expiresNs=0;engine.mMissionVisualBlockedPress=false;
+ assert(!engine.ReprojectMissionVisualMouse(px,py));
+ const int rejectedRequests=engine.window.requests;
+ for(int n=0;n<16;++n)assert(!engine.ReprojectMissionVisualMouse(px,py)&&engine.window.requests==rejectedRequests);
+ engine.mMouse_EventLastButtonsPressed=0;engine.mMouse_Button_Left_Toggle=0;engine.mMissionVisualBlockedPress=false;engine.window.requested=false;
+ px=23;py=44;
+ for(int n=0;n<64;++n)assert(engine.ReprojectMissionVisualMouse(px,py)&&px==23&&py==44&&!engine.window.requested);
+ engine.mMouse_EventLastButtonsPressed=1;engine.mMouse_Button_Left_Toggle=-1;
+ assert(!engine.ReprojectMissionVisualMouse(px,py)&&engine.window.requested);
+ std::cout<<"PASS idle/held input: 64 expired idle observations request no native frame, 16 held observations request no repeat recovery, new expired click rejected\n";
  std::cout<<"PASS actual physical inverse: moving identity, native action, no consumed toggle, no right autoaim, stale epoch/age rejection\n";
  std::cout<<"PASS actual native selection: "<<cases<<" hotspot/action/allocation cases, stale identity and moving actor\n";
 }

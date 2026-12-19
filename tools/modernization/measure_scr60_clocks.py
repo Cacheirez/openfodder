@@ -1,4 +1,4 @@
-"""Linux SCR60.1 clock observation using private diagnostic copies, never Source edits.
+"""SCR60 clock/runtime observation using private diagnostic copies, never Source edits.
 
 Reuses an existing Ninja engine build; replaces only Fodder/Start object files in
 a separate executable. SDL events exercise pause/resume and bounded normal exit.
@@ -12,6 +12,7 @@ from pathlib import Path
 import shlex
 import subprocess
 import time
+from scr60_probe_host import windows_probe, run_measured
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBE = r'''
@@ -33,10 +34,23 @@ static void Scr60Observe(const char* kind,int logic,int interrupt,bool paused,bo
     ++samples;
     if(std::getenv("SCR60_CLOCK_PAN") && (samples==20 || samples==80 || samples==120)){
         SDL_Event e{};e.type=SDL_EVENT_MOUSE_MOTION;
-        e.motion.x=samples==80?80.0f:300.0f;e.motion.y=samples==120?50.0f:180.0f;
-        SDL_PushEvent(&e);
+        const auto token=g_Fodder->mWindow->PresentedMissionInput();
+        if(token && token->screen.valid){
+            const auto point=token->screen.CanvasToWindow({token->screen.source.w*(samples==80?.35:.85),token->screen.source.h*(samples==120?.25:.75)});
+            e.motion.x=float(point.x);e.motion.y=float(point.y);SDL_PushEvent(&e);
+            if(samples==20 && std::getenv("SCR60_CLOCK_MOVE")){
+                e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=SDL_BUTTON_LEFT;e.button.down=true;
+                e.button.x=float(point.x);e.button.y=float(point.y);SDL_PushEvent(&e);
+            }
+        }
     }
-    if(samples==40){
+    if(samples==24 && std::getenv("SCR60_CLOCK_MOVE")){
+        SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_UP;e.button.button=SDL_BUTTON_LEFT;e.button.down=false;
+        const auto token=g_Fodder->mWindow->PresentedMissionInput();
+        if(token && token->screen.valid){const auto point=token->screen.CanvasToWindow({token->screen.source.w*.85,token->screen.source.h*.75});e.button.x=float(point.x);e.button.y=float(point.y);SDL_PushEvent(&e);}
+    }
+    const bool extended=std::getenv("SCR60_CLOCK_EXTENDED")!=nullptr;
+    if(samples==(extended?100u:40u)){
         SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.scancode=SDL_SCANCODE_P;e.key.down=true;
         SDL_PushEvent(&e);e.type=SDL_EVENT_KEY_UP;e.key.down=false;SDL_PushEvent(&e);
         // Native pause may stop the interrupt worker at mVideo_Done. Resume is
@@ -47,7 +61,7 @@ static void Scr60Observe(const char* kind,int logic,int interrupt,bool paused,bo
             SDL_PushEvent(&e);e.type=SDL_EVENT_KEY_UP;e.key.down=false;SDL_PushEvent(&e);
         }).detach();
     }
-    if(samples==160){SDL_Event e{};e.type=SDL_EVENT_QUIT;SDL_PushEvent(&e);finished=true;}
+    if(samples==(extended?320u:160u)){SDL_Event e{};e.type=SDL_EVENT_QUIT;SDL_PushEvent(&e);finished=true;}
 }
 '''
 
@@ -73,7 +87,9 @@ def run(a):
     if out.exists() or out.is_relative_to(data):
         raise ValueError('preserve previous runs and original data')
     out.mkdir(parents=True)
-    commands = subprocess.check_output(['ninja', '-C', str(build), '-t', 'commands', 'native_probe'], text=True).splitlines()
+    if os.name!='nt' and not a.probe_exe:
+        with (out/'base-build.log').open('w') as log:subprocess.run(['cmake','--build',str(build),'-j2'],check=True,stdout=log,stderr=subprocess.STDOUT)
+    commands = [] if os.name=='nt' or a.probe_exe else subprocess.check_output(['ninja', '-C', str(build), '-t', 'commands', 'native_probe'], text=True).splitlines()
     fodder = (ROOT/'Source/Fodder.cpp').read_text()
     fodder = replace_once(fodder, '#include "stdafx.hpp"', '#include "stdafx.hpp"\n'+PROBE)
     if scope_enabled and not runtime_enabled:
@@ -152,42 +168,76 @@ static void Scr60Cost(const char* kind,uint64_t begin,double alpha=0,double x=0,
 }
 struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);}};
 '''
-        hd=replace_once(hd,'struct cWindow::MissionVisualRuntime {',timing+'\nstruct cWindow::MissionVisualRuntime {')
+        hd=replace_once(hd,'#include "stdafx.hpp"','#include "stdafx.hpp"\n'+timing)
         hd=replace_once(hd,'bool cWindow::StageMissionVisual(cSurface* surface){',
             'bool cWindow::StageMissionVisual(cSurface* surface){\n    Scr60StageCost measured{VisualNow()};')
         hd=replace_once(hd,'    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;',
             '    Scr60Cost(visual?"visual":"native",now,plan.alpha,plan.mapX,plan.mapY);\n'
             '    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;')
+        hd=replace_once(hd,'    if(!eligible || mMissionNativeInputRequested.exchange(false)){ResetMissionVisual();return false;}',
+            '    {const unsigned state=unsigned(!g_Fodder->mPhase_In_Progress)|unsigned(g_Fodder->mPhase_Paused)*2|unsigned(g_Fodder->mPhase_ShowMapOverview)*4|unsigned(bool(g_Fodder->mInterruptCallback))*8|unsigned(surface->isPaletteAdjusting())*16|unsigned(g_Fodder->mParams->mDemoRecord)*32|unsigned(window.scene!=1)*64|unsigned(!window.fit)*128|unsigned(!window.transform)*256|unsigned(!window.alternate)*512|unsigned(window.mouseLocked)*1024|unsigned(mMissionVisualFailed)*2048|unsigned(surface!=g_Fodder->mSurface)*4096|unsigned(surface->isLoadedImage())*8192|unsigned(g_Fodder->mPhase_Finished)*16384;static unsigned previous=~0u;if(state!=previous){previous=state;std::fprintf(stderr,"SCR60_ELIGIBILITY: state=%u\\n",state);}}\n'
+            '    if(!eligible || mMissionNativeInputRequested.exchange(false)){ResetMissionVisual();return false;}')
+        hd=replace_once(hd,'        auto next=std::make_shared<const openfodder::OrderedSoldierRegistry>(',
+            '        const auto loadStart=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());\n        auto next=std::make_shared<const openfodder::OrderedSoldierRegistry>(')
+        hd=replace_once(hd,'        registry=std::move(next);loadedPath=path;',
+            '        Scr60Cost("registry_load",loadStart);\n        registry=std::move(next);loadedPath=path;')
+        hd=replace_once(hd,'        auto image=openfodder::ComposeMissionVisualImage(',
+            '        const auto composeStart=VisualNow();\n        auto image=openfodder::ComposeMissionVisualImage(')
+        hd=replace_once(hd,'        image.screen=r.screen;',
+            '        Scr60Cost("compose",composeStart);\n        image.screen=r.screen;\n        const auto rasterStart=VisualNow();')
+        hd=replace_once(hd,'        const auto result=openfodder::DrawMissionVisualSDL(',
+            '        Scr60Cost("raster",rasterStart);\n        const auto uploadStart=VisualNow();\n        const auto result=openfodder::DrawMissionVisualSDL(')
+        hd=replace_once(hd,'        if(result==openfodder::MissionVisualDraw::Skipped)return;',
+            '        Scr60Cost("upload_draw",uploadStart);\n        if(result==openfodder::MissionVisualDraw::Skipped)return;')
+        hd=replace_once(hd,'        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;',
+            '        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;\n'
+            '        if(visual){Scr60Cost("image_commands",now,double(image.world.replaced),double(image.world.kept),double(image.world.translated));\n'
+            '            Scr60Cost("texture_payload",now,double((r.native.pixels.size()+pixels.pixels.size())*4),double(image.world.cells.size()),double(image.world.cells.size()*art.density*art.density*4));}\n'
+            '        static bool geometry=false;if(!geometry){geometry=true;std::fprintf(stderr,"SCR60_DISPLAY: renderer=%s window=%dx%d output=%dx%d source=%gx%g density=%u\\n",SDL_GetRendererName(mRenderer),ww,wh,pw,ph,crop.w,crop.h,art.density);}')
+        hd=replace_once(hd,'    FrameEnd();\n    if(!mLastPresentOK',
+            '    const auto presentStart=VisualNow();\n    FrameEnd();\n    Scr60Cost("present",presentStart);\n    if(!mLastPresentOK')
         (out/'WindowHD.cpp').write_text(hd)
-    objects = {}
-    with (out/'build.log').open('w') as log:
-        for name in (('Fodder','Start','WindowHD') if runtime_enabled else ('Fodder','Start')):
-            matches = [shlex.split(c) for c in commands if ' -c ' in c and
-                       (c.endswith('/Source/'+name+'.cpp') or
-                        (name=='WindowHD' and c.endswith('/project-linux/WindowHD.cpp')))]
-            if len(matches) != 1:
-                raise ValueError('existing compile command '+name)
-            args = matches[0]
-            old_object = args[args.index('-o')+1]
-            obj = out/(name+'.o')
-            objects[old_object] = str(obj)
-            args[args.index('-o')+1] = str(obj)
-            args[args.index('-c')+1] = str(out/(name+'.cpp'))
-            if '-MF' in args:
-                args[args.index('-MF')+1] = str(out/(name+'.d'))
+    names=('Fodder','Start','WindowHD') if runtime_enabled else ('Fodder','Start')
+    generated={name:sha(out/(name+'.cpp')) for name in names}
+    generated['_canonical_source']=hashlib.sha256(json.dumps({str(p.relative_to(ROOT)):hashlib.sha256(p.read_text(encoding='utf-8').encode()).hexdigest() for p in (ROOT/'Source').rglob('*') if p.is_file() and p.suffix in ('.cpp','.hpp','.h')},sort_keys=True).encode()).hexdigest()
+    if a.probe_exe:
+        exe=a.probe_exe.resolve()
+        if json.loads((exe.parent/'scr60-generated-sources.json').read_text())!=generated:
+            raise ValueError('existing observer differs; do not reuse executable')
+    elif os.name=='nt':
+        exe=windows_probe(build,out,names)
+    else:
+        objects = {}
+        with (out/'build.log').open('w') as log:
+            for name in names:
+                matches = [shlex.split(c) for c in commands if ' -c ' in c and
+                           (c.endswith('/Source/'+name+'.cpp') or
+                            (name=='WindowHD' and c.endswith('/project-linux/WindowHD.cpp')))]
+                if len(matches) != 1:
+                    raise ValueError('existing compile command '+name)
+                args = matches[0]
+                old_object = args[args.index('-o')+1]
+                obj = out/(name+'.o')
+                objects[old_object] = str(obj)
+                args[args.index('-o')+1] = str(obj)
+                args[args.index('-c')+1] = str(out/(name+'.cpp'))
+                if '-MF' in args:
+                    args[args.index('-MF')+1] = str(out/(name+'.d'))
+                subprocess.run(args,cwd=build,stdout=log,stderr=subprocess.STDOUT,check=True)
+            link = [shlex.split(c) for c in commands if ' -o native_probe ' in c and ' -c ' not in c]
+            if len(link) != 1:
+                raise ValueError('existing link command')
+            args=link[0]
+            # Ninja uses shell ':' wrappers for linking, not part of compiler argv.
+            if args[:2]==[':', '&&']:
+                args=args[2:]
+            if args[-2:]==['&&', ':']:
+                args=args[:-2]
+            args=[objects.get(v,v) for v in args]
+            args[args.index('-o')+1]=str(out/'clock-probe')
             subprocess.run(args,cwd=build,stdout=log,stderr=subprocess.STDOUT,check=True)
-        link = [shlex.split(c) for c in commands if ' -o native_probe ' in c and ' -c ' not in c]
-        if len(link) != 1:
-            raise ValueError('existing link command')
-        args=link[0]
-        # Ninja uses shell ':' wrappers for linking, not part of compiler argv.
-        if args[:2]==[':', '&&']:
-            args=args[2:]
-        if args[-2:]==['&&', ':']:
-            args=args[:-2]
-        args=[objects.get(v,v) for v in args]
-        args[args.index('-o')+1]=str(out/'clock-probe')
-        subprocess.run(args,cwd=build,stdout=log,stderr=subprocess.STDOUT,check=True)
+        exe=out/'clock-probe'
+    if not a.probe_exe:(exe.parent/'scr60-generated-sources.json').write_text(json.dumps(generated,sort_keys=True)+'\n')
     env={k:v for k,v in os.environ.items() if not k.startswith(('OPENFODDER_', 'SDL_'))}
     env.update(SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',SDL_RENDER_DRIVER='software',
                SCR60_CLOCK_DATA=str(data),SCR60_CLOCK_LOG=str(out/'events.csv'))
@@ -205,11 +255,17 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
             OPENFODDER_MISSION_SCREEN_TRANSFORM='1',OPENFODDER_MISSION_SCREEN_FIT='1',
             SCR60_COST_LOG=str(out/'cost.csv'))
         if a.pan:env['SCR60_CLOCK_PAN']='1'
-    cmd=[str(out/'clock-probe'),'--window','--amiga','--campaign','Cannon Fodder',
+        if a.extended:env['SCR60_CLOCK_EXTENDED']='1'
+        if a.move:env['SCR60_CLOCK_MOVE']='1'
+    if a.display:
+        env.pop('SDL_VIDEODRIVER',None);env.pop('SDL_RENDER_DRIVER',None)
+    if os.name=='nt':
+        (out/'profile').mkdir();env['USERPROFILE']=str(out/'profile');env['PATH']=str(exe.parent)+';'+env.get('PATH','')
+    cmd=[str(exe),'--window','--amiga','--campaign','Cannon Fodder',
          '--mission','2','--phase','1','--skipbriefing','--skipintro','--nosound','--alternate-mouse']
+    if a.audio:cmd.remove('--nosound')
     begin=time.monotonic()
-    with (out/'engine.log').open('w') as log:
-        proc=subprocess.run(cmd,cwd=out,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=45)
+    proc,memory=run_measured(cmd,out,env)
     rows=[]
     for line in (out/'events.csv').read_text().splitlines():
         k,t,l,i,p=line.split(',');rows.append(dict(kind=k,ns=int(t),logic=int(l),interrupt=int(i),paused=bool(int(p))))
@@ -233,7 +289,7 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
     sources={str(p.relative_to(ROOT)).replace('\\','/'):sha(p)
              for p in (ROOT/'Source').rglob('*') if p.is_file() and p.suffix in ('.cpp','.hpp','.h')}
     report=dict(schema=1,status='PASS native clock observation; diagnostic executable only',
-                platform='Linux WSL2',backend='SDL dummy/software',mode='normal native CD32 M2P1 classic; 20 ms interrupt',
+                platform='Windows' if os.name=='nt' else 'Linux WSL2',backend='native desktop' if a.display else 'SDL dummy/software',mode='normal native CD32 M2P1; 20 ms interrupt',memory=memory,audio_enabled=a.audio,
                 exit_code=proc.returncode,elapsed_s=time.monotonic()-begin,
                 source_tree_at_head=subprocess.check_output(['git','rev-parse','HEAD:Source'],cwd=ROOT,text=True).strip(),
                 working_source_files_sha256=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest(),
@@ -241,7 +297,7 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
                 production_source_edited=False,probe_injections=['clock observations','private resource search path','SDL P at interrupt 40, P 400 ms later, QUIT at 160'],
                 clock='steady_clock',interrupt=stats('interrupt'),logic=stats('logic'),present=stats('present'),
                 mission_interrupt_deltas=sorted(set(deltas)),paused_observations=len(paused),paused_counters_constant=True,
-                event_log_sha256=sha(out/'events.csv'),executable_sha256=sha(out/'clock-probe'),
+                event_log_sha256=sha(out/'events.csv'),executable_sha256=sha(exe),
                 generated_sources={n:sha(out/n) for n in ('Fodder.cpp','Start.cpp')},
                 limitations=['Diagnostic observer adds overhead; not final cadence/latency acceptance',
                              'Classic fixture only; HD density/cost and real display pending SCR60.3-4',
@@ -264,8 +320,13 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
             intervals=percentiles([(int(b[1])-int(c[1]))/1e6 for c,b in zip(visual,visual[1:])]),
             interpolated=sum(0<float(r[3])<1 for r in visual),
             camera_positions=len({tuple(r[4:6]) for r in visual}),density=manifest['density'],
-            cost_log_sha256=sha(out/'cost.csv'),no_mixer=True)
-        report['limitations']=['SDL dummy/software observation; no real display or audible audio qualification',
+            cost_log_sha256=sha(out/'cost.csv'),no_mixer=True,
+            phases={kind:percentiles([int(r[2])/1e6 for r in costs if r[0]==kind]) for kind in ('registry_load','compose','raster','upload_draw','present')},
+            effective_commands=dict(HD=sum(int(float(r[3])) for r in costs if r[0]=='image_commands'),classic=sum(int(float(r[4])) for r in costs if r[0]=='image_commands'),translated=sum(int(float(r[5])) for r in costs if r[0]=='image_commands')),
+            texture_payload_peak_bytes=max([int(float(r[3])) for r in costs if r[0]=='texture_payload'] or [0]),
+            visual_before_pause=sum(int(r[1])<paused[0]['ns'] for r in visual),visual_after_pause=sum(int(r[1])>paused[-1]['ns'] for r in visual),
+            display=[line for line in logs.splitlines() if line.startswith('SCR60_DISPLAY: ')])
+        report['limitations']=['Private observer overhead; backend recorded, audible acceptance and VRAM driver residency not asserted',
             'No replay equivalence or human acceptance attributed to this diagnostic executable']
         report['probe_injections'].append('private Stage/consumer timing and captured camera metadata')
         if a.pan:report['probe_injections'].append('SDL pointer motions at interrupts 20/80/120; no world writes')
@@ -295,4 +356,9 @@ if __name__=='__main__':
     p.add_argument('--visual-scope',action='store_true')
     p.add_argument('--candidate',type=Path,help='Observe runtime with existing qualified art, no new signatures')
     p.add_argument('--pan',action='store_true',help='Exercise native camera through three physical pointer events')
+    p.add_argument('--display',action='store_true',help='Measure native desktop backend instead of dummy/software')
+    p.add_argument('--audio',action='store_true',help='Enable native Amiga audio, still dummy device for measurement')
+    p.add_argument('--move',action='store_true',help='One native left ground order at interrupt20, release at24; diagnostic input only')
+    p.add_argument('--extended',action='store_true',help='Pause at interrupt100 and quit at320 for before/after coverage')
+    p.add_argument('--probe-exe',type=Path,help='Reuse byte-identical generated observer sources, verified by sidecar hashes')
     run(p.parse_args())
