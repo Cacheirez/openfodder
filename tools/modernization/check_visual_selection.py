@@ -9,6 +9,12 @@ def build():
     mouse=(root/'Source/Mouse.cpp').read_text()
     capture=function(mouse,'openfodder::MissionVisualRoster cFodder::CaptureMissionVisualRoster(',preserve_audit=True)
     inverse=function(mouse,'bool cFodder::ReprojectMissionVisualMouse(',preserve_audit=True)
+    refresh=function(mouse,'void cFodder::RefreshMissionVisualRightHold(',preserve_audit=True)
+    inputs=function(mouse,'void cFodder::Mouse_Inputs_Check(',preserve_audit=True)
+    right=inputs[inputs.index('    if (!mButtonPressRight)'):inputs.index('loc_30814:;')]
+    # This is the actual untouched native right-button dispatch. The caller
+    # controls when the existing logical tick admits an input; no shot timer
+    # or publication clock is introduced by this fixture.
     code=r'''
 #include "Utils/MissionVisualSelection.hpp"
 #include "Utils/MissionVisualInput.hpp"
@@ -20,8 +26,10 @@ using int16=int16_t;using int8=int8_t;
 struct sSprite{int16 mPosX=0,mPosY=0,mHeight=0,field_32=0;void* mMissionTroop=nullptr;uint64_t mPresentationGeneration=0;bool mInVehicle=false;};
 static sSprite* INVALID_SPRITE_PTR=reinterpret_cast<sSprite*>(uintptr_t(1));
 constexpr int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
+constexpr int eSprite_pStuff_Mouse_Target=1;
 struct cWindow{
  std::shared_ptr<const openfodder::MissionVisualInput> input;bool requested=false;int requests=0;
+ openfodder::MissionVisualPointerSample sample;auto SampledMissionVisualPointer(){return sample;}
  auto PresentedMissionInput(){return input;}void RequestMissionNativeInput(){requested=true;++requests;}
  struct Size{int getWidth()const{return 320;}int getHeight()const{return 225;}};
  Size GetScreenSize(){return {};}
@@ -37,13 +45,19 @@ struct cFodder{
  std::array<sSprite,9> mSprites{};sSprite* mSquads[4][9]{};sSprite* mSquad_CurrentVehicle=nullptr;
  uint64_t mPresentationScene=7;struct Params{bool mDemoPlayback=false,mDemoRecord=false;}params;Params* mParams=&params;
  std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
- struct Pos{int mX=0,mY=0;}mMouse_EventLastPosition;
+ std::shared_ptr<const openfodder::MissionVisualInput> mMissionVisualRightOrigin,mMouse_HeldMissionInput;
+ struct cPosition{int mX=0,mY=0;cPosition()=default;cPosition(int x,int y):mX(x),mY(y){}};
+ cPosition mMouse_EventLastPosition,mMouse_HeldMissionPosition;bool mWindow_Focus=true;
  int mMouse_EventLastButtonsPressed=1,mSidebar_SmallMode=0,mMouse_Button_Left_Toggle=-1;
  bool mMissionVisualBlockedPress=false,mButtonPressRight=false,mMouse_Button_LeftRight_Toggle2=false;
+ int mMouseSpriteNew=-1,mMouseX_Offset=0,mMouseY_Offset=0,targetCalls=0;
+ void Squad_Member_Target_Set(){++targetCalls;}void NativeRightPath();
  openfodder::MissionVisualRoster CaptureMissionVisualRoster() const;bool ReprojectMissionVisualMouse(int16&,int16&);
+ void RefreshMissionVisualRightHold();
  void Squad_Walk_Target_Reset(int){++resets;}void Squad_Member_Click_Check();
 };
-'''+native+'\n'+capture+'\n'+inverse+r'''
+static uint64_t testNow=1000000000ull;
+'''+native+'\n'+capture+'\n'+refresh+'\n'+inverse+'\nvoid cFodder::NativeRightPath(){\n'+right+'loc_30814:;\n}\n'+r'''
 int main(){using namespace openfodder;size_t cases=0;
  for(int selected=-1;selected<4;++selected)for(int count:{2,7}){
   sSprite actors[9];MissionVisualRoster roster;roster.selected=selected;roster.counts={{int8_t(count),3,2,1}};
@@ -88,7 +102,7 @@ int main(){using namespace openfodder;size_t cases=0;
  auto token=std::make_shared<MissionVisualInput>();token->visual=true;token->scene=7;token->epoch=1;token->publication=1;token->inputScene=1;
  token->screen=ScreenTransform::FromDraw(640,450,640,450,{16,16,320,225},{0,0,640,450});
  token->cameraX=token->mapX=64;token->cameraY=token->mapY=32;token->visualMapX=64;token->visualMapY=32;
- token->expiresNs=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())+1000000000ull;
+ token->expiresNs=testNow+1000000000ull;
  token->roster=engine.CaptureMissionVisualRoster();token->roster.allies[0].x=100;token->roster.allies[0].y=100;
  engine.mMouse_EventLastPosition={176,122};engine.mMouse_EventMissionInput=token;engine.window.input=token;
  int16_t px=0,py=0;assert(engine.ReprojectMissionVisualMouse(px,py)&&px==76&&py==72);
@@ -114,12 +128,71 @@ int main(){using namespace openfodder;size_t cases=0;
  for(int n=0;n<64;++n)assert(engine.ReprojectMissionVisualMouse(px,py)&&px==23&&py==44&&!engine.window.requested);
  engine.mMouse_EventLastButtonsPressed=1;engine.mMouse_Button_Left_Toggle=-1;
  assert(!engine.ReprojectMissionVisualMouse(px,py)&&engine.window.requested);
+ // Admit the original right down once, then let that exact immutable event
+ // expire. Only genuinely new physical samples continue the existing hold.
+ engine.mMissionVisualBlockedPress=false;engine.mMouse_EventLastButtonsPressed=2;
+ engine.mButtonPressRight=true;engine.mMouse_Button_Left_Toggle=0;
+ auto down=std::make_shared<MissionVisualInput>(*token);down->expiresNs=testNow+1000;
+ auto nativeDown=std::make_shared<MissionVisualInput>(*down);nativeDown->visual=false;
+ engine.mMouse_EventMissionInput=nativeDown;engine.window.input=nativeDown;
+ assert(engine.ReprojectMissionVisualMouse(px,py)&&engine.mMissionVisualRightOrigin==nativeDown);
+ engine.window.sample={down,{176,122},testNow,true};engine.window.input=down;
+ engine.RefreshMissionVisualRightHold();
+ assert(engine.mMouse_HeldMissionInput==down&&engine.ReprojectMissionVisualMouse(px,py));
+ assert(engine.mMouse_EventMissionInput==nativeDown&&!nativeDown->visual);
+ engine.mMouse_HeldMissionInput.reset();engine.mMissionVisualRightOrigin.reset();
+ engine.mMouse_EventMissionInput=down;engine.window.input=down;
+ assert(engine.ReprojectMissionVisualMouse(px,py)&&engine.mMissionVisualRightOrigin==down);
+ const auto originalExpiry=down->expiresNs;
+ cFodder nativeRight;nativeRight.mButtonPressRight=true;
+ for(int n=0;n<180;++n){
+   testNow+=60000000ull;
+   auto shown=std::make_shared<MissionVisualInput>(*down);
+   shown->publication=2+n;shown->expiresNs=testNow+10000000;
+   shown->visualMapX=64+n*.25;shown->visualMapY=32+n*.125;
+   engine.window.input=shown;
+   engine.window.sample={shown,{176,122},testNow,true};
+   engine.RefreshMissionVisualRightHold();
+   assert(engine.mMouse_HeldMissionInput==shown&&engine.mMouse_EventMissionInput==down);
+   assert(engine.ReprojectMissionVisualMouse(px,py));
+   engine.NativeRightPath();nativeRight.NativeRightPath();
+   assert(engine.targetCalls==nativeRight.targetCalls&&engine.targetCalls==n+1);
+   assert(px==int(std::floor(88+shown->visualMapX-64))-32);
+   assert(py==int(std::floor(61+shown->visualMapY-32))+4);
+   assert(down->expiresNs==originalExpiry&&testNow>down->expiresNs);
+ }
+ auto sample=engine.window.sample;
+ for(int reject=0;reject<8;++reject){
+   auto bad=sample;auto image=std::make_shared<MissionVisualInput>(*sample.input);bad.input=image;
+   if(reject==0)bad.rightOnly=false;
+   if(reject==1)image->epoch++;
+   if(reject==2)image->scene++;
+   if(reject==3)image->expiresNs=testNow-1;
+   if(reject==4)bad.sampledNs=testNow+1;
+   if(reject==5)image->publication=0;
+   if(reject==6)bad.window.x=-1;
+   if(reject==7)bad.window.y=1e40;
+   engine.window.sample=bad;engine.RefreshMissionVisualRightHold();
+   assert(!engine.mMouse_HeldMissionInput);
+ }
+ engine.window.sample=sample;engine.mWindow_Focus=false;engine.RefreshMissionVisualRightHold();
+ assert(!engine.mMissionVisualRightOrigin&&!engine.mMouse_HeldMissionInput);
+ engine.mWindow_Focus=true;engine.RefreshMissionVisualRightHold();
+ assert(!engine.mMouse_HeldMissionInput); // A physical sample cannot admit a rejected down.
+ engine.mMissionVisualBlockedPress=false;
+ assert(!engine.ReprojectMissionVisualMouse(px,py)); // Original expired down remains rejected.
+ std::cout<<"PASS right hold: 180 native target polls with new physical samples equal native dispatch, expired original unchanged, 8 stale/band/lifecycle rejects, focus loss and no rejected-down readmission\n";
  std::cout<<"PASS idle/held input: 64 expired idle observations request no native frame, 16 held observations request no repeat recovery, new expired click rejected\n";
  std::cout<<"PASS actual physical inverse: moving identity, native action, no consumed toggle, no right autoaim, stale epoch/age rejection\n";
  std::cout<<"PASS actual native selection: "<<cases<<" hotspot/action/allocation cases, stale identity and moving actor\n";
 }
 '''
-    return code
+    clock='uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())'
+    assert code.count(clock)==1
+    code=code.replace(clock,'testNow')
+    clock2='uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(\n        std::chrono::steady_clock::now().time_since_epoch()).count())'
+    assert code.count(clock2)==1
+    return code.replace(clock2,'testNow')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--emit',type=Path);args=parser.parse_args()

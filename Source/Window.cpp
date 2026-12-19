@@ -141,6 +141,7 @@ std::vector<cEvent>* cWindow::EventGet() {
 bool cWindow::Cycle() {
 
     EventCheck();
+    if(openfodder::MissionVisualPresentationEnabled())SampleMissionVisualPointer();
 
 
     return true;
@@ -812,6 +813,7 @@ bool cWindowNull::InitWindow(const std::string& pWindowTitle) {
 
 void cWindow::InvalidateScreenTransform() {
     std::lock_guard<std::mutex> lock(mScreenTransformMutex);
+    mMissionVisualPointerSample={};
     ++mScreenEpoch;mPresentedMissionInput.reset();mPendingMissionInput.reset();
     mPendingScreenTransform={};mPresentedScreenTransform={};
     mPendingScreenClassic=false;mPresentedScreenClassic=false;
@@ -821,6 +823,24 @@ void cWindow::InvalidateScreenTransform() {
 std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput() {
     std::lock_guard<std::mutex> lock(mScreenTransformMutex);
     return mPresentedMissionInput;
+}
+
+void cWindow::SampleMissionVisualPointer() {
+    // SDL sampling stays on the SDL/main thread. No extra event, Cycle, button
+    // transition, native order or simulation read is introduced by this sample.
+    float x=0,y=0;const auto buttons=SDL_GetMouseState(&x,&y);
+    const auto now=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+    std::lock_guard<std::mutex> lock(mScreenTransformMutex);
+    mMissionVisualPointerSample={};
+    if(!mHasFocus || !mPresentedMissionInput || !mPresentedMissionInput->visual ||
+       !mPresentedMissionInput->current(mScreenEpoch,1) || now>mPresentedMissionInput->expiresNs)return;
+    mMissionVisualPointerSample={mPresentedMissionInput,{double(x),double(y)},now,buttons==SDL_BUTTON_RMASK};
+}
+
+openfodder::MissionVisualPointerSample cWindow::SampledMissionVisualPointer() {
+    std::lock_guard<std::mutex> lock(mScreenTransformMutex);
+    return mMissionVisualPointerSample;
 }
 
 openfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mappedX,int16& mappedY,

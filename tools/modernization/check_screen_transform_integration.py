@@ -44,6 +44,10 @@ def build():
 #include <mutex>
 #include <atomic>
 #include <stdexcept>
+#ifdef _WIN32
+int setenv(const char*k,const char*v,int){return _putenv_s(k,v);}
+int unsetenv(const char*k){return _putenv_s(k,"");}
+#endif
 #include "Utils/ScreenTransform.hpp"
 #include "Utils/MissionVisualInput.hpp"
 #include "Utils/MissionTemporalData.hpp"
@@ -68,6 +72,9 @@ bool SDL_GetRenderLogicalPresentation(SDL_Renderer*,int*w,int*h,SDL_RendererLogi
 bool SDL_RenderTexture(SDL_Renderer*,SDL_Texture*,SDL_FRect*s,SDL_FRect*d){drawnSource=s?*s:SDL_FRect{};drawnDestination=*d;++draws;return drawOK;}
 bool SDL_RenderPresent(SDL_Renderer*){return presentOK;}
 bool systemCursor=false;
+float sampledX=100,sampledY=100;unsigned sampledButtons=4;
+constexpr unsigned SDL_BUTTON_RMASK=4;
+unsigned SDL_GetMouseState(float*x,float*y){*x=sampledX;*y=sampledY;return sampledButtons;}
 bool SDL_ShowCursor(){systemCursor=true;return true;}
 bool SDL_HideCursor(){systemCursor=false;return true;}
 void SDL_SetRenderDrawColor(SDL_Renderer*,int,int,int,int){}bool SDL_RenderClear(SDL_Renderer*){return true;}
@@ -88,6 +95,8 @@ struct cWindow{
  unsigned mPendingScreenScene=0,mPresentedScreenScene=0;
  uint64_t mScreenEpoch=1,mScreenPublication=0,mPendingMissionScene=0;
  std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput,mPendingMissionInput;
+ openfodder::MissionVisualPointerSample mMissionVisualPointerSample;bool mHasFocus=true;
+ void SampleMissionVisualPointer();openfodder::MissionVisualPointerSample SampledMissionVisualPointer();
  std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;bool mLastPresentOK=false,mLastClearOK=false;
  void SetMissionCursorInBand(bool v){mMissionCursorInBand.store(v);}
  bool IsMissionCursorInBand() const;unsigned FittedInputScene() const;
@@ -114,6 +123,8 @@ struct cFodder{
  bool mPhase_In_Progress=true,mPhase_Paused=false,mPhase_ShowMapOverview=false,mInterruptCallback=false,mWindow_Focus=true;
  uint64_t mPresentationScene=1;
  std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
+ std::shared_ptr<const openfodder::MissionVisualInput> mMissionVisualRightOrigin,mMouse_HeldMissionInput;
+ Position mMouse_HeldMissionPosition;
  Position mMouse_EventLastPosition,mMouse_EventLastPositionRelative,mMouse_EventLastWheel;
  int16 mInputMouseX=0,mInputMouseY=0;int mMouse_EventLastButtonsPressed=0,mMouseButtonStatus=0;
  bool mWindow_MouseInside=false;int keyCalls=0,exitCalls=0;
@@ -128,6 +139,8 @@ const int16 MOUSE_POSITION_X_ADJUST=-32,MOUSE_POSITION_Y_ADJUST=4;
                 'std::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput(', 'void cWindow::BeginVideoPresentation(', 'bool cWindow::IsMissionCursorInBand(', 'unsigned cWindow::FittedInputScene(', 'void cWindow::InvalidateScreenTransform(', 'openfodder::ScreenMouseResult cWindow::MapMissionMouse(']:
         code+=function(window,sig)+'\n'
     events=(ROOT/'Source/Fodder.cpp').read_text()
+    for sig in ('void cWindow::SampleMissionVisualPointer(', 'openfodder::MissionVisualPointerSample cWindow::SampledMissionVisualPointer('):
+        code+=function(window,sig,preserve_audit=True)+'\n'
     classic_events=subprocess.check_output(['git','show','7eeb6f777cc2ddfd9c615a2a94eef69bd3625c41:Source/Fodder.cpp'],cwd=ROOT,text=True)
     code+=function(events,'void cFodder::eventProcess(',preserve_audit=True)+'\n'
     code+=function(classic_events,'void cFodder::eventProcess(',preserve_audit=True).replace('::eventProcess(', '::eventProcessClassic(',1)+'\n'
@@ -550,6 +563,21 @@ int main(){
     ++eventCases;
   }
  printf("PASS SCR60 actual eventProcess: %d event/token/button cases equal classic, token retained\n",eventCases);
+ auto held=std::make_shared<openfodder::MissionVisualInput>();held->visual=true;
+ held->epoch=win.mScreenEpoch;held->publication=1000;held->inputScene=1;held->scene=fodder.mPresentationScene;
+ held->screen=openfodder::ScreenTransform::FromDraw(640,450,640,450,{16,16,320,225},{0,0,640,450});
+ held->expiresNs=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())+1000000000ull;
+ win.mPresentedMissionInput=held;win.mHasFocus=true;sampledButtons=SDL_BUTTON_RMASK;
+ win.SampleMissionVisualPointer();auto physical=win.SampledMissionVisualPointer();
+ assert(physical.rightOnly&&physical.input==held&&physical.sampledNs&&physical.window.x==100);
+ sampledButtons|=1;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().rightOnly);
+ sampledButtons=0;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().rightOnly);
+ sampledButtons=SDL_BUTTON_RMASK;win.mHasFocus=false;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().input);
+ win.mHasFocus=true;held->expiresNs=0;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().input);
+ held->expiresNs=UINT64_MAX;held->epoch++;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().input);
+ held->epoch=win.mScreenEpoch;held->visual=false;win.SampleMissionVisualPointer();assert(!win.SampledMissionVisualPointer().input);
+ held->visual=true;win.SampleMissionVisualPointer();win.InvalidateScreenTransform();assert(!win.SampledMissionVisualPointer().input);
+ puts("PASS actual SDL physical hold sample: buttons, chord, release, focus, expiry, epoch, native image and invalidation");
  puts("PASS SCR60 actual input: confirmed event token, no worker SDL geometry, scene/epoch/present failure rejection");
  printf("PASS: %d common GUI/window/F11/image cases and video-input transition\n",commonCases);
  puts("PASS: actual render/present/mouse methods; 544000 PC/Amiga coordinates; 228 mission fit + 216 overview + 72 pause transitions up to UHD, DPI, bands, held press, fallback and lifecycle");

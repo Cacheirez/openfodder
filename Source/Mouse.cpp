@@ -39,6 +39,7 @@ void cFodder::Mouse_Setup() {
 }
 
 void cFodder::Mouse_Cursor_Handle() {
+    RefreshMissionVisualRightHold();
 	static int32 CaptureBlockFrames = 0;
     static bool MouseCapturedGlobal = false;
 	const cDimension scale = mWindow->GetScale();
@@ -93,8 +94,10 @@ void cFodder::Mouse_Cursor_Handle() {
 	if (mStartParams->mMouseAlternative) {
         static bool blockedPress=false;
         int16 mappedX=0,mappedY=0;
-        const auto mapping=mWindow->MapMissionMouse(mMouse_EventLastPosition.mX,
-            mMouse_EventLastPosition.mY,mappedX,mappedY,mMouse_EventMissionInput);
+        const auto& position=mMouse_HeldMissionInput?mMouse_HeldMissionPosition:mMouse_EventLastPosition;
+        const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
+        const auto mapping=mWindow->MapMissionMouse(position.mX,
+            position.mY,mappedX,mappedY,input);
         mWindow->SetMissionCursorInBand(mapping==openfodder::ScreenMouseResult::Band);
         if(mapping!=openfodder::ScreenMouseResult::Classic) {
             if(!mMouse_EventLastButtonsPressed)blockedPress=false;
@@ -449,10 +452,38 @@ openfodder::MissionVisualRoster cFodder::CaptureMissionVisualRoster() const {
     return out;
 }
 
+void cFodder::RefreshMissionVisualRightHold() {
+    mMouse_HeldMissionInput.reset();
+    if(!openfodder::MissionVisualPresentationEnabled() || mParams->mDemoPlayback ||
+       mParams->mDemoRecord || !mWindow_Focus || mMissionVisualBlockedPress ||
+       mMouse_EventLastButtonsPressed!=2 || mMouse_Button_LeftRight_Toggle2 ||
+       mMouse_EventMissionInput!=mMissionVisualRightOrigin){mMissionVisualRightOrigin.reset();return;}
+    if(!mMissionVisualRightOrigin)return;
+    const auto sample=mWindow->SampledMissionVisualPointer();
+    const auto now=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+    if(openfodder::MissionVisualRightHoldCurrent(sample,mMissionVisualRightOrigin,
+            mMouse_EventMissionInput,mPresentationScene,now)){
+        mMouse_HeldMissionInput=sample.input;
+        mMouse_HeldMissionPosition=cPosition(int(sample.window.x),int(sample.window.y));
+    }
+}
+
 bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
-    const auto& input=mMouse_EventMissionInput;
-    if(!openfodder::MissionVisualPresentationEnabled() || !input || !input->visual ||
+    const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
+    if(!openfodder::MissionVisualPresentationEnabled() || !input ||
        mParams->mDemoPlayback || mParams->mDemoRecord)return true;
+    if(!input->visual){
+        // A right hold can start on a fitted native image before a temporal
+        // pair exists. The native world dispatch has already passed GUI/band
+        // priority; only its admitted hold may later use a physical sample.
+        const auto confirmed=mWindow->PresentedMissionInput();
+        if(!mMissionVisualBlockedPress && mButtonPressRight && mMouse_EventLastButtonsPressed==2 &&
+           !mMouse_Button_LeftRight_Toggle2 && confirmed && input->screen.valid &&
+           input->current(confirmed->epoch,1) && input->scene==mPresentationScene)
+            mMissionVisualRightOrigin=mMouse_EventMissionInput;
+        return true;
+    }
     // A stationary pointer is not a new world intention. An expired event must
     // not repeatedly tear down the visual pair while no button is active.
     if(mMissionVisualBlockedPress)return false; // One recovery, then wait for release.
@@ -465,7 +496,8 @@ bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
        input->inputScene!=1 || !input->screen.valid ||
        uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())>input->expiresNs)return reject();
     openfodder::ScreenPoint canvas;
-    if(!input->screen.WindowToCanvas({double(mMouse_EventLastPosition.mX),double(mMouse_EventLastPosition.mY)},canvas) ||
+    const auto& position=mMouse_HeldMissionInput?mMouse_HeldMissionPosition:mMouse_EventLastPosition;
+    if(!input->screen.WindowToCanvas({double(position.mX),double(position.mY)},canvas) ||
        !input->worldMouse(canvas,mCameraX>>16,mCameraY>>16,x,y))return reject();
     if(!mButtonPressRight && !mSquad_CurrentVehicle && mMouse_Button_Left_Toggle<0 && !mMouse_Button_LeftRight_Toggle2){
         if(!openfodder::ReprojectMissionVisualSelection(input->roster,CaptureMissionVisualRoster(),
@@ -477,6 +509,8 @@ bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
     const int left=MOUSE_POSITION_X_ADJUST+(mSidebar_SmallMode?16:0);
     if(x<left || x>int(size.getWidth())+MOUSE_POSITION_X_ADJUST-1 ||
        y<MOUSE_POSITION_Y_ADJUST || y>int(size.getHeight())+MOUSE_POSITION_Y_ADJUST-1)return reject();
+    if(mButtonPressRight && mMouse_EventLastButtonsPressed==2 && !mMouse_Button_LeftRight_Toggle2)
+        mMissionVisualRightOrigin=mMouse_EventMissionInput;
     return true;
 }
 

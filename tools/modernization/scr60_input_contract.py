@@ -25,6 +25,8 @@ def without_scr60_input(current):
 
 
 def without_scr60_event_input(source):
+    from scr60_hold_contract import without_scr60_hold_events
+    source=without_scr60_hold_events(source)
     store = '        mMouse_EventMissionInput = pEvent.mMissionInput;\n'
     if store not in source:
         return source

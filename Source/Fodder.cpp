@@ -2082,6 +2082,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
     {
 
     case eEvent_Focus:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mWindow_Focus = pEvent.mHasFocus;
         break;
 
@@ -2090,6 +2091,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeave:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mWindow_MouseInside = false;
         break;
 
@@ -2102,6 +2104,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftDown:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
@@ -2109,6 +2112,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseRightDown:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
@@ -2116,6 +2120,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftUp:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
@@ -2123,6 +2128,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseRightUp:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;

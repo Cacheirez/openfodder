@@ -42,6 +42,7 @@ class cWindow {
         uint64_t mPendingMissionScene=0;
         std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput;
         std::shared_ptr<const openfodder::MissionVisualInput> mPendingMissionInput;
+        openfodder::MissionVisualPointerSample mMissionVisualPointerSample;
         std::atomic<bool> mMissionNativeInputRequested{false};
         struct MissionVisualRuntime;
         std::shared_ptr<MissionVisualRuntime> mMissionVisualRuntime;
@@ -94,6 +95,8 @@ class cWindow {
         void InvalidateScreenTransform();
         void BeginVideoPresentation();
         std::shared_ptr<const openfodder::MissionVisualInput> PresentedMissionInput();
+        void SampleMissionVisualPointer(); // Main thread, once per native Cycle.
+        openfodder::MissionVisualPointerSample SampledMissionVisualPointer();
         void RequestMissionNativeInput(){mMissionNativeInputRequested.store(true);}
         openfodder::ScreenMouseResult MapMissionMouse(int x, int y, int16& mappedX, int16& mappedY,
             const std::shared_ptr<const openfodder::MissionVisualInput>& confirmed = {});
