@@ -37,6 +37,9 @@ def check(a):
                OPENFODDER_TRACE_SETTINGS_SHA256=meta['settings_sha256'])
     if not a.off:
         env.update(OPENFODDER_SCR60_RETAIN='1',OPENFODDER_SCR60_VALIDATE='1')
+    if getattr(a,'classic',False):
+        if not a.off or a.candidate:raise ValueError('independent classic requires OFF without HD candidate')
+        env.pop('OPENFODDER_PRESENT_MISSION_LAYERS',None);env.pop('OPENFODDER_CAPTURE_SOLDIER',None)
     scope_enabled=bool(getattr(a,'visual_scope',False))
     if scope_enabled:
         if a.off:raise ValueError('scope control requires retained capture')
@@ -108,6 +111,7 @@ def check(a):
     audio_calls=[line for line in logs.splitlines() if line.startswith('SCR60_AUDIO_CALL: ')]
     r['audio_enabled']=bool(getattr(a,'audio',False))
     r['expected_fault']=fault
+    r['independent_classic']=bool(getattr(a,'classic',False))
     if audio_calls:r['audio_calls']=dict(count=len(audio_calls),sha256=hashlib.sha256('\n'.join(audio_calls).encode()).hexdigest())
     (out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
     print(r['status'],'platform=',r['platform'],'retained=',not a.off,'N=',a.presentations,'states=',len(actual))
@@ -118,6 +122,7 @@ if __name__=='__main__':
     for name in ('exe','data','reference','out'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--presentations',type=lambda value:value if value=='irregular' else int(value),choices=(0,1,5,'irregular'),default=1)
     p.add_argument('--off',action='store_true')
+    p.add_argument('--classic',action='store_true',help='Independent classic producer without retained publication or HD; requires --off')
     p.add_argument('--visual-scope',action='store_true')
     p.add_argument('--candidate',type=Path,help='Existing qualified private art; never add signatures here')
     p.add_argument('--audio',action='store_true',help='Use native Amiga SDL audio with dummy device, not audible acceptance')

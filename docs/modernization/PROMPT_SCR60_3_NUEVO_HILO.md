@@ -1,5 +1,8 @@
 # Prompt — continuar SCR60.3–4 desde 27670bf0
 
+> **Actualización 19-12-2026:** este relevo de implementación es histórico. SCR60.3–4 están completados técnicamente en`5493f8f7`/Source`12b0f415…8f316`, con CI pertinente y controles PASS. **No reiniciar estas tareas ni otro hito:** la única siguiente tarea del plan es la valoración de Miguel. Copia independiente habilitada; [guía](REVISION_SCR60_CD32.md) e [informe](SCR60_4_CUALIFICACION.md). El push Linux duplicado sigue en curso sin PASS atribuido; se reutiliza el Linux PR idéntico ya aprobado. Las instrucciones anteriores de este documento se conservan como historia.
+
+
 18-12-2026. Relevo documental solicitado por Miguel. Implementación `f55c6b2f`, Source `9faea6fd…4703`; HEAD de partida `27670bf0` o documental posterior. CI comprobada: **4 PASS y Windows push cancelada**, sin afirmar 5/5. [Estado exacto](evidence/scr60-3-ci-f55c6b2f-rechecked-20261218.json). Este documento no implementa ni cierra SCR60.3. SCR60.1–4 siguen autorizados, con revisión de Miguel después de SCR60.4.
 
 ## Copiar al nuevo hilo

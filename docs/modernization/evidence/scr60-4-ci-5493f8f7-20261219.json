@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "commit": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+  "source_tree": "12b0f41581d1f54632a3d05d712b1961e6c8f316",
+  "status": "PASS pertinent coverage; 4 successful runs, duplicate Linux push pending",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 50475126583,
+      "event": "pull_request",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475126583",
+      "workflowName": "H6 - offline density review"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50475126575,
+      "event": "pull_request",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475126575",
+      "workflowName": "Windows - modernization foundation"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50475127331,
+      "event": "pull_request",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475127331",
+      "workflowName": "linux-build"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 50475114807,
+      "event": "push",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "in_progress",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475114807",
+      "workflowName": "linux-build"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50475114879,
+      "event": "push",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475114879",
+      "workflowName": "Windows - modernization foundation"
+    }
+  ],
+  "h3": [
+    {
+      "platform": "windows",
+      "step": "H3 - compare two real PC Format gameplay traces",
+      "phases": 8,
+      "states": 7956,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "windows",
+      "step": "H3 - compare two real Amiga The One gameplay traces",
+      "phases": 3,
+      "states": 3405,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "linux",
+      "step": "H3 - Linux PC Format gameplay reference",
+      "phases": 8,
+      "states": 7956,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "linux",
+      "step": "H3 - Linux Amiga The One gameplay reference",
+      "phases": 3,
+      "states": 3405,
+      "mutation_rejections": true
+    }
+  ],
+  "linux_sanitizer_steps": [
+    {
+      "name": "H5.5 - mission screen draw and mouse inverse under ASan UBSan",
+      "conclusion": "success"
+    },
+    {
+      "name": "H2 - bounded RNC fixtures under ASan and UBSan",
+      "conclusion": "success"
+    },
+    {
+      "name": "H2.3 - full game-engine ASan and UBSan diagnostic",
+      "conclusion": "success"
+    },
+    {
+      "name": "H2.3 - enforce zero ASan and UBSan findings",
+      "conclusion": "success"
+    },
+    {
+      "name": "H4.3 - active publication with ASan UBSan and LSan",
+      "conclusion": "success"
+    },
+    {
+      "name": "H4.6 - bounded SDL pause with ASan UBSan and LSan",
+      "conclusion": "success"
+    }
+  ],
+  "reuse": "Windows push/PR, Linux PR and H6 passed on the same candidate. Linux push uses the same workflow/tests/config; no new mandatory coverage. Only event-specific Linux step is master push maintenance, skipped on this branch in both events. Pending duplicate is neither marked PASS nor cancelled.",
+  "linux_workflow_sha256": "b49c264979ad66e4e0694e6cf400e54e4a192c063dfdcc504a2c651d0fbfa872",
+  "log_sha256": {
+    "windows": "556597bc5e9fca1bbe9058bb09cbea33906581ddabad650709d63f31bce6ad8a",
+    "linux": "24d7c512810c359ff633d29299974c3b6684097a6da7970b54b127734447c423"
+  }
+}

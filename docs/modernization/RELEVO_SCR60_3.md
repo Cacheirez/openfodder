@@ -1,5 +1,8 @@
 # Relevo operativo — continuar SCR60.3
 
+> **Actualización 19-12-2026:** este relevo de implementación es histórico. SCR60.3–4 están completados técnicamente en`5493f8f7`/Source`12b0f415…8f316`, con CI pertinente y controles PASS. **No reiniciar estas tareas ni otro hito:** la única siguiente tarea del plan es la valoración de Miguel. Copia independiente habilitada; [guía](REVISION_SCR60_CD32.md) e [informe](SCR60_4_CUALIFICACION.md). El push Linux duplicado sigue en curso sin PASS atribuido; se reutiliza el Linux PR idéntico ya aprobado. Las instrucciones anteriores de este documento se conservan como historia.
+
+
 SCR60.1–2 completados técnicamente. SCR60.3 **EN CURSO**, no cerrado; SCR60.4 autorizado tras su puerta. La autorización SCR60.1–4 del 16-12 sigue vigente. No pedirla de nuevo. Español de España, rama `modernization/windows-foundation`, PR1 abierta/borrador/sin fusionar, master intacta, sin subagentes ni cambio de modelo.
 
 Usar HEAD actual del relevo, no retroceder a `01fd712f`: ese commit es la base previa al protocolo nativo. Leer primero AGENTS y las entradas superiores de PLAN_TRABAJO/CONTINUIDAD. [Avance](SCR60_3_PRESENTACION.md), [evidencia nativa](evidence/scr60-3-native-scope-20261217.json). Un ZIP previo sin seguimiento se conserva.

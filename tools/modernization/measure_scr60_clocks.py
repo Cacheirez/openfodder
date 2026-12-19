@@ -41,6 +41,7 @@ static void Scr60Observe(const char* kind,int logic,int interrupt,bool paused,bo
             if(samples==20 && std::getenv("SCR60_CLOCK_MOVE")){
                 e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=SDL_BUTTON_LEFT;e.button.down=true;
                 e.button.x=float(point.x);e.button.y=float(point.y);SDL_PushEvent(&e);
+                std::fprintf(file,"input_push,%lld,0,0,0\n",(long long)ns);
             }
         }
     }
@@ -48,6 +49,11 @@ static void Scr60Observe(const char* kind,int logic,int interrupt,bool paused,bo
         SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_UP;e.button.button=SDL_BUTTON_LEFT;e.button.down=false;
         const auto token=g_Fodder->mWindow->PresentedMissionInput();
         if(token && token->screen.valid){const auto point=token->screen.CanvasToWindow({token->screen.source.w*.85,token->screen.source.h*.75});e.button.x=float(point.x);e.button.y=float(point.y);SDL_PushEvent(&e);}
+    }
+    if(std::getenv("SCR60_CLOCK_TRANSITIONS") && (samples==180 || samples==200)){
+        SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.scancode=SDL_SCANCODE_F11;e.key.down=true;
+        SDL_PushEvent(&e);e.type=SDL_EVENT_KEY_UP;e.key.down=false;SDL_PushEvent(&e);
+        std::fprintf(file,"transition,%lld,0,0,0\n",(long long)ns);
     }
     const bool extended=std::getenv("SCR60_CLOCK_EXTENDED")!=nullptr;
     if(samples==(extended?100u:40u)){
@@ -147,6 +153,7 @@ static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
         '    while (mPhase_Paused)\n    {\n        Scr60Observe("pause",mMission_EngineTicks,mInterruptTick,true,mStartParams->mDemoPlayback);')
     fodder = replace_once(fodder, '        mWindow->FrameEnd();\n        if (missionPresentation)',
         '        mWindow->FrameEnd();\n        if(mPhase_In_Progress)Scr60Observe("present",mMission_EngineTicks,mInterruptTick,mPhase_Paused,mStartParams->mDemoPlayback);\n        if (missionPresentation)')
+    fodder=replace_once(fodder,'    case eEvent_MouseLeftDown:', '    case eEvent_MouseLeftDown:\n        Scr60Observe("input_consume",0,0,false,true);')
     (out/'Fodder.cpp').write_text(fodder)
     start = (ROOT/'Source/Start.cpp').read_text()
     start = replace_once(start, 'g_ResourceMan = std::make_shared<cResourceMan>();',
@@ -168,11 +175,11 @@ static void Scr60Cost(const char* kind,uint64_t begin,double alpha=0,double x=0,
 }
 struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);}};
 '''
-        hd=replace_once(hd,'#include "stdafx.hpp"','#include "stdafx.hpp"\n'+timing)
+        hd=replace_once(hd,'#include "stdafx.hpp"','#include "stdafx.hpp"\n'+timing+'\n'+(ROOT/'tools/modernization/scr60_probe_gpu.inc').read_text())
         hd=replace_once(hd,'bool cWindow::StageMissionVisual(cSurface* surface){',
             'bool cWindow::StageMissionVisual(cSurface* surface){\n    Scr60StageCost measured{VisualNow()};')
         hd=replace_once(hd,'    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;',
-            '    Scr60Cost(visual?"visual":"native",now,plan.alpha,plan.mapX,plan.mapY);\n'
+            '    Scr60Cost(visual?"visual":"native",now,plan.alpha,plan.mapX,plan.mapY);\n    Scr60Cost("visual_age",plan.visualNs);Scr60Cost("epoch",now,double(epoch),double(plan.delayNs));\n'
             '    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;')
         hd=replace_once(hd,'    if(!eligible || mMissionNativeInputRequested.exchange(false)){ResetMissionVisual();return false;}',
             '    {const unsigned state=unsigned(!g_Fodder->mPhase_In_Progress)|unsigned(g_Fodder->mPhase_Paused)*2|unsigned(g_Fodder->mPhase_ShowMapOverview)*4|unsigned(bool(g_Fodder->mInterruptCallback))*8|unsigned(surface->isPaletteAdjusting())*16|unsigned(g_Fodder->mParams->mDemoRecord)*32|unsigned(window.scene!=1)*64|unsigned(!window.fit)*128|unsigned(!window.transform)*256|unsigned(!window.alternate)*512|unsigned(window.mouseLocked)*1024|unsigned(mMissionVisualFailed)*2048|unsigned(surface!=g_Fodder->mSurface)*4096|unsigned(surface->isLoadedImage())*8192|unsigned(g_Fodder->mPhase_Finished)*16384;static unsigned previous=~0u;if(state!=previous){previous=state;std::fprintf(stderr,"SCR60_ELIGIBILITY: state=%u\\n",state);}}\n'
@@ -191,9 +198,9 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
             '        Scr60Cost("upload_draw",uploadStart);\n        if(result==openfodder::MissionVisualDraw::Skipped)return;')
         hd=replace_once(hd,'        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;',
             '        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;\n'
-            '        if(visual){Scr60Cost("image_commands",now,double(image.world.replaced),double(image.world.kept),double(image.world.translated));\n'
+            '        if(visual){Scr60GPUMemory(mRenderer);Scr60Cost("image_commands",now,double(image.world.replaced),double(image.world.kept),double(image.world.translated));\n'
             '            Scr60Cost("texture_payload",now,double((r.native.pixels.size()+pixels.pixels.size())*4),double(image.world.cells.size()),double(image.world.cells.size()*art.density*art.density*4));}\n'
-            '        static bool geometry=false;if(!geometry){geometry=true;std::fprintf(stderr,"SCR60_DISPLAY: renderer=%s window=%dx%d output=%dx%d source=%gx%g density=%u\\n",SDL_GetRendererName(mRenderer),ww,wh,pw,ph,crop.w,crop.h,art.density);}')
+            '        static int previousW=-1,previousH=-1;if(ww!=previousW || wh!=previousH){previousW=ww;previousH=wh;std::fprintf(stderr,"SCR60_DISPLAY: renderer=%s window=%dx%d output=%dx%d source=%gx%g density=%u\\n",SDL_GetRendererName(mRenderer),ww,wh,pw,ph,crop.w,crop.h,art.density);}')
         hd=replace_once(hd,'    FrameEnd();\n    if(!mLastPresentOK',
             '    const auto presentStart=VisualNow();\n    FrameEnd();\n    Scr60Cost("present",presentStart);\n    if(!mLastPresentOK')
         (out/'WindowHD.cpp').write_text(hd)
@@ -257,6 +264,8 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
         if a.pan:env['SCR60_CLOCK_PAN']='1'
         if a.extended:env['SCR60_CLOCK_EXTENDED']='1'
         if a.move:env['SCR60_CLOCK_MOVE']='1'
+        if a.transitions:env['SCR60_CLOCK_TRANSITIONS']='1'
+        if a.gpu:env['SCR60_GPU_QUERY']='1'
     if a.display:
         env.pop('SDL_VIDEODRIVER',None);env.pop('SDL_RENDER_DRIVER',None)
     if os.name=='nt':
@@ -326,7 +335,21 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
             texture_payload_peak_bytes=max([int(float(r[3])) for r in costs if r[0]=='texture_payload'] or [0]),
             visual_before_pause=sum(int(r[1])<paused[0]['ns'] for r in visual),visual_after_pause=sum(int(r[1])>paused[-1]['ns'] for r in visual),
             display=[line for line in logs.splitlines() if line.startswith('SCR60_DISPLAY: ')])
-        report['limitations']=['Private observer overhead; backend recorded, audible acceptance and VRAM driver residency not asserted',
+        gaps=[r['ns'] for r in rows if r['paused'] or r['kind']=='transition']
+        active_intervals=[(int(b[1])-int(c[1]))/1e6 for c,b in zip(visual,visual[1:]) if not any(int(c[1])<t<int(b[1]) for t in gaps)]
+        report['runtime']['active_intervals']=percentiles(active_intervals)
+        report['runtime']['active_intervals_over_16_667ms']=sum(x>1000/60 for x in active_intervals)
+        report['runtime']['visual_age']=percentiles([int(r[2])/1e6 for r in costs if r[0]=='visual_age'])
+        report['runtime']['epochs']=sorted({int(float(r[3])) for r in costs if r[0]=='epoch'})
+        gpu_rows=[r for r in costs if r[0]=='gpu_local']
+        if a.gpu and not gpu_rows:raise ValueError('GPU process accounting unavailable; no VRAM PASS attributed')
+        report['runtime']['gpu']=dict(local_samples=len(gpu_rows),local_peak_bytes=max([int(float(r[3])) for r in gpu_rows] or [0]),nonlocal_peak_bytes=max([int(float(r[3])) for r in costs if r[0]=='gpu_nonlocal'] or [0]),minimum_local_budget_bytes=min([int(float(r[4])) for r in gpu_rows] or [0]),scope='DXGI per-process usage/budget; read-only, no memory reservation')
+
+        pushed=[r['ns'] for r in rows if r['kind']=='input_push'];consumed=[r['ns'] for r in rows if r['kind']=='input_consume']
+        report['runtime']['physical_event_to_native_handler_ms']=(next((t for t in consumed if t>=pushed[0]),pushed[0])-pushed[0])/1e6 if pushed else None
+        if a.transitions and (len(report['runtime']['epochs'])<3 or len(report['runtime']['display'])<3):
+            raise ValueError('F11 transition/recovery not observed; inspect records, do not claim lifecycle PASS')
+        report['limitations']=['Private observer overhead; no audible acceptance; DXGI usage is scoped to this process and does not reserve hardware memory',
             'No replay equivalence or human acceptance attributed to this diagnostic executable']
         report['probe_injections'].append('private Stage/consumer timing and captured camera metadata')
         if a.pan:report['probe_injections'].append('SDL pointer motions at interrupts 20/80/120; no world writes')
@@ -360,5 +383,7 @@ if __name__=='__main__':
     p.add_argument('--audio',action='store_true',help='Enable native Amiga audio, still dummy device for measurement')
     p.add_argument('--move',action='store_true',help='One native left ground order at interrupt20, release at24; diagnostic input only')
     p.add_argument('--extended',action='store_true',help='Pause at interrupt100 and quit at320 for before/after coverage')
+    p.add_argument('--transitions',action='store_true',help='Two native F11 transitions at180/200; use --extended')
+    p.add_argument('--gpu',action='store_true',help='Read process-owned D3D11/DXGI usage with existing Windows SDK, no reservation')
     p.add_argument('--probe-exe',type=Path,help='Reuse byte-identical generated observer sources, verified by sidecar hashes')
     run(p.parse_args())
