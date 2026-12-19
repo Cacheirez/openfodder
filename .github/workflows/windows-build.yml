@@ -2,7 +2,7 @@ name: Windows - modernization foundation
 
 on:
   push:
-    branches: ['modernization/**']
+    branches: ['modernization/**', '!modernization/windows-foundation'] # PR #1 validates this branch; avoid duplicate push CI
   pull_request:
     branches: [master]
   workflow_dispatch:

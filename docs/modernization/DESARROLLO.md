@@ -1,6 +1,6 @@
 # Recuperación, compilación y pruebas
 
-Recetas técnicas; el estado y próximo trabajo están en [CONTINUIDAD.md](CONTINUIDAD.md). Los workflows vigentes son la autoridad para flags/dependencias y cobertura de CI.
+Recetas técnicas; el estado y próximo trabajo están en [PLAN_TRABAJO.md](PLAN_TRABAJO.md). Los workflows vigentes son la autoridad para flags/dependencias y cobertura de CI.
 
 ## Entorno local persistente y recuperación
 
