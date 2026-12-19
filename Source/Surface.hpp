@@ -117,8 +117,13 @@ public:
         const char* value = std::getenv("OPENFODDER_TEST_MISSION_PRESENTATIONS");
         if (!value) return 1;
         const std::string option(value);
+        if(option=="irregular"){
+            static std::atomic<uint64_t> position{0};
+            static const int counts[]={0,5,1,0,1,5,5,0};
+            return counts[position.fetch_add(1)%8];
+        }
         if (option != "0" && option != "1" && option != "5")
-            throw std::invalid_argument("mission presentation test count must be 0, 1 or 5");
+            throw std::invalid_argument("mission presentation test count must be 0, 1, 5 or irregular");
         const int repeats = option[0] - '0';
         static std::atomic<bool> announced{false};
         if (!announced.exchange(true))

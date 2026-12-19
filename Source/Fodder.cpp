@@ -545,6 +545,8 @@ int16 cFodder::Phase_Loop()
             if (mPhase_Aborted)
                 return -1;
 
+            if(openfodder::MissionVisualPresentationEnabled()){Mission_VisualReplay();continue;}
+
             {
                 std::lock_guard<std::mutex> lock(mSurfaceMtx);
                 mVideo_Ticked = false;
@@ -570,6 +572,8 @@ int16 cFodder::Phase_Loop()
         }
     }
 
+    mWindow->ResetMissionVisual();
+    if(openfodder::MissionVisualPresentationEnabled())mWindow->InvalidateScreenTransform();
     return result;
 }
 
@@ -580,6 +584,10 @@ void cFodder::Video_Sleep(cSurface *pSurface, const bool pShrink, const bool pVs
     if (!pSurface)
     {
         pSurface = mSurface;
+    }
+
+    if(openfodder::MissionVisualPresentationEnabled()){
+        Video_Sleep_Visual(pSurface,pShrink,pVsync);return;
     }
 
     {
@@ -3276,6 +3284,7 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
     const bool missionPresentation = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
         !mInterruptCallback && pSurface == mSurface && pSkip && !pShrink &&
         !pSurface->isLoadedImage();
+    if(!openfodder::MissionVisualPresentationEnabled() || !missionPresentation)mWindow->ResetMissionVisual();
     const int presentations = missionPresentation
         ? cSurface::MissionPresentationRepeats(mStartParams->mUnitTesting) : 1;
     // Seal once at the old conversion point, including zero presentations.
@@ -3293,6 +3302,9 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
     }
     // HD consumes this context, never the live world between presentations.
     const auto hdInput = [&] {
+        if(mWindow->MissionVisualClassicRecovery()){
+            openfodder::MissionHDInput input;input.window=mWindow->CaptureMissionWindowInput();return input;
+        }
         auto input = missionPresentation
             ? mWindow->PrepareMissionHD(pSurface, missionFrame) : openfodder::MissionHDInput{};
         if (missionPresentation) input.window = mWindow->CaptureMissionWindowInput();
@@ -3329,6 +3341,51 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
 
     // if(pRestoreSurface)
     //     mSurfaceFinal->Restore();
+}
+
+// Opt-in adapter: the acknowledgement and event cadence are the native ones.
+void cFodder::Video_Sleep_Visual(cSurface* surface,bool shrink,bool vsync){
+    bool staged=false;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        if(!mStartParams->mDisableVideo){
+            if(!shrink)staged=mWindow->StageMissionVisual(surface);
+            else mWindow->ResetMissionVisual();
+            if(!staged)Video_SurfaceRender(false,shrink,surface,!shrink);
+            mSurface->Restore();
+        }else mWindow->ResetMissionVisual();
+    }
+    if(staged)mWindow->PresentMissionVisual();
+#if defined(_OFED) || defined(EMSCRIPTEN)
+    mVideo_Ticked=true;
+#else
+    if(!vsync)while(!mVideo_Ticked){
+        if(staged)mWindow->PresentMissionVisual(true);
+        SDL_Delay(1);
+    }
+#endif
+    mWindow->Cycle();eventsProcess();
+}
+void cFodder::Mission_VisualReplay(){
+    bool staged=false;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mVideo_Ticked=false;mVideo_Done=true;
+        if(!mStartParams->mDisableVideo)staged=mWindow->StageMissionVisual(mSurface);
+        else mWindow->ResetMissionVisual();
+        if(!staged)Video_SurfaceRender(false,false);
+        mSurface->Restore();
+    }
+    if(staged)mWindow->PresentMissionVisual();
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mWindow->Cycle();eventsProcess();cUnitTesting::ProbeMissionPause();
+    }
+#ifdef EMSCRIPTEN
+    mVideo_Ticked=true;
+#else
+    while(!mVideo_Ticked && !mExit){if(staged)mWindow->PresentMissionVisual(true);SDL_Delay(0);}
+#endif
 }
 
 void cFodder::sleepLoop(int64 pMilliseconds)

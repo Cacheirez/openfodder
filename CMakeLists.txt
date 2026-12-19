@@ -385,6 +385,35 @@ add_test(NAME mission_temporal_retained COMMAND $<TARGET_FILE:openfodder_tempora
 add_executable(openfodder_visual_timeline_tests tools/modernization/test_visual_timeline.cpp)
 target_include_directories(openfodder_visual_timeline_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 add_test(NAME mission_visual_timeline COMMAND $<TARGET_FILE:openfodder_visual_timeline_tests>)
+if(Python3_Interpreter_FOUND)
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/visual_selection_test.cpp"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/modernization/check_visual_selection.py"
+            --emit "${CMAKE_CURRENT_BINARY_DIR}/visual_selection_test.cpp"
+        DEPENDS tools/modernization/check_visual_selection.py Source/Mouse.cpp Source/Squad.cpp
+            Source/Utils/MissionVisualSelection.hpp Source/Utils/MissionVisualInput.hpp
+            tools/modernization/check_final_timer_equivalence.py tools/modernization/audit_contract.py
+            tools/modernization/scr60_runtime_contract.py VERBATIM)
+    add_executable(openfodder_visual_selection_tests "${CMAKE_CURRENT_BINARY_DIR}/visual_selection_test.cpp")
+    target_include_directories(openfodder_visual_selection_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+    add_test(NAME mission_visual_native_selection COMMAND $<TARGET_FILE:openfodder_visual_selection_tests>)
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/visual_runtime_loop_test.cpp"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/modernization/check_visual_runtime_loop.py"
+            --emit "${CMAKE_CURRENT_BINARY_DIR}/visual_runtime_loop_test.cpp"
+        DEPENDS tools/modernization/check_visual_runtime_loop.py Source/Fodder.cpp
+            tools/modernization/check_final_timer_equivalence.py VERBATIM)
+    add_executable(openfodder_visual_runtime_loop_tests "${CMAKE_CURRENT_BINARY_DIR}/visual_runtime_loop_test.cpp")
+    target_link_libraries(openfodder_visual_runtime_loop_tests PRIVATE Threads::Threads)
+    add_test(NAME mission_visual_runtime_loop COMMAND $<TARGET_FILE:openfodder_visual_runtime_loop_tests>)
+endif()
+
+  add_executable(openfodder_visual_motion_tests tools/modernization/test_visual_motion.cpp)
+  target_include_directories(openfodder_visual_motion_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+  add_test(NAME mission_visual_command_motion COMMAND $<TARGET_FILE:openfodder_visual_motion_tests>)
+  add_executable(openfodder_visual_motion_plan_tests tools/modernization/test_visual_motion_plan.cpp
+    Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
+  target_include_directories(openfodder_visual_motion_plan_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+  add_test(NAME mission_visual_motion_plan COMMAND $<TARGET_FILE:openfodder_visual_motion_plan_tests>)
+
 add_executable(openfodder_visual_sdl_tests tools/modernization/test_visual_sdl.cpp
     Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
 target_include_directories(openfodder_visual_sdl_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")

@@ -1,14 +1,16 @@
 // GPL-3.0-or-later. Input metadata of a confirmed image; no frame/capture lease.
 #pragma once
 #include "ScreenTransform.hpp"
+#include "MissionVisualSelection.hpp"
 #include <cstdint>
 #include <limits>
 namespace openfodder {
 struct MissionVisualInput {
     ScreenTransform screen;
-    uint64_t epoch=0,publication=0,scene=0;
+    uint64_t epoch=0,publication=0,scene=0,expiresNs=0;
     unsigned inputScene=0;
     bool classic=false,visual=false;
+    MissionVisualRoster roster;
     // The logical integer camera and drawn map origin belong to the endpoint
     // actually painted. They are distinct in the native scrolling pipeline.
     int32_t cameraX=0,cameraY=0,mapX=0,mapY=0;

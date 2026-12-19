@@ -4,6 +4,7 @@
 #include "CD32TerrainFragment.hpp"
 #include <map>
 #include <functional>
+#include <cmath>
 namespace openfodder {
 // A resolver must match the complete retained resource/variant key, not just a
 // sheet number. KeepClassic is an explicit native classification; only the
@@ -75,6 +76,7 @@ struct OrderedSoldierFrame {
     unsigned density = 1;
     size_t replaced = 0, missing = 0, kept = 0;
     size_t terrainReplaced = 0, terrainCroppedClassic = 0;
+    size_t translated = 0; // Command operations, not a claim of actor acceptance.
     bool complete() const { return replaced != 0 && missing == 0; }
 };
 inline uint32_t SoldierBlend(uint32_t src,uint32_t dst) {
@@ -100,7 +102,8 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
         const PresentationDestinationId& id,unsigned density,
         const std::function<OrderedSoldierAsset(const PreparedSpriteDraw&)>& resolve,
         size_t maxCellBytes=64u*1024u*1024u,const CD32TerrainFragment* terrainArt=nullptr,
-        std::shared_ptr<const std::vector<uint8_t>>* retainedIndices=nullptr) {
+        std::shared_ptr<const std::vector<uint8_t>>* retainedIndices=nullptr,
+        const std::function<std::pair<double,double>(const PreparedSpriteDraw&)>* motion=nullptr) {
     OrderedSoldierFrame out;
     if(density!=1 && density!=8 && density!=12)throw std::invalid_argument("ordered art density");
     const MissionLayerDestination* destination=nullptr;
@@ -197,6 +200,28 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
                 a.groundShadow=OrderedSoldierGroundShadow{};break;
             }
         }
+        const auto displacement=motion?(*motion)(p):std::pair<double,double>{0,0};
+        if(!std::isfinite(displacement.first) || !std::isfinite(displacement.second) ||
+           std::abs(displacement.first)>16 || std::abs(displacement.second)>16)
+            throw std::invalid_argument("ordered motion bounds");
+        const auto moveX=std::ptrdiff_t(std::llround(displacement.first*density));
+        const auto moveY=std::ptrdiff_t(std::llround(displacement.second*density));
+        if((moveX || moveY) && a.decision!=SoldierArtDecision::Replace)
+            throw std::invalid_argument("motion requires qualified HD command");
+        auto paintMoved=[&](std::ptrdiff_t x,std::ptrdiff_t y,uint32_t pixel,std::vector<uint32_t>*& cached){
+            if(!(pixel>>24) || x<0 || y<0 || x>=std::ptrdiff_t(w*density) || y>=std::ptrdiff_t(h*density))return;
+            const size_t n=size_t(y/density)*w+size_t(x/density);if(!visible(n))return;
+            if(!cached){
+                auto found=out.cells.find(n);
+                if(found==out.cells.end()){
+                    budget(out.cells.size()+1,savedCells.size());
+                    found=out.cells.emplace(n,std::vector<uint32_t>(density*density,color(n))).first;
+                }
+                cached=&found->second;
+            }
+            const size_t at=size_t(y%density)*density+size_t(x%density);
+            (*cached)[at]=SoldierBlend(pixel,(*cached)[at]);
+        };
         out.observations.push_back({order,p,a.decision});
         out.observations.back().command.draw.source=nullptr;
         if(a.decision!=SoldierArtDecision::Replace){
@@ -206,6 +231,9 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
             continue;
         }
         const auto& g=p.soldier.geometry;const auto& d=p.draw;
+        if((moveX || moveY) && (d.sourceOffset || d.rows!=g.rows || g.rowsToSkip || g.height ||
+           p.soldier.inVehicle || p.soldier.pendingDestroy || a.directionalBlood))
+            throw std::invalid_argument("unqualified translated command");
         const bool pc=d.format==SpriteDrawFormat::PC;
         const size_t stride=pc?160:p.resource.layout.width/8;
         const size_t factor=pc?2:8;
@@ -242,8 +270,8 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
             // crop. PC/Amiga left clipping can round those by different amounts.
             const auto originX=std::ptrdiff_t(int16_t(g.modX+g.spriteX-g.mapX+g.xBias));
             const auto originY=std::ptrdiff_t(int16_t(int16_t(g.modY+g.spriteY-g.rows-g.height-g.mapY)+16));
-            const auto left=originX*density+shadow.xQuarters*int(density)/4;
-            const auto top=originY*density+shadow.yQuarters*int(density)/4;
+            const auto left=originX*density+shadow.xQuarters*int(density)/4+moveX;
+            const auto top=originY*density+shadow.yQuarters*int(density)/4+moveY;
             // Keep the native logical eligibility and crop the extra visual
             // footprint to the same view/backing. No new native reads/writes.
             const auto maxX=std::min<std::ptrdiff_t>(w,std::ptrdiff_t(g.viewWidth)+32)*density;
@@ -292,6 +320,27 @@ inline OrderedSoldierFrame ComposeOrderedSoldierArt(const MissionLayerSequence& 
                 }
                 const size_t at=size_t(y%density)*density+size_t(x%density);
                 found->second[at]=SoldierBlend(pixel,found->second[at]);
+            }
+            ++out.replaced;continue;
+        }
+        if(moveX || moveY){
+            ++out.translated;
+            // Paint in this command's turn, before later occluders/Save/Restore.
+            // The native body remains omitted; no final classic image is moved.
+            for(size_t y=0;y<size_t(d.rows);++y)for(size_t x=0;x<columns;++x){
+                const size_t n=size_t(start)+y*w+x;
+                const auto left=std::ptrdiff_t(n%w*density)+moveX,top=std::ptrdiff_t(n/w*density)+moveY;
+                const auto cellX=std::ptrdiff_t(std::floor(double(left)/density));
+                const auto cellY=std::ptrdiff_t(std::floor(double(top)/density));
+                std::vector<uint32_t>* targets[4]={};
+                for(size_t sy=0;sy<density;++sy)for(size_t sx=0;sx<density;++sx){
+                    const size_t source=((cropY+y)*density+sy)*a.width*density+(cropX+x)*density+sx;
+                    const auto px=left+std::ptrdiff_t(sx),py=top+std::ptrdiff_t(sy);
+                    if(px<0 || py<0)continue;
+                    const auto quadrant=px/std::ptrdiff_t(density)-cellX+2*(py/std::ptrdiff_t(density)-cellY);
+                    if(quadrant<0 || quadrant>3)throw std::out_of_range("translated cell quadrant");
+                    paintMoved(px,py,(*a.pixels)[source],targets[quadrant]);
+                }
             }
             ++out.replaced;continue;
         }

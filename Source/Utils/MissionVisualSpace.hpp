@@ -118,7 +118,8 @@ struct MissionVisualImage {
 };
 inline MissionVisualImage ComposeMissionVisualImage(const MissionFrame& frame,double mapX,double mapY,unsigned density,
         const std::function<OrderedSoldierAsset(const PreparedSpriteDraw&)>& resolve,
-        size_t maxCellBytes=64u*1024u*1024u) {
+        size_t maxCellBytes=64u*1024u*1024u,const CD32TerrainFragment* terrain=nullptr,
+        const std::function<std::pair<double,double>(const PreparedSpriteDraw&)>* motion=nullptr) {
     if(!std::isfinite(mapX)||!std::isfinite(mapY)||mapX<16||mapY<0||mapX>32767||mapY>32767)
         throw std::invalid_argument("visual camera coordinate");
     // Validate retained geometry before classifying a fractional camera outside
@@ -133,7 +134,7 @@ inline MissionVisualImage ComposeMissionVisualImage(const MissionFrame& frame,do
     for(const auto& dest:layers.world.destinations)if(dest.initial.destination==frame.classic.destination){
         image.colors=dest.initial.indexed.colors;image.skipX=dest.initial.indexed.skipX;image.skipY=dest.initial.indexed.skipY;
     }
-    image.world=ComposeOrderedSoldierArt(layers.world,frame.classic.destination,density,resolve,maxCellBytes,nullptr,&image.indices);
+    image.world=ComposeOrderedSoldierArt(layers.world,frame.classic.destination,density,resolve,maxCellBytes,terrain,&image.indices,motion);
     if(image.world.missing)throw std::invalid_argument("unresolved visual world resource");
     return image;
 }

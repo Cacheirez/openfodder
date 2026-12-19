@@ -70,6 +70,25 @@ public:
     std::array<SealedMissionFrame,2> pair() const {return {{previous,current}};}
 };
 
+inline PreparedSpriteDraw ProjectMissionVisualSprite(const MissionFrame& frame,
+        const MissionTemporalSprite& raw,int32_t mapX,int32_t mapY) {
+    const auto& t=TemporalData(frame);
+    auto prepared=raw.prepared;
+    if(!prepared.soldier.valid || prepared.soldier.scene!=t.stamp.scene ||
+       prepared.soldier.interval!=frame.interval || !prepared.resource ||
+       prepared.soldier.geometry.source || prepared.draw.source)
+        throw std::invalid_argument("temporal sprite resource/identity");
+    auto& g=prepared.soldier.geometry;
+    if(g.format!=SpriteDrawFormat::Amiga8)throw TemporalUnavailable("unqualified-temporal-sprite-format");
+    const int64_t gx=int64_t(g.mapX)+mapX-t.stamp.mapX;
+    const int64_t gy=int64_t(g.mapY)+mapY-t.stamp.mapY;
+    if(gx<-32768 || gx>32767 || gy<-32768 || gy>32767)
+        throw std::out_of_range("temporal sprite origin");
+    g.mapX=static_cast<int16_t>(gx);g.mapY=static_cast<int16_t>(gy);
+    prepared.draw=PrepareSpriteDraw(g);
+    return prepared;
+}
+
 // Rebuild the ordered command sequence at an integer presentation origin.
 // The full map/atlas and unclipped sprite inputs were retained at native points.
 // The original commands are not translated as flat pixel offsets.
@@ -106,19 +125,7 @@ inline MissionLayerSequence PrepareTemporalMission(const MissionFrame& frame,int
                     throw std::invalid_argument("temporal sprite lineage");
                 replaced=true;
             }
-            auto prepared=raw.prepared;
-            if(!prepared.soldier.valid || prepared.soldier.scene!=t.stamp.scene ||
-               prepared.soldier.interval!=frame.interval || !prepared.resource ||
-               prepared.soldier.geometry.source || prepared.draw.source)
-                throw std::invalid_argument("temporal sprite resource/identity");
-            auto& g=prepared.soldier.geometry;
-            if(g.format!=SpriteDrawFormat::Amiga8)throw TemporalUnavailable("unqualified-temporal-sprite-format");
-            const int64_t gx=int64_t(g.mapX)+mapX-t.stamp.mapX;
-            const int64_t gy=int64_t(g.mapY)+mapY-t.stamp.mapY;
-            if(gx<-32768 || gx>32767 || gy<-32768 || gy>32767)
-                throw std::out_of_range("temporal sprite origin");
-            g.mapX=static_cast<int16_t>(gx);g.mapY=static_cast<int16_t>(gy);
-            prepared.draw=PrepareSpriteDraw(g);
+            auto prepared=ProjectMissionVisualSprite(frame,raw,mapX,mapY);
             if(!prepared.draw.visible)continue;
             MissionLayer layer;layer.operation=MissionLayerOperation::Soldier;
             layer.role=MissionLayerRole::Sprite;layer.destination=raw.destination;layer.soldier=std::move(prepared);

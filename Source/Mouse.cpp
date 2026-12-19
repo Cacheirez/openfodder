@@ -47,6 +47,9 @@ void cFodder::Mouse_Cursor_Handle() {
     const uint64 recaptureDelayMs = 150;
 
 	mMouseButtonStatus = mMouse_EventLastButtonsPressed;
+    if(mMissionVisualBlockedPress){
+        if(!mMouse_EventLastButtonsPressed)mMissionVisualBlockedPress=false;else mMouseButtonStatus=0;
+    }
 
     auto UpdateInputFromWindowPos = [&]() {
         float x = 0.0f;
@@ -426,6 +429,52 @@ void cFodder::Mouse_UpdateCursor() {
     }
 }
 
+// Only immutable image metadata and current native values are read here.
+openfodder::MissionVisualRoster cFodder::CaptureMissionVisualRoster() const {
+    openfodder::MissionVisualRoster out;out.selected=mSquad_Selected;
+    out.vehicle=mSquad_CurrentVehicle!=nullptr && mSquad_CurrentVehicle!=INVALID_SPRITE_PTR;
+    if(mSquad_Selected>=0 && mSquad_Selected<4){
+        const auto* leader=mSquads[mSquad_Selected][0];
+        out.leaderInVehicle=leader && leader!=INVALID_SPRITE_PTR && leader->mInVehicle;
+    }
+    for(size_t n=0;n<out.counts.size();++n)out.counts[n]=mSquads_TroopCount[n];
+    for(size_t n=0;n<out.allies.size();++n){
+        const auto* actor=mGame_Data.mSoldiers_Allocated[n].mSprite;
+        if(!actor || actor==INVALID_SPRITE_PTR)continue;
+        size_t slot=0;while(slot<mSprites.size() && &mSprites[slot]!=actor)++slot;
+        if(slot==mSprites.size() || !actor->mPresentationGeneration)continue;
+        out.allies[n]={mPresentationScene,actor->mPresentationGeneration,slot,
+            double(actor->mPosX),double(actor->mPosY),int16(actor->mHeight),int16(actor->field_32),true};
+    }
+    return out;
+}
+
+bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
+    const auto& input=mMouse_EventMissionInput;
+    if(!openfodder::MissionVisualPresentationEnabled() || !input || !input->visual ||
+       mParams->mDemoPlayback || mParams->mDemoRecord)return true;
+    auto reject=[&]{mMissionVisualBlockedPress|=mMouse_EventLastButtonsPressed!=0;
+        mWindow->RequestMissionNativeInput();return false;};
+    const auto confirmed=mWindow->PresentedMissionInput();
+    if(!confirmed || input->epoch!=confirmed->epoch || input->scene!=mPresentationScene ||
+       input->inputScene!=1 || !input->screen.valid ||
+       uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())>input->expiresNs)return reject();
+    openfodder::ScreenPoint canvas;
+    if(!input->screen.WindowToCanvas({double(mMouse_EventLastPosition.mX),double(mMouse_EventLastPosition.mY)},canvas) ||
+       !input->worldMouse(canvas,mCameraX>>16,mCameraY>>16,x,y))return reject();
+    if(!mButtonPressRight && !mSquad_CurrentVehicle && mMouse_Button_Left_Toggle<0 && !mMouse_Button_LeftRight_Toggle2){
+        if(!openfodder::ReprojectMissionVisualSelection(input->roster,CaptureMissionVisualRoster(),
+                mCameraX>>16,mCameraY>>16,x,y,
+                canvas.x+input->cameraX+(input->visualMapX-input->mapX)-47,
+                canvas.y+input->cameraY+(input->visualMapY-input->mapY)+1))return reject();
+    }
+    const auto size=mWindow->GetScreenSize();
+    const int left=MOUSE_POSITION_X_ADJUST+(mSidebar_SmallMode?16:0);
+    if(x<left || x>int(size.getWidth())+MOUSE_POSITION_X_ADJUST-1 ||
+       y<MOUSE_POSITION_Y_ADJUST || y>int(size.getHeight())+MOUSE_POSITION_Y_ADJUST-1)return reject();
+    return true;
+}
+
 void cFodder::Mouse_Inputs_Check() {
     int16 Data0 = 0;
     int16 Data4 = 0;
@@ -473,6 +522,18 @@ void cFodder::Mouse_Inputs_Check() {
         (*this.*Loop_Element->mMouseInsideFuncPtr)();
         return;
     }
+
+    // GUI priority was resolved with screen coordinates. Only the world path
+    // sees the inverse; camera/cursor and subsequent callers retain the screen.
+    int16 worldX=mMouseX,worldY=mMouseY;
+    if(!ReprojectMissionVisualMouse(worldX,worldY))return;
+    struct RestoreScreenMouse {
+        volatile int16& x;volatile int16& y;int16 savedX,savedY;bool active;
+        ~RestoreScreenMouse(){if(active){x=savedX;y=savedY;}}
+    } screenMouse{mMouseX,mMouseY,mMouseX,mMouseY,
+        openfodder::MissionVisualPresentationEnabled() && mMouse_EventMissionInput &&
+        mMouse_EventMissionInput->visual && !mParams->mDemoPlayback && !mParams->mDemoRecord};
+    if(screenMouse.active){mMouseX=worldX;mMouseY=worldY;}
 
     if (!mButtonPressRight)
         goto loc_30814;

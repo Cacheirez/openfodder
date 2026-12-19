@@ -41,8 +41,14 @@ class cWindow {
         uint64_t mScreenEpoch=1,mScreenPublication=0;
         uint64_t mPendingMissionScene=0;
         std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput;
+        std::shared_ptr<const openfodder::MissionVisualInput> mPendingMissionInput;
+        std::atomic<bool> mMissionNativeInputRequested{false};
+        struct MissionVisualRuntime;
+        std::shared_ptr<MissionVisualRuntime> mMissionVisualRuntime;
+        bool mMissionVisualFailed=false;
         std::atomic<bool> mMissionCursorInBand{false};
         bool mSystemMissionCursorShown=false;
+        bool mLastPresentOK=false,mLastClearOK=false;
 
 		cDimension			mOriginalResolution;
 
@@ -65,6 +71,10 @@ class cWindow {
         int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&);
         openfodder::MissionHDInput PrepareMissionHD(cSurface*,const openfodder::SealedMissionFrame&);
         int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const openfodder::MissionHDInput&);
+        bool StageMissionVisual(cSurface*); // Existing producer mutex held.
+        void PresentMissionVisual(bool extra=false); // Main thread, outside producer mutex.
+        void ResetMissionVisual();
+        bool MissionVisualClassicRecovery() const{return openfodder::MissionVisualPresentationEnabled() && mMissionVisualFailed;}
         struct PresentationState {
             int x=0, y=0, w=0, h=0, scaler=1, previousScaler=1;
             bool fullscreen=false, maximized=false, resizable=false, relative=false;
@@ -84,6 +94,7 @@ class cWindow {
         void InvalidateScreenTransform();
         void BeginVideoPresentation();
         std::shared_ptr<const openfodder::MissionVisualInput> PresentedMissionInput();
+        void RequestMissionNativeInput(){mMissionNativeInputRequested.store(true);}
         openfodder::ScreenMouseResult MapMissionMouse(int x, int y, int16& mappedX, int16& mappedY,
             const std::shared_ptr<const openfodder::MissionVisualInput>& confirmed = {});
         bool                Cycle();

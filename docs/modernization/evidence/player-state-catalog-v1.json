@@ -10763,32 +10763,32 @@
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1179,
+        "line": 1187,
         "code": "word_3BED5[0]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1180,
+        "line": 1188,
         "code": "word_3BED5[1]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1181,
+        "line": 1189,
         "code": "word_3BED5[2]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1182,
+        "line": 1190,
         "code": "word_3BED5[3]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1183,
+        "line": 1191,
         "code": "word_3BED5[4]=2;"
       },
       {
         "file": "Source/Fodder.hpp",
-        "line": 522,
+        "line": 527,
         "code": "uint16word_3BED5[5];"
       },
       {
@@ -10890,11 +10890,11 @@
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",
-    "Source/Fodder.cpp": "32a59a25fc0ed60259e9f4120a83f3144481b7e28094d68f71ed6ff12a18c7f6",
-    "Source/Fodder.hpp": "64b14ce2a5d705d8806be983571bb8cf2fe6edd2c210b7bc39ce4cf2ca5782a1",
+    "Source/Fodder.cpp": "d905247fabdbf8d06ebddf7ece41de193adb371e5925d973880f847af069f9d7",
+    "Source/Fodder.hpp": "df4ba7c8202911c0f4ba2fe9b252efe795e7d7e101979256934fe0942d8af456",
     "Source/Squad.cpp": "4fea7633314978cf1f6aeb2284144890c006a334d41e2460450e54093cbf4061",
     "Source/CampaignSelect.cpp": "0bc4d210f07a0a7ae0e4c880837ff2b30f0c9ab6567f3dfffe9d80ea11390078",
-    "Source/WindowHD.cpp": "784951c43ad65b9feefbad86ec50cc66d608151a3319e83a9593d822251cf773",
+    "Source/WindowHD.cpp": "e4aa291afe2c601081952808ade95548a3de93c82854d897fe015f5b670dabca",
     "Source/Map/Original.cpp": "6c241a5c1b7f717c50b6497346d4c1a37a084ea84c7ef39a93cffc99fd1a0d0f",
     "Source/Map/MapRuntime.cpp": "05438b8fecad85b219c169d90db0867cfb750d59f14be150ae5b0b2afc2902f6"
   },

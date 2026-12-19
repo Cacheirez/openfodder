@@ -181,6 +181,11 @@ public:
     int16           mMouse_Exit_Loop;
     cPosition       mMouse_EventLastPosition;
     std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
+    openfodder::MissionVisualRoster CaptureMissionVisualRoster() const;
+    bool ReprojectMissionVisualMouse(int16&,int16&);
+    bool mMissionVisualBlockedPress=false;
+    void Video_Sleep_Visual(cSurface*,bool,bool);
+    void Mission_VisualReplay();
     cPosition       mMouse_EventLastPositionRelative;
     uint32          mMouse_EventLastButtonsPressed;
     cPosition       mMouse_EventLastWheel;

@@ -31,6 +31,11 @@ static void Scr60Observe(const char* kind,int logic,int interrupt,bool paused,bo
     std::fflush(file);
     if(std::strcmp(kind,"interrupt")!=0 || replay)return;
     ++samples;
+    if(std::getenv("SCR60_CLOCK_PAN") && (samples==20 || samples==80 || samples==120)){
+        SDL_Event e{};e.type=SDL_EVENT_MOUSE_MOTION;
+        e.motion.x=samples==80?80.0f:300.0f;e.motion.y=samples==120?50.0f:180.0f;
+        SDL_PushEvent(&e);
+    }
     if(samples==40){
         SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.scancode=SDL_SCANCODE_P;e.key.down=true;
         SDL_PushEvent(&e);e.type=SDL_EVENT_KEY_UP;e.key.down=false;SDL_PushEvent(&e);
@@ -60,6 +65,9 @@ def replace_once(text, old, new):
 def run(a):
     out, build, data = a.out.resolve(), a.build.resolve(), a.data.resolve()
     scope_enabled=bool(getattr(a,'visual_scope',False))
+    runtime_enabled=bool(getattr(a,'candidate',None))
+    if runtime_enabled and not (scope_enabled and a.retained):
+        raise ValueError('runtime observation requires scope and retained capture')
     if scope_enabled and not a.retained:
         raise ValueError('visual scope observation requires retained inputs')
     if out.exists() or out.is_relative_to(data):
@@ -68,7 +76,7 @@ def run(a):
     commands = subprocess.check_output(['ninja', '-C', str(build), '-t', 'commands', 'native_probe'], text=True).splitlines()
     fodder = (ROOT/'Source/Fodder.cpp').read_text()
     fodder = replace_once(fodder, '#include "stdafx.hpp"', '#include "stdafx.hpp"\n'+PROBE)
-    if scope_enabled:
+    if scope_enabled and not runtime_enabled:
         observer=r'''
 #include "Utils/MissionVisualSpace.hpp"
 static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
@@ -128,10 +136,35 @@ static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
     start = replace_once(start, 'g_ResourceMan = std::make_shared<cResourceMan>();',
         'g_ResourceMan = std::make_shared<cResourceMan>();\n    g_ResourceMan->addDir(std::getenv("SCR60_CLOCK_DATA"));')
     (out/'Start.cpp').write_text(start)
+    if runtime_enabled:
+        hd=(ROOT/'Source/WindowHD.cpp').read_text()
+        # Observer owns its log, reads only captured/presentation metadata and
+        # does not touch simulation, events, acknowledgement or deadlines.
+        timing=r'''
+static void Scr60Cost(const char* kind,uint64_t begin,double alpha=0,double x=0,double y=0) {
+    static FILE* file=std::fopen(std::getenv("SCR60_COST_LOG"),"w");
+    if(!file)return;
+    const auto now=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+    std::fprintf(file,"%s,%llu,%llu,%.9f,%.9f,%.9f\n",kind,
+        (unsigned long long)now,(unsigned long long)(now-begin),alpha,x,y);
+    std::fflush(file);
+}
+struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);}};
+'''
+        hd=replace_once(hd,'struct cWindow::MissionVisualRuntime {',timing+'\nstruct cWindow::MissionVisualRuntime {')
+        hd=replace_once(hd,'bool cWindow::StageMissionVisual(cSurface* surface){',
+            'bool cWindow::StageMissionVisual(cSurface* surface){\n    Scr60StageCost measured{VisualNow()};')
+        hd=replace_once(hd,'    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;',
+            '    Scr60Cost(visual?"visual":"native",now,plan.alpha,plan.mapX,plan.mapY);\n'
+            '    ++r.published;if(visual)++r.visualPublished;if(extra)++r.extras;')
+        (out/'WindowHD.cpp').write_text(hd)
     objects = {}
     with (out/'build.log').open('w') as log:
-        for name in ('Fodder', 'Start'):
-            matches = [shlex.split(c) for c in commands if ' -c ' in c and c.endswith('/Source/'+name+'.cpp')]
+        for name in (('Fodder','Start','WindowHD') if runtime_enabled else ('Fodder','Start')):
+            matches = [shlex.split(c) for c in commands if ' -c ' in c and
+                       (c.endswith('/Source/'+name+'.cpp') or
+                        (name=='WindowHD' and c.endswith('/project-linux/WindowHD.cpp')))]
             if len(matches) != 1:
                 raise ValueError('existing compile command '+name)
             args = matches[0]
@@ -163,6 +196,15 @@ static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
                    OPENFODDER_SCR60_RETAIN='1',OPENFODDER_SCR60_VALIDATE='1',OPENFODDER_H4_METRICS='1')
     if scope_enabled:
         env.update(OPENFODDER_SCR60_VISUAL='1',SCR60_SCOPE_INVENTORY=str(out/'scope-inventory.csv'))
+    if runtime_enabled:
+        candidate=a.candidate.resolve();manifest=json.loads((candidate/'candidate-manifest.json').read_text())
+        for key in ('PLAYER_CATALOG','ENEMY_CATALOG','BLOOD_CATALOG','BLOOD_DIRECTIONS','IMPACT_CATALOG','IMPACT_VARIANTS','SOLDIER_ORDERED_HYBRID'):
+            env['OPENFODDER_'+key]='1'
+        env.update(OPENFODDER_SOLDIER_HD=str(manifest['density']),
+            OPENFODDER_SOLDIER_ORDERED_MANIFEST=str(candidate/'candidate-manifest.json'),
+            OPENFODDER_MISSION_SCREEN_TRANSFORM='1',OPENFODDER_MISSION_SCREEN_FIT='1',
+            SCR60_COST_LOG=str(out/'cost.csv'))
+        if a.pan:env['SCR60_CLOCK_PAN']='1'
     cmd=[str(out/'clock-probe'),'--window','--amiga','--campaign','Cannon Fodder',
          '--mission','2','--phase','1','--skipbriefing','--skipintro','--nosound','--alternate-mouse']
     begin=time.monotonic()
@@ -205,7 +247,29 @@ static void Scr60ScopeObserve(const openfodder::SealedMissionFrame& frame,
                              'Classic fixture only; HD density/cost and real display pending SCR60.3-4',
                              'No replay/logic equivalence claim for diagnostic executable',
                              'No mission victory or human gameplay acceptance'])
-    if scope_enabled:
+    if runtime_enabled:
+        from collections import Counter
+        costs=[line.split(',') for line in (out/'cost.csv').read_text().splitlines()]
+        def percentiles(values):
+            values=sorted(values)
+            return dict(count=len(values),**{f'p{p}_ms':values[int((len(values)-1)*p/100)]
+                for p in (50,95,99)},max_ms=max(values)) if values else dict(count=0)
+        visual=[r for r in costs if r[0]=='visual']
+        logs=(out/'engine.log').read_text()
+        if not visual or 'SCR60_REJECT:' in logs:
+            raise ValueError('runtime observation missing visual publication or rejected; inspect cost and engine logs')
+        report['runtime']=dict(counts=dict(Counter(r[0] for r in costs)),
+            stage=percentiles([int(r[2])/1e6 for r in costs if r[0]=='stage']),
+            compose_upload_present=percentiles([int(r[2])/1e6 for r in visual]),
+            intervals=percentiles([(int(b[1])-int(c[1]))/1e6 for c,b in zip(visual,visual[1:])]),
+            interpolated=sum(0<float(r[3])<1 for r in visual),
+            camera_positions=len({tuple(r[4:6]) for r in visual}),density=manifest['density'],
+            cost_log_sha256=sha(out/'cost.csv'),no_mixer=True)
+        report['limitations']=['SDL dummy/software observation; no real display or audible audio qualification',
+            'No replay equivalence or human acceptance attributed to this diagnostic executable']
+        report['probe_injections'].append('private Stage/consumer timing and captured camera metadata')
+        if a.pan:report['probe_injections'].append('SDL pointer motions at interrupts 20/80/120; no world writes')
+    elif scope_enabled:
         from collections import Counter
         inventory=[line.split(',') for line in (out/'scope-inventory.csv').read_text().splitlines()]
         frames=[row for row in inventory if row[0]=='F'];layers=[row for row in inventory if row[0]=='L']
@@ -229,4 +293,6 @@ if __name__=='__main__':
     for name in ('build','data','out'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--retained',action='store_true')
     p.add_argument('--visual-scope',action='store_true')
+    p.add_argument('--candidate',type=Path,help='Observe runtime with existing qualified art, no new signatures')
+    p.add_argument('--pan',action='store_true',help='Exercise native camera through three physical pointer events')
     run(p.parse_args())

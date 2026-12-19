@@ -2,6 +2,7 @@
 Recording and actual Window/event tests execute them; original bodies remain guarded.
 """
 from scr60_input_contract import without_scr60_event_input
+from scr60_runtime_contract import without_scr60_runtime
 
 HOOKS = ['                cUnitTesting::ProbeMissionPause();\n',
  '    target->RecordMissionSidebar(draw);\n',
@@ -54,6 +55,7 @@ ART_SEALED_RENDER = 'void cFodder::Video_SurfaceRender(const bool pRestoreSurfac
 
 def without_audit(source):
     source = without_scr60_event_input(source)
+    source = without_scr60_runtime(source)
     source = source.replace(ART_SEALED_RENDER, WINDOW_SEALED_RENDER)
     source = source.replace(WINDOW_SEALED_RENDER, METRICS_SEALED_RENDER)
     source = source.replace(METRICS_SEALED_RENDER, HD_SEALED_RENDER)

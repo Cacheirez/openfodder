@@ -52,12 +52,12 @@ struct MissionVisualPermit {
     bool valid=false;
     const char* unavailable="visual-no-pair";
 };
-inline MissionVisualPermit PrepareMissionVisualPermit(const MissionVisualPlan& plan,
-        const MissionFrame& native,uint64_t windowEpoch,uint64_t nowNs) {
+inline MissionVisualPermit PrepareMissionVisualPermitForScope(const MissionVisualPlan& plan,
+        const MissionVisualScope& parent,uint64_t windowEpoch,uint64_t nowNs) {
     MissionVisualPermit permit;
     if(!plan.ready||!plan.first||!plan.second)return permit;
-    const auto a=VisualScopeFor(*plan.first),b=VisualScopeFor(*plan.second),parent=VisualScopeFor(native);
-    if(!SameVisualScope(*plan.first,*plan.second)||!SameVisualScope(*plan.second,native)||
+    const auto a=VisualScopeFor(*plan.first),b=VisualScopeFor(*plan.second);
+    if(!SameVisualScope(*plan.first,*plan.second)||
        !SameVisualScopeExtent(a,b)||!SameVisualScopeExtent(b,parent)){
         permit.unavailable="visual-scope-changed";return permit;
     }
@@ -83,6 +83,14 @@ inline MissionVisualPermit PrepareMissionVisualPermit(const MissionVisualPlan& p
     permit.issuedNs=nowNs;permit.expiresNs=b.stamp.captureNs+2*period;permit.visualNs=plan.visualNs;
     permit.mapX=plan.mapX;permit.mapY=plan.mapY;permit.alpha=plan.alpha;
     permit.valid=true;permit.unavailable=nullptr;return permit;
+}
+inline MissionVisualPermit PrepareMissionVisualPermit(const MissionVisualPlan& plan,
+        const MissionFrame& native,uint64_t windowEpoch,uint64_t nowNs) {
+    if(!plan.ready || !plan.first || !plan.second)return {};
+    if(plan.ready && plan.second && !SameVisualScope(*plan.second,native)){
+        MissionVisualPermit unavailable;unavailable.unavailable="visual-scope-changed";return unavailable;
+    }
+    return PrepareMissionVisualPermitForScope(plan,VisualScopeFor(native),windowEpoch,nowNs);
 }
 inline bool MissionVisualPermitCurrent(const MissionVisualPermit& permit,
         const std::shared_ptr<const MissionVisualScope>& current,uint64_t windowEpoch,uint64_t nowNs) {

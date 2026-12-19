@@ -18,7 +18,8 @@ def build():
         for api in re.findall(r'\b(SDL_Render(?:Texture\w*|Geometry\w*|Present))\s*\(',path.read_text()):
             key=(path.relative_to(ROOT).as_posix(),api)
             sinks[key]=sinks.get(key,0)+1
-    assert sinks=={('Source/Utils/MissionVisualSDL.hpp','SDL_RenderTexture'):2,
+    assert sinks=={('Source/WindowHD.cpp','SDL_RenderTexture'):1,
+                   ('Source/Utils/MissionVisualSDL.hpp','SDL_RenderTexture'):2,
                    ('Source/Utils/SoldierArtSDL.hpp','SDL_RenderTexture'):4,
                    ('Source/Utils/OrderedSoldierSDL.hpp','SDL_RenderTexture'):4,
                    ('Source/Window.cpp','SDL_RenderTexture'):2,
@@ -35,6 +36,7 @@ def build():
     prefix=r'''
 #include <cassert>
 #include <cmath>
+#include <chrono>
 #include <cstdint>
 #include <cstdlib>
 #include <cstdio>
@@ -68,7 +70,7 @@ bool SDL_RenderPresent(SDL_Renderer*){return presentOK;}
 bool systemCursor=false;
 bool SDL_ShowCursor(){systemCursor=true;return true;}
 bool SDL_HideCursor(){systemCursor=false;return true;}
-void SDL_SetRenderDrawColor(SDL_Renderer*,int,int,int,int){}void SDL_RenderClear(SDL_Renderer*){}
+void SDL_SetRenderDrawColor(SDL_Renderer*,int,int,int,int){}bool SDL_RenderClear(SDL_Renderer*){return true;}
 SDL_DisplayID SDL_GetDisplayForWindow(SDL_Window*){return 1;}SDL_DisplayID SDL_GetPrimaryDisplay(){return 1;}
 const SDL_DisplayMode* SDL_GetCurrentDisplayMode(SDL_DisplayID){static SDL_DisplayMode m;return &m;}
 struct cDimension{int mWidth=320,mHeight=200;int getWidth()const{return mWidth;}int getHeight()const{return mHeight;}};
@@ -85,8 +87,8 @@ struct cWindow{
  bool mPendingScreenClassic=false,mPresentedScreenClassic=false;
  unsigned mPendingScreenScene=0,mPresentedScreenScene=0;
  uint64_t mScreenEpoch=1,mScreenPublication=0,mPendingMissionScene=0;
- std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput;
- std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;
+ std::shared_ptr<const openfodder::MissionVisualInput> mPresentedMissionInput,mPendingMissionInput;
+ std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;bool mLastPresentOK=false,mLastClearOK=false;
  void SetMissionCursorInBand(bool v){mMissionCursorInBand.store(v);}
  bool IsMissionCursorInBand() const;unsigned FittedInputScene() const;
  openfodder::MissionWindowInput CaptureMissionWindowInput() const;

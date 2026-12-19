@@ -126,4 +126,5 @@ int main(){
     cases+=17+(amiga?4:2);
  }
  std::cout<<"PASS ordered compositor: "<<cases<<" scenarios; PC/Amiga 1x/8x/12x, multiple/repeated bodies, alpha, water/top crop, destinations, same-color/zero/OR, Save/Restore/Clear, terrain/HUD, missing coverage, budget\n";
+ return 0;
 }

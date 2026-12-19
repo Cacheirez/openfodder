@@ -90,6 +90,14 @@ class MissionVisualTimeline {
         observed=frame->temporal->stamp;observedInterval=frame->interval;observedInput=frame->temporal;
     }
 public:
+    std::array<SealedMissionFrame,2> endpoints() const{return {{first,last}};}
+    std::array<int,4> cameraBounds() const {
+        std::array<int,4> bounds{{32767,-32768,32767,-32768}};
+        for(size_t n=0;n<intervalCount;++n){const auto& p=interval[n];
+            bounds[0]=std::min(bounds[0],int(p.mapX));bounds[1]=std::max(bounds[1],int(p.mapX));
+            bounds[2]=std::min(bounds[2],int(p.mapY));bounds[3]=std::max(bounds[3],int(p.mapY));}
+        return bounds;
+    }
     void reset(){first.reset();last.reset();observedInput.reset();observed={};observedInterval=0;intervalCount=pendingCount=0;}
     bool observe(const SealedMissionFrame& frame) {
         if(!frame){reset();return false;}

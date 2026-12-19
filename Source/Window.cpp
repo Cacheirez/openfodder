@@ -347,7 +347,7 @@ bool cWindow::CanChangeToMultiplier( const int pNewMultiplier ) {
 
 void cWindow::FrameEnd() {
     #ifndef EMSCRIPTEN
-    const bool presented=SDL_RenderPresent(mRenderer);
+    const bool presented=SDL_RenderPresent(mRenderer);mLastPresentOK=presented;
     {
         std::lock_guard<std::mutex> lock(mScreenTransformMutex);
         mPresentedScreenTransform=presented ? mPendingScreenTransform : openfodder::ScreenTransform{};
@@ -357,7 +357,8 @@ void cWindow::FrameEnd() {
             mPresentedMissionInput.reset();
             if(presented && mPresentedScreenScene) {
                 try {
-                    auto input=std::make_shared<openfodder::MissionVisualInput>();
+                    auto input=mPendingMissionInput ? std::make_shared<openfodder::MissionVisualInput>(*mPendingMissionInput) :
+                        std::make_shared<openfodder::MissionVisualInput>();
                     input->screen=mPresentedScreenTransform;input->classic=mPresentedScreenClassic;
                     input->epoch=mScreenEpoch;input->publication=++mScreenPublication;
                     input->inputScene=mPresentedScreenScene;
@@ -366,7 +367,7 @@ void cWindow::FrameEnd() {
                 } catch(const std::bad_alloc&) {} // No image token means blocked input.
             }
         }
-        mPendingScreenTransform={};mPendingScreenClassic=false;mPendingScreenScene=0;
+        mPendingScreenTransform={};mPendingScreenClassic=false;mPendingScreenScene=0;mPendingMissionInput.reset();
         // OS cursor follows the pointer through letterbox bands; presentation only.
         const bool systemCursor=mPresentedScreenTransform.valid && IsMissionCursorInBand();
         if(systemCursor!=mSystemMissionCursorShown) {
@@ -392,7 +393,7 @@ void cWindow::FrameEnd() {
     }
     
 	SDL_SetRenderDrawColor(mRenderer, 0, 0, 0, 0);
-	SDL_RenderClear( mRenderer );
+	mLastClearOK=SDL_RenderClear( mRenderer );
 	#else
 	SDL_SetRenderDrawColor(mRenderer, 0, 0, 0, 0);
 	//SDL_RenderClear( mRenderer );
@@ -459,6 +460,7 @@ void cWindow::RenderAt( cSurface* pImage, bool pMission, const openfodder::Missi
         mPendingScreenTransform = {};
         mPendingScreenClassic = false;
         mPendingScreenScene = 0;
+        mPendingMissionInput.reset();
     }
 	SDL_FRect Src, Dest;
 
@@ -810,7 +812,7 @@ bool cWindowNull::InitWindow(const std::string& pWindowTitle) {
 
 void cWindow::InvalidateScreenTransform() {
     std::lock_guard<std::mutex> lock(mScreenTransformMutex);
-    ++mScreenEpoch;mPresentedMissionInput.reset();
+    ++mScreenEpoch;mPresentedMissionInput.reset();mPendingMissionInput.reset();
     mPendingScreenTransform={};mPresentedScreenTransform={};
     mPendingScreenClassic=false;mPresentedScreenClassic=false;
     mPendingScreenScene=0;mPresentedScreenScene=0;
@@ -841,6 +843,9 @@ openfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mapped
             if(!confirmed || !mPresentedMissionInput ||
                !confirmed->current(mScreenEpoch,FittedInputScene()) ||
                (confirmed->inputScene==1 && confirmed->scene!=g_Fodder->mPresentationScene))return ScreenMouseResult::Blocked;
+            if(confirmed->visual && std::chrono::duration_cast<std::chrono::nanoseconds>(
+                    std::chrono::steady_clock::now().time_since_epoch()).count()>confirmed->expiresNs)
+                return ScreenMouseResult::Blocked;
             if(confirmed->classic)return ScreenMouseResult::Classic;
             t=confirmed->screen;
         } else {
