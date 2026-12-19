@@ -10788,7 +10788,7 @@
       },
       {
         "file": "Source/Fodder.hpp",
-        "line": 527,
+        "line": 530,
         "code": "uint16word_3BED5[5];"
       },
       {
@@ -10890,8 +10890,8 @@
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",
-    "Source/Fodder.cpp": "d905247fabdbf8d06ebddf7ece41de193adb371e5925d973880f847af069f9d7",
-    "Source/Fodder.hpp": "df4ba7c8202911c0f4ba2fe9b252efe795e7d7e101979256934fe0942d8af456",
+    "Source/Fodder.cpp": "adbbadd953d76830448e685c7b121bc3be4a9cc4847146cd4fd0d7e9745158ad",
+    "Source/Fodder.hpp": "455f07757b88bff6a0ff53cb688f37b0d24b4003a03cee608edcb22afc5a2ab4",
     "Source/Squad.cpp": "4fea7633314978cf1f6aeb2284144890c006a334d41e2460450e54093cbf4061",
     "Source/CampaignSelect.cpp": "0bc4d210f07a0a7ae0e4c880837ff2b30f0c9ab6567f3dfffe9d80ea11390078",
     "Source/WindowHD.cpp": "cd7e39c1d9d5baea295be8dd6ff3cd40f85c0f9be84addda6d3aea5061c201d5",
