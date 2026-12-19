@@ -1,0 +1,1053 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.3",
+  "date": "2026-12-14",
+  "status": "PASS CI 5/5",
+  "repository": "Cacheirez/openfodder",
+  "candidate_commit": "adf3ece2fc673537ee5c8d6659a7a65acbe95965",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "runs": [
+    {
+      "event": "push",
+      "id": 49338065485,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "id": 49338065471,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "id": 49338098777,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "id": 49338098823,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "id": 49338098812,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "run_id": 49338065485,
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49338065485",
+      "jobs": [
+        {
+          "job_id": 151825295592,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned classic selector reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - screen transform mathematical contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install build tools",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build SDL3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build SDL3_mixer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - verify actual sprite frame metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - direction lookup boundary tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare pinned gameplay fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "A2 - ordered resolver with missing-art gate and original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - fitted mission pause and resumed inverse with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3.6 - verify the legacy visibility contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retail final timer equivalence with accepted classic base",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - value-only sprite preparation and clipping equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - explicit sprite raster pixels and register equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained sprite resources and original palette resolution",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained visible terrain and atlas equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained HUD and cursor equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained effective RGB palette and owned destinations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - owned indexed destinations and ordered layer composition",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - GUI raster, scene and minimap producers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - mission screen draw and mouse inverse under ASan UBSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained pause scene and zero/one/many presentations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - complete composed mission and mission-pause scheduling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - presentation destination identity and geometry",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - ordered mission layers with independent destinations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - real mission producer recording and missing-write detection",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - software video replays with mission layer audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - recorded publication and original H3 states",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.2 - semantic soldier with original resources and H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.4 - one original pose replacement and classic fallback",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6.3 - C01 RGBA selected pose with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - reproducible visible C01 comparison with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - six-key batch publication and original Amiga H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - real engine zero and five mission presentations with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause and resumed mission with zero one five presentations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2 - bounded RNC fixtures under ASan and UBSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - Linux PC Format gameplay reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - Linux Amiga The One gameplay reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare with pinned pre-stabilization gameplay baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - full game-engine ASan and UBSan diagnostic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - enforce zero ASan and UBSan findings",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - LeakSanitizer on all 29 public demos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - active publication with ASan UBSan and LSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause with ASan UBSan and LSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.4 - ThreadSanitizer diagnostic on all public demos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - first PC and Amiga phases with active publication and ThreadSanitizer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause with ThreadSanitizer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload H3 Linux reference evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload artifact",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Discord notification",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 49338065471,
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49338065471",
+      "jobs": [
+        {
+          "job_id": 151825576082,
+          "name": "windows-x64",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Get pinned replay fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned classic selector reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - screen transform mathematical contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test the audit gate",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3.6 - verify the legacy visibility contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - verify actual sprite frame metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Windows x64",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - direction lookup boundary tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "A2 - ordered resolver with missing-art gate and original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - fitted mission pause and resumed inverse with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Replay all available demos and compare completion outcomes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare two real PC Format gameplay traces",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare two real Amiga The One gameplay traces",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare with pinned pre-stabilization gameplay baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.2 - semantic soldier original graphics and bounded pause",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.4 - individual original pose and bounded pause",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6.3 - C01 RGBA selected pose with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - reproducible visible C01 comparison with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - six-key batch publication and original Amiga H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare playable demo package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Windows demo build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve test evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 49338098823,
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49338098823",
+      "jobs": [
+        {
+          "job_id": 151825691110,
+          "name": "windows-x64",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Get pinned replay fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned classic selector reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - screen transform mathematical contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test the audit gate",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3.6 - verify the legacy visibility contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - verify actual sprite frame metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Windows x64",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - direction lookup boundary tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "A2 - ordered resolver with missing-art gate and original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - fitted mission pause and resumed inverse with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Replay all available demos and compare completion outcomes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare two real PC Format gameplay traces",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare two real Amiga The One gameplay traces",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare with pinned pre-stabilization gameplay baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.2 - semantic soldier original graphics and bounded pause",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.4 - individual original pose and bounded pause",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6.3 - C01 RGBA selected pose with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - reproducible visible C01 comparison with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - six-key batch publication and original Amiga H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare playable demo package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Windows demo build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve test evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 49338098777,
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49338098777",
+      "jobs": [
+        {
+          "job_id": 151825415568,
+          "name": "model",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check native equivalence, density geometry and alpha",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check standalone page is reproducible",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned browser test tooling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify actual page and capture comparison",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 49338098812,
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49338098812",
+      "jobs": [
+        {
+          "job_id": 151825415984,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned classic selector reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - screen transform mathematical contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install build tools",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build SDL3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build SDL3_mixer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - verify actual sprite frame metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - direction lookup boundary tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare pinned gameplay fixtures",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "A2 - ordered resolver with missing-art gate and original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - fitted mission pause and resumed inverse with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3.6 - verify the legacy visibility contract",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retail final timer equivalence with accepted classic base",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - value-only sprite preparation and clipping equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - explicit sprite raster pixels and register equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained sprite resources and original palette resolution",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained visible terrain and atlas equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained HUD and cursor equivalence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained effective RGB palette and owned destinations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - owned indexed destinations and ordered layer composition",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - GUI raster, scene and minimap producers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H5.5 - mission screen draw and mouse inverse under ASan UBSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - retained pause scene and zero/one/many presentations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - complete composed mission and mission-pause scheduling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - presentation destination identity and geometry",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - ordered mission layers with independent destinations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - real mission producer recording and missing-write detection",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.1 - software video replays with mission layer audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - recorded publication and original H3 states",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.2 - semantic soldier with original resources and H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.4 - one original pose replacement and classic fallback",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6.3 - C01 RGBA selected pose with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - reproducible visible C01 comparison with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H6 - six-key batch publication and original Amiga H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - real engine zero and five mission presentations with original H3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause and resumed mission with zero one five presentations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2 - bounded RNC fixtures under ASan and UBSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - Linux PC Format gameplay reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - Linux Amiga The One gameplay reference",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H3 - compare with pinned pre-stabilization gameplay baseline",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - full game-engine ASan and UBSan diagnostic",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - enforce zero ASan and UBSan findings",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.3 - LeakSanitizer on all 29 public demos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - active publication with ASan UBSan and LSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause with ASan UBSan and LSan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H2.4 - ThreadSanitizer diagnostic on all public demos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.3 - first PC and Amiga phases with active publication and ThreadSanitizer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "H4.6 - bounded SDL pause with ThreadSanitizer",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload H3 Linux reference evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload artifact",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Discord notification",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Technical automated qualification, not visual/gameplay acceptance by Miguel",
+    "Documentation-only handover reuses this CI only while Source/build configuration/art/data identity stays unchanged",
+    "No baseline regenerated and no master modification"
+  ]
+}

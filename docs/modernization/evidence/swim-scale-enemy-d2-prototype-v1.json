@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.SWIM.SCALE.E2",
+  "status": "PASS native/geometry/master-integrity and Windows/Linux sanitizers; Miguel scale/framing review PENDING",
+  "scope": "One existing enemy swim direction,5C/F0..1; no new art, no runtime Source changes",
+  "diagnosis": "Long water wake inside authoring fit shrinks body relative to validated walking anatomy",
+  "frames": [
+    {
+      "sheet": 92,
+      "frame": 0,
+      "source_sha256": "c952d17c5f6c670024da690e083b1fece06aa2a6e35847da75ff38d5fdc3878e",
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f0/export/manifest.json",
+      "revised_manifest": "assets/modernization/swim-scale-enemy-d2/f0/manifest.json",
+      "old_crop": [
+        90,
+        324,
+        1221,
+        751
+      ],
+      "new_crop": [
+        90,
+        324,
+        1010,
+        784
+      ],
+      "old_placement": {
+        "x": 1,
+        "y": 9,
+        "width": 13,
+        "height": 5
+      },
+      "new_placement": {
+        "x": 1,
+        "y": 7,
+        "width": 14,
+        "height": 7
+      },
+      "assets": [
+        {
+          "id": "enemy-v2-pose-5c-f0-8x",
+          "sha256": "cd5a7b9cccf17879464a84edffbdf149cdd58cf1a33d1449a8b885d5f679a44b",
+          "density": 8,
+          "width": 16,
+          "height": 14
+        },
+        {
+          "id": "enemy-v2-pose-5c-f0-12x",
+          "sha256": "75756de7e6e83af45e8df545e060e39345ab3a50f8d7d189386b3921b7585fe3",
+          "density": 12,
+          "width": 16,
+          "height": 14
+        }
+      ]
+    },
+    {
+      "sheet": 92,
+      "frame": 1,
+      "source_sha256": "08cb2745ad3f2edc4982c9b7bf0aaeb94a92445010f7b48fd05c76e29d88b749",
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f1/export/manifest.json",
+      "revised_manifest": "assets/modernization/swim-scale-enemy-d2/f1/manifest.json",
+      "old_crop": [
+        90,
+        324,
+        1221,
+        751
+      ],
+      "new_crop": [
+        90,
+        324,
+        1010,
+        784
+      ],
+      "old_placement": {
+        "x": 1,
+        "y": 9,
+        "width": 13,
+        "height": 5
+      },
+      "new_placement": {
+        "x": 1,
+        "y": 7,
+        "width": 14,
+        "height": 7
+      },
+      "assets": [
+        {
+          "id": "enemy-v2-pose-5c-f1-8x",
+          "sha256": "a18b3689879a643d69ccd35f600f0c187df4f1c83c7e9a32340bd9e9f4b23199",
+          "density": 8,
+          "width": 16,
+          "height": 14
+        },
+        {
+          "id": "enemy-v2-pose-5c-f1-12x",
+          "sha256": "4563b984f72168adb4c895d8054c8daa33155ff8476ec995f1187a24e0364d7a",
+          "density": 12,
+          "width": 16,
+          "height": 14
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "win": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-enemy-d2-prototype-v1\\validator-8-win.log",
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-enemy-d2-prototype-v1\\validator-12-win.log",
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-enemy-d2-prototype-v1\\validator-8-linux.log",
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-enemy-d2-prototype-v1\\validator-12-linux.log",
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "8": {
+      "manifest_sha256": "28aa855cf2534ac48aaa33b937ac2af8c0c0206d2fa572bdc82415a2804dade5",
+      "modified_descriptors": 2,
+      "assets": 473,
+      "asset_bytes": 26653184
+    },
+    "12": {
+      "manifest_sha256": "a7f7bacabe381ff24cc44507f072f6f689c8150c227ced07b38b7b39071dafe1",
+      "modified_descriptors": 2,
+      "assets": 473,
+      "asset_bytes": 59969664
+    }
+  },
+  "private_candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\swim-scale-enemy-d2-prototype-v1",
+  "comparison": "assets/modernization/swim-scale-enemy-d2/review.png",
+  "comparison_sha256": "321aba35a6b09bd013849a83a2cfd9a982ccbdfe4b36a7765d1735d8a6b0ed28",
+  "intentional_changes": [
+    "Only derivative art crop/fit changes; masterRGBA unchanged",
+    "New derivative alpha/extent differs intentionally with the authorised scale correction; native16x14canvas/commands/signatures preserved",
+    "Each frame uses own original master, no reflection or new generation"
+  ],
+  "unchanged": [
+    "Source, simulation, native reference and native geometry",
+    "Existing masters/blue registry/candidates/launchers; protagonist assets unchanged in this prototype"
+  ],
+  "not_executed": [
+    "New gameplay review, remaining swim directions, activation in user launcher",
+    "Full H3/CI rerun: runtime Source unchanged; existing valid H3/CI retained, focal changed-art composition tested"
+  ],
+  "next": "REVISION_MIGUEL_ESCALA_NATACION_D2 — valorar assets/modernization/swim-scale-enemy-d2/review.png: marchaD2, antes y propuesta de5C/F0..1, a12×/8×. Prototipo técnicoPASS679contratos por densidad/plataforma; no activado en el lanzador anterior. Confirmar escala anatómica y encuadre del agua antes de extender el criterio a las direcciones existentes de natación aliada/enemiga, una dirección por microbloque. Muerte clásica de protagonista en tierra no reproducida; conservar diagnóstico y solicitar momento concreto si se repite. Sin nuevas familias artísticas, B, escenarios, scroll ni16:9."
+}

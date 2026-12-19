@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "observed_date": "2026-12-18",
+  "status": "FOUR_PASS_ONE_CANCELLED",
+  "implementation_commit": "f55c6b2f969f3b73fa580bbbc8f4ce0bc9765861",
+  "documentary_head_observed": "27670bf0d7705819fd3ebecdb574c8fc68315411",
+  "source_tree": "9faea6fd7fbc5130b62a6f7124a5180482ab4703",
+  "pr": {
+    "number": 1,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false
+  },
+  "runs": [
+    {
+      "id": 50275667013,
+      "event": "pull_request",
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50275667013"
+    },
+    {
+      "id": 50275667036,
+      "event": "pull_request",
+      "workflow": "H6 - offline density review",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50275667036"
+    },
+    {
+      "id": 50275667132,
+      "event": "pull_request",
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50275667132"
+    },
+    {
+      "id": 50275646903,
+      "event": "push",
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50275646903"
+    },
+    {
+      "id": 50275646965,
+      "event": "push",
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50275646965"
+    }
+  ],
+  "limits": [
+    "Windows push cancelled; neither PASS nor failed test, cancellation cause not established by this query",
+    "No runs retried or cancelled manually for this documentation task",
+    "Current CI permits continued investigation; does not complete SCR60.3 or establish playable/visual acceptance",
+    "Recheck exact candidate and relevant coverage at next startup; do not relaunch valid tests by routine"
+  ]
+}

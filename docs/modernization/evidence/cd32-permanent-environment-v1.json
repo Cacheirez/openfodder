@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "task": "CD32.M1P1.PILOT.CONTRACT",
+  "status": "PASS basic replacement environment and bounded Linux control; HD candidate qualification PENDING",
+  "authorization": "Miguel authorized permanent OpenFodderDev root, Ubuntu/Visual Studio, necessary dependencies and autonomous continuation; ASan component installed by Miguel",
+  "configuration": "Permanent private local-config.json; OPENFODDER_DEV_ROOT and OPENFODDER_CD32_DATA persisted as user variables; no personal paths in Git",
+  "linux": {
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "compiler": "Clang 21.1.8",
+    "cmake": "4.2.3",
+    "sdl": "3.4.2",
+    "ninja": "1.13.2",
+    "canaries": [
+      {
+        "mode": "ok",
+        "exit_code": 0,
+        "expected_diagnostic": null,
+        "passed": true
+      },
+      {
+        "mode": "overflow",
+        "exit_code": 1,
+        "expected_diagnostic": "heap-buffer-overflow",
+        "passed": true
+      },
+      {
+        "mode": "ub",
+        "exit_code": 1,
+        "expected_diagnostic": "signed integer overflow",
+        "passed": true
+      },
+      {
+        "mode": "leak",
+        "exit_code": 1,
+        "expected_diagnostic": "detected memory leaks",
+        "passed": true
+      }
+    ],
+    "source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+    "probe_sha256": "b57954eb294d462191bfa7bb926daa09c794e0df187e73cff7d2bc4f59239baf"
+  },
+  "windows": {
+    "compiler": "Visual Studio 2022 MSVC v143 14.44 and bundled Clang 19.1.5",
+    "asan_flags": "/std:c++14 /Od /Zi /MD /fsanitize=address",
+    "ubsan_flags": "/std:c++14 /Od /Zi /MT -fsanitize=undefined -fno-sanitize-recover=all",
+    "canaries": [
+      {
+        "executable": "windows-msvc-asan",
+        "mode": "ok",
+        "exit_code": 0,
+        "passed": true,
+        "expected_diagnostic": null
+      },
+      {
+        "executable": "windows-msvc-asan",
+        "mode": "overflow",
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic": "heap-buffer-overflow"
+      },
+      {
+        "executable": "windows-clang-ubsan-mt",
+        "mode": "ok",
+        "exit_code": 0,
+        "passed": true,
+        "expected_diagnostic": null
+      },
+      {
+        "executable": "windows-clang-ubsan-mt",
+        "mode": "ub",
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic": "signed integer overflow"
+      }
+    ],
+    "limitations": [
+      "ASan and UBSan verified in separate executables, not a combined runtime",
+      "Bundled Clang 19 ASan fails at startup with interception_win unhandled instruction, independent of game",
+      "Initial VS installation returned 5007 requiring OS administrator; user installed ASan component",
+      "UBSan bundled static CRT requires /MT; /MD mismatch fixed without ignoring default libraries"
+    ]
+  },
+  "cd32_controls": [
+    {
+      "profile": "idle",
+      "samples": 699,
+      "status": "PASS exact cross-platform logical states; not mission victory",
+      "linux_exit": 255,
+      "trace_sha256": "d7af8408f279c012ee5d5518b3da26461cbc60d7159e8e44e5ca5e091dc0bb89",
+      "windows_reference_sha256": "a90b4b20e6b109691f9c6eb0d30625627bc86b3271289a26ae0f2b79aebe8af4"
+    },
+    {
+      "profile": "active",
+      "samples": 1899,
+      "status": "PASS exact cross-platform logical states; not mission victory",
+      "linux_exit": 255,
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "windows_reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f"
+    }
+  ],
+  "preserved": {
+    "idle": "Private census copied to permanent root",
+    "active": "Private census copied to permanent root",
+    "originals_unchanged": true,
+    "source_unchanged": true
+  },
+  "additional_loss": "Former November 19 private candidate/runtime workspace is now absent; previous HD candidate manifest not recoverable at recorded path. Versioned artwork and private CD32 census remain available.",
+  "remaining": [
+    "Recover bounded candidate from existing versioned art/contracts without new artwork or blanket CD32 admission",
+    "Candidate-specific native composition/rejection tests and pertinent sanitizers Windows/Linux",
+    "0/1/N presentation equivalence and publication/actor continuity",
+    "Independent launcher then Miguel gameplay review",
+    "Minimal HD terrain after the approved human gate"
+  ],
+  "not_claimed": [
+    "Successful mission victory",
+    "HD CD32 qualification",
+    "Sanitized whole-game replay",
+    "Visual/gameplay acceptance",
+    "New complete H3/CI run"
+  ]
+}

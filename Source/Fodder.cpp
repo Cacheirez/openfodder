@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "Utils/DirectionLUT.hpp"
 
 #ifdef WIN32
 #include <windows.h>
@@ -203,6 +204,8 @@ cFodder::cFodder(std::shared_ptr<cWindow> pWindow)
     mSurfaceMapLeft = 0;
 
     mSprite_SheetPtr = 0;
+    mSprite_FrameCounts = nullptr;
+    mSprite_SheetCount = 0;
 
     mWindow_Focus = false;
     mWindow_MouseInside = false;
@@ -240,9 +243,13 @@ int16 cFodder::Phase_Cycle()
             mStartParams->mDemoPlayback = false;
             mStartParams->mDemoRecord = true;
             mStartParams->mDemoRecordResumeCycle = 0;
-            mParams->mSleepDelta = mStartParams->mSleepDelta;
-            mParams->mDemoRecord = mStartParams->mDemoRecord;
-            mParams->mDemoPlayback = mStartParams->mDemoPlayback;
+            {
+                std::lock_guard<std::mutex> lock(mSurfaceMtx);
+                mParams->mSleepDelta = mStartParams->mSleepDelta;
+                mParams->mDemoRecord = mStartParams->mDemoRecord;
+                mParams->mDemoPlayback = mStartParams->mDemoPlayback;
+                mInterruptSleepDelta.store(mParams->mSleepDelta);
+            }
             mStartParams->mDisableVideo = false;
             mStartParams->mDisableSound = false;
             Mouse_Setup();
@@ -291,6 +298,7 @@ int16 cFodder::Phase_Cycle()
     }
 
     ++mMission_EngineTicks;
+    ++mTemporalLogicSerial; // Observes real mission steps; never a presentation counter.
     mPhase_InterruptTicks = 0;
 
     if (mStartParams->mDemoRecord && !mStartParams->mDemoRecordResumeCycle)
@@ -355,6 +363,7 @@ int16 cFodder::Phase_Cycle()
 
     if (mGame_Data.mGamePhase_Data.mIsComplete)
     {
+        GameplayTraceCapture(); // Capture terminal logical state before phase transition.
 
         if (mPhase_Aborted)
             Sprite_Handle_Player_Destroy_Unk();
@@ -382,11 +391,13 @@ int16 cFodder::Phase_Cycle()
     Sprite_HelicopterCallPad_Check();
     Mission_Final_Timer();
 
+    GameplayTraceCapture(); // After the completed logical cycle, not per rendered frame.
     return 1;
 }
 
 void cFodder::Phase_Paused()
 {
+    mSurface->BeginMissionAudit(mSurfaceFinal, false);
     Draw_Phase_Paused();
 
     while (mPhase_Paused)
@@ -394,10 +405,15 @@ void cFodder::Phase_Paused()
         if (mSurface->isPaletteAdjusting())
             mSurface->palette_FadeTowardNew();
 
-        // Draw background with faded palette, then overlay text using its own palette.
-        mSurface->draw();
-        mSurface2->draw();
-        mSurface->mergeSurfaceBuffer(mSurface2);
+        // Capture after the original fade step. Replaying this scene cannot
+        // advance fades, consume input or select resources.
+        const openfodder::PausePresentation scene{
+            mSurface->CapturePresentation(), mSurface2->CapturePresentation()
+        };
+        mSurface->CommitPauseBacking(scene);
+        const auto presented = openfodder::RasterizePausePresentation(scene);
+        mSurface->ApplyPresentation(presented.background);
+        mSurface2->ApplyPresentation(presented.text);
 
         mWindow->RenderAt(mSurface);
         mWindow->FrameEnd();
@@ -421,7 +437,8 @@ void cFodder::Phase_Paused()
 
 void cFodder::Phase_Prepare()
 {
-
+    // Preserve classic interrupt timing during resource/phase setup.
+    // Protect only shared-state handoffs, not the entire preparation.
     Map_Load();
     Map_Load_Sprites();
     Map_Overview_Prepare();
@@ -440,7 +457,10 @@ void cFodder::Phase_Prepare()
     MapTiles_ResetScrollState();
     Camera_Reset();
 
-    Mouse_ReadInputs();
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        Mouse_ReadInputs();
+    }
     Sprite_Frame_Modifier_Update();
 
     mSound->Stop();
@@ -455,9 +475,12 @@ void cFodder::Phase_Prepare()
     Sprite_Handle_Loop();
     Sprite_Create_Rank();
 
-    mCamera_Start_Adjust = true;
-    mCamera_StartPosition_X = mSprites[0].mPosX;
-    mCamera_StartPosition_Y = mSprites[0].mPosY;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mCamera_Start_Adjust = true;
+        mCamera_StartPosition_X = mSprites[0].mPosX;
+        mCamera_StartPosition_Y = mSprites[0].mPosY;
+    }
 
     Music_Play_Tileset();
     word_82176 = 0;
@@ -466,8 +489,10 @@ void cFodder::Phase_Prepare()
     {
         if (mMapLoaded->getWidth() == 17)
         {
-            if (mMapLoaded->getHeight() == 12)
+            if (mMapLoaded->getHeight() == 12) {
+                std::lock_guard<std::mutex> lock(mSurfaceMtx);
                 mPhase_MapIs17x12 = -1;
+            }
         }
     }
 
@@ -489,17 +514,17 @@ void cFodder::Phase_Prepare()
     Sprite_Count_HelicopterCallPads();
     Mission_Set_Final_TimeRemaining();
 
-    mMouseSpriteNew = eSprite_pStuff_Mouse_Cursor;
-
-    mPhase_Aborted = false;
-    mPhase_Paused = false;
-    mPhase_In_Progress = true;
-    mPhase_EscapeKeyAbort = false;
-
-    mPhase_Finished = false;
-    mPhase_ShowMapOverview = 0;
-
-    Window_UpdateScreenSize();
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mMouseSpriteNew = eSprite_pStuff_Mouse_Cursor;
+        mPhase_Aborted = false;
+        mPhase_Paused = false;
+        mPhase_In_Progress = true;
+        mPhase_EscapeKeyAbort = false;
+        mPhase_Finished = false;
+        mPhase_ShowMapOverview = 0;
+        Window_UpdateScreenSize();
+    }
 
     mSurface->Save();
 }
@@ -520,6 +545,8 @@ int16 cFodder::Phase_Loop()
             if (mPhase_Aborted)
                 return -1;
 
+            if(openfodder::MissionVisualPresentationEnabled()){Mission_VisualReplay();continue;}
+
             {
                 std::lock_guard<std::mutex> lock(mSurfaceMtx);
                 mVideo_Ticked = false;
@@ -531,6 +558,7 @@ int16 cFodder::Phase_Loop()
 
                 mWindow->Cycle();
                 eventsProcess();
+                cUnitTesting::ProbeMissionPause();
             }
 
 #ifdef EMSCRIPTEN
@@ -544,6 +572,8 @@ int16 cFodder::Phase_Loop()
         }
     }
 
+    mWindow->ResetMissionVisual();
+    if(openfodder::MissionVisualPresentationEnabled())mWindow->InvalidateScreenTransform();
     return result;
 }
 
@@ -554,6 +584,10 @@ void cFodder::Video_Sleep(cSurface *pSurface, const bool pShrink, const bool pVs
     if (!pSurface)
     {
         pSurface = mSurface;
+    }
+
+    if(openfodder::MissionVisualPresentationEnabled()){
+        Video_Sleep_Visual(pSurface,pShrink,pVsync);return;
     }
 
     {
@@ -598,10 +632,25 @@ void cFodder::Interrupt_Redraw()
     {
         std::lock_guard<std::mutex> lock(mSurfaceMtx);
 
+        mSurface->BeginMissionAudit(mSurfaceFinal, mPhase_In_Progress && !mPhase_Paused &&
+            !mPhase_ShowMapOverview && !mInterruptCallback && !mStartParams->mDisableVideo);
         if (mParams->mDemoPlayback || mParams->mDemoRecord)
             mGame_Data.mDemoRecorded.Tick();
 
         Phase_Loop_Interrupt();
+
+        if(openfodder::MissionTemporalRetentionEnabled()) {
+            openfodder::MissionTemporalStamp stamp;
+            stamp.scene=mPresentationScene;stamp.logic=mTemporalLogicSerial;
+            stamp.producer=++mTemporalProducerSerial;
+            stamp.captureNs=std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()).count();
+            stamp.cameraX=mCameraX;stamp.cameraY=mCameraY;
+            stamp.nativeLogic=mMission_EngineTicks;stamp.nativeInterrupt=mInterruptTick;
+            stamp.mapX=mMapTile_DrawX;stamp.mapY=mMapTile_DrawY;
+            stamp.viewWidth=getCameraWidth();stamp.viewHeight=getCameraHeight();
+            mSurface->BeginMissionTemporal(stamp);
+        }
 
         if (mInterruptCallback)
         {
@@ -620,6 +669,10 @@ void cFodder::Interrupt_Redraw()
                 Mouse_DrawCursor();
             }
         }
+        mSurface->VerifyMissionAudit(mSurfaceFinal);
+        if(openfodder::MissionVisualPresentationEnabled())
+            mSurface->PublishMissionVisualScope(mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
+                !mInterruptCallback && !mPhase_Finished && !mSurface->isPaletteAdjusting());
         mVideo_Done = false;
         mVideo_Ticked = true;
     }
@@ -628,6 +681,15 @@ void cFodder::Interrupt_Redraw()
 /**
  * Interrupt Simulation
  */
+void cFodder::SetInterruptSleepDelta(size_t sleepDelta)
+{
+    // The timer worker reads only the atomic cadence; the legacy parameter
+    // remains available to game code under the surface mutex.
+    std::lock_guard<std::mutex> lock(mSurfaceMtx);
+    mParams->mSleepDelta = sleepDelta;
+    mInterruptSleepDelta.store(sleepDelta);
+}
+
 void cFodder::Interrupt_Sim()
 {
     Uint32 startTick = SDL_GetTicks();
@@ -635,8 +697,9 @@ void cFodder::Interrupt_Sim()
     while (!mExit)
     {
         Uint32 currentTick = SDL_GetTicks();
+        const size_t sleepDelta = mInterruptSleepDelta.load();
 
-        if (currentTick - startTick >= g_Fodder->mParams->mSleepDelta)
+        if (currentTick - startTick >= sleepDelta)
         {
             startTick = currentTick;
 
@@ -645,7 +708,7 @@ void cFodder::Interrupt_Sim()
             // wait for video_sleep call to finish
             while (!mVideo_Done && !mExit)
             {
-                SDL_Delay(g_Fodder->mParams->mSleepDelta == 0 ? 0 : 1);
+                SDL_Delay(sleepDelta == 0 ? 0 : 1);
             }
         }
         else
@@ -2019,6 +2082,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
     {
 
     case eEvent_Focus:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mWindow_Focus = pEvent.mHasFocus;
         break;
 
@@ -2027,6 +2091,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeave:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mWindow_MouseInside = false;
         break;
 
@@ -2039,31 +2104,40 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftDown:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed |= 1;
         break;
 
     case eEvent_MouseRightDown:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed |= 2;
         break;
 
     case eEvent_MouseLeftUp:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed &= ~1;
         break;
 
     case eEvent_MouseRightUp:
+        mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         mMouse_EventLastButtonsPressed &= ~2;
         break;
 
     case eEvent_MouseMove:
         mMouse_EventLastPosition = pEvent.mPosition;
+        mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
         break;
 
@@ -2535,6 +2609,7 @@ void cFodder::Prepare(std::shared_ptr<sFodderParameters> pParams)
 {
     mParams = std::make_shared<sFodderParameters>(*pParams);
     mStartParams = std::make_shared<sFodderParameters>(*pParams);
+    mInterruptSleepDelta.store(mParams->mSleepDelta);
 
     g_ResourceMan->refresh();
 
@@ -2644,22 +2719,32 @@ void cFodder::Phase_TextSprite_Create_GameOver(sSprite *pData2C)
         Music_Play(8);
 }
 
+// Commit deferred destruction in the original draw-list order and under the
+// caller's mSpriteMtx. Do not batch this before/after the legacy sprite loop.
+bool cFodder::Sprite_CommitPendingDestroy(sSprite* sprite)
+{
+    if (!sprite->mPendingDestroy)
+        return false;
+
+    sprite->mPendingDestroy = 0;
+    sprite->mPosX = -32768;
+    mSprite_SpareUsed = 0;
+    mSprite_SpareUsed2 = 0;
+    return true;
+}
+
 void cFodder::Sprites_Draw(cSurface *pSurface)
 {
 
     std::lock_guard<std::mutex> lock(mSpriteMtx);
+    // This loop only changes sprite/register/destination state. Source images
+    // are read-only until the pass ends; validate each segment once per pass.
+    openfodder::FrozenSpriteResources::ReadOnlyBatch resources(mGraphics->mFrozenSpriteResources);
 
     for (auto &Sprite : mSprite_DrawList_Final)
     {
 
-        if (Sprite->mPendingDestroy)
-        {
-            Sprite->mPendingDestroy = 0;
-            Sprite->mPosX = -32768;
-            mSprite_SpareUsed = 0;
-            mSprite_SpareUsed2 = 0;
-        }
-        else
+        if (!Sprite_CommitPendingDestroy(Sprite))
         {
             int16 Data0 = Sprite->mSheetIndex;
             int16 Data4 = Sprite->mFrameIndex;
@@ -2817,48 +2902,16 @@ bool cFodder::Demo_Amiga_ShowMenu()
 
 int16 cFodder::Direction_Between_Points(int16 &pData0, int16 &pData4, int16 &pData8, int16 &pDataC)
 {
-    int16 Data10 = 0, Data14 = 0;
-
-    pData0 -= pData8;
-    pData4 -= pDataC;
-    if (pData0 < 0)
-        Data10 = 1;
-
-    Data10 = -Data10;
-    if (pData0 < 0)
-        pData0 = -pData0;
-
-    if (pData4 < 0)
-        Data14 = 1;
-
-    Data14 = -Data14;
-    if (pData4 < 0)
-        pData4 = -pData4;
-
-    pData8 = 9;
-    do
-    {
-        int32 eax = 1 << pData8;
-
-        if (pData0 & eax)
-            break;
-
-        if (pData4 & eax)
-            break;
-
-    } while (--pData8 >= 0);
-
-    pData8 -= 4;
-    if (pData8 >= 0)
-    {
-        pData0 >>= pData8;
-        pData4 >>= pData8;
-    }
-
-    pData4 <<= 5;
-    pData4 |= pData0;
-    // pData4 <<= 1;
-    pData4 = mMap_DirectionsBetweenPoints[pData4];
+    // Differences may exceed int16 range even when both points are valid.
+    const int32_t dx = int32_t(pData0) - int32_t(pData8);
+    const int32_t dy = int32_t(pData4) - int32_t(pDataC);
+    const int16 Data10 = dx < 0 ? -1 : 0;
+    const int16 Data14 = dy < 0 ? -1 : 0;
+    const DirectionLutSample sample = directionLutNormalize(dx, dy);
+    // Preserve the legacy reference argument values on the valid domain.
+    pData8 = static_cast<int16>(sample.shift);
+    pData0 = static_cast<int16>(sample.x);
+    pData4 = mMap_DirectionsBetweenPoints[sample.index];
     if (pData4 < 0)
         return pData4;
 
@@ -3089,10 +3142,16 @@ void cFodder::Menu_Loop(const std::function<void()> pButtonHandler)
     mGraphics->PaletteSet();
     mSurface->palette_FadeTowardNew();
 
-    mInterruptCallback = [this]()
     {
-        Mouse_DrawCursor();
-    };
+        // Interrupt_Redraw reads this callback under mSurfaceMtx.
+        // Publish the new function under the same mutex to avoid racing
+        // std::function's internal lifetime during a timer tick.
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mInterruptCallback = [this]()
+        {
+            Mouse_DrawCursor();
+        };
+    }
 
     for (;;)
     {
@@ -3103,7 +3162,10 @@ void cFodder::Menu_Loop(const std::function<void()> pButtonHandler)
             break;
     }
 
-    mInterruptCallback = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mInterruptCallback = nullptr;
+    }
     Image_FadeOut();
     mSurface->clearBuffer();
 }
@@ -3206,10 +3268,12 @@ void cFodder::Mission_Set_Initial_Weapon()
     mSquad_CurrentWeapon[mGUI_Loop_Squad_Current] = eWeapon_Grenade;
 }
 
-void cFodder::SetActiveSpriteSheetPtr(const sSpriteSheet **pSpriteSheet)
+void cFodder::SetActiveSpriteSheetPtr(const sSpriteSheet **pSpriteSheet,
+                                    const std::size_t* pCounts, std::size_t pSheetCount)
 {
-
     mSprite_SheetPtr = pSpriteSheet;
+    mSprite_FrameCounts = pCounts;
+    mSprite_SheetCount = pSheetCount;
 }
 
 void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink, cSurface *pSurface, const bool pSkip)
@@ -3223,19 +3287,111 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
         pSurface = mSurface;
     }
 
-    pSurface->draw(pSkip == true ? 16 : 0, pSkip == true ? 16 : 0);
-    if (pShrink)
-    {
-        mWindow->RenderShrunk(pSurface);
+    const bool missionPresentation = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
+        !mInterruptCallback && pSurface == mSurface && pSkip && !pShrink &&
+        !pSurface->isLoadedImage();
+    if(!openfodder::MissionVisualPresentationEnabled() || !missionPresentation)mWindow->ResetMissionVisual();
+    const int presentations = missionPresentation
+        ? cSurface::MissionPresentationRepeats(mStartParams->mUnitTesting) : 1;
+    // Seal once at the old conversion point, including zero presentations.
+    // Production, late fades, Save/Restore and events remain in their old places.
+    const auto sealStart = openfodder::MissionFrameMetrics::get().now();
+    openfodder::SealedMissionFrame missionFrame;
+    openfodder::PresentationTarget classicFrame;
+    if (missionPresentation) {
+        missionFrame = pSurface->SealRecordedMission(mSurfaceFinal);
+        if (!missionFrame) {
+            pSurface->VerifyMissionAudit(mSurfaceFinal);
+            classicFrame = openfodder::RasterizeMissionPresentation(
+                {pSurface->CapturePresentation()});
+        }
     }
-    else
+    // HD consumes this context, never the live world between presentations.
+    const auto hdInput = [&] {
+        if(mWindow->MissionVisualClassicRecovery()){
+            openfodder::MissionHDInput input;input.window=mWindow->CaptureMissionWindowInput();return input;
+        }
+        auto input = missionPresentation
+            ? mWindow->PrepareMissionHD(pSurface, missionFrame) : openfodder::MissionHDInput{};
+        if (missionPresentation) input.window = mWindow->CaptureMissionWindowInput();
+        return input;
+    }();
+    if (missionPresentation) openfodder::MissionFrameMetrics::get().recordSeal(missionFrame, hdInput, sealStart);
+    for (int presentation = 0; presentation < presentations; ++presentation)
     {
-        mWindow->RenderAt(pSurface);
+        const auto consumeStart = openfodder::MissionFrameMetrics::get().now();
+        if (missionPresentation)
+        {
+            if (missionFrame) {
+                if (!pSurface->ApplyRecordedMission(missionFrame))
+                    throw std::runtime_error("mission publication: sealed destination or interval changed");
+            } else if (!pSurface->ApplyPresentation(classicFrame)) {
+                throw std::runtime_error("mission publication: classic destination changed");
+            }
+        }
+        else
+        {
+            pSurface->draw(pSkip == true ? 16 : 0, pSkip == true ? 16 : 0);
+        }
+        if (pShrink)
+        {
+            mWindow->RenderShrunk(pSurface);
+        }
+        else
+        {
+            mWindow->RenderAt(pSurface, missionPresentation, missionPresentation ? &hdInput : nullptr);
+        }
+        mWindow->FrameEnd();
+        if (missionPresentation) openfodder::MissionFrameMetrics::get().recordConsume(consumeStart);
     }
-    mWindow->FrameEnd();
 
     // if(pRestoreSurface)
     //     mSurfaceFinal->Restore();
+}
+
+// Opt-in adapter: the acknowledgement and event cadence are the native ones.
+void cFodder::Video_Sleep_Visual(cSurface* surface,bool shrink,bool vsync){
+    bool staged=false;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        if(!mStartParams->mDisableVideo){
+            if(!shrink)staged=mWindow->StageMissionVisual(surface);
+            else mWindow->ResetMissionVisual();
+            if(!staged)Video_SurfaceRender(false,shrink,surface,!shrink);
+            mSurface->Restore();
+        }else mWindow->ResetMissionVisual();
+    }
+    if(staged)mWindow->PresentMissionVisual();
+#if defined(_OFED) || defined(EMSCRIPTEN)
+    mVideo_Ticked=true;
+#else
+    if(!vsync)while(!mVideo_Ticked){
+        if(staged)mWindow->PresentMissionVisual(true);
+        SDL_Delay(1);
+    }
+#endif
+    mWindow->Cycle();eventsProcess();
+}
+void cFodder::Mission_VisualReplay(){
+    bool staged=false;
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mVideo_Ticked=false;mVideo_Done=true;
+        if(!mStartParams->mDisableVideo)staged=mWindow->StageMissionVisual(mSurface);
+        else mWindow->ResetMissionVisual();
+        if(!staged)Video_SurfaceRender(false,false);
+        mSurface->Restore();
+    }
+    if(staged)mWindow->PresentMissionVisual();
+    {
+        std::lock_guard<std::mutex> lock(mSurfaceMtx);
+        mWindow->Cycle();eventsProcess();cUnitTesting::ProbeMissionPause();
+    }
+#ifdef EMSCRIPTEN
+    mVideo_Ticked=true;
+#else
+    while(!mVideo_Ticked && !mExit){if(staged)mWindow->PresentMissionVisual(true);SDL_Delay(0);}
+#endif
 }
 
 void cFodder::sleepLoop(int64 pMilliseconds)
@@ -3549,8 +3705,12 @@ void cFodder::Start()
     {
         Demo_Load();
         mGame_Data.mDemoRecorded.playback();
-        mParams = mGame_Data.mDemoRecorded.mParams;
-        mParams->mDefaultPlatform = mStartParams->mDefaultPlatform;
+        {
+            std::lock_guard<std::mutex> lock(mSurfaceMtx);
+            mParams = mGame_Data.mDemoRecorded.mParams;
+            mParams->mDefaultPlatform = mStartParams->mDefaultPlatform;
+            mInterruptSleepDelta.store(mParams->mSleepDelta);
+        }
 
         mOpenFodder_Intro_Done = false;
     }

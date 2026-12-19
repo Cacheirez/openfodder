@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.AIM.D0",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 26,
+    "derivatives": 52
+  },
+  "poses": [
+    {
+      "sheet": 16,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-10-f0/manifest.json"
+    },
+    {
+      "sheet": 82,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-52-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-aim-d0/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.AIM.D1 \u2014 apuntado11/F0 y53/F0, misma direcci\u00f3n abajo-izquierda y contratos propios; m\u00e1scaras y alfa exactos, revisar y publicar antes de D2. Dentro del inventario autorizado."
+}

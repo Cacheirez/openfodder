@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "block": "SCR60.4",
+  "status": "PASS technical SCR60.4 and CI5/5; human review pending",
+  "candidate_commit": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+  "source_tree": "12b0f41581d1f54632a3d05d712b1961e6c8f316",
+  "source_identity": "Observer v4 compiled candidate before commit; normalized canonical Source digest checked by sidecar; no inference from the historical HEAD-only field",
+  "benchmarks": [
+    {
+      "platform": "windows-display",
+      "density": 8,
+      "publications": 274,
+      "intermediate": 268,
+      "camera_positions": 143,
+      "effective_commands": {
+        "HD": 1545,
+        "classic": 822,
+        "translated": 4
+      },
+      "stage": {
+        "count": 321,
+        "p50_ms": 3.255,
+        "p95_ms": 3.7553,
+        "p99_ms": 3.8976,
+        "max_ms": 4.9695
+      },
+      "consumer": {
+        "count": 274,
+        "p50_ms": 8.3449,
+        "p95_ms": 8.9667,
+        "p99_ms": 10.6178,
+        "max_ms": 11.4901
+      },
+      "intervals_including_pause": {
+        "count": 273,
+        "p50_ms": 16.6189,
+        "p95_ms": 19.6888,
+        "p99_ms": 21.1906,
+        "max_ms": 524.7644
+      },
+      "cold_registry": {
+        "count": 1,
+        "p50_ms": 1417.5459,
+        "p95_ms": 1417.5459,
+        "p99_ms": 1417.5459,
+        "max_ms": 1417.5459
+      },
+      "memory": {
+        "peak_rss_bytes": 141021184,
+        "peak_commit_bytes": 217899008,
+        "peak_virtual_bytes": null,
+        "samples": 850,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=8"
+      ],
+      "texture_payload_peak_bytes": 10880512,
+      "report_sha256": "5f174ea37a8828144556f28a15909ce611c02604fff8c18052fd2b12a1d48ed4",
+      "interpolation_opportunities": {
+        "fractional_camera": 85,
+        "translated_commands_frame": 4,
+        "either": 88,
+        "definition": "Confirmed visual frames with fractional camera coordinates or nonzero quantized HD command displacement; alpha alone is not image uniqueness",
+        "cost_sha256": "fdeeaebeeabffd34cde0b837e12da2e7e7177ee96a2d611d654bc71813568ab6"
+      }
+    },
+    {
+      "platform": "windows-display",
+      "density": 12,
+      "publications": 274,
+      "intermediate": 264,
+      "camera_positions": 145,
+      "effective_commands": {
+        "HD": 1564,
+        "classic": 822,
+        "translated": 4
+      },
+      "stage": {
+        "count": 321,
+        "p50_ms": 3.2347,
+        "p95_ms": 3.8593,
+        "p99_ms": 4.0655,
+        "max_ms": 4.2404
+      },
+      "consumer": {
+        "count": 274,
+        "p50_ms": 8.7537,
+        "p95_ms": 9.8311,
+        "p99_ms": 11.4752,
+        "max_ms": 12.2707
+      },
+      "intervals_including_pause": {
+        "count": 273,
+        "p50_ms": 16.5913,
+        "p95_ms": 20.1177,
+        "p99_ms": 20.8195,
+        "max_ms": 520.9294
+      },
+      "cold_registry": {
+        "count": 1,
+        "p50_ms": 223.7416,
+        "p95_ms": 223.7416,
+        "p99_ms": 223.7416,
+        "max_ms": 223.7416
+      },
+      "memory": {
+        "peak_rss_bytes": 178458624,
+        "peak_commit_bytes": 255242240,
+        "peak_virtual_bytes": null,
+        "samples": 748,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=12"
+      ],
+      "texture_payload_peak_bytes": 10880512,
+      "report_sha256": "99a3a3784e007a91c549f476f1630a7580853d8c29379ff60916646004803af8",
+      "interpolation_opportunities": {
+        "fractional_camera": 86,
+        "translated_commands_frame": 4,
+        "either": 88,
+        "definition": "Confirmed visual frames with fractional camera coordinates or nonzero quantized HD command displacement; alpha alone is not image uniqueness",
+        "cost_sha256": "a91fae57388934ba6bf1191c37eef9637968472235dcb658c2b8c117355a0dcf"
+      }
+    },
+    {
+      "platform": "linux",
+      "density": 8,
+      "publications": 271,
+      "intermediate": 268,
+      "camera_positions": 146,
+      "effective_commands": {
+        "HD": 1513,
+        "classic": 813,
+        "translated": 4
+      },
+      "stage": {
+        "count": 321,
+        "p50_ms": 2.750947,
+        "p95_ms": 2.977624,
+        "p99_ms": 3.215664,
+        "max_ms": 4.4839
+      },
+      "consumer": {
+        "count": 271,
+        "p50_ms": 5.040934,
+        "p95_ms": 5.315451,
+        "p99_ms": 6.248088,
+        "max_ms": 10.113188
+      },
+      "intervals_including_pause": {
+        "count": 270,
+        "p50_ms": 16.738976,
+        "p95_ms": 19.111728,
+        "p99_ms": 20.36867,
+        "max_ms": 510.551895
+      },
+      "cold_registry": {
+        "count": 1,
+        "p50_ms": 588.639521,
+        "p95_ms": 588.639521,
+        "p99_ms": 588.639521,
+        "max_ms": 588.639521
+      },
+      "memory": {
+        "peak_rss_bytes": 73117696,
+        "peak_commit_bytes": null,
+        "peak_virtual_bytes": 307298304,
+        "samples": 952,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=software window=640x450 output=640x450 source=320x225 density=8"
+      ],
+      "texture_payload_peak_bytes": 1664512,
+      "report_sha256": "de1c2d33b4eefe139f46f5d93a7290717fb57fa00e509ae2604da87d516b2723",
+      "interpolation_opportunities": {
+        "fractional_camera": 88,
+        "translated_commands_frame": 4,
+        "either": 90,
+        "definition": "Confirmed visual frames with fractional camera coordinates or nonzero quantized HD command displacement; alpha alone is not image uniqueness",
+        "cost_sha256": "27ddde444a04fc697822e2b277f79c1b32caab3b060594c014da0b81eabfb24a"
+      }
+    },
+    {
+      "platform": "linux",
+      "density": 12,
+      "publications": 271,
+      "intermediate": 262,
+      "camera_positions": 147,
+      "effective_commands": {
+        "HD": 1547,
+        "classic": 813,
+        "translated": 4
+      },
+      "stage": {
+        "count": 321,
+        "p50_ms": 2.786058,
+        "p95_ms": 3.142237,
+        "p99_ms": 4.04921,
+        "max_ms": 4.256424
+      },
+      "consumer": {
+        "count": 271,
+        "p50_ms": 5.515476,
+        "p95_ms": 7.663649,
+        "p99_ms": 8.040349,
+        "max_ms": 8.093004
+      },
+      "intervals_including_pause": {
+        "count": 270,
+        "p50_ms": 16.480465,
+        "p95_ms": 19.353101,
+        "p99_ms": 20.147385,
+        "max_ms": 510.06379
+      },
+      "cold_registry": {
+        "count": 1,
+        "p50_ms": 846.440105,
+        "p95_ms": 846.440105,
+        "p99_ms": 846.440105,
+        "max_ms": 846.440105
+      },
+      "memory": {
+        "peak_rss_bytes": 106934272,
+        "peak_commit_bytes": null,
+        "peak_virtual_bytes": 341549056,
+        "samples": 978,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=software window=640x450 output=640x450 source=320x225 density=12"
+      ],
+      "texture_payload_peak_bytes": 1664512,
+      "report_sha256": "526b725bf22b3008bc76a695714493e8a16e3d982c66df38d94184478fbb123e",
+      "interpolation_opportunities": {
+        "fractional_camera": 89,
+        "translated_commands_frame": 4,
+        "either": 92,
+        "definition": "Confirmed visual frames with fractional camera coordinates or nonzero quantized HD command displacement; alpha alone is not image uniqueness",
+        "cost_sha256": "b86403dfba7efb0a4dacb834318ebea7e35823776a3510b97c4d9945b5ff2268"
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "platform": "windows",
+      "epochs": [
+        9,
+        12,
+        15
+      ],
+      "display": [
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=direct3d11 window=3840x2160 output=3840x2160 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=12"
+      ],
+      "publications": 265,
+      "after_pause": 253,
+      "visual_age": {
+        "count": 265,
+        "p50_ms": 70.0591,
+        "p95_ms": 74.1286,
+        "p99_ms": 75.4343,
+        "max_ms": 75.7258
+      },
+      "event_to_handler_ms": 3.0472,
+      "active_intervals": {
+        "count": 261,
+        "p50_ms": 16.739,
+        "p95_ms": 20.1391,
+        "p99_ms": 20.7666,
+        "max_ms": 114.1417
+      },
+      "over_16_667ms": 136,
+      "logical_interrupt_delta": [
+        3
+      ],
+      "pause_frozen": true,
+      "report_sha256": "1762b8062a6e950641d132ce115254569522eb9895ce2592f99a6c30d616c6f7"
+    },
+    {
+      "platform": "linux",
+      "epochs": [
+        9,
+        12,
+        15
+      ],
+      "display": [
+        "SCR60_DISPLAY: renderer=software window=640x450 output=640x450 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=software window=1024x768 output=1024x768 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=software window=640x450 output=640x450 source=320x225 density=12"
+      ],
+      "publications": 262,
+      "after_pause": 250,
+      "visual_age": {
+        "count": 262,
+        "p50_ms": 65.991192,
+        "p95_ms": 68.194694,
+        "p99_ms": 68.910752,
+        "max_ms": 69.429423
+      },
+      "event_to_handler_ms": 1.773922,
+      "active_intervals": {
+        "count": 258,
+        "p50_ms": 16.585466,
+        "p95_ms": 19.492482,
+        "p99_ms": 21.270195,
+        "max_ms": 91.117588
+      },
+      "over_16_667ms": 115,
+      "logical_interrupt_delta": [
+        3
+      ],
+      "pause_frozen": true,
+      "report_sha256": "802979ff50f7328cced39d51cef3d4e3f66feedd80397fbf0092ae30096d709f"
+    }
+  ],
+  "gpu_process_accounting": [
+    {
+      "density": 8,
+      "gpu": {
+        "local_samples": 264,
+        "local_peak_bytes": 175992832,
+        "nonlocal_peak_bytes": 77520896,
+        "minimum_local_budget_bytes": 15966666752,
+        "scope": "DXGI per-process usage/budget; read-only, no memory reservation"
+      },
+      "memory": {
+        "peak_rss_bytes": 209891328,
+        "peak_commit_bytes": 357359616,
+        "peak_virtual_bytes": null,
+        "samples": 729,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=8",
+        "SCR60_DISPLAY: renderer=direct3d11 window=3840x2160 output=3840x2160 source=320x225 density=8",
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=8"
+      ],
+      "texture_payload_peak_bytes": 27054592,
+      "report_sha256": "202f28a6fabe16301d82fd81a184812f719a316347a022e28d0c37b44194c4e4"
+    },
+    {
+      "density": 12,
+      "gpu": {
+        "local_samples": 264,
+        "local_peak_bytes": 175992832,
+        "nonlocal_peak_bytes": 78241792,
+        "minimum_local_budget_bytes": 15966666752,
+        "scope": "DXGI per-process usage/budget; read-only, no memory reservation"
+      },
+      "memory": {
+        "peak_rss_bytes": 247939072,
+        "peak_commit_bytes": 391856128,
+        "peak_virtual_bytes": null,
+        "samples": 745,
+        "poll_ms": 10,
+        "scope": "whole private diagnostic process; GPU residency not measured"
+      },
+      "display": [
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=direct3d11 window=3840x2160 output=3840x2160 source=320x225 density=12",
+        "SCR60_DISPLAY: renderer=direct3d11 window=1920x1350 output=1920x1350 source=320x225 density=12"
+      ],
+      "texture_payload_peak_bytes": 27054592,
+      "report_sha256": "b923b7002be094ad38c7c76caaa5c0b6d199395fe1dbf67c18906a3fde0cba11"
+    }
+  ],
+  "engine_fault_controls": [
+    {
+      "platform": "windows",
+      "fault": "manifest",
+      "states": 1899,
+      "visual_runtime": [],
+      "report_sha256": "08d858ed8f0d164db3f0be4f9361ab1b574265c3f788713f17ad1dc9a689544a"
+    },
+    {
+      "platform": "windows",
+      "fault": "upload",
+      "states": 1899,
+      "visual_runtime": [
+        {
+          "observed": 2,
+          "published": 1,
+          "visual": 0,
+          "moved": 0,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 1,
+          "retained_at_exit": 0
+        }
+      ],
+      "report_sha256": "88a6a9c58f4ca12bdb1f0e7278c46e6e122666a7f57e3b178ce351b70ad0c831"
+    },
+    {
+      "platform": "linux",
+      "fault": "manifest",
+      "states": 1899,
+      "visual_runtime": [],
+      "report_sha256": "1f0044b1423f28e37c8e54d4307adaf6f47a4ef57ae7ef1dc90baee4f7e53de0"
+    },
+    {
+      "platform": "linux",
+      "fault": "upload",
+      "states": 1899,
+      "visual_runtime": [
+        {
+          "observed": 2,
+          "published": 1,
+          "visual": 0,
+          "moved": 0,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 1,
+          "retained_at_exit": 0
+        }
+      ],
+      "report_sha256": "74fbc2f878d35dac0b07ebbc13674bd436b7e625b231c3ba3c36e519f0b11364"
+    }
+  ],
+  "fault_reuse": "Consumer/producer/Surface/SDL modules byte-identical across480e336f..5493f8f7; physical mouse correction bypassed by replay, so these four valid controls are reused",
+  "independent_copy": {
+    "previous_pilot_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+    "candidate_sha256": "00886441e8542a37c60e6f5f295f9ca928d0e58ec98965f29ff699eb718cc7f5",
+    "technical_qualified": true,
+    "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+    "source_tree": "12b0f41581d1f54632a3d05d712b1961e6c8f316",
+    "launch_ready": true
+  },
+  "canonical_controls": [
+    {
+      "mode": "12x-on",
+      "states": 1899,
+      "independent_classic": false,
+      "retained": true,
+      "visual_runtime": [
+        {
+          "observed": 1870,
+          "published": 952,
+          "visual": 952,
+          "moved": 15,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "audio_enabled": true,
+      "exit_code": 4294967295,
+      "report_sha256": "a1bba1459c7e78e1ee92182790dfa6efe1b71d617882a4b1bd2812c7a262f743"
+    },
+    {
+      "mode": "8x",
+      "states": 1899,
+      "independent_classic": false,
+      "retained": true,
+      "visual_runtime": [
+        {
+          "observed": 1870,
+          "published": 945,
+          "visual": 945,
+          "moved": 17,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "audio_enabled": true,
+      "exit_code": 4294967295,
+      "report_sha256": "799ee5a372ad52bdbe6c802d4496a4520591f5e07d973dc688426a0a43d5fadb"
+    },
+    {
+      "mode": "nativo",
+      "states": 1899,
+      "independent_classic": false,
+      "retained": false,
+      "visual_runtime": [],
+      "audio_enabled": true,
+      "exit_code": 4294967295,
+      "report_sha256": "1dc1d41d2cdaaf8238839c2f0587f1c9d0ddd09cdbf62a809ba5ddf7e1947619"
+    },
+    {
+      "mode": "clasico",
+      "states": 1899,
+      "independent_classic": true,
+      "retained": false,
+      "visual_runtime": [],
+      "audio_enabled": true,
+      "exit_code": 4294967295,
+      "report_sha256": "6642cef17b7ceb4b8e543446144341ed456508a9ace719bc7f09551b42feabc8"
+    }
+  ],
+  "preflight": "PASS scroll12, scroll8, native12, independent classic; all existing487 assets/density and native data/campaign/executable/SDL checked",
+  "sanitizers": "Pertinent focal Windows ASan/UBSan and Linux ASan/UBSan/LSan PASS; actual input updated in idle regression evidence; prior identical components not rerun",
+  "limits": [
+    "Measured normal-clock observer overhead; no fixed60Hz claim: report p95/p99 and misses",
+    "Event latency is SDL push to native handler, not click-to-photon or audio hardware latency",
+    "GPU DXGI counters are per-process local/nonlocal usage, not reserved or guaranteed free hardware; RAM counters may overlap mappings, not summed blindly",
+    "Hardware inventory CIM unavailable; no installation or global permission change attempted",
+    "No native16:9 viewport, new art, bank signatures, game rules, RNG, simulation clock or classic references changed",
+    "M1P1 controls end by input exhaustion, not victory; normal M2P1 observer ends by QUIT",
+    "Human visual/gameplay/audible acceptance pending; no global H4/H7/H8 coverage attributed",
+    "Intermediate alpha counts do not claim unique pixels; fractional-camera/translated-command opportunities and distinct camera positions are reported separately",
+    "A held physical press whose original image token expires remains blocked until release; sustained fire with stationary pointer is an explicit human-review item, not declared gameplay-accepted"
+  ],
+  "method_sources": [
+    "https://wiki.libsdl.org/SDL3/SDL_GetRendererProperties",
+    "https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-queryvideomemoryinfo"
+  ],
+  "ci_evidence": "scr60-4-ci-5493f8f7-20261219.json",
+  "h3": [
+    {
+      "platform": "windows",
+      "step": "H3 - compare two real PC Format gameplay traces",
+      "phases": 8,
+      "states": 7956,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "windows",
+      "step": "H3 - compare two real Amiga The One gameplay traces",
+      "phases": 3,
+      "states": 3405,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "linux",
+      "step": "H3 - Linux PC Format gameplay reference",
+      "phases": 8,
+      "states": 7956,
+      "mutation_rejections": true
+    },
+    {
+      "platform": "linux",
+      "step": "H3 - Linux Amiga The One gameplay reference",
+      "phases": 3,
+      "states": 3405,
+      "mutation_rejections": true
+    }
+  ],
+  "stop_for_miguel_review": true
+}

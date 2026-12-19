@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "commit": "480e336f7ba863dfabdab88716c824e65c3933fc",
+  "source_tree": "18894e2e98c421d5e578ae1edb56b668402ece9f",
+  "status": "PASS 5/5",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 50443172434,
+      "event": "pull_request",
+      "headSha": "480e336f7ba863dfabdab88716c824e65c3933fc",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50443172434",
+      "workflowName": "H6 - offline density review"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50443172471,
+      "event": "pull_request",
+      "headSha": "480e336f7ba863dfabdab88716c824e65c3933fc",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50443172471",
+      "workflowName": "Windows - modernization foundation"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50443172476,
+      "event": "pull_request",
+      "headSha": "480e336f7ba863dfabdab88716c824e65c3933fc",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50443172476",
+      "workflowName": "linux-build"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50443161114,
+      "event": "push",
+      "headSha": "480e336f7ba863dfabdab88716c824e65c3933fc",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50443161114",
+      "workflowName": "linux-build"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50443161115,
+      "event": "push",
+      "headSha": "480e336f7ba863dfabdab88716c824e65c3933fc",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50443161115",
+      "workflowName": "Windows - modernization foundation"
+    }
+  ]
+}

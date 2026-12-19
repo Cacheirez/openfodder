@@ -1,0 +1,31 @@
+{
+  "block": "E3.BLUE.WALK.D2",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 9,
+    "derivatives": 18
+  },
+  "poses": [
+    {
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f0/manifest.json"
+    },
+    {
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f1/manifest.json"
+    },
+    {
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-walk-44-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-walk-d2/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.WALK.D3 \u2014 marcha45/F0..2, trasera arriba-izquierda; m\u00e1scara selectiva, inspecci\u00f3n8\u00d7/12\u00d7, alfa/contratos intactos, publicar antes de D4. Dentro del hito autorizado; aceptaci\u00f3n jugando pendiente."
+}

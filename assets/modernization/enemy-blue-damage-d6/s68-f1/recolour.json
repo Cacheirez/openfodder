@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 335308,
+  "mask_sha256": "90872f29efa1c96ea0fe3cb1a2d41e9e0fd2d365e84f79fd549f8a2a0374dbf7",
+  "alpha_sha256": "b219f2d42f41bf992fcaf2a00569a6968e2f2309d3bca635dcde1d63974c71dc",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/demo-a1-enemy-v2-death-68-f1/source.png",
+  "original_sha256": "0596276cb532801ccbf64251599cb4cc6fcd0c8043e69319ff9221b1d19569ef",
+  "revised_sha256": "b3ae641ce247da5338392a3b80e38eec077c3320f27d691599c9454b6f8101cc",
+  "size": [
+    1536,
+    1024
+  ],
+  "config_sha256": "ce5118d4ebd99bc4b50f935f1d78d477b001863652ed3478a8e188b04c51ab18",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}

@@ -1,0 +1,79 @@
+{
+  "status": "Authorized blood effect artwork; exact export; gameplay review pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-96-f1-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-96-f1-8x",
+      "sha256": "2b25628675373b8bb5056eb7efd561f9e27891d0f569e23cca6241634e29a773",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-96-f1-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-96-f1-12x",
+      "sha256": "4fab66790c785feab85f3940395a52124d5c0a08357f5ee9ff35634a692934d9",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "17a26428303648f182adfdb6e82e03a473d50374e9e5e25fd8672dab2e3d4a0c",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      510,
+      298,
+      1246,
+      592
+    ],
+    "placement": {
+      "x": 2,
+      "y": 3,
+      "width": 6,
+      "height": 3
+    },
+    "logical_size": [
+      16,
+      6
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+        "bbox": [
+          2,
+          3,
+          8,
+          6
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+        "bbox": [
+          2,
+          3,
+          8,
+          6
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  }
+}

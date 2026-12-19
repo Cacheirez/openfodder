@@ -1,0 +1,66 @@
+{
+  "block": "E3.SWIM.SCALE.P0",
+  "status": "Master/native/density invariants PASS; internal scale inspection PASS; final gameplay pending",
+  "counts": {
+    "poses": 18,
+    "derivatives": 36
+  },
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d0/f0/manifest.json",
+      "sheet": 24,
+      "frame": 0,
+      "source_sha256": "79ff9dcada1f761881f3e2d7b31055c5da5e558f87a056ce875ae57ab6ae995b",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-18-f0-8x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f0-8x",
+          "sha256": "2e8ed8e867056e28b0fc73410ca665cbfd69e4839771b53854bea576007a8f26",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-18-f0-12x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f0-12x",
+          "sha256": "3abc9a777a159244d91f4957cc2af9676d9e76e1aac8ef265d472a7ff3edbacc",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d0/f1/manifest.json",
+      "sheet": 24,
+      "frame": 1,
+      "source_sha256": "545a5bf5f3884c8afdb112cefcbdb1662dfb196f6289e0aa11f4d115de33e884",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-swim-18-f1-8x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f1-8x",
+          "sha256": "53cc010773369fac25dc5c3faa0d3819d54d10f1ccb42e79b41e35e163df9807",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-swim-18-f1-12x.rgba",
+          "height": 14,
+          "id": "player-swim-18-f1-12x",
+          "sha256": "4c1bf3e3cef30bfd654a8b7888d082964e92bb4f6251677459cc01ea2c32f7df",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ],
+  "review": "assets/modernization/swim-scale-player-d0/review.png",
+  "next": "E3.SWIM.SCALE.E0.ANCHOR \u2014 conservar apoyo de agua previo de5A/F0..1(fila13) en versi\u00f3n separada, sin variar escala aprobada. Revisar/publicar antesP1; receta aliadaP0 ha mostrado que el apoyo no siempre es fila14. Maestros y candidato anterior intactos."
+}

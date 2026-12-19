@@ -1,0 +1,79 @@
+{
+  "status": "Authorized autonomous enemy art; internal inspection and exact export; not global visual/gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 66,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-blue-preview-walk-42-f1-8x.rgba",
+      "height": 14,
+      "id": "enemy-blue-preview-walk-42-f1-8x",
+      "sha256": "b76a69f04410e38e077f10d70d8e7693ef00a9b88b623ba93afea588e5540804",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-blue-preview-walk-42-f1-12x.rgba",
+      "height": 14,
+      "id": "enemy-blue-preview-walk-42-f1-12x",
+      "sha256": "39cee601b7736835086023afc83f5a38debc44c2fb773762dbbce17e06e9f0e6",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "size": [
+      948,
+      1659
+    ],
+    "mode": "RGBA",
+    "sha256": "51b1704b1c53fab90e500f658d4836a03d82062accd6c717647b9cb4210204d5",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      103,
+      174,
+      833,
+      1466
+    ],
+    "placement": {
+      "x": 4,
+      "y": 0,
+      "width": 8,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "c4703529c1d9cf5ca5505e17de77b1166b4030ff4aa3e7f5fd6d27c6da89f513",
+        "bbox": [
+          4,
+          0,
+          12,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "c4703529c1d9cf5ca5505e17de77b1166b4030ff4aa3e7f5fd6d27c6da89f513",
+        "bbox": [
+          4,
+          0,
+          12,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  }
+}

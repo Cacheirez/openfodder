@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.SLIDE.D1",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 167,
+    "derivatives": 334
+  },
+  "poses": [
+    {
+      "sheet": 164,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a4-f1/manifest.json"
+    },
+    {
+      "sheet": 167,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a7-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-slide-d1/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.SLIDE.D2 \u2014 deslizamientoA4/F2 yA7/F2 perfil izquierdo existentes; conservar correcci\u00f3nSL2 (cuerpo11\u00d77/ancla10 y pintura13 ya cualificados), suelo/sombras y alfa/recortes exactos. Revisar y publicar antes de D3. Dentro del inventario autorizado."
+}

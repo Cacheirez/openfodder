@@ -1,0 +1,66 @@
+{
+  "block": "E3.SWIM.SCALE.E2.APPROVED",
+  "status": "Master/native/density invariants PASS; internal scale inspection PASS; final gameplay pending",
+  "counts": {
+    "poses": 2,
+    "derivatives": 4
+  },
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d2/f0/manifest.json",
+      "sheet": 92,
+      "frame": 0,
+      "source_sha256": "c952d17c5f6c670024da690e083b1fece06aa2a6e35847da75ff38d5fdc3878e",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5c-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f0-8x",
+          "sha256": "cd5a7b9cccf17879464a84edffbdf149cdd58cf1a33d1449a8b885d5f679a44b",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5c-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f0-12x",
+          "sha256": "75756de7e6e83af45e8df545e060e39345ab3a50f8d7d189386b3921b7585fe3",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "Reference pair scale approved"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d2/s5c-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d2/f1/manifest.json",
+      "sheet": 92,
+      "frame": 1,
+      "source_sha256": "08cb2745ad3f2edc4982c9b7bf0aaeb94a92445010f7b48fd05c76e29d88b749",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5c-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f1-8x",
+          "sha256": "a18b3689879a643d69ccd35f600f0c187df4f1c83c7e9a32340bd9e9f4b23199",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5c-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5c-f1-12x",
+          "sha256": "4563b984f72168adb4c895d8054c8daa33155ff8476ec995f1187a24e0364d7a",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "Reference pair scale approved"
+    }
+  ],
+  "review": "assets/modernization/swim-scale-enemy-d2/review.png",
+  "next": "E3.SWIM.SCALE.E1 \u2014 aplicar escala aprobada a enemigo5B/F0..1, una direcci\u00f3n/dos frames, frente a su marcha43; maestros originales intactos, exportaci\u00f3n8\u00d7/12\u00d7 y revisi\u00f3n interna antes de publicar y seguirE0. Muerte cl\u00e1sica en tierra no confirmada; sin cambio activo de muertes. Solo nataci\u00f3n existente, sin nuevas familias ni simulaci\u00f3n."
+}

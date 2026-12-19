@@ -1,0 +1,4 @@
+# Preserve raw RGBA and byte-hashed text across Windows/Linux checkouts.
+*.rgba binary
+manifest.json text eol=lf
+prompt.txt text eol=lf

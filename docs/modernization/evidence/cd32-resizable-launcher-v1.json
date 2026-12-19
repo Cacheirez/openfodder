@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "task": "CD32.M1P1.PILOT.REVIEW.RESIZE",
+  "status": "PASS configured existing resizable path and focused tests; manual maximization confirmation pending",
+  "trigger": "Miguel confirms game opens but window is too small for current display and needs maximization",
+  "cause": "Existing cWindow::InitWindow enables SDL_WINDOW_RESIZABLE/HIGH_PIXEL_DENSITY only for fitted presentation with alternate (absolute) mouse input; launcher omitted --alternate-mouse",
+  "change": "Enable existing screen transform/fit in both modes and pass --alternate-mouse; keep native logical resolution/visibility, aspect ratio and letterboxing. No 16:9 viewport or simulation change.",
+  "source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "source_binary_art_and_native_data_unchanged": true,
+  "validation": {
+    "hybrid_and_classic_preflight": "PASS",
+    "screen_math": "PASS 5 tests",
+    "screen_actual_methods": "PASS 544000 PC/Amiga coordinates; 228 mission fit, 216 overview, 72 pause, 144 briefing/recruitment and 864 GUI/window/F11/image cases, up to UHD and DPI",
+    "screen_sanitizers": "Existing focused fixture ASan/UBSan; no new LSan claim",
+    "cd32_runtime": [
+      {
+        "platform": "Windows-x64",
+        "samples": 1899,
+        "alternate_mouse": true,
+        "outcomes": {
+          "no-body": 1,
+          "published": 1897
+        },
+        "published_commands": 9485,
+        "body_classic": 0,
+        "body_missing": 0,
+        "unresolved": 0,
+        "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+        "log_sha256": "17ccbda9fc23463ef8a3e19e3285983e9136e6fc3c2c9f184e0483d4eff8191c"
+      },
+      {
+        "platform": "Linux-x64",
+        "samples": 1899,
+        "alternate_mouse": true,
+        "outcomes": {
+          "no-body": 1,
+          "published": 1897
+        },
+        "published_commands": 9485,
+        "body_classic": 0,
+        "body_missing": 0,
+        "unresolved": 0,
+        "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+        "log_sha256": "9f5725cd36023733d5f1cc67d0bf2824faef9721a7fe2714a613ce4ea8a41d4d"
+      }
+    ],
+    "actual_window": "Pilot launched with new options; real session ended with exit 0. Window unavailable by capture/retry, so no successful maximum-window screenshot or click claimed.",
+    "manual_confirmation": "Requested from Miguel; pending"
+  },
+  "current_ps1_sha256": "3fbfb20fd7d9250e9f517ecd444f199f2987315145fb369c9db3f04b004db06d",
+  "recovery": "Prior private script preserved under environment; Source, candidates and qualification artifacts unchanged; use same CMD entries",
+  "next_task": "CD32.M1P1.PILOT.REVIEW: Miguel confirms maximization/size then evaluates gameplay; minimal HD terrain stays after the visual gate"
+}

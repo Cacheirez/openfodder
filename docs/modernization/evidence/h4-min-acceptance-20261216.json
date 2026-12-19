@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "block": "H4.MIN.REVIEW.FINAL",
+  "status": "H4 minimum COMPLETED with explicit human approval",
+  "user_statement": "He comprobado la ventana, el ratón, la continuidad visual y la pausa/reanudación y todo funciona bien. Apruebo H4 mínimo; registra el cierre y prepara la propuesta de scroll visual reversible a 60 Hz.",
+  "provenance": "Direct report and explicit approval by Miguel in this chat; no independent recording or new automated test run",
+  "candidate": {
+    "source_commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+    "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+    "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+    "installed_binary_identity_rechecked": true,
+    "manifest_sha256": {
+      "8": "222cdb8709be2063d9f5ffc1370bbd9eef04fa7da26de603fc63b614597f8fd6",
+      "12": "b1fa02465253e6fdd6def2f23f64a0aa3b9cb3e0064645c2335cc26c987bd8eb"
+    }
+  },
+  "human_results": {
+    "window": "PASS user-confirmed",
+    "mouse": "PASS user-confirmed",
+    "visual_continuity": "PASS user-confirmed",
+    "pause_resume": "PASS user-confirmed",
+    "music_and_fx": "PASS user-confirmed2026-12-15",
+    "victory_celebration_no_classic_recovery": "PASS user-confirmed2026-12-15",
+    "overall_h4_minimum": "APPROVED explicitly2026-12-16"
+  },
+  "reused_technical_evidence": [
+    "h4-min-3-local-v1.json",
+    "h4-min-3-ci-v1.json",
+    "h4-min-victory-catalog-20261215.json",
+    "h4-min-audio-20261215.json",
+    "h4-min-user-review-20261215.json"
+  ],
+  "validation_policy": "No engine/art/data/build change. Reuse qualified candidate's tests, H3, sanitizers and CI5/5; documentation/JSON/link consistency checks only.",
+  "acceptance_scope": "Supplied CD32 M1P1 H4 minimum pilot, retained presentation and its bounded review. No exhaustive per-density/per-state campaign acceptance inferred; H4 global and H7/H8 remain open.",
+  "next": "Review PROPUESTA_SCROLL_VISUAL_60HZ.md; implementation SCR60.1-4 requires specific authorization. Preparation alone authorized by this request.",
+  "not_authorized": [
+    "scroll implementation",
+    "16:9 implementation",
+    "phase B",
+    "new art production",
+    "global H4 closure"
+  ],
+  "later_scroll_authorization": {
+    "date": "2026-12-16",
+    "blocks": [
+      "SCR60.1",
+      "SCR60.2",
+      "SCR60.3",
+      "SCR60.4"
+    ],
+    "evidence": "scr60-authorization-20261216.json",
+    "handoff_prompt": "../PROMPT_SCR60_NUEVO_HILO.md",
+    "implementation": "not started; requested in new thread"
+  }
+}

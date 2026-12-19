@@ -1,0 +1,34 @@
+{
+  "block": "E3.BLUE.GRENADE.D6",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 60,
+    "derivatives": 120
+  },
+  "poses": [
+    {
+      "sheet": 80,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-50-f0/manifest.json"
+    },
+    {
+      "sheet": 80,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-50-f1/manifest.json"
+    },
+    {
+      "sheet": 80,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-50-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-grenade-d6/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.GRENADE.D7 \u2014 granada51/F0..2, frontal derecha; reutilizar maestros azules exactos cuando coincidan los hashes, proteger equipo por frame, revisar y publicar para cerrar granada.50/F0 usa puerta c\u00e1lida16..20 con guardas expl\u00edcitas;4B/F0 sin reintento."
+}

@@ -1,0 +1,15 @@
+{
+  "block": "E3.BLUE.WALK.D1",
+  "status": "PASS technical and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 6,
+    "derivatives": 12
+  },
+  "checks": [
+    "Three frames inspected at exact 8x/12x dimensions beside frozen C01",
+    "Master/derivative alpha identical",
+    "Outside-mask and protected pixels identical",
+    "Exact original export geometry/native signatures and reproducible recolour"
+  ],
+  "next": "E3.BLUE.WALK.D2: sheet44 frames0..2"
+}

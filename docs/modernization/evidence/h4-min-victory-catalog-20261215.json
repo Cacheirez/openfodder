@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.REVIEW.VICTORY",
+  "date": "2026-12-15",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+  "engine_and_art_unchanged": true,
+  "densities": {
+    "8": {
+      "old_manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "manifest_sha256": "222cdb8709be2063d9f5ffc1370bbd9eef04fa7da26de603fc63b614597f8fd6",
+      "added_signatures": 4,
+      "assets_unchanged": 487
+    },
+    "12": {
+      "old_manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "manifest_sha256": "b1fa02465253e6fdd6def2f23f64a0aa3b9cb3e0064645c2335cc26c987bd8eb",
+      "added_signatures": 4,
+      "assets_unchanged": 487
+    }
+  },
+  "backup_relative": "backups/h4-victory-20261215",
+  "installed": true,
+  "status": "PASS focused qualification and installed; visual/gameplay confirmation PENDING",
+  "scope": "Existing H4 minimum CD32 M1P1 review; no new art, engine, simulation, terrain or cadence",
+  "cause": "CD32 source bank 0 verified; 0x41 frames2,3,4,5 had unqualified native raster signatures. Whole-scene classic recovery was the expected protection.",
+  "user_sessions": [
+    {
+      "session": "20261215-171943-636Z-hibrido",
+      "published": 621,
+      "interrupted": 203
+    },
+    {
+      "session": "20261215-172007-530Z-hibrido",
+      "published": 654,
+      "interrupted": 203
+    }
+  ],
+  "qualification": {
+    "slots": 16,
+    "sheets": [
+      "0x38",
+      "0x41",
+      "0x9f"
+    ],
+    "densities": [
+      8,
+      12
+    ],
+    "per_density_per_runtime": {
+      "old_unverified_raster_rejections": 4,
+      "compositions_with_two_soldiers_and_independent_shadow": 240,
+      "heights": [
+        0,
+        8,
+        16,
+        24,
+        32
+      ],
+      "horizontal_positions": [
+        "centre",
+        "left crop",
+        "right crop"
+      ],
+      "invalid_rejections": 64
+    },
+    "runtimes": [
+      "Windows MSVC ASan",
+      "Windows Clang UBSan",
+      "Linux Clang ASan/UBSan/LSan"
+    ],
+    "negative_cases": [
+      "corrupt verified bank",
+      "wrong resource generation",
+      "altered prepared anchor",
+      "invalid animation"
+    ],
+    "all_pass": true
+  },
+  "engine_ci_reused": "adf3ece2 Source unchanged; five successful CI runs recorded in h4-min-3-ci-v1.json. These runs do not qualify the new catalog delta; dedicated native-bank tests above do.",
+  "launcher": "Unchanged; no execution-policy changes or tool launcher retry. Installed manifest hashes match prepared-review metadata; assets checked by SHA256.",
+  "limitations": [
+    "No actual victory replay from tool; observed user sessions provided logs, not snapshots of the failing command",
+    "Validator reconstructs source-table celebration states from exact retained CD32 banks; not a completed mission or visual acceptance",
+    "Other unqualified CD32 slots remain rejected; no blanket bank admission"
+  ],
+  "recovery": "Restore the four backed-up manifest/metadata/config files from backup_relative beneath the same local development root; leave executable, SDL, art and commercial data unchanged",
+  "next": "H4.MIN.REVIEW: Miguel closes/reopens existing launcher and checks whole victory celebration; record visual/gameplay decision before any later hito",
+  "logs": {
+    "windows-ubsan.log": "3f7341eeeabbe05d73c623104433d648923c2308f0a358617953d5899a576052",
+    "linux.log": "aba792e771ebbac9b1b2293015d3c9d45094094e7c7556ac42a8aa2ed4a81fe2"
+  }
+}

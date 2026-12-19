@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "status": "PASS technical A/B qualification and favorable scoped gameplay review; separate next-scene continuity fault remains",
+  "scope": "E3.IMPACT.VARIANTS: two complete cycles for type6/0x96 only",
+  "implementation": [
+    "Logical onset stores visual birth choice, clears on recycle, copies into retained semantic snapshot",
+    "Impact catalog schema2 has16variant slots; opt-in OPENFODDER_IMPACT_VARIANTS=1. Off uses A; schema1 previous pilot remains supported",
+    "No native fields/RNG/clock/height/order changed; source review proves stripping only new metadata recovers prior native source bytes"
+  ],
+  "local_checks": {
+    "win/test_impact_variants": {
+      "summary": "PASS impact variants catalog: 826 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "ed64c7c65bf636ae4bdcfddf6d477c625b42d6ffa81e7049d50776032938e590"
+    },
+    "win/test_impact_variant_contract": {
+      "summary": "PASS isolated impact variant contract: 9235 checks, 256 births A=114 B=142; frozen four-frame choice, identical0/1/5, extrema; NOT engine integration",
+      "sha256": "3bac2c5b747695e51f618cc3afe477a62030d76f88d139890e9ba4f8b942e57f"
+    },
+    "win/test_native_impact_catalog": {
+      "summary": "PASS impact native catalog: 218 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "9426df7346db0a1583ef0223f74a40ebd2a47c163c615ba64fe6e3cfc722e84c"
+    },
+    "win/test_blood_direction_integration": {
+      "summary": "PASS blood direction integration: 1240 checks; PC/Amiga8x/12x, birth/four-frame stability, common root, outside-native paint, zero/same-color occlusion, Save/Restore, two effects, signed edges/height/water crop, budget and invalid metadata",
+      "sha256": "b73590b80a10f6fe7b75a925499a9d04fa01b2f1db799f16903f659077217739"
+    },
+    "win/test_native_blood_catalog": {
+      "summary": "PASS blood native catalog: 210 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "df8a0f46a47d384841d53f681179bd0a0874a2e969b358ac67b281348ffb173a"
+    },
+    "win/test_native_enemy_catalog": {
+      "summary": "PASS enemy native catalog: 18284 cases, 679 produced source slots at 8x/12x; verified classic gaps, resource-specific zero draws, owners and corruption rejection",
+      "sha256": "d462277008680b112868013efb6e22fa2cc8531ae58b7417ad2214f925685835"
+    },
+    "win/test_ordered_soldier_art": {
+      "summary": "PASS ordered compositor: 156 scenarios; PC/Amiga 1x/8x/12x, multiple/repeated bodies, alpha, water/top crop, destinations, same-color/zero/OR, Save/Restore/Clear, terrain/HUD, missing coverage, budget",
+      "sha256": "a02d52b0ffae4e10f4a9784d0d3b2b7acc3534502edd98035111078efcedb9c3"
+    },
+    "win/real-impact-8": {
+      "summary": "PASS impact candidate: density=8 slots=8 variants=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "99e0282fd1d9f1a91d70a90bd6ff6d55a1d1a9635fc06025fd8fdb31435e7ea1"
+    },
+    "win/real-impact-12": {
+      "summary": "PASS impact candidate: density=12 slots=8 variants=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "67cc239858720ef874da67105c54c3637377dc3f68312c2cb67c936c1fd63dc3"
+    },
+    "linux/test_impact_variants": {
+      "summary": "PASS impact variants catalog: 826 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "526be95cb5ee23c24add246ff3cf41a80fce40543f101c528f784b13472a6d74"
+    },
+    "linux/test_impact_variant_contract": {
+      "summary": "PASS isolated impact variant contract: 9235 checks, 256 births A=114 B=142; frozen four-frame choice, identical0/1/5, extrema; NOT engine integration",
+      "sha256": "276a4c347adb93ccc51244a79deb16afdf02e88e8c64cc549d8d6c88ee1dd6a4"
+    },
+    "linux/test_native_impact_catalog": {
+      "summary": "PASS impact native catalog: 218 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "fa109b5e1c7e547a3c618b2e6eb62a200b52b81f8a2a4d33b8e8c9b817af52e0"
+    },
+    "linux/test_blood_direction_integration": {
+      "summary": "PASS blood direction integration: 1240 checks; PC/Amiga8x/12x, birth/four-frame stability, common root, outside-native paint, zero/same-color occlusion, Save/Restore, two effects, signed edges/height/water crop, budget and invalid metadata",
+      "sha256": "3f0bb86b3c779efefd242773b62fb853b44de860accdd59d6643eed620a81bbb"
+    },
+    "linux/test_native_blood_catalog": {
+      "summary": "PASS blood native catalog: 210 cases; 8 slots at 8x/12x, off/classic, heights/crops/edges, strict bank/raster rejection",
+      "sha256": "ee772a3c2d89c68c508022338600d0e2214932e2cb6cbf1567f9d15a1c096a81"
+    },
+    "linux/test_native_enemy_catalog": {
+      "summary": "PASS enemy native catalog: 18284 cases, 679 produced source slots at 8x/12x; verified classic gaps, resource-specific zero draws, owners and corruption rejection",
+      "sha256": "51ae6529c32f3f085d2edcffeacbedc243fbaa311ff74eac77870c9af7faf9d6"
+    },
+    "linux/test_ordered_soldier_art": {
+      "summary": "PASS ordered compositor: 156 scenarios; PC/Amiga 1x/8x/12x, multiple/repeated bodies, alpha, water/top crop, destinations, same-color/zero/OR, Save/Restore/Clear, terrain/HUD, missing coverage, budget",
+      "sha256": "e6e33e2905a6c16738d5a6bb8b345e5fe30fc177d8516b86155030d6cc22f666"
+    },
+    "linux/real-impact-8": {
+      "summary": "PASS impact candidate: density=8 slots=8 variants=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "56cbfcf7d59dd40f1d02654e69b63fb24e43474dd98390276c7f6b97e78ca12a"
+    },
+    "linux/real-impact-12": {
+      "summary": "PASS impact candidate: density=12 slots=8 variants=2 ordered_compositions=112; native banks, authored assets, height/crop/edges and two effects",
+      "sha256": "a3ffc8690e882352f59c065564cc7056513a5b2b9a5a4386ee9be3ed5096286d"
+    }
+  },
+  "audit_tests": "104Python PASS; explicit static freshness review preserves strict gates",
+  "source_review": "impact-variant-source-review-v1.json",
+  "candidates": {
+    "8": {
+      "assets": 489,
+      "slots": 16,
+      "bytes": 27046400,
+      "manifest_sha256": "16d66b6243223ef506300e84fe08dc5ff7b21bd9ccdf634fa5e99c8a263b415c"
+    },
+    "12": {
+      "assets": 489,
+      "slots": 16,
+      "bytes": 60854400,
+      "manifest_sha256": "b24034624ae0482286fb31cd60d1f83410c8366ccc7118017760cb6f98490ad1"
+    }
+  },
+  "pending": [
+    "Inherited M1P3 continuity debt deferred; approved terrainM1P2pilot takes priority after A/Breview"
+  ],
+  "runtime_commit": "7c492c98a8cdced4b42625736d539f01776418b5",
+  "replays": {
+    "win-on": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 300,
+        "stable_effects": 25,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 1791,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": null
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 300,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "win-off": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "impact_variants": {
+        "enabled": false,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 0,
+        "stable_effects": 0,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 1791,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": null
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 300,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "win-zero": {
+      "status": "PASS logical baseline and birth stability only; no HD publication exercised",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 0,
+      "outcomes": {},
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 0,
+        "stable_effects": 0,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 0,
+        "stable_drawn_effects": 0,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": 0
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 0,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "win-five": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 8955,
+      "outcomes": {
+        "published": 23175
+      },
+      "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 1500,
+        "stable_effects": 25,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 8955,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": 5
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 1500,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "linux-on": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 300,
+        "stable_effects": 25,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 1791,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": null
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 300,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "linux-off": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "impact_variants": {
+        "enabled": false,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 0,
+        "stable_effects": 0,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 1791,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": null
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 300,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "linux-zero": {
+      "status": "PASS logical baseline and birth stability only; no HD publication exercised",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 0,
+      "outcomes": {},
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 0,
+        "stable_effects": 0,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 0,
+        "stable_drawn_effects": 0,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": 0
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 0,
+        "classic": 0,
+        "missing": 0
+      }
+    },
+    "linux-five": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 8955,
+      "outcomes": {
+        "published": 23175
+      },
+      "executable_sha256": "cb51bb083c6ff8145b7838ec95743025fa53056ea11b5be8a77b6534f058065e",
+      "impact_variants": {
+        "enabled": true,
+        "births": 25,
+        "A": 14,
+        "B": 11,
+        "draws": 1500,
+        "stable_effects": 25,
+        "births_sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+      },
+      "directions": {
+        "births": 85,
+        "right": 47,
+        "left": 38,
+        "draw_records": 8955,
+        "stable_drawn_effects": 85,
+        "births_sha256": "11e34388b3fe3ef54dcee5885bccc640d2df501c6fb13cbcc26ee7a15adeaf25",
+        "presentations": 5
+      },
+      "impacts": {
+        "enabled": true,
+        "published": 1500,
+        "classic": 0,
+        "missing": 0
+      }
+    }
+  },
+  "birth_cadence_equivalence": {
+    "status": "PASS Windows/Linux on/off/0/5",
+    "births": 25,
+    "A": 14,
+    "B": 11,
+    "sha256": "5c928d54eb923b3735730e3a68b02e157e7d1341360e1a0a0f6f986b25a121a4"
+  },
+  "opt_in_equivalence": "Complete ordered coverage report identical A/B on/off, including non-impact actors and native command/resolution counts; off retains A",
+  "h3": {
+    "win-pc": {
+      "verdict": "PASS",
+      "report_sha256": "6618b39139093925887602f87e1d5699b6d4937c319cbc72c661df7fe3b93652"
+    },
+    "win-amiga": {
+      "verdict": "PASS",
+      "report_sha256": "c8c5e065c6e0c58aef45ebf4289b7ae57966617bdf532252d4c62185881287f4"
+    },
+    "linux-pc": {
+      "verdict": "PASS",
+      "report_sha256": "b0bd3e308d7f6dc2ffc54a2e8d7c2c609d2c2c55495b60e39b1b7a17d8a38fd2"
+    },
+    "linux-amiga": {
+      "verdict": "PASS",
+      "report_sha256": "409594026a81e03889c9b844a0c3f46041f1993982bb29b52dc8f47756183397"
+    }
+  },
+  "h3_baseline": "PASS Windows/Linux11phases/11361canonical states against pinned baseline; two runs per campaign and mutation detection; references unchanged",
+  "prepared_review": {
+    "executable_sha256": "181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62",
+    "manifest_sha256": "b24034624ae0482286fb31cd60d1f83410c8366ccc7118017760cb6f98490ad1",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\Probar-P1-ImpactosVariantes.ps1",
+    "launcher_sha256": "1cf0066f6fc8e257952873fcf03a6b4d0e1acec4b405b7895da3ace8f6796eb4",
+    "source_launcher_sha256": "c81134551048ac8e1a755b059837b42025bfdad81a82397325518afd2d0f2b63",
+    "candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\impact-variants-review-v1\\candidate",
+    "assets": 489,
+    "impact_slots": 16,
+    "status": "Ready and delivered for Miguel gameplay review; relevant H3/CI PASS; -Comprobar PASS",
+    "hash_check": "PASS489assets/339protagonist/679enemy contracts"
+  },
+  "ci_final": {
+    "evidence": "impact-variants-ci-v1.json",
+    "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+    "status": "PASS5/5",
+    "source_tree_sha": "1b046ef253dd2032e1f01b0ec63a4043d764935c"
+  },
+  "gameplay_review": {
+    "evidence": "impact-variants-review-20261206-v1.json",
+    "quote": "est\u00e1 bien, sigue como consideres.",
+    "status": "Scoped A/B effect accepted; no whole-session or full-campaign HD acceptance"
+  }
+}
