@@ -566,12 +566,13 @@ void cFodder::Mouse_Inputs_Check() {
     // sees the inverse; camera/cursor and subsequent callers retain the screen.
     int16 worldX=mMouseX,worldY=mMouseY;
     if(!ReprojectMissionVisualMouse(worldX,worldY))return;
+    const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
     struct RestoreScreenMouse {
         volatile int16& x;volatile int16& y;int16 savedX,savedY;bool active;
         ~RestoreScreenMouse(){if(active){x=savedX;y=savedY;}}
     } screenMouse{mMouseX,mMouseY,mMouseX,mMouseY,
-        openfodder::MissionVisualPresentationEnabled() && mMouse_EventMissionInput &&
-        mMouse_EventMissionInput->visual && !mParams->mDemoPlayback && !mParams->mDemoRecord};
+        openfodder::MissionVisualPresentationEnabled() && input &&
+        input->visual && !mParams->mDemoPlayback && !mParams->mDemoRecord};
     if(screenMouse.active){mMouseX=worldX;mMouseY=worldY;}
 
     if (!mButtonPressRight)
