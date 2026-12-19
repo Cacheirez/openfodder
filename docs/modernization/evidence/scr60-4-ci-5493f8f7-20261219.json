@@ -3,7 +3,7 @@
   "date": "2026-12-19",
   "commit": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
   "source_tree": "12b0f41581d1f54632a3d05d712b1961e6c8f316",
-  "status": "PASS pertinent coverage; 4 successful runs, duplicate Linux push pending",
+  "status": "PASS 5/5",
   "runs": [
     {
       "conclusion": "success",
@@ -16,6 +16,15 @@
     },
     {
       "conclusion": "success",
+      "databaseId": 50475127331,
+      "event": "pull_request",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475127331",
+      "workflowName": "linux-build"
+    },
+    {
+      "conclusion": "success",
       "databaseId": 50475126575,
       "event": "pull_request",
       "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
@@ -25,30 +34,21 @@
     },
     {
       "conclusion": "success",
-      "databaseId": 50475127331,
-      "event": "pull_request",
-      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
-      "status": "completed",
-      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475127331",
-      "workflowName": "linux-build"
-    },
-    {
-      "conclusion": "",
-      "databaseId": 50475114807,
-      "event": "push",
-      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
-      "status": "in_progress",
-      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475114807",
-      "workflowName": "linux-build"
-    },
-    {
-      "conclusion": "success",
       "databaseId": 50475114879,
       "event": "push",
       "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
       "status": "completed",
       "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475114879",
       "workflowName": "Windows - modernization foundation"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50475114807,
+      "event": "push",
+      "headSha": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
+      "status": "completed",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/50475114807",
+      "workflowName": "linux-build"
     }
   ],
   "h3": [
@@ -107,10 +107,11 @@
       "conclusion": "success"
     }
   ],
-  "reuse": "Windows push/PR, Linux PR and H6 passed on the same candidate. Linux push uses the same workflow/tests/config; no new mandatory coverage. Only event-specific Linux step is master push maintenance, skipped on this branch in both events. Pending duplicate is neither marked PASS nor cancelled.",
+  "reuse": "Both push and PR workflows on Windows/Linux and H6 passed on this candidate. Earlier Linux duplicate was pending and was not cancelled or marked PASS; final check observed its success. Final closure changes docs/tools only, Source unchanged.",
   "linux_workflow_sha256": "b49c264979ad66e4e0694e6cf400e54e4a192c063dfdcc504a2c651d0fbfa872",
   "log_sha256": {
     "windows": "556597bc5e9fca1bbe9058bb09cbea33906581ddabad650709d63f31bce6ad8a",
     "linux": "24d7c512810c359ff633d29299974c3b6684097a6da7970b54b127734447c423"
-  }
+  },
+  "prior_capture_status": "PASS pertinent coverage; 4 successful runs, duplicate Linux push pending"
 }

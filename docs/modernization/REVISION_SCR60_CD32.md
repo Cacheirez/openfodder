@@ -1,6 +1,6 @@
 # Revisión SCR60 — CD32 M2P1
 
-**Habilitado 19-12-2026; SCR60.3–4 completados técnicamente. Valoración de Miguel pendiente.** CI pertinente Windows/Linux/H6, H3 y sanitizadores aplicables PASS; el push Linux duplicado sigue en curso, sin PASS atribuido. La copia independiente y sus preflights pasan. El piloto H4 mínimo anterior sigue disponible.
+**Habilitado 19-12-2026; SCR60.3–4 completados técnicamente. Valoración de Miguel pendiente.** CI5/5 Windows/Linux push+PR/H6, H3 y sanitizadores aplicables PASS. La copia independiente y sus preflights pasan. El piloto H4 mínimo anterior sigue disponible.
 
 ## Abrir la copia independiente
 

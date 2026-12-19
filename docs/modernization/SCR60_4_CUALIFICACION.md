@@ -1,6 +1,6 @@
 # SCR60.4 — cualificación técnica y revisión CD32
 
-**Estado 19-12-2026: SCR60.4 COMPLETADO TÉCNICO; copia habilitada y valoración de Miguel PENDIENTE.** [CI pertinente](evidence/scr60-4-ci-5493f8f7-20261219.json): Windows push/PR, Linux PR y H6 PASS; el push Linux duplicado sigue en curso, sin PASS atribuido ni cancelación. Mismo Source/configuración/pruebas Linux, sin cobertura obligatoria nueva en el duplicado; solo el mantenimiento de master es específico de evento y no se ejecuta en esta rama. Source `12b0f415…8f316`. SCR60.3 cerró en `480e336f` con CI5/5 PASS; SCR60.4 encontró y corrigió el ciclo de recuperaciones del ratón inactivo. [Corrección](evidence/scr60-4-idle-input-20261219.json), [medidas y controles](evidence/scr60-4-local-20261219.json).
+**Estado 19-12-2026: SCR60.4 COMPLETADO TÉCNICO; copia habilitada y valoración de Miguel PENDIENTE.** [CI pertinente](evidence/scr60-4-ci-5493f8f7-20261219.json): **CI5/5 PASS:** Windows/Linux push+PR y H6. El push Linux, todavía pendiente al primer cierre, terminó correctamente en la comprobación final; no se canceló ni se le atribuyó un PASS anticipado. Source `12b0f415…8f316`. SCR60.3 cerró en `480e336f` con CI5/5 PASS; SCR60.4 encontró y corrigió el ciclo de recuperaciones del ratón inactivo. [Corrección](evidence/scr60-4-idle-input-20261219.json), [medidas y controles](evidence/scr60-4-local-20261219.json).
 
 ## Qué cambia en el juego
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "date": "2026-12-19",
   "block": "SCR60.4",
-  "status": "PASS technical SCR60.4; pertinent CI approved, duplicate Linux push pending; human review pending",
+  "status": "PASS technical SCR60.4 and CI5/5; human review pending",
   "candidate_commit": "5493f8f7b4dcaa5950aa9833ef84bc83e4a08c9f",
   "source_tree": "12b0f41581d1f54632a3d05d712b1961e6c8f316",
   "source_identity": "Observer v4 compiled candidate before commit; normalized canonical Source digest checked by sidecar; no inference from the historical HEAD-only field",
