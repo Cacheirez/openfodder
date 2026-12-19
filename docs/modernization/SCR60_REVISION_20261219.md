@@ -7,6 +7,12 @@ Motor observado `5493f8f7`, Source `12b0f41581d1f54632a3d05d712b1961e6c8f316`.
 La CI5/5 y H3 anteriores conservan su resultado técnico; no prueban estos
 comportamientos interactivos ni la suavidad percibida.
 
+**Confirmación posterior de Miguel:** «sí, era el mapa Bridge Over the river
+pie». Era la M2P1 prevista; la duda sobre la fase queda resuelta. Los archivos
+inspeccionados son los originales CD32. Se mantiene M2P1 y se hace explícita su
+identidad en el lanzador y en la traza; no cambiar de mapa por esta incidencia.
+[Corrector de autofire y observador](SCR60_INPUT_HOLD_Y_LOGS.md).
+
 ## Resultado de la auditoría
 
 - **Autofire: defecto identificado.** `Mouse_Cursor_Handle` pasa a

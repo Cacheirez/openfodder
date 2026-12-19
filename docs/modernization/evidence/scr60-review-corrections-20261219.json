@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "block": "SCR60.REVIEW.CORRECCIONES",
+  "status": "PASS technical input correction and private recorder; pertinent CI PASS; stutter/human review pending",
+  "motor_commit": "42b0f26447eb38ee7a98efb8763faef0edc7f50a",
+  "ci_candidate": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+  "source_tree": "deaf07e3fc8e6cd88e68d2c29754ec4f0795b0f1",
+  "canonical_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+  "probe_sha256": "8afe5e0acc32bed5584b5e3f6c6139bcf28deff5d08d760b92228b669b9a4099",
+  "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+  "trace_schema": 2,
+  "fixed": "Right hold continues from fresh physical observations only after admitted original down; original token never rejuvenated",
+  "map_resolution": {
+    "user_confirmed": "sí, era el mapa Bridge Over the river pie",
+    "edition": "CD32",
+    "mission": 2,
+    "phase": 1,
+    "map": "mapm2",
+    "comparison": "Prior H4 pilot used CD32 M1P1; inspected map files match prior retail CD32 copy",
+    "future_capture": "Interactive M2P1 capture pending; actual decoder identity will be in maps.csv",
+    "phase_concern": "RESOLVED: expected CD32 M2P1 confirmed by Miguel"
+  },
+  "tests": {
+    "selection_cases": 27500,
+    "native_right_dispatches": 180,
+    "old_expired_event_unchanged": true,
+    "native_to_temporal_start": true,
+    "window_coordinates": 544000,
+    "window_gui_lifecycle_cases": 864,
+    "event_cases": 40,
+    "python_tests": 118,
+    "timer_transitions": 184320,
+    "sanitizers": [
+      "Windows ASan input/window/buffer",
+      "Windows UBSan input",
+      "Linux ASan/UBSan input/window/buffer",
+      "Linux LSan input/buffer"
+    ],
+    "scope": "No global new sanitizer or visual acceptance claim for private observer beyond exercised paths"
+  },
+  "engine_controls": {
+    "fixture": "Existing private CD32 M1P1 replay/reference, not M2P1 or mission victory",
+    "audio": "Native Amiga audio enabled with dummy device, not audible acceptance",
+    "controls": [
+      {
+        "name": "hold-runtime-0",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "3bc03d713a3356e9316ecfd07ddd5e978fccbd3e610a5fadd45f1961907f5215"
+      },
+      {
+        "name": "hold-runtime-1",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "f2250cc7135aeaf296e5de2acaf6bcc002495b7e6ab65380a3193f2d544b3dfd"
+      },
+      {
+        "name": "hold-runtime-5",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "c4380eb7f982aac2dc3352d1a0f92ecbb3269134948b6714ca66076aafa33eb7"
+      },
+      {
+        "name": "hold-runtime-irregular",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "92a68c55c787a93a0b5fc430711ecdd384bf279a42ad7b11eae122b8d8cd8cab"
+      },
+      {
+        "name": "hold-native-v3",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "15b9135c74c24e8de51b8b373a2f6d7106c9cb7378fcbbcc7cb5923d280803ea"
+      },
+      {
+        "name": "hold-classic-v3",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+        "report_sha256": "ab07d98538cf301d79c198fea50484c7de5921f05305d495c1858b95767494b1"
+      },
+      {
+        "name": "final-probe-on",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "8afe5e0acc32bed5584b5e3f6c6139bcf28deff5d08d760b92228b669b9a4099",
+        "report_sha256": "39b07a11c74a544070c58e92da73ab2fab32a4c0f4bd68c9cde738bb01865243"
+      },
+      {
+        "name": "final-probe-native",
+        "states": 1899,
+        "status": "PASS",
+        "executable_sha256": "8afe5e0acc32bed5584b5e3f6c6139bcf28deff5d08d760b92228b669b9a4099",
+        "report_sha256": "0e45e85a656c21b10b6e31e6ee994928ef939654847178c92c415ce29d2a33d3"
+      }
+    ]
+  },
+  "observer": {
+    "input_injection": false,
+    "automatic_exit": false,
+    "per_frame_file_io": false,
+    "buffer_limit_bytes": 8388608,
+    "observed": {
+      "schema": 2,
+      "records": 6760,
+      "dropped": 0,
+      "maps": 2,
+      "maps_dropped": 0,
+      "buffer_bytes": 6818856,
+      "internal_write_ns": 637800,
+      "internal_write_max_ns": 700,
+      "closed_at_ns": 736897064248000,
+      "shutdown_tail_may_be_unobserved": true,
+      "files_closed_ok": true
+    },
+    "successful_presents": 999,
+    "coverage": "COMPLETE_BUFFER",
+    "loaded_maps": [
+      {
+        "ns": 736872087338200,
+        "scene": 94,
+        "edition": "Amiga_CD",
+        "map": "mapm1",
+        "decoded_map_sha256": "beaa98ceb501a08a0cb710dde361b9d7a7be16c08a411c229b15d7f18d27b13f"
+      },
+      {
+        "ns": 736872088417800,
+        "scene": 186,
+        "edition": "Amiga_CD",
+        "map": "mapm1",
+        "decoded_map_sha256": "beaa98ceb501a08a0cb710dde361b9d7a7be16c08a411c229b15d7f18d27b13f"
+      }
+    ],
+    "native_off_presentations": 1901,
+    "native_off_world_intervals": 1898,
+    "buffer_stress": {
+      "windows": {
+        "schema": 2,
+        "records": 65536,
+        "dropped": 4464,
+        "maps": 1,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818856,
+        "internal_write_ns": 16146700,
+        "internal_write_max_ns": 41800,
+        "closed_at_ns": 736808624970400,
+        "shutdown_tail_may_be_unobserved": true,
+        "files_closed_ok": true
+      },
+      "linux": {
+        "schema": 2,
+        "records": 65536,
+        "dropped": 4464,
+        "maps": 1,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818816,
+        "internal_write_ns": 6695472,
+        "internal_write_max_ns": 260316,
+        "closed_at_ns": 3618024098,
+        "shutdown_tail_may_be_unobserved": true,
+        "files_closed_ok": true
+      }
+    },
+    "limitations": [
+      "SDL return timestamps are not display scanout or click-to-photon measurements",
+      "Camera coordinates are compositor parameters, not readback proof of distinct pixels",
+      "Input rejection/reset correlation does not by itself establish causality",
+      "Buffer loss or abnormal exit leaves uncovered intervals; never infer missing samples",
+      "Diagnostic code and existing engine diagnostics add overhead; compare equal configurations",
+      "Map marker follows native resource-loader return; not proof of mission/scene acceptance",
+      "Decoded-map SHA identifies loaded memory, not the compressed map file hash",
+      "Global and per-scene distributions include user pauses; inspect lifecycle markers and the timeline"
+    ],
+    "close_race": {
+      "windows": {
+        "schema": 2,
+        "records": 5,
+        "dropped": 0,
+        "maps": 0,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818856,
+        "internal_write_ns": 2600,
+        "internal_write_max_ns": 1200,
+        "closed_at_ns": 736848152031200,
+        "shutdown_tail_may_be_unobserved": true,
+        "files_closed_ok": true
+      },
+      "linux": {
+        "schema": 2,
+        "records": 7,
+        "dropped": 0,
+        "maps": 0,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818816,
+        "internal_write_ns": 520,
+        "internal_write_max_ns": 190,
+        "closed_at_ns": 3890960014,
+        "shutdown_tail_may_be_unobserved": true,
+        "files_closed_ok": true
+      }
+    },
+    "process_lifetime_storage": true,
+    "shutdown_tail_may_be_unobserved": true,
+    "instrumentation_environment_note": "A Windows component close-test launch outside vcvars could not find ASan DLL (0xc0000135); same binary passed inside existing vcvars. No install or global PATH change."
+  },
+  "catalog_correction": {
+    "initial_ci": "42b0f264 Linux failed catalog provenance, not green",
+    "exact_changes": [
+      "Source/Fodder.cpp SHA",
+      "Source/Fodder.hpp SHA",
+      "reachability/mode_references/6/line 527 to530"
+    ],
+    "platforms_poses_assets_equal": true,
+    "generator_check": "PASS",
+    "contract_tests": 8,
+    "h3_reference_modified": false
+  },
+  "preflight": {
+    "canonical_scroll_12": "PASS",
+    "canonical_scroll_8": "PASS",
+    "native_12": "PASS",
+    "independent_classic": "PASS",
+    "final_schema2_observer_12": "PASS",
+    "final_schema2_observer_8": "PASS",
+    "launcher_sha256": "8ed4e75dc48eee8bf32c7854c795496e90e29346bcd80aafdef658ebc83a7077",
+    "game_not_launched_by_preflight": true,
+    "execution_policy_unchanged": true
+  },
+  "copy": {
+    "staged": true,
+    "launch_ready": true,
+    "previous_v1_and_h4_pilot_untouched": true,
+    "commercial_data_and_binaries_private": true,
+    "technical_qualified": true,
+    "launchers_installed": true
+  },
+  "ci": {
+    "status": "PASS pertinent same-source Windows PR, Linux push and H6; duplicate Linux PR pending; Windows push canceled",
+    "commit": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+    "source_tree": "deaf07e3fc8e6cd88e68d2c29754ec4f0795b0f1",
+    "runs": [
+      {
+        "conclusion": "",
+        "databaseId": 50504409762,
+        "event": "pull_request",
+        "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+        "name": "linux-build",
+        "status": "in_progress"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 50504409769,
+        "event": "pull_request",
+        "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+        "name": "H6 - offline density review",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 50504409763,
+        "event": "pull_request",
+        "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+        "name": "Windows - modernization foundation",
+        "status": "completed"
+      },
+      {
+        "conclusion": "cancelled",
+        "databaseId": 50504398694,
+        "event": "push",
+        "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+        "name": "Windows - modernization foundation",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 50504398698,
+        "event": "push",
+        "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+        "name": "linux-build",
+        "status": "completed"
+      }
+    ],
+    "workflow_event_differences": "No test/build differences between push and PR; only notification/artifact conditions",
+    "windows_push": {
+      "status": "CANCELLED",
+      "duration_seconds": 3623,
+      "configured_timeout_minutes": 60,
+      "interrupted_step": "H6 - six-key batch publication and original Amiga H3",
+      "same_sha_pr_step": "PASS",
+      "manual_cancel_or_rerun": false
+    },
+    "h3": {
+      "each_os_phases": 11,
+      "each_os_canonical_states": 11361,
+      "pc_format_phases": 8,
+      "pc_format_states": 7956,
+      "amiga_the_one_phases": 3,
+      "amiga_the_one_states": 3405,
+      "pinned_reference": true,
+      "kills_home_and_was_drawn_mutations": true
+    },
+    "linux_sanitizers": {
+      "full_engine_asan_ubsan": "PASS",
+      "zero_findings": "PASS",
+      "lsan_public_demos": 29,
+      "active_publication_and_pause": "PASS",
+      "tsan_diagnostics_completed": true,
+      "global_optin_race_certification": false
+    },
+    "logs": {
+      "windows_sha256": "77dce56eecd17f6b20a0fb360edf05ba72becf7bbbd414aaf138065ff49cb03b",
+      "linux_sha256": "6722246740470e6a2b3a0c054c7c7ffdd06c546ca96373c583fbdcd9f7d1238c",
+      "raw_logs_private": true
+    }
+  },
+  "human": {
+    "scroll": "NOT ACCEPTED; reported stutter, cause still to measure",
+    "autofire": "PENDING real play after correction",
+    "audio": "PENDING",
+    "next": "Miguel runs LOG launcher for30-60s CD32 M2P1, closes normally and notifies; assistant analyses local logs"
+  },
+  "guarantees": {
+    "master_untouched": true,
+    "pr": 1,
+    "draft": true,
+    "merged": false,
+    "subagents": false,
+    "model_change": false,
+    "new_art": false,
+    "phase_b": false,
+    "native_16_9": false
+  },
+  "historical_local_snapshot": "scr60-review-corrections-local-20261219.json (unlaunched earlier observer prototype; preserved)"
+}

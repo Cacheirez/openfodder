@@ -99,14 +99,14 @@ def analyze(engine_log=None, probe=None):
         stationary += int(not changed)
         gaps.append(dict(end_ms=(b[1]-frames[0][1])/1e6, gap_ms=gap,
                          camera_changed=changed, epoch=b[-1]))
-    # Raw present calls include native publications absent from the temporal
-    # cost stream. Report that cadence separately, never call a temporal gap a
-    # screen freeze when another producer may have presented in between.
+    # The old event observer covers the native Fodder publication site only,
+    # not every FrameEnd (in particular not temporal presents). Report it
+    # separately: neither stream alone proves a freeze of the whole display.
     present = sorted(e[1] for e in events if e[0] == "present")
     result["cadence"] = dict(measured=True, units="milliseconds", publications=len(frames),
         temporal_stream_intervals=distribution(active),
         lifecycle_crossing_intervals=distribution(lifecycle),
-        all_present_return_intervals=distribution([(b-a)/1e6 for a,b in zip(present,present[1:])]),
+        native_site_present_return_intervals=distribution([(b-a)/1e6 for a,b in zip(present,present[1:])]),
         planned_camera_changes=changes, planned_camera_equal=stationary,
         temporal_gaps_over_33_334_ms=sum(t > 1000/30 for t in active),
         temporal_gaps_over_50_ms=sum(t > 50 for t in active),
@@ -116,6 +116,7 @@ def analyze(engine_log=None, probe=None):
         cost_sha256=sha(costs_path), event_sha256=sha(events_path),
         coverage="Probe only; no retrospective cadence attribution to an uninstrumented session.")
     result["limitations"].append("Old probe has no loaded-map/scene identity in each row; do not join scenes.")
+    result["limitations"].append("Old present events cover one native Fodder site, not every SDL FrameEnd.")
     return result
 
 

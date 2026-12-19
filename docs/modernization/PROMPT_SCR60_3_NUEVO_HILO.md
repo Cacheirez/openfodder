@@ -1,5 +1,7 @@
 # Prompt — continuar SCR60.3–4 desde 27670bf0
 
+> **Revisión posterior de Miguel, 19-12:** se reabrieron las correcciones por tirones, autofire perdido y duda de mapa. El estado vigente está en PLAN_TRABAJO/CONTINUIDAD y [corrector/registros](SCR60_INPUT_HOLD_Y_LOGS.md): motor42b0f264/procedenciac618c3fd, Sourcedeaf07e3…95b0f1, CI pertinente PASS y v2 habilitada; única siguiente es la captura LOG de Miguel indicada en el plan. LinuxPR duplicada aún en curso, Windowspush cancelado cubierto por PR del mismoSHA; no afirmar5/5. No volver a5493 ni reiniciar este prompt histórico; seguir la única tarea vigente y conservar todas las garantías.
+
 > **Actualización 19-12-2026:** este relevo de implementación es histórico. SCR60.3–4 están completados técnicamente en`5493f8f7`/Source`12b0f415…8f316`, con CI pertinente y controles PASS. **No reiniciar estas tareas ni otro hito:** la única siguiente tarea del plan es la valoración de Miguel. Copia independiente habilitada; [guía](REVISION_SCR60_CD32.md) e [informe](SCR60_4_CUALIFICACION.md). La consulta final confirmó CI5/5PASS también en el Linux push antes pendiente. Las instrucciones anteriores de este documento se conservan como historia.
 
 
