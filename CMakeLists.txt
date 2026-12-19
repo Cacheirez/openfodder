@@ -172,7 +172,7 @@ if(Python3_Interpreter_FOUND)
     set(_hd_window_fixture "${CMAKE_CURRENT_BINARY_DIR}/hd_window_fixture.cpp")
     add_custom_command(OUTPUT "${_hd_window_fixture}"
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/modernization/build_hd_window_fixture.py" --emit "${_hd_window_fixture}"
-        DEPENDS tools/modernization/build_hd_window_fixture.py Source/WindowHD.cpp
+        DEPENDS tools/modernization/build_hd_window_fixture.py tools/modernization/check_final_timer_equivalence.py Source/WindowHD.cpp
             docs/modernization/evidence/soldier-coverage-matrix.json
             docs/modernization/evidence/soldier-catalog.json VERBATIM)
     add_executable(openfodder_hd_window_tests "${_hd_window_fixture}")
@@ -413,6 +413,17 @@ endif()
     Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)
   target_include_directories(openfodder_visual_motion_plan_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
   add_test(NAME mission_visual_motion_plan COMMAND $<TARGET_FILE:openfodder_visual_motion_plan_tests>)
+  # These differential fixtures use assert even in a Release CI build.
+  foreach(_scr60_test IN ITEMS openfodder_visual_selection_tests openfodder_visual_runtime_loop_tests
+      openfodder_visual_motion_tests openfodder_visual_motion_plan_tests)
+    if(TARGET ${_scr60_test})
+      if(MSVC)
+        target_compile_options(${_scr60_test} PRIVATE /UNDEBUG)
+      else()
+        target_compile_options(${_scr60_test} PRIVATE -UNDEBUG)
+      endif()
+    endif()
+  endforeach()
 
 add_executable(openfodder_visual_sdl_tests tools/modernization/test_visual_sdl.cpp
     Source/Amiga/dernc_bounded.cpp Source/Amiga/dernc.cpp)

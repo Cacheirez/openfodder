@@ -380,6 +380,7 @@ bool cWindow::StageMissionVisual(cSurface* surface){
         !g_Fodder->mInterruptCallback && !surface->isPaletteAdjusting() && !g_Fodder->mParams->mDemoRecord &&
         window.scene==1 && window.fit && window.transform && window.alternate && !window.mouseLocked;
     if(!eligible || mMissionNativeInputRequested.exchange(false)){ResetMissionVisual();return false;}
+    if(MissionHDRendererRejection(mRenderer)){ResetMissionVisual();return false;}
     try {
         auto frame=surface->SealRecordedMission(g_Fodder->mSurfaceFinal);
         if(!frame){ResetMissionVisual();return false;}

@@ -1,9 +1,19 @@
 """Emit the actual Window HD method with SDL software and controlled scene inputs."""
 from pathlib import Path
 import argparse, json
+from check_final_timer_equivalence import function
 ROOT=Path(__file__).resolve().parents[2]
 def build():
-    method=(ROOT/'Source/WindowHD.cpp').read_text().split('static const char* MissionHDRendererRejection',1)[1]
+    source=(ROOT/'Source/WindowHD.cpp').read_text()
+    # Extract the five actual legacy HD methods, including their shared loader.
+    # The opt-in coordinator has its own real-method/runtime tests; it must not
+    # silently become part of this fixture's deliberately smaller Window stub.
+    method='\n'.join(function(source,sig,preserve_audit=True) for sig in (
+        'static std::shared_ptr<const openfodder::OrderedSoldierRegistry> MissionOrderedRegistry(',
+        'static const char* MissionHDRendererRejection(',
+        'openfodder::MissionHDInput cWindow::PrepareMissionHD(',
+        'int cWindow::RenderSealedMissionHD(',
+        'int cWindow::TryRenderMissionHD('))
     matrix=json.loads((ROOT/'docs/modernization/evidence/soldier-coverage-matrix.json').read_text())
     tables=[]
     for platform in ('PC','Amiga'):
@@ -92,7 +102,7 @@ struct cFodder {
 struct cWindow {SDL_Renderer* mRenderer=nullptr;int TryRenderMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&);
     MissionHDInput PrepareMissionHD(cSurface*,const SealedMissionFrame&);
     int RenderSealedMissionHD(cSurface*,const SDL_FRect&,const SDL_FRect&,const MissionHDInput&);};
-'''+'static const char* MissionHDRendererRejection'+method+r'''
+'''+method+r'''
 static void env(const char* k,const char* v){
 #ifdef _WIN32
     _putenv_s(k,v);
