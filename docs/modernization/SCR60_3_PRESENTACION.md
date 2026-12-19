@@ -1,4 +1,17 @@
-# SCR60.3 — presentación reversible (en curso)
+# SCR60.3 — presentación reversible (completado técnico)
+
+## Integración 19-12 — puerta técnica superada
+
+`18510d08` conecta la publicación SDL al hilo principal, fuera de `mSurfaceMtx`; `480e336f` corrige el arnés HD y conserva el guard de configuración del renderer. Las notas del 17-12 que siguen describen el componente previo, no el estado actual. La opción sigue siendo opt-in (`OPENFODDER_SCR60_VISUAL=1`); OFF conserva H4 nativo y el modo clásico independiente.
+
+La preparación bajo el mutex verifica el ámbito nativo, conserva dos extremos con arte propio y copia solo RGB/UI/metadatos transitorios. Libera el frame transitorio y sus alias antes de desbloquear. El consumidor usa esa propiedad y un permiso acotado, sin leer mundo/catálogos ni ejecutar eventos, ticks, ack, órdenes o sonidos. En pruebas, el coordinador real conserva un único ack/eventos/Cycle/Restore donde corresponden según la ruta nativa. Los plazos de producción no se sustituyen por la secuencia de estrés de los unit tests.
+
+La entrada física usa la imagen confirmada. La selección izquierda conserva identidad de escena/slot/generación y la misma acción/prioridad nativa; ante ambigüedad bloquea la pulsación hasta soltar y solicita imagen nativa. El disparo derecho conserva intención de suelo. Panel/cursor y cámara lógica mantienen sus coordenadas nativas. Las traslaciones solo afectan a comandos HD cualificados, terrestres, íntegros y compatibles; cuerpo/sombra independiente se congelan juntos si no se acredita el vínculo. Pose, dirección, altura, orden, Save/Restore y escrituras de cero/igual color/OR siguen discretos y nativos. No se pinta HD sobre una captura clásica final.
+
+Los recursos desconocidos/no verificables y los fallos reales de SDL/asignación provocan rechazo y recuperación clásica completa; no se convierten en ausencia de arte. Las transiciones de paleta negra y la falta de pareja temporal son indisponibilidad legítima, con imagen nativa. No hay bancos, firmas ni arte nuevos.
+
+[Resultados locales](evidence/scr60-3-runtime-integration-20261219.json): 16 controles Windows/Linux OFF/ON × 0/1/5/irregular, 1.899 estados exactos cada uno; control8× final por sistema; selección27.500, coordinador128 y oráculo de traslaciones10.223.616 píxeles por sistema. Sanitizadores pertinentes PASS. Audio Amiga activo:271 llamadas de música/FX idénticas N0/N5 en ambos sistemas. El replay termina por agotamiento de entrada, no victoria. La observación normal M2P1 con tres movimientos de ratón registra94 imágenes intermedias/9posiciones de cámara y pausa congelada; SDL dummy/software no acredita pantalla real ni audio audible. **SCR60.3 COMPLETADO TÉCNICO:** `480e336f`/Source`18894e2e…ece9f`, [CI5/5 PASS](evidence/scr60-3-ci-480e336f-20261219.json). SCR60.4 pasa a única tarea activa autorizada; revisión de Miguel al terminar4.
+
 
 17-12-2026. SCR60.1–4 autorizados. Este avance prepara componentes puros; **no activa 60 Hz en juego ni cierra SCR60.3**. El piloto aceptado sigue disponible. [Alcance](PROPUESTA_SCROLL_VISUAL_60HZ.md), [datos retenidos](SCR60_2_DATOS_RETENIDOS.md).
 
