@@ -47,6 +47,7 @@ cWindow::cWindow() {
 
 cWindow::~cWindow() {
 
+    ResetMissionVisual();
 	SDL_DestroyRenderer( mRenderer );
 	SDL_DestroyWindow( mWindow );
 

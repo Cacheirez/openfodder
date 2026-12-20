@@ -101,6 +101,7 @@ int main(int argc,char** argv){try{
     // Optimized raster must match the independent scalar oracle at each output
     // centre, including noninteger scaling, crops, UI and subcell HD samples.
     size_t rasterSamples=0;
+    PresentationTarget reusedRaster;
     for(unsigned density:{1u,8u,12u})for(double fraction:{0.,.125,.5,.875}){
         image.world.density=density;image.world.cells[n].resize(density*density,0xabcdef);
         for(size_t sub=0;sub<density*density;++sub)image.world.cells[n][sub]=uint32_t(0x10203*sub);
@@ -110,6 +111,10 @@ int main(int argc,char** argv){try{
         for(const auto& crop:{ScreenRect{16,16,320,225},ScreenRect{70.25,70.5,23.5,19.25}}){
             const size_t width=157,height=113;
             const auto raster=RasterizeMissionVisualImage(image,crop,width,height);
+            const auto priorStorage=reusedRaster.pixels.data();
+            RasterizeMissionVisualImageInto(image,crop,width,height,reusedRaster);
+            require(reusedRaster.pixels==raster.pixels,"reused raster differs");
+            require(!priorStorage || reusedRaster.pixels.data()==priorStorage,"same-size raster allocated again");
             for(size_t y=0;y<height;++y)for(size_t x=0;x<width;++x){
                 const auto expected=image.sample(crop.x+(x+.5)*crop.w/width,crop.y+(y+.5)*crop.h/height);
                 require(raster.pixels[y*width+x]==expected,"optimized raster differs from scalar oracle");++rasterSamples;
@@ -117,6 +122,15 @@ int main(int argc,char** argv){try{
         }
     }
     auto reject=[&](auto action){mustReject(action);++rejections;};
+    for(auto size:{std::pair<size_t,size_t>{640,450},{320,225}}){
+        const ScreenRect crop{16,16,320,225};
+        RasterizeMissionVisualImageInto(image,crop,size.first,size.second,reusedRaster);
+        for(size_t y=0;y<size.second;++y)for(size_t x=0;x<size.first;++x){
+            require(reusedRaster.pixels[y*size.first+x]==image.sample(
+                crop.x+(x+.5)*crop.w/size.first,crop.y+(y+.5)*crop.h/size.second),"resized raster differs from scalar oracle");
+            ++rasterSamples;
+        }
+    }
     auto detached=CaptureMissionVisualScreen(f);
     const auto splitScreen=PrepareMissionVisualLayers(f,64,64).screen;
     require(detached.size()==splitScreen.size(),"transient UI size differs");

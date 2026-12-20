@@ -353,6 +353,9 @@ struct cWindow::MissionVisualRuntime {
     openfodder::MissionVisualScope parent;
     std::shared_ptr<openfodder::MissionVisualGate> gate;
     openfodder::PresentationTarget native;
+    openfodder::PresentationTarget raster;
+    openfodder::MissionVisualTexture nativeTexture,visualTexture;
+    bool nativeTextureDirty=true;
     std::map<size_t,openfodder::MissionScreenWrite> screen;
     openfodder::MissionWindowInput window;
     openfodder::MissionVisualRoster nativeRoster;
@@ -452,7 +455,7 @@ bool cWindow::StageMissionVisual(cSurface* surface){
         // transient frame disappears. Scope permission keeps the original IDs.
         if(!openfodder::SameVisualScope(*plan.second,*frame))throw std::invalid_argument("visual native lineage");
         r.parent=scope;r.gate=std::move(gate);r.window=window;
-        r.native=frame->classic;r.screen=openfodder::CaptureMissionVisualScreen(*frame);
+        r.native=frame->classic;r.nativeTextureDirty=true;r.screen=openfodder::CaptureMissionVisualScreen(*frame);
         r.nativeRoster=g_Fodder->CaptureMissionVisualRoster();
         r.unitTesting=g_Fodder->mStartParams->mUnitTesting;
         r.testRepeats=cSurface::MissionPresentationRepeats(r.unitTesting);r.ready=true;
@@ -491,16 +494,13 @@ void cWindow::PresentMissionVisual(bool extra){
     const SDL_FRect dst{float(fit.x),float(fit.y),float(fit.w),float(fit.h)},src{16,16,float(crop.w),float(crop.h)};
     auto transform=openfodder::ScreenTransform::FromDraw(ww,wh,pw,ph,crop,{dst.x,dst.y,dst.w,dst.h});
     if(!transform.valid)return;
-    struct Texture{SDL_Texture* p=nullptr;~Texture(){if(p)SDL_DestroyTexture(p);}} native;
     bool failed=false,visual=false;
     openfodder::MissionVisualInput input;input.screen=transform;input.scene=r.parent.stamp.scene;
     input.epoch=epoch;input.inputScene=1;input.expiresNs=permit.expiresNs;
     try {
-        native.p=SDL_CreateTexture(mRenderer,SDL_PIXELFORMAT_XRGB8888,SDL_TEXTUREACCESS_STATIC,int(r.native.width),int(r.native.height));
-        if(!native.p || !SDL_SetTextureBlendMode(native.p,SDL_BLENDMODE_NONE) ||
-           !SDL_SetTextureScaleMode(native.p,SDL_SCALEMODE_NEAREST) ||
-           !SDL_UpdateTexture(native.p,nullptr,r.native.pixels.data(),int(r.native.stride*4)))
+        if(r.nativeTextureDirty && !r.nativeTexture.upload(mRenderer,r.native))
             throw std::runtime_error("visual native recovery texture");
+        r.nativeTextureDirty=false;
         const auto& base=plan.alpha>=1?plan.second:plan.first;
         const auto& stamp=base->temporal->stamp;const auto& art=r.endpoints.at(stamp.producer);
         const auto motion=openfodder::PrepareMissionVisualMotion(*base,*plan.second,
@@ -520,8 +520,9 @@ void cWindow::PresentMissionVisual(bool extra){
                 return found->second;
             },64u*1024u*1024u,art.terrain.pixels?&art.terrain:nullptr,&displacement);
         image.screen=r.screen;
-        auto pixels=openfodder::RasterizeMissionVisualImage(image,crop,size_t(std::ceil(dst.w)),size_t(std::ceil(dst.h)));
-        const auto result=openfodder::DrawMissionVisualSDL(mRenderer,pixels,dst,native.p,src,permit,*r.gate,epoch,VisualNow);
+        openfodder::RasterizeMissionVisualImageInto(image,crop,size_t(std::ceil(dst.w)),size_t(std::ceil(dst.h)),r.raster);
+        const auto& pixels=r.raster;
+        const auto result=openfodder::DrawMissionVisualSDL(mRenderer,pixels,dst,r.nativeTexture.value,src,permit,*r.gate,epoch,VisualNow,&r.visualTexture);
         if(result==openfodder::MissionVisualDraw::Skipped)return;
         if(result==openfodder::MissionVisualDraw::Failed)throw std::runtime_error("visual SDL recovery failed");
         visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;
@@ -540,8 +541,8 @@ void cWindow::PresentMissionVisual(bool extra){
         input.visualMapX=visual?plan.mapX:camera.mapX;input.visualMapY=visual?plan.mapY:camera.mapY;
     }catch(const openfodder::TemporalUnavailable&){
         ++r.unavailable;
-        if(!native.p || !openfodder::MissionVisualPermitCurrent(permit,r.gate->snapshot(),epoch,VisualNow()) ||
-           !SDL_RenderClear(mRenderer) || !SDL_RenderTexture(mRenderer,native.p,&src,&dst)){
+        if(!r.nativeTexture.value || !openfodder::MissionVisualPermitCurrent(permit,r.gate->snapshot(),epoch,VisualNow()) ||
+           !SDL_RenderClear(mRenderer) || !SDL_RenderTexture(mRenderer,r.nativeTexture.value,&src,&dst)){
             mMissionVisualFailed=true;InvalidateScreenTransform();ResetMissionVisual();return;
         }
         input.visual=true;input.roster=r.nativeRoster;

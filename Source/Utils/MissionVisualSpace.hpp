@@ -140,8 +140,9 @@ inline MissionVisualImage ComposeMissionVisualImage(const MissionFrame& frame,do
 }
 // Bounded scratch lookups are borrowed only inside this call. No pointer escapes
 // or survives a move of image. The scalar sampler above remains the oracle.
-inline PresentationTarget RasterizeMissionVisualImage(const MissionVisualImage& image,
-        const ScreenRect& crop,size_t width,size_t height,size_t maxBytes=64u*1024u*1024u) {
+inline void RasterizeMissionVisualImageInto(const MissionVisualImage& image,
+        const ScreenRect& crop,size_t width,size_t height,PresentationTarget& result,
+        size_t maxBytes=64u*1024u*1024u) {
     const auto& bg=image.world.background;const size_t w=bg.width,h=bg.height;
     const unsigned d=image.world.density;
     if(!w||!h||w>4096||h>4096||bg.stride!=w||bg.pixels.size()!=w*h||
@@ -179,7 +180,7 @@ inline PresentationTarget RasterizeMissionVisualImage(const MissionVisualImage& 
         columns[x]={size_t(source),size_t(target),
             std::min(size_t((source-std::floor(source))*d),size_t(d-1)),target<image.skipX};
     }
-    PresentationTarget result;result.destination=bg.destination;
+    result.destination=bg.destination;
     result.width=width;result.height=height;result.stride=width;result.pixels.resize(width*height);
     auto output=result.pixels.data();const auto indices=image.indices->data();
     for(size_t y=0;y<height;++y){
@@ -199,6 +200,11 @@ inline PresentationTarget RasterizeMissionVisualImage(const MissionVisualImage& 
             else *output++=bg.pixels[n];
         }
     }
+}
+inline PresentationTarget RasterizeMissionVisualImage(const MissionVisualImage& image,
+        const ScreenRect& crop,size_t width,size_t height,size_t maxBytes=64u*1024u*1024u) {
+    PresentationTarget result;
+    RasterizeMissionVisualImageInto(image,crop,width,height,result,maxBytes);
     return result;
 }
 } // namespace openfodder

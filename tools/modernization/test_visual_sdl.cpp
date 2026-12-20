@@ -99,6 +99,47 @@ int main(){try{
             "clip constrained supposedly complete recovery");++rejections;
         require(SDL_SetRenderClipRect(renderer,nullptr),"reset clip");
     }
+    {
+        MissionVisualTexture cached;
+        size_t previousWidth=0,sequence=0;
+        for(size_t width:{640u,640u,320u,320u,640u}){
+            calls=failAt=secondFail=0;
+            auto image=ComposeMissionVisualImage(frame,64+double(sequence++)/8,16.5,1,keep);
+            auto pixels=RasterizeMissionVisualImage(image,{16,16,320,225},width,width*450/640);
+            require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now)==MissionVisualDraw::Visual,
+                "uncached resize oracle");
+            const auto expected=read(renderer);
+            calls=0;
+            require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now,&cached)==MissionVisualDraw::Visual,
+                "cached visual draw");
+            require(calls==(width==previousWidth?2:5),"texture allocation was not reused or resized");
+            require(read(renderer)==expected&&live==1,"cached pixels differ or texture leaked");
+            previousWidth=width;samples+=expected.size();
+        }
+        auto image=ComposeMissionVisualImage(frame,64.5,16.5,1,keep);
+        auto pixels=RasterizeMissionVisualImage(image,{16,16,320,225},640,450);
+        for(int failure:{1,2}){
+            calls=failAt=secondFail=0;
+            require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now,&cached)==MissionVisualDraw::Visual,
+                "cached recovery preparation");
+            calls=0;failAt=failure;
+            require(DrawMissionVisualSDL(renderer,pixels,destination,classic,source,permit,gate,7,now,&cached)==MissionVisualDraw::ClassicRecovered,
+                "cached upload/draw failure not recovered");
+            require(read(renderer)==expectedClassic,"cached failure left partial output");++rejections;
+        }
+        auto otherSurface=SDL_CreateSurface(640,450,SDL_PIXELFORMAT_XRGB8888);
+        require(bool(otherSurface),"second surface");
+        auto otherRenderer=SDL_CreateSoftwareRenderer(otherSurface);
+        require(bool(otherRenderer),"second renderer");
+        calls=failAt=secondFail=0;
+        require(DrawMissionVisualSDL(otherRenderer,pixels,destination,nullptr,source,permit,gate,7,now,&cached)==MissionVisualDraw::Visual,
+            "renderer change did not recreate texture");
+        auto expected=pixels.pixels;for(auto& v:expected)v&=0xffffffu;
+        require(calls==5&&live==1&&read(otherRenderer)==expected,"renderer change pixels or ownership");
+        cached.reset();
+        SDL_DestroyRenderer(otherRenderer);SDL_DestroySurface(otherSurface);
+    }
+    require(live==0,"scene release leaked cached texture");
     SDL_DestroyTexture(classic);SDL_DestroyRenderer(renderer);SDL_DestroySurface(surface);
     std::cout<<"PASS visual SDL: "<<samples<<" pixels, "<<rejections<<" rejections/recoveries, no live textures\n";return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL visual SDL: "<<e.what()<<'\n';return 1;}}

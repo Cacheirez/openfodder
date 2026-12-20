@@ -5,6 +5,35 @@
 #include <SDL3/SDL.h>
 namespace openfodder {
 enum class MissionVisualDraw { Skipped, Visual, ClassicRecovered, Failed };
+// Main-thread resources, owned by the scene and released before its renderer.
+// Only the allocation is reused; every visual image still uploads its pixels.
+struct MissionVisualTexture {
+    SDL_Texture* value=nullptr;
+    SDL_Renderer* renderer=nullptr;
+    size_t width=0,height=0;
+    MissionVisualTexture()=default;
+    MissionVisualTexture(const MissionVisualTexture&)=delete;
+    MissionVisualTexture& operator=(const MissionVisualTexture&)=delete;
+    ~MissionVisualTexture(){reset();}
+    void reset(){
+        if(value)SDL_DestroyTexture(value);
+        value=nullptr;renderer=nullptr;width=height=0;
+    }
+    bool upload(SDL_Renderer* target,const PresentationTarget& pixels){
+        if(!value || renderer!=target || width!=pixels.width || height!=pixels.height){
+            reset();
+            value=SDL_CreateTexture(target,SDL_PIXELFORMAT_XRGB8888,
+                SDL_TEXTUREACCESS_STREAMING,int(pixels.width),int(pixels.height));
+            if(!value || !SDL_SetTextureBlendMode(value,SDL_BLENDMODE_NONE) ||
+               !SDL_SetTextureScaleMode(value,SDL_SCALEMODE_NEAREST)){reset();return false;}
+            renderer=target;width=pixels.width;height=pixels.height;
+        }
+        if(!SDL_UpdateTexture(value,nullptr,pixels.pixels.data(),int(pixels.stride*sizeof(uint32_t)))){
+            reset();return false;
+        }
+        return true;
+    }
+};
 // CPU composition/rasterization precedes this call, outside the simulation
 // mutex. No world, Surface, registry, input, event, tick or acknowledgement here.
 // The caller presents only Visual/ClassicRecovered, then confirms its token.
@@ -12,7 +41,8 @@ inline MissionVisualDraw DrawMissionVisualSDL(SDL_Renderer* renderer,
         const PresentationTarget& pixels,const SDL_FRect& destination,
         SDL_Texture* classic,const SDL_FRect& classicSource,
         const MissionVisualPermit& permit,const MissionVisualGate& gate,
-        uint64_t windowEpoch,const std::function<uint64_t()>& now) {
+        uint64_t windowEpoch,const std::function<uint64_t()>& now,
+        MissionVisualTexture* reusable=nullptr) {
     auto allowed=[&]{return MissionVisualPermitCurrent(permit,gate.snapshot(),windowEpoch,now());};
     if(!allowed())return MissionVisualDraw::Skipped;
     float sx=0,sy=0;int lw=0,lh=0,ow=0,oh=0;SDL_Rect viewport{};
@@ -39,18 +69,9 @@ inline MissionVisualDraw DrawMissionVisualSDL(SDL_Renderer* renderer,
        !ScreenTransform::RectValid({destination.x,destination.y,destination.w,destination.h}) ||
        !ScreenTransform::RectValid({classicSource.x,classicSource.y,classicSource.w,classicSource.h}))
         return fallback();
-    // Keep ownership local, including every early return/failure. The native
-    // fallback texture is borrowed only during this main-thread call.
-    struct Texture {
-        SDL_Texture* value=nullptr;
-        ~Texture(){if(value)SDL_DestroyTexture(value);}
-    } texture;
-    texture.value=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_XRGB8888,
-        SDL_TEXTUREACCESS_STATIC,int(pixels.width),int(pixels.height));
-    if(!texture.value || !SDL_SetTextureBlendMode(texture.value,SDL_BLENDMODE_NONE) ||
-       !SDL_SetTextureScaleMode(texture.value,SDL_SCALEMODE_NEAREST) ||
-       !SDL_UpdateTexture(texture.value,nullptr,pixels.pixels.data(),int(pixels.stride*sizeof(uint32_t))))
-        return fallback();
+    MissionVisualTexture temporary;
+    auto& texture=reusable?*reusable:temporary;
+    if(!texture.upload(renderer,pixels))return fallback();
     // A producer can finish while CPU/SDL prepare the image. Never issue an old
     // pair under a newly fabricated native identity, epoch or scene.
     if(!allowed())return MissionVisualDraw::Skipped;
