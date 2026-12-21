@@ -32,8 +32,26 @@ static bool clear(SDL_Renderer*r){return !fail()&&SDL_RenderClear(r);}
 #undef SDL_UpdateTexture
 #undef SDL_RenderTexture
 #undef SDL_RenderClear
+static int shaderFlushCalls=0,shaderFailFlush=0,shaderSilentFlush=0;
+static bool shaderFailMap=false,shaderFailDraw=false;
+static void* shaderMap(SDL_GPUDevice*d,SDL_GPUTransferBuffer*b,bool cycle){
+    return shaderFailMap?nullptr:SDL_MapGPUTransferBuffer(d,b,cycle);
+}
+static bool shaderFill(SDL_Renderer*r,const SDL_FRect*rect){return !shaderFailDraw&&SDL_RenderFillRect(r,rect);}
+static bool shaderFlush(SDL_Renderer*r){
+    const int call=++shaderFlushCalls;if(call==shaderFailFlush)return false;
+    const bool ok=SDL_FlushRenderer(r);if(call==shaderSilentFlush)SDL_SetError("injected shader pipeline failure");return ok;
+}
+#define SDL_MapGPUTransferBuffer shaderMap
+#define SDL_RenderFillRect shaderFill
+#define SDL_FlushRenderer shaderFlush
+#include "Utils/MissionVisualShaderSDL.hpp"
+#undef SDL_MapGPUTransferBuffer
+#undef SDL_RenderFillRect
+#undef SDL_FlushRenderer
 static std::vector<uint32_t> read(SDL_Renderer*r){
-    auto s=SDL_RenderReadPixels(r,nullptr);require(bool(s),"readback");
+    auto s=SDL_RenderReadPixels(r,nullptr);
+    require(bool(s),"readback");
     auto c=SDL_ConvertSurface(s,SDL_PIXELFORMAT_XRGB8888);require(bool(c),"readback format");
     std::vector<uint32_t> out;
     for(int y=0;y<c->h;++y)for(int x=0;x<c->w;++x)
@@ -140,6 +158,84 @@ int main(){try{
         SDL_DestroyRenderer(otherRenderer);SDL_DestroySurface(otherSurface);
     }
     require(live==0,"scene release leaked cached texture");
-    SDL_DestroyTexture(classic);SDL_DestroyRenderer(renderer);SDL_DestroySurface(surface);
+#ifdef _WIN32
+    if(std::getenv("OPENFODDER_TEST_SHADER")){
+        require(SDL_Init(SDL_INIT_VIDEO),"shader video init");
+        const bool quick=std::getenv("OPENFODDER_TEST_SHADER_QUICK")!=nullptr;
+        for(auto size:{std::pair<int,int>{640,450},{960,675},{1536,1080},{992,698},{1920,1350}}){
+        if(quick && size.first!=640)continue;
+        auto window=SDL_CreateWindow("SCR60 integer shader oracle",size.first,size.second,SDL_WINDOW_HIDDEN);
+        require(bool(window),"shader oracle window");
+        const auto props=SDL_CreateProperties();
+        require(SDL_SetStringProperty(props,SDL_PROP_RENDERER_CREATE_NAME_STRING,"gpu") &&
+            SDL_SetPointerProperty(props,SDL_PROP_RENDERER_CREATE_WINDOW_POINTER,window) &&
+            SDL_SetBooleanProperty(props,SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN,true),"shader renderer properties");
+        auto gpuRenderer=SDL_CreateRendererWithProperties(props);SDL_DestroyProperties(props);
+        if(!gpuRenderer)throw std::runtime_error(std::string("shader renderer: ")+SDL_GetError());
+        require(MissionVisualShaderAvailable(gpuRenderer),"DXIL renderer unavailable");
+        std::cout<<"Shader oracle renderer: "<<SDL_GetRendererName(gpuRenderer)<<'\n';
+        auto fallback=SDL_CreateTexture(gpuRenderer,SDL_PIXELFORMAT_XRGB8888,SDL_TEXTUREACCESS_STATIC,352,364);
+        require(fallback && SDL_UpdateTexture(fallback,nullptr,frame.classic.pixels.data(),352*4) &&
+            SDL_SetTextureScaleMode(fallback,SDL_SCALEMODE_NEAREST),"shader fallback texture");
+        SDL_ClearError();
+        require(SDL_RenderClear(gpuRenderer) && SDL_RenderTexture(gpuRenderer,fallback,&source,&destination),"GPU renderer native control");
+        const auto nativeControl=read(gpuRenderer);
+        if(*SDL_GetError())std::cerr<<"GPU native control error: "<<SDL_GetError()<<'\n';
+        if(size.first==640)require(nativeControl==expectedClassic,"GPU renderer native control differs before custom shader");
+        {
+            MissionVisualShader gpu;
+            for(unsigned density:{1u,8u,12u})for(double fraction:{0.,.125,.5,.875}){
+                if(quick && (density!=1 || fraction!=0))continue;
+                auto image=ComposeMissionVisualImage(frame,64+fraction,16+fraction,density,keep);
+                for(size_t n:{size_t(90*352+100),size_t(90*352+101)}){
+                    auto& cell=image.world.cells[n];cell.resize(density*density);
+                    for(size_t i=0;i<cell.size();++i)cell[i]=uint32_t(i*12345+0x50201);
+                }
+                image.screen[90*352+100]={255,32};image.screen[91*352+100]={0,0};
+                image.screen[91*352+101]={255,0};
+                { // A fresh hidden renderer per size: SDL GPU resizes its backbuffer only on visible Present.
+                    int ow=0,oh=0;require(SDL_GetRenderOutputSize(gpuRenderer,&ow,&oh)&&ow==size.first&&oh==size.second,"shader output size");
+                    const ScreenRect crop{16,16,320,225};const auto fit=ScreenTransform::FitSource(ow,oh,crop);
+                    const SDL_FRect dst{float(fit.x),float(fit.y),float(fit.w),float(fit.h)};
+                    std::fprintf(stderr,"Shader oracle case: density=%u fraction=%.9g output=%dx%d\n",density,fraction,ow,oh);
+                    SDL_ClearError();
+                    require(DrawMissionVisualShader(gpuRenderer,image,crop,dst,fallback,source,permit,gate,7,now,gpu)==MissionVisualDraw::Visual,"shader draw rejected");
+                    const bool flushed=SDL_FlushRenderer(gpuRenderer);
+                    const auto flushError=std::string(SDL_GetError());
+                    if(!flushed || !flushError.empty())throw std::runtime_error("shader flush: "+flushError);
+                    const auto output=read(gpuRenderer);size_t mismatches=0;
+                    if(*SDL_GetError())std::cerr<<"Shader SDL error: "<<SDL_GetError()<<'\n';
+                    for(int y=0;y<oh;++y)for(int x=0;x<ow;++x){uint32_t wanted=0;
+                        if(x+.5>=dst.x && x+.5<dst.x+dst.w && y+.5>=dst.y && y+.5<dst.y+dst.h)
+                            wanted=image.sample(crop.x+(x+.5-dst.x)*crop.w/dst.w,crop.y+(y+.5-dst.y)*crop.h/dst.h)&0xffffffu;
+                        if(output[y*ow+x]!=wanted){
+                            if(mismatches<4)std::cerr<<"at "<<x<<','<<y<<" expected="<<wanted<<" actual="<<output[y*ow+x]<<'\n';
+                            ++mismatches;
+                        }
+                    }
+                    if(mismatches)std::cerr<<"Shader mismatch "<<density<<'x'<<' '<<fraction<<' '<<ow<<'x'<<oh<<" pixels="<<mismatches<<'\n';
+                    require(!mismatches,"shader differs from scalar oracle");samples+=output.size();
+                    if(density==1 && fraction==0 && ow==640){
+                        for(int failure=0;failure<5;++failure){
+                            auto corrupt=image;if(failure==0)corrupt.indices.reset();
+                            shaderFailMap=failure==1;shaderFailDraw=failure==2;
+                            shaderFlushCalls=0;shaderFailFlush=failure==3?2:0;shaderSilentFlush=failure==4?2:0;
+                            require(DrawMissionVisualShader(gpuRenderer,corrupt,crop,dst,fallback,source,permit,gate,7,now,gpu)==MissionVisualDraw::ClassicRecovered,
+                                "shader failure did not recover complete native image");
+                            shaderFailMap=shaderFailDraw=false;shaderFailFlush=shaderSilentFlush=0;
+                            require(read(gpuRenderer)==nativeControl,"shader recovery left partial output");++rejections;
+                        }
+                        gate.invalidate();const auto frames=gpu.frames;
+                        require(DrawMissionVisualShader(gpuRenderer,image,crop,dst,fallback,source,permit,gate,7,now,gpu)==MissionVisualDraw::Skipped && gpu.frames==frames,
+                            "stale shader scope published an image");gate.publish(scope);++rejections;
+                    }
+                }
+            }
+        }
+        SDL_DestroyTexture(fallback);SDL_DestroyRenderer(gpuRenderer);SDL_DestroyWindow(window);
+        }
+    }
+#endif
+    SDL_DestroyTexture(classic);SDL_DestroyRenderer(renderer);SDL_DestroySurface(surface);SDL_Quit();
     std::cout<<"PASS visual SDL: "<<samples<<" pixels, "<<rejections<<" rejections/recoveries, no live textures\n";return 0;
 }catch(const std::exception& e){std::cerr<<"FAIL visual SDL: "<<e.what()<<'\n';return 1;}}

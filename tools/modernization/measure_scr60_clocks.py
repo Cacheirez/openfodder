@@ -191,15 +191,21 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
         hd=replace_once(hd,'        auto image=openfodder::ComposeMissionVisualImage(',
             '        const auto composeStart=VisualNow();\n        auto image=openfodder::ComposeMissionVisualImage(')
         hd=replace_once(hd,'        image.screen=r.screen;',
-            '        Scr60Cost("compose",composeStart);\n        image.screen=r.screen;\n        const auto rasterStart=VisualNow();')
-        hd=replace_once(hd,'        const auto result=openfodder::DrawMissionVisualSDL(',
-            '        Scr60Cost("raster",rasterStart);\n        const auto uploadStart=VisualNow();\n        const auto result=openfodder::DrawMissionVisualSDL(')
-        hd=replace_once(hd,'        if(result==openfodder::MissionVisualDraw::Skipped)return;',
-            '        Scr60Cost("upload_draw",uploadStart);\n        if(result==openfodder::MissionVisualDraw::Skipped)return;')
+            '        Scr60Cost("compose",composeStart);\n        image.screen=r.screen;')
+        hd=replace_once(hd,'            result=openfodder::DrawMissionVisualShader(',
+            '            const auto shaderStart=VisualNow();\n            result=openfodder::DrawMissionVisualShader(')
+        hd=replace_once(hd,'                permit,*r.gate,epoch,VisualNow,*mMissionVisualShader);',
+            '                permit,*r.gate,epoch,VisualNow,*mMissionVisualShader);\n            Scr60Cost("shader_upload_draw",shaderStart);')
+        hd=replace_once(hd,'            openfodder::RasterizeMissionVisualImageInto(',
+            '            const auto rasterStart=VisualNow();\n            openfodder::RasterizeMissionVisualImageInto(')
+        hd=replace_once(hd,'            result=openfodder::DrawMissionVisualSDL(',
+            '            Scr60Cost("raster",rasterStart);\n            const auto uploadStart=VisualNow();\n            result=openfodder::DrawMissionVisualSDL(')
+        hd=replace_once(hd,'epoch,VisualNow,&r.visualTexture);',
+            'epoch,VisualNow,&r.visualTexture);\n            Scr60Cost("upload_draw",uploadStart);')
         hd=replace_once(hd,'        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;',
             '        visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;\n'
             '        if(visual){Scr60GPUMemory(mRenderer);Scr60Cost("image_commands",now,double(image.world.replaced),double(image.world.kept),double(image.world.translated));\n'
-            '            Scr60Cost("texture_payload",now,double((r.native.pixels.size()+pixels.pixels.size())*4),double(image.world.cells.size()),double(image.world.cells.size()*art.density*art.density*4));}\n'
+            '            Scr60Cost("texture_payload",now,double((r.native.pixels.size()+(mMissionVisualShader?mMissionVisualShader->data.size():r.raster.pixels.size()))*4),double(image.world.cells.size()),double(image.world.cells.size()*art.density*art.density*4));}\n'
             '        static int previousW=-1,previousH=-1;if(ww!=previousW || wh!=previousH){previousW=ww;previousH=wh;std::fprintf(stderr,"SCR60_DISPLAY: renderer=%s window=%dx%d output=%dx%d source=%gx%g density=%u\\n",SDL_GetRendererName(mRenderer),ww,wh,pw,ph,crop.w,crop.h,art.density);}')
         hd=replace_once(hd,'    FrameEnd();\n    if(!mLastPresentOK',
             '    const auto presentStart=VisualNow();\n    FrameEnd();\n    Scr60Cost("present",presentStart);\n    if(!mLastPresentOK')
@@ -268,6 +274,9 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
         if a.gpu:env['SCR60_GPU_QUERY']='1'
     if a.display:
         env.pop('SDL_VIDEODRIVER',None);env.pop('SDL_RENDER_DRIVER',None)
+    if getattr(a,'shader',None):
+        if not a.display or not runtime_enabled:raise ValueError('shader comparison requires desktop and candidate')
+        env['OPENFODDER_SCR60_SHADER']=a.shader
     if os.name=='nt':
         (out/'profile').mkdir();env['USERPROFILE']=str(out/'profile');env['PATH']=str(exe.parent)+';'+env.get('PATH','')
     cmd=[str(exe),'--window','--amiga','--campaign','Cannon Fodder',
@@ -330,7 +339,7 @@ struct Scr60StageCost{uint64_t begin;~Scr60StageCost(){Scr60Cost("stage",begin);
             interpolated=sum(0<float(r[3])<1 for r in visual),
             camera_positions=len({tuple(r[4:6]) for r in visual}),density=manifest['density'],
             cost_log_sha256=sha(out/'cost.csv'),no_mixer=True,
-            phases={kind:percentiles([int(r[2])/1e6 for r in costs if r[0]==kind]) for kind in ('registry_load','compose','raster','upload_draw','present')},
+            phases={kind:percentiles([int(r[2])/1e6 for r in costs if r[0]==kind]) for kind in ('registry_load','compose','raster','upload_draw','shader_upload_draw','present')},
             effective_commands=dict(HD=sum(int(float(r[3])) for r in costs if r[0]=='image_commands'),classic=sum(int(float(r[4])) for r in costs if r[0]=='image_commands'),translated=sum(int(float(r[5])) for r in costs if r[0]=='image_commands')),
             texture_payload_peak_bytes=max([int(float(r[3])) for r in costs if r[0]=='texture_payload'] or [0]),
             visual_before_pause=sum(int(r[1])<paused[0]['ns'] for r in visual),visual_after_pause=sum(int(r[1])>paused[-1]['ns'] for r in visual),
@@ -380,6 +389,7 @@ if __name__=='__main__':
     p.add_argument('--candidate',type=Path,help='Observe runtime with existing qualified art, no new signatures')
     p.add_argument('--pan',action='store_true',help='Exercise native camera through three physical pointer events')
     p.add_argument('--display',action='store_true',help='Measure native desktop backend instead of dummy/software')
+    p.add_argument('--shader',choices=('control','1'),help='Same SDL GPU renderer: CPU raster control or integer shader')
     p.add_argument('--audio',action='store_true',help='Enable native Amiga audio, still dummy device for measurement')
     p.add_argument('--move',action='store_true',help='One native left ground order at interrupt20, release at24; diagnostic input only')
     p.add_argument('--extended',action='store_true',help='Pause at interrupt100 and quit at320 for before/after coverage')

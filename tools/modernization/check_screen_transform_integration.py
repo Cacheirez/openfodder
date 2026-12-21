@@ -10,7 +10,7 @@ from screen_window_contract import verify_window_integration
 ROOT=Path(__file__).resolve().parents[2]
 
 
-def build():
+def build(shader_resize_only=False):
     # Audit all desktop texture/present sinks, so a future bypass cannot silently
     # omit the common policy. Browser callers use Window; native input remains separate.
     sinks={}
@@ -19,6 +19,7 @@ def build():
             key=(path.relative_to(ROOT).as_posix(),api)
             sinks[key]=sinks.get(key,0)+1
     assert sinks=={('Source/WindowHD.cpp','SDL_RenderTexture'):1,
+                   ('Source/Utils/MissionVisualShaderSDL.hpp','SDL_RenderTexture'):1,
                    ('Source/Utils/MissionVisualSDL.hpp','SDL_RenderTexture'):2,
                    ('Source/Utils/SoldierArtSDL.hpp','SDL_RenderTexture'):4,
                    ('Source/Utils/OrderedSoldierSDL.hpp','SDL_RenderTexture'):4,
@@ -56,6 +57,8 @@ int unsetenv(const char*k){return _putenv_s(k,"");}
 #include "Utils/ResolvedSpriteResource.hpp"
 using int16=int16_t;
 struct SDL_Window{};struct SDL_Renderer{};struct SDL_Texture{};
+constexpr unsigned SDL_WINDOW_HIDDEN=1,SDL_WINDOW_MINIMIZED=2;
+unsigned shaderWindowFlags=0;unsigned SDL_GetWindowFlags(SDL_Window*){return shaderWindowFlags;}
 struct SDL_FRect{float x,y,w,h;};struct SDL_Rect{int x,y,w,h;};
 enum SDL_RendererLogicalPresentation{SDL_LOGICAL_PRESENTATION_DISABLED,SDL_LOGICAL_PRESENTATION_LETTERBOX};
 struct SDL_DisplayMode{int w=1920,h=1080;};using SDL_DisplayID=int;
@@ -98,6 +101,7 @@ struct cWindow{
  openfodder::MissionVisualPointerSample mMissionVisualPointerSample;bool mHasFocus=true;
  void SampleMissionVisualPointer();openfodder::MissionVisualPointerSample SampledMissionVisualPointer();
  std::atomic<bool> mMissionCursorInBand{false};bool mSystemMissionCursorShown=false;bool mLastPresentOK=false,mLastClearOK=false;
+ bool mShaderRenderer=false;int mShaderOutputWidth=0,mShaderOutputHeight=0;
  void SetMissionCursorInBand(bool v){mMissionCursorInBand.store(v);}
  bool IsMissionCursorInBand() const;unsigned FittedInputScene() const;
  openfodder::MissionWindowInput CaptureMissionWindowInput() const;
@@ -583,6 +587,12 @@ int main(){
  puts("PASS: actual render/present/mouse methods; 544000 PC/Amiga coordinates; 228 mission fit + 216 overview + 72 pause transitions up to UHD, DPI, bands, held press, fallback and lifecycle");
 }
 '''
+    resize_test = '\nstatic void verifyShaderResizeInput(){\n setenv("OPENFODDER_MISSION_SCREEN_TRANSFORM","1",1);setenv("OPENFODDER_MISSION_SCREEN_FIT","1",1);setenv("OPENFODDER_SCR60_VISUAL","1",1);\n cFodder model;auto previous=g_Fodder;g_Fodder=&model;cWindow window;cSurface image;model.mWindow=&window;model.mSurface=&image;\n ww=pw=640;wh=ph=450;rendererScale=1;viewportX=0;logical=target=clip=false;drawOK=presentOK=sizeOK=true;\n window.mShaderRenderer=true;window.mShaderOutputWidth=pw;window.mShaderOutputHeight=ph;shaderWindowFlags=0;\n window.RenderAt(&image,true);window.FrameEnd();assert(window.PresentedMissionInput());\n const auto epoch=window.mScreenEpoch;ww=pw=960;wh=ph=675;\n window.RenderAt(&image,true);window.FrameEnd();\n assert(window.mScreenEpoch>epoch&&!window.PresentedMissionInput()&&!window.mPresentedScreenTransform.valid);\n window.RenderAt(&image,true);window.FrameEnd();assert(window.PresentedMissionInput());\n shaderWindowFlags=SDL_WINDOW_HIDDEN;ww=pw=1280;wh=ph=720;\n window.RenderAt(&image,true);window.FrameEnd();assert(!window.PresentedMissionInput()&&window.mShaderOutputWidth==960);\n shaderWindowFlags=0;window.FrameEnd();window.RenderAt(&image,true);window.FrameEnd();assert(window.PresentedMissionInput());\n presentOK=false;ww=pw=1920;wh=ph=1080;window.RenderAt(&image,true);window.FrameEnd();assert(!window.PresentedMissionInput()&&window.mShaderOutputWidth==1280);\n presentOK=true;g_Fodder=previous;puts("PASS GPU resize input: transitional, hidden and failed presents never admit world input; fresh frame recovers");\n}\n'
+    code=code.replace("int main(){",resize_test+"\nint main(){",1)
+    if shader_resize_only:
+        body=function(code,"int main(",preserve_audit=True)
+        return code.replace(body,"int main(){verifyShaderResizeInput();return 0;}",1)
+    code=code.replace(' puts("PASS actual SDL physical hold sample',' verifyShaderResizeInput();\n puts("PASS actual SDL physical hold sample',1)
     return code
 
 

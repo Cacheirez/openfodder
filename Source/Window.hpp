@@ -26,6 +26,7 @@
 #include "Utils/MissionFrameMetrics.hpp"
 #include <mutex>
 #include <atomic>
+namespace openfodder { struct MissionVisualShader; }
 
 class cWindow {
 	
@@ -46,6 +47,9 @@ class cWindow {
         std::atomic<bool> mMissionNativeInputRequested{false};
         struct MissionVisualRuntime;
         std::shared_ptr<MissionVisualRuntime> mMissionVisualRuntime;
+        std::shared_ptr<openfodder::MissionVisualShader> mMissionVisualShader;
+        bool mShaderRenderer=false;
+        int mShaderOutputWidth=0,mShaderOutputHeight=0;
         bool mMissionVisualFailed=false;
         std::atomic<bool> mMissionCursorInBand{false};
         bool mSystemMissionCursorShown=false;

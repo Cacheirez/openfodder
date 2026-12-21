@@ -11,6 +11,7 @@
 #include "Utils/PaletteTransfer.hpp"
 #include <set>
 #include "Utils/MissionVisualSDL.hpp"
+#include "Utils/MissionVisualShaderSDL.hpp"
 #include "Utils/MissionVisualMotion.hpp"
 
 static std::shared_ptr<const openfodder::OrderedSoldierRegistry> MissionOrderedRegistry(const char* path) {
@@ -520,9 +521,16 @@ void cWindow::PresentMissionVisual(bool extra){
                 return found->second;
             },64u*1024u*1024u,art.terrain.pixels?&art.terrain:nullptr,&displacement);
         image.screen=r.screen;
-        openfodder::RasterizeMissionVisualImageInto(image,crop,size_t(std::ceil(dst.w)),size_t(std::ceil(dst.h)),r.raster);
-        const auto& pixels=r.raster;
-        const auto result=openfodder::DrawMissionVisualSDL(mRenderer,pixels,dst,r.nativeTexture.value,src,permit,*r.gate,epoch,VisualNow,&r.visualTexture);
+        const auto* shaderOption=std::getenv("OPENFODDER_SCR60_SHADER");
+        openfodder::MissionVisualDraw result;
+        if(shaderOption && std::strcmp(shaderOption,"1")==0 && openfodder::MissionVisualShaderAvailable(mRenderer)){
+            if(!mMissionVisualShader)mMissionVisualShader=std::make_shared<openfodder::MissionVisualShader>();
+            result=openfodder::DrawMissionVisualShader(mRenderer,image,crop,dst,r.nativeTexture.value,src,
+                permit,*r.gate,epoch,VisualNow,*mMissionVisualShader);
+        }else{
+            openfodder::RasterizeMissionVisualImageInto(image,crop,size_t(std::ceil(dst.w)),size_t(std::ceil(dst.h)),r.raster);
+            result=openfodder::DrawMissionVisualSDL(mRenderer,r.raster,dst,r.nativeTexture.value,src,permit,*r.gate,epoch,VisualNow,&r.visualTexture);
+        }
         if(result==openfodder::MissionVisualDraw::Skipped)return;
         if(result==openfodder::MissionVisualDraw::Failed)throw std::runtime_error("visual SDL recovery failed");
         visual=result==openfodder::MissionVisualDraw::Visual;failed=!visual;

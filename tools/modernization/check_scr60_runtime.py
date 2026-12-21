@@ -19,13 +19,15 @@ def sha(p):
 
 def check(a):
     exe,data,reference,out=(p.resolve() for p in (a.exe,a.data,a.reference,a.out))
-    if out.exists() or out.is_relative_to(data):
+    analyse=getattr(a,'analyse_existing',False)
+    if (out.exists() and not analyse) or out.is_relative_to(data):
         raise ValueError('preserve old runs and private data')
     meta,expected=read_trace(reference)
     replay=data/'Tests/Cannon Fodder/m1p1.ofd'
     if sha(replay)!=meta['replay_sha256']:
         raise ValueError('private replay identity')
-    out.mkdir(parents=True);(out/'traces').mkdir();(out/'profile').mkdir()
+    if not analyse:
+        out.mkdir(parents=True);(out/'traces').mkdir();(out/'profile').mkdir()
     env={k:v for k,v in os.environ.items() if not k.startswith(('OPENFODDER_','SDL_'))}
     env.update(SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',SDL_RENDER_DRIVER='software',
                OPENFODDER_PRESENT_MISSION_LAYERS='1',OPENFODDER_CAPTURE_SOLDIER='1',
@@ -44,6 +46,10 @@ def check(a):
     if scope_enabled:
         if a.off:raise ValueError('scope control requires retained capture')
         env['OPENFODDER_SCR60_VISUAL']='1'
+    if getattr(a,'shader',None):
+        if not scope_enabled:raise ValueError('shader control requires visual scope')
+        env.pop('SDL_VIDEODRIVER',None);env.pop('SDL_RENDER_DRIVER',None)
+        env['OPENFODDER_SCR60_SHADER']=a.shader
     if getattr(a,'candidate',None):
         candidate=a.candidate.resolve();manifest=json.loads((candidate/'candidate-manifest.json').read_text())
         for key in ('PLAYER_CATALOG','ENEMY_CATALOG','BLOOD_CATALOG','BLOOD_DIRECTIONS','IMPACT_CATALOG','IMPACT_VARIANTS','SOLDIER_ORDERED_HYBRID'):
@@ -62,14 +68,19 @@ def check(a):
     cmd=[str(exe),'--appveyor','--unit-test','--nosound','--window','--amiga',
          '--campaign','Cannon Fodder','--mission','1','--phase','1','--skipbriefing','--alternate-mouse']
     if getattr(a,'audio',False):cmd.remove('--nosound')
-    started=time.monotonic()
-    with (out/'engine.log').open('w') as stream:
-        proc=subprocess.run(cmd,cwd=data,env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=240)
+    if analyse:
+        execution=json.loads((out/'execution.json').read_text())
+        if execution['executable_sha256']!=sha(exe) or execution['reference_sha256']!=sha(reference):
+            raise ValueError('existing execution identity changed')
+    else:
+        started=time.monotonic()
+        with (out/'engine.log').open('w') as stream:
+            proc=subprocess.run(cmd,cwd=data,env=env,stdout=stream,stderr=subprocess.STDOUT,timeout=240)
+        execution=dict(exit_code=proc.returncode,elapsed_s=time.monotonic()-started,
+                       executable_sha256=sha(exe),reference_sha256=sha(reference))
+        (out/'execution.json').write_text(json.dumps(execution,indent=2)+'\n')
     logs=(out/'engine.log').read_text(errors='replace')
     # A fail gets its own execution record before any assertion, not a PASS report.
-    execution=dict(exit_code=proc.returncode,elapsed_s=time.monotonic()-started,
-                   executable_sha256=sha(exe),reference_sha256=sha(reference))
-    (out/'execution.json').write_text(json.dumps(execution,indent=2)+'\n')
     actual_meta,actual=read_trace(out/'traces'/reference.name)
     if any(actual_meta[k]!=meta[k] for k in META_FIELDS if k!='platform'):
         raise ValueError('trace metadata')
@@ -89,6 +100,14 @@ def check(a):
     visual_runs=[{k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',line)}
                  for line in logs.splitlines() if line.startswith('SCR60_RUNTIME: ')]
     visual_draws=sum(row.get('visual',0) for row in visual_runs)
+    shader_frames=sum(int(n) for n in re.findall(r'SCR60_SHADER: frames=(\d+)',logs))
+    # The native unit-test shutdown can retain cWindow until process exit, so
+    # the shader destructor summary is optional. Device creation plus effective
+    # visual publications and zero recoveries proves the selected shader path.
+    shader_active=('SCR60_SHADER: device=' in logs and visual_draws>0 and
+                   not any(row.get('failures',0) for row in visual_runs))
+    if getattr(a,'shader',None)=='1' and a.presentations and not shader_active:
+        raise ValueError('requested GPU shader was not exercised')
     if scope_enabled and getattr(a,'candidate',None):
         if fault=='manifest':
             if 'SCR60_REJECT: HD preparation ordered-manifest-invalid' not in logs:raise ValueError('broken manifest not rejected')
@@ -104,6 +123,7 @@ def check(a):
     r=dict(schema=1,status='PASS bounded state equivalence and retained native endpoints',
            platform=actual_meta['platform'],retained_capture=not a.off,presentations=a.presentations,
            visual_scope=scope_enabled,visual_presentation_active=visual_draws>0,visual_runtime=visual_runs,
+           shader_mode=getattr(a,'shader',None),shader_active=shader_active,shader_frames=shader_frames,
            states=len(actual),execution=execution,metrics=metrics[0],
            limitations=['Classic presentation control; no new HD catalogue claim',
                         'M1P1 is regression only; mapm2 retained-region/occlusion controls separate',
@@ -124,6 +144,8 @@ if __name__=='__main__':
     p.add_argument('--off',action='store_true')
     p.add_argument('--classic',action='store_true',help='Independent classic producer without retained publication or HD; requires --off')
     p.add_argument('--visual-scope',action='store_true')
+    p.add_argument('--shader',choices=('control','1'),help='Native desktop GPU renderer; verify actual shader publications')
+    p.add_argument('--analyse-existing',action='store_true',help='Reanalyse preserved logs/traces after an analyser fix; no game execution')
     p.add_argument('--candidate',type=Path,help='Existing qualified private art; never add signatures here')
     p.add_argument('--audio',action='store_true',help='Use native Amiga SDL audio with dummy device, not audible acceptance')
     p.add_argument('--fault',choices=('manifest','upload','texture','draw'),help='Controlled failure; SDL cases require private observer binary')

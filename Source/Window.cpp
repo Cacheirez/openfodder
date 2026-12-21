@@ -47,6 +47,7 @@ cWindow::cWindow() {
 
 cWindow::~cWindow() {
 
+    mMissionVisualShader.reset();
     ResetMissionVisual();
 	SDL_DestroyRenderer( mRenderer );
 	SDL_DestroyWindow( mWindow );
@@ -76,7 +77,19 @@ bool cWindow::InitWindow( const std::string& pWindowTitle ) {
 	}
 
     PositionWindow();
-	mRenderer = SDL_CreateRenderer(mWindow, nullptr);
+    const auto* shaderOption=std::getenv("OPENFODDER_SCR60_SHADER");
+    if(shaderOption && (!std::strcmp(shaderOption,"1") || !std::strcmp(shaderOption,"control"))){
+        const auto properties=SDL_CreateProperties();
+        const bool configured=properties &&
+            SDL_SetStringProperty(properties,SDL_PROP_RENDERER_CREATE_NAME_STRING,"gpu") &&
+            SDL_SetPointerProperty(properties,SDL_PROP_RENDERER_CREATE_WINDOW_POINTER,mWindow) &&
+            SDL_SetBooleanProperty(properties,SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN,true);
+        if(configured)mRenderer=SDL_CreateRendererWithProperties(properties);
+        SDL_DestroyProperties(properties);
+        if(mRenderer){mShaderRenderer=true;SDL_GetRenderOutputSize(mRenderer,&mShaderOutputWidth,&mShaderOutputHeight);}
+        else std::fprintf(stderr,"SCR60_SHADER: GPU renderer unavailable; retaining CPU presentation\n");
+    }
+    if(!mRenderer)mRenderer = SDL_CreateRenderer(mWindow, nullptr);
 	if (!mRenderer) {
         g_Debugger->Error("Failed to create rendered");
 		exit( 1 );
@@ -349,7 +362,14 @@ bool cWindow::CanChangeToMultiplier( const int pNewMultiplier ) {
 
 void cWindow::FrameEnd() {
     #ifndef EMSCRIPTEN
+    int shaderWidth=0,shaderHeight=0;
+    const bool shaderSize=mShaderRenderer && SDL_GetRenderOutputSize(mRenderer,&shaderWidth,&shaderHeight);
+    if(shaderSize && (shaderWidth!=mShaderOutputWidth || shaderHeight!=mShaderOutputHeight))
+        InvalidateScreenTransform(); // This transitional resized backbuffer cannot admit world input.
     const bool presented=SDL_RenderPresent(mRenderer);mLastPresentOK=presented;
+    if(presented && shaderSize && !(SDL_GetWindowFlags(mWindow)&(SDL_WINDOW_HIDDEN|SDL_WINDOW_MINIMIZED))){
+        mShaderOutputWidth=shaderWidth;mShaderOutputHeight=shaderHeight;
+    }
     {
         std::lock_guard<std::mutex> lock(mScreenTransformMutex);
         mPresentedScreenTransform=presented ? mPendingScreenTransform : openfodder::ScreenTransform{};
