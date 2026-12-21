@@ -22,6 +22,7 @@
 
 #include "stdafx.hpp"
 #include "Utils/DirectionLUT.hpp"
+#include "Utils/NativeCameraFeed.hpp"
 
 #ifdef WIN32
 #include <windows.h>
@@ -638,6 +639,24 @@ void cFodder::Interrupt_Redraw()
             mGame_Data.mDemoRecorded.Tick();
 
         Phase_Loop_Interrupt();
+
+        // Read-only opt-in camera observer; no SCR60, rendering or game inputs.
+        static openfodder::NativeCameraFeed cameraFeed(std::getenv("OPENFODDER_CAMERA_FEED"), false);
+        if (cameraFeed.valid()) {
+            openfodder::NativeCameraSample sample;
+            sample.ns = openfodder::NativeCameraFeed::nowNs();
+            sample.scene = (uint32_t(mGame_Data.mMission_Number) << 16) | uint16_t(mGame_Data.mMission_Phase);
+            sample.logic = mMission_EngineTicks; sample.irq = mInterruptTick;
+            sample.x16 = mCameraX; sample.y16 = mCameraY;
+            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback && !mPhase_Finished;
+            if (sample.active) {
+                sample.width = getCameraWidth(); sample.height = getCameraHeight();
+                sample.minX = int32_t(getMapVisibleOriginX()) * 16; sample.minY = int32_t(getMapVisibleOriginY()) * 16;
+                sample.maxX = sample.minX + getMapVisibleWidthPixels() - sample.width;
+                sample.maxY = sample.minY + getMapVisibleHeightPixels() - sample.height;
+            }
+            cameraFeed.publish(sample);
+        }
 
         if(openfodder::MissionTemporalRetentionEnabled()) {
             openfodder::MissionTemporalStamp stamp;
