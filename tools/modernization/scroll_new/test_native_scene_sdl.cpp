@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NativeSceneSDL.hpp"
+#include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
 int main(int,char**){
@@ -14,7 +15,7 @@ int main(int,char**){
         NativeSceneSDL scene(renderer,id.c_str(),true);NativeSceneFeed writer(id.c_str(),false);
         std::unique_ptr<NativeSceneFrame> f(new NativeSceneFrame);
         auto& h=f->h;h.valid=1;h.width=128;h.height=64;h.mapWidth=8;h.mapHeight=4;h.atlasBytes=256;
-        h.camera.active=1;h.camera.scene=1;h.camera.width=64;h.camera.height=32;
+        h.camera.active=1;h.camera.scene=1;h.camera.width=64;h.camera.height=32;h.mapEntries=32;
         h.palette[1]=0x123456;h.palette[2]=0x234567;h.palette[33]=0x345678;
         for(unsigned y=0;y<16;++y){f->atlas[y*2]=255;f->atlas[y*2+1]=255;f->atlas[160+y*2]=255;f->atlas[161+y*2]=255;}
         for(unsigned y=0;y<4;++y)for(unsigned x=0;x<8;++x){unsigned i=y*8+x;f->tiles[h.tileCount++]={i*2,0,uint16_t(x*16),uint16_t(y*16),0,0,0};}
@@ -29,7 +30,29 @@ int main(int,char**){
         h.valid=0;h.camera.active=0;submit();
         if(scene.frames!=coherent || scene.inactive!=1 || scene.rejected)throw "Native pause discarded the coherent frame";
         h.valid=1;h.camera.active=1;submit();
-        scene.report();std::puts("PASS GPU scene: native pixels, OR/zero/order, Save/Restore, one-tile mutation, palette change");
+        // CD32's packed overscan starts two entries before a map row at the
+        // left camera edge. Its first full tile belongs to the previous row;
+        // it must not move the entire resident map one row-width sideways.
+        NativeSceneRecorder recorder(id.c_str());
+        std::vector<uint8_t> map(96+46*36*2),oracle(352*364);
+        for(size_t i=0;i<map.size()/2;++i)map[i*2]=uint8_t(i%2);
+        auto bank=std::make_shared<std::vector<uint8_t>>(256,0);
+        for(unsigned row=0;row<16;++row){
+            (*bank)[row*2]=(*bank)[row*2+1]=255;
+            (*bank)[160+row*2]=(*bank)[161+row*2]=255;
+        }
+        NativeCameraSample camera;camera.active=1;camera.scene=1;camera.width=272;camera.height=225;
+        for(int y:{0,1,15,16,31,32,336,337,351})for(int x:{0,1,15,16,17,31,32,48,128,309,432}) {
+            const auto draw=PrepareTerrain(map,88-92+(x/16)*2+(y/16)*92,46,16,21,
+                uint16_t(y%16),uint16_t(x%16),TerrainFormat::Amiga,bank);
+            recorder.begin(camera,nullptr,352,364,46,36,x,y,h.palette.data());
+            recorder.terrain(draw,map);
+            RasterizeTerrain(draw,oracle.data(),352,oracle.size());
+            recorder.end(oracle.data(),oracle.size());
+            if(!scene.consume())throw "Packed-edge scene rejected";
+            scene.verifyPixels();
+        }
+        scene.report();std::puts("PASS GPU scene: native pixels, OR/zero/order, Save/Restore, one-tile mutation, palette change, 99 packed-edge/header-tail positions");
     }catch(const char* e){std::fprintf(stderr,"FAIL GPU scene: %s\n",e);result=1;}
     SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();return result;
 }

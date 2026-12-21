@@ -15,11 +15,12 @@ struct NativeSceneActor {
     int16_t type, sheet, frame, x, y, height, direction, animation;
 };
 struct NativeSceneHeader {
-    uint32_t version = 1, valid = 0;
+    uint32_t version = 2, valid = 0;
     uint64_t serial = 0;
     NativeCameraSample camera;
     uint32_t width = 0, height = 0, mapWidth = 0, mapHeight = 0, atlasBytes = 0;
     uint32_t tileCount = 0, writeCount = 0, actorCount = 0;
+    uint32_t mapEntries = 0; // Packed source includes the native file header.
     int32_t originX = 0, originY = 0, mapBaseX = 0, mapBaseY = 0;
     std::array<uint32_t,256> palette{};
 };
@@ -32,15 +33,16 @@ struct NativeSceneFrame {
     std::array<NativeSceneWrite,NativeSceneMaxWrites> writes{};
 };
 inline bool ValidNativeScene(const NativeSceneHeader& h) {
-    return h.version == 1 && h.valid && h.width && h.height && h.width <= 1024 && h.height <= 1024 &&
+    return h.version == 2 && h.valid && h.width && h.height && h.width <= 1024 && h.height <= 1024 &&
         h.mapWidth && h.mapHeight && h.mapWidth <= 256 && h.mapHeight <= 256 &&
+        h.mapEntries >= size_t(h.mapWidth)*h.mapHeight && h.mapEntries <= 65536 &&
         h.atlasBytes <= 65536 && h.atlasBytes >= 128 && h.tileCount <= NativeSceneMaxTiles &&
         h.writeCount <= NativeSceneMaxWrites && h.actorCount <= 512;
 }
 inline void CopyNativeScene(NativeSceneFrame& to, const NativeSceneFrame& from) {
     to.h = from.h;
     if (!ValidNativeScene(to.h)) return;
-    std::copy_n(from.map.begin(), size_t(to.h.mapWidth)*to.h.mapHeight, to.map.begin());
+    std::copy_n(from.map.begin(), to.h.mapEntries, to.map.begin());
     std::copy_n(from.atlas.begin(), to.h.atlasBytes, to.atlas.begin());
     std::copy_n(from.tiles.begin(), to.h.tileCount, to.tiles.begin());
     std::copy_n(from.actors.begin(), to.h.actorCount, to.actors.begin());

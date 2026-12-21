@@ -30,13 +30,14 @@ public:
         const auto previous=frame->h;
         if(!feed.transfer(*frame,false))return healthy;
         const auto& h=frame->h;
-        if(h.version==1 && !h.valid && !h.camera.active){
+        if(h.version==2 && !h.valid && !h.camera.active){
             // Pause/overview is a native state, not a corrupt scene. Retain the
             // last coherent resources; draw() still rejects a different scene.
             frame->h=previous;++inactive;return healthy;
         }
         if(!openfodder::ValidNativeScene(h) || !composition.compose(*frame)){healthy=false;++rejected;return false;}
-        const bool resized=mapW!=h.mapWidth || mapH!=h.mapHeight;
+        const unsigned packedRows=(h.mapEntries+h.mapWidth-1)/h.mapWidth;
+        const bool resized=mapW!=h.mapWidth || mapH!=packedRows;
         const bool recolor=!atlas || previousPalette!=h.palette || previousAtlas.size()!=h.atlasBytes ||
             !std::equal(previousAtlas.begin(),previousAtlas.end(),frame->atlas.begin());
         if(!atlas) {
@@ -50,16 +51,16 @@ public:
             previousPalette=h.palette;previousAtlas.assign(frame->atlas.begin(),frame->atlas.begin()+h.atlasBytes);
         }
         if(resized) {
-            SDL_DestroyTexture(world);world=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,int((h.mapWidth+2)*16),int((h.mapHeight+2)*16));require(world!=nullptr);
+            SDL_DestroyTexture(world);world=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,int((h.mapWidth+2)*16),int((packedRows+2)*16));require(world!=nullptr);
             require(SDL_SetTextureBlendMode(world,SDL_BLENDMODE_NONE));require(SDL_SetTextureScaleMode(world,SDL_SCALEMODE_LINEAR));
-            mapW=h.mapWidth;mapH=h.mapHeight;previousMap.assign(size_t(mapW+2)*(mapH+2),0xfffe);
+            mapW=h.mapWidth;mapH=packedRows;previousMap.assign(size_t(mapW+2)*(mapH+2),0xfffe);
         }
         require(SDL_SetRenderTarget(renderer,world));
         // Keep native packed-map overscan: right-edge entries continue into
         // the next map row, while an exhausted map leaves the canvas zero.
         for(unsigned y=0;y<mapH+2;++y)for(unsigned x=0;x<mapW+2;++x) {
             const size_t i=size_t(y)*(mapW+2)+x, source=size_t(y)*mapW+x;
-            const uint16_t id=source<size_t(mapW)*mapH?frame->map[source]&0x1ff:0xffff;
+            const uint16_t id=source<h.mapEntries?frame->map[source]&0x1ff:0xffff;
             if(recolor || previousMap[i]!=id) {
                 const unsigned safe=id<=0x1c0?id:0;
                 SDL_FRect src{float((safe%32)*16),float((safe/32)*16),16,16},dst{float(x*16),float(y*16),16,16};
@@ -81,7 +82,7 @@ public:
         bool hasShadow=false;
         for(unsigned i=0;i<h.actorCount;++i){const auto type=frame->actors[i].type;const bool shadow=type==3 || type==22 || type==35;shadows+=shadow;hasShadow|=shadow;}
         healthy=true;
-        if(verification && (frames<=30 || (hasShadow && shadowVerifications<8))){verifyPixels();if(hasShadow)++shadowVerifications;}
+        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels();if(hasShadow)++shadowVerifications;}
         return true;
     }
     void verifyPixels() {

@@ -40,15 +40,20 @@ public:
     void terrain(const TerrainDraw& draw,const std::vector<uint8_t>& map) {
         auto& h=frame->h;
         if(draw.format!=TerrainFormat::Amiga || !draw.base || draw.base->size()>frame->atlas.size() ||
-           size_t(h.mapWidth)*h.mapHeight>frame->map.size() || map.size()<size_t(h.mapWidth)*h.mapHeight*2 || draw.tiles.size()>frame->tiles.size()) {h.valid=0;return;}
+           map.size()/2>frame->map.size() || map.size()<size_t(h.mapWidth)*h.mapHeight*2 || draw.tiles.size()>frame->tiles.size()) {h.valid=0;return;}
         h.atlasBytes=uint32_t(draw.base->size());h.tileCount=uint32_t(draw.tiles.size());
+        h.mapEntries=uint32_t(map.size()/2);
         std::copy(draw.base->begin(),draw.base->end(),frame->atlas.begin());
-        for(size_t i=0;i<size_t(h.mapWidth)*h.mapHeight;++i)frame->map[i]=uint16_t(map[i*2])|(uint16_t(map[i*2+1])<<8);
+        for(size_t i=0;i<h.mapEntries;++i)frame->map[i]=uint16_t(map[i*2])|(uint16_t(map[i*2+1])<<8);
         bool anchor=false;
         for(size_t i=0;i<draw.tiles.size();++i) {
             const auto& t=draw.tiles[i];if(t.mapByteOffset<0 || t.mapByteOffset>UINT32_MAX){h.valid=0;return;}
             frame->tiles[i]={uint32_t(t.mapByteOffset),t.id,uint16_t(t.x),uint16_t(t.y),t.startX,t.startY,0};
-            if(!anchor && !t.startX && !t.startY) {
+            // Anchor inside the visible world, beyond the native left/top
+            // overscan. At the left map edge, an earlier full tile can be the
+            // last entry of the previous packed row: using it would shift the
+            // resident terrain sideways by a whole map width.
+            if(!anchor && !t.startX && !t.startY && t.x>=64 && t.y>=16) {
                 const int32_t tile=int32_t(t.mapByteOffset/2);
                 h.mapBaseX=h.originX+int32_t(t.x)-(tile%int32_t(h.mapWidth))*16;
                 h.mapBaseY=h.originY+int32_t(t.y)-(tile/int32_t(h.mapWidth))*16;anchor=true;
