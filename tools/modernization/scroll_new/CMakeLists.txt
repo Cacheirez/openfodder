@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
 project(scroll_nuevo LANGUAGES CXX)
 # Deliberately standalone: no engine, SCR60, mixer, private data or shaders.
-find_package(SDL3 3.4 CONFIG REQUIRED)
+if(NOT TARGET SDL3::SDL3)
+    find_package(SDL3 3.4 CONFIG REQUIRED)
+endif()
 add_executable(scroll_nuevo main.cpp)
 add_executable(scroll_camera main.cpp)
 add_executable(scroll_scene main.cpp)
@@ -30,5 +32,8 @@ if(WIN32)
     add_executable(test_native_scene_sdl test_native_scene_sdl.cpp)
     target_compile_features(test_native_scene_sdl PRIVATE cxx_std_17)
     target_link_libraries(test_native_scene_sdl PRIVATE SDL3::SDL3)
+    add_custom_command(TARGET test_native_scene_sdl POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:test_native_scene_sdl>)
     add_test(NAME native_scene_gpu COMMAND test_native_scene_sdl)
 endif()

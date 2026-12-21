@@ -14,6 +14,7 @@ project(openfodder VERSION 1.5.4 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 14)
 option(OPENFODDER_ENABLE_FFMPEG "Enable FFmpeg intro video playback" OFF)
 option(OPENFODDER_AUTO_FFMPEG "Auto-enable FFmpeg when found (non-Windows)" ON)
+option(OPENFODDER_BUILD_SCROLL_VIEWER "Build independent SDL scroll viewer and its contracts" OFF)
 
 if(MSVC)
     # Enable Hot Reload (Edit and Continue) for Debug builds.
@@ -519,6 +520,10 @@ if(Python3_Interpreter_FOUND)
 endif()
 
 # A2 ordered SDL publisher contract; no production resolver or artwork implied.
+if(OPENFODDER_BUILD_SCROLL_VIEWER)
+    add_subdirectory(tools/modernization/scroll_new)
+endif()
+
 add_executable(openfodder_ordered_sdl_tests tools/modernization/test_ordered_soldier_sdl.cpp)
 target_include_directories(openfodder_ordered_sdl_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
 target_link_libraries(openfodder_ordered_sdl_tests PRIVATE SDL3::SDL3)
