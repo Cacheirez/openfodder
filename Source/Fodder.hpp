@@ -182,6 +182,10 @@ public:
     cPosition       mMouse_EventLastPosition;
     std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
     std::shared_ptr<const openfodder::MissionVisualInput> mMissionVisualRightOrigin,mMouse_HeldMissionInput;
+    std::shared_ptr<const openfodder::NativePlayPointer> mNativePlayDown,mNativePlayCurrent;
+    bool mNativePlayRightAdmitted=false;
+    std::shared_ptr<const openfodder::NativePlayPointer> mNativePlayAdmittedDown;
+    openfodder::NativePlayPointer mNativePlayLive;
     cPosition mMouse_HeldMissionPosition;
     void RefreshMissionVisualRightHold();
     openfodder::MissionVisualRoster CaptureMissionVisualRoster() const;

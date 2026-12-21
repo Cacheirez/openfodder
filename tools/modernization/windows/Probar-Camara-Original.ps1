@@ -2,6 +2,7 @@ param(
     [switch] $Comprobar,
     [switch] $Ventana,
     [switch] $Escena,
+    [switch] $Jugar,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
@@ -11,6 +12,7 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $out = Join-Path $repo 'build/scroll-camera'
 $viewer = Join-Path $repo 'build/scroll-nuevo/Release/scroll_camera.exe'
 if($Escena) { $out=Join-Path $repo 'build/scroll-scene';$viewer=Join-Path $repo 'build/scroll-nuevo/Release/scroll_scene.exe' }
+if($Jugar) { $Escena=$true;$out=Join-Path $repo 'build/scroll-play';$viewer=Join-Path $repo 'build/scroll-nuevo/Release/scroll_play.exe' }
 $engine = Join-Path $out 'engine/native_probe.exe'
 $devRoot = [Environment]::GetEnvironmentVariable('OPENFODDER_DEV_ROOT','User')
 if (!$devRoot) { throw 'Falta OPENFODDER_DEV_ROOT.' }
@@ -19,7 +21,7 @@ $data = Join-Path $devRoot 'private/cd32-scr60-review-v2/data'
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
 }
-if ($Comprobar) { Write-Output 'PASS: visor, motor y datos CD32 disponibles; sin conectar entrada/actores/terreno del juego al visor.'; exit 0 }
+if ($Comprobar) { Write-Output 'PASS: visor, motor y datos CD32 disponibles para el modo solicitado.'; exit 0 }
 $session = Join-Path $out ('sesion-'+[DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $session,(Join-Path $session 'profile') | Out-Null
 $saved = @{}
@@ -33,6 +35,7 @@ try {
     $id = [Guid]::NewGuid().ToString('N')
     $argsViewer = @('--camera-feed',$id,'--seconds',"$Segundos")
     if($Escena) { $argsViewer+=@('--scene-feed',$id) }
+    if($Jugar) { $argsViewer+=@('--play-feed',$id) }
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
@@ -48,6 +51,7 @@ try {
     }
     if (!$ready) { throw 'El visor no confirmo su intercambio de camara.' }
     $env:OPENFODDER_CAMERA_FEED = $id
+    if($Jugar) { $env:OPENFODDER_PLAY_FEED=$id }
     if($Escena) {
         $env:OPENFODDER_SCENE_FEED=$id
         if($VerificarEscena) { $env:OPENFODDER_SCENE_VERIFY='1' }
@@ -56,15 +60,23 @@ try {
         $env:OPENFODDER_MISSION_SCREEN_TRANSFORM='1';$env:OPENFODDER_MISSION_SCREEN_FIT='1'
     }
     $argsGame = '--appveyor --window --window-scale 2 --amiga --campaign "Cannon Fodder" --mission 2 --phase 1 --skipbriefing --skipintro --nosound --alternate-mouse'
+    if($Jugar) { $argsGame=$argsGame.Replace(' --nosound','') }
     $empty = Join-Path $session 'empty-input.txt'; [IO.File]::WriteAllText($empty,'')
-    $game = Start-Process -FilePath $engine -ArgumentList $argsGame -WorkingDirectory $data -WindowStyle Normal -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $session 'motor.log') -RedirectStandardError (Join-Path $session 'motor-error.log')
+    $style=if($Jugar){'Hidden'}else{'Normal'}
+    $game = Start-Process -FilePath $engine -ArgumentList $argsGame -WorkingDirectory $data -WindowStyle $style -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $session 'motor.log') -RedirectStandardError (Join-Path $session 'motor-error.log')
     $gameHandle = $game.Handle
-    if($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
+    if($Jugar) { Write-Output 'Jugar CD32 M2P1 desde el visor. P pausa, espacio arma, Esc nativo, F11 pantalla completa, Ctrl+Q salir. Ventana maximizable.' }
+    elseif($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
     else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
-    Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.'
+    if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
     $display.WaitForExit(); $display.Refresh()
     Get-Content -LiteralPath $viewLog
-    if ($display.ExitCode -ne 0) { Get-Content (Join-Path $session 'visor-error.log'); throw 'El visor termino con error.' }
+    if($game.HasExited){$game.Refresh();Write-Output ("Motor exit="+$game.ExitCode)}
+    if ($display.ExitCode -ne 0) {
+        Get-Content (Join-Path $session 'visor-error.log')
+        if($Jugar -and !$game.HasExited) { Write-Output 'Visor detenido: continua en la ventana clasica restaurada.';$game.WaitForExit() }
+        throw 'El visor termino con error.'
+    }
 }
 finally {
     foreach ($child in $game,$display) {

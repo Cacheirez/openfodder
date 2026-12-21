@@ -25,6 +25,8 @@ public:
             (unsigned long long)failures,(unsigned long long)actors,(unsigned long long)shadows,(unsigned long long)orWrites,sizeof(NativeSceneFrame));
     }
     bool valid()const{return bool(frame);}
+    uint64_t publication()const{return frame?frame->h.serial:0;}
+    bool worldValid()const{return frame && frame->h.valid && frame->h.camera.active;}
     void begin(const NativeCameraSample& camera,const void* surface,uint32_t w,uint32_t h,
                uint32_t mw,uint32_t mh,int32_t mapX,int32_t mapY,const uint32_t* palette) {
         ready=false;target=surface;
@@ -79,7 +81,8 @@ public:
         actor.order=h.writeCount;frame->actors[h.actorCount++]=actor;
         ++actors;shadows+=actor.type==3 || actor.type==22 || actor.type==35;
     }
-    void end(const uint8_t* oracle,size_t bytes) {
+    void publish(){if(frame)feed.transfer(*frame,true);}
+    void end(const uint8_t* oracle,size_t bytes,bool publication=true) {
         ActiveNativeSceneRecorder()=nullptr;
         if(!ready)frame->h.valid=0;
         if(verify && frame->h.valid) {
@@ -97,7 +100,7 @@ public:
                 }else ++verified;
             }catch(const std::bad_alloc&){++failures;frame->h.valid=0;}
         }
-        feed.transfer(*frame,true);ready=false;target=nullptr;
+        if(publication)publish();ready=false;target=nullptr;
     }
 };
 inline void RecordNativeScenePixels(const IndexedProducerDraw& draw,const void* surface) {

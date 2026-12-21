@@ -23,6 +23,7 @@
 #include "stdafx.hpp"
 #include "Utils/IndexedProducer.hpp"
 #include "Utils/NativeSceneRecorder.hpp"
+#include "Utils/NativePlaySource.hpp"
 #include <cmath>
 
 cGraphics::cGraphics() {
@@ -250,6 +251,11 @@ void cGraphics::Video_Draw_8_Resolved(const openfodder::PreparedSpriteDraw& prep
     mFodder->mDraw_Source_SkipPixelsPerRow = registers.sourceSkip;
     mFodder->mDraw_Dest_SkipPixelsPerRow = registers.destinationSkip;
     if (prepared.isCursor && prepared.suppressCursorPixels) return;
+    if(prepared.isCursor && openfodder::NativePlay().valid()){
+        uint32_t colors[255];target->CopyEffectivePalette(colors);
+        openfodder::NativePlay().cursor(draw,layout,colors,int(draw.x)-mFodder->mMouseX-48,int(draw.y)-mFodder->mMouseY-12,
+            target->GetSurfaceBuffer(),target->GetWidth(),target->GetHeight());
+    }
     if(auto* r=openfodder::ActiveNativeSceneRecorder())if(!prepared.isCursor)r->sprite(draw,layout,target);
     if (target->MissionAuditActive() && prepared.soldier.valid)
         target->RecordMissionSoldier(prepared);

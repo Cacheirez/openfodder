@@ -19,6 +19,7 @@ class NativeSceneSDL {
     unsigned shadowVerifications=0;
     static void require(bool ok){if(!ok)throw SDL_GetError();}
 public:
+    const openfodder::NativeSceneHeader& header()const{return frame->h;}
     uint64_t frames=0, terrainTiles=0, atlasUploads=0, overlayBytes=0, rejected=0, actors=0, shadows=0, verifiedPixels=0, inactive=0;
     NativeSceneSDL(SDL_Renderer* r,const char* id,bool verify=false):renderer(r),feed(id,true),verification(verify) {
         if(!feed.valid())throw "No se pudo crear el canal de escena.";
@@ -100,12 +101,12 @@ public:
         SDL_DestroySurface(rgb);require(SDL_SetRenderTarget(renderer,nullptr));SDL_DestroyTexture(target);
         if(!equal){std::fprintf(stderr,"NATIVE_SCENE_GPU_MISMATCH: x=%u y=%u expected=%08x actual=%08x base=%d,%d origin=%d,%d\n",badX,badY,expected,actual,h.mapBaseX,h.mapBaseY,h.originX,h.originY);throw "La escena GPU no coincide con su extremo nativo.";}
     }
-    bool draw(double x,double y,float scale,uint32_t scene) {
+    bool draw(double x,double y,float scale,uint32_t scene,float offsetX=0) {
         if(!healthy || frame->h.camera.scene!=scene || !frame->h.camera.active)return false;
         const auto& h=frame->h;
-        SDL_FRect terrain{float((h.mapBaseX-x)*scale),float((h.mapBaseY-y)*scale),float((mapW+2)*16)*scale,float((mapH+2)*16)*scale};
+        SDL_FRect terrain{offsetX+float((h.mapBaseX-x)*scale),float((h.mapBaseY-y)*scale),float((mapW+2)*16)*scale,float((mapH+2)*16)*scale};
         require(SDL_RenderTexture(renderer,world,nullptr,&terrain));
-        SDL_FRect sprites{float((h.originX-x)*scale),float((h.originY-y)*scale),float(h.width)*scale,float(h.height)*scale};
+        SDL_FRect sprites{offsetX+float((h.originX-x)*scale),float((h.originY-y)*scale),float(h.width)*scale,float(h.height)*scale};
         require(SDL_RenderTexture(renderer,overlay,nullptr,&sprites));return true;
     }
     void report() const {

@@ -21,6 +21,7 @@
  */
 
 #include "Utils/MissionVisualInput.hpp"
+#include "Utils/NativePlay.hpp"
 #include <memory>
 
 enum eEventType {
@@ -42,6 +43,7 @@ enum eEventType {
 class cEvent {
 	public:
         std::shared_ptr<const openfodder::MissionVisualInput> mMissionInput;
+        std::shared_ptr<const openfodder::NativePlayPointer> mPlayInput;
 		eEventType			mType;
 
 		unsigned int		mButton;

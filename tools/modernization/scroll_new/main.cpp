@@ -10,6 +10,7 @@
 #include <vector>
 #include "../../../Source/Utils/NativeCameraFeed.hpp"
 #include "NativeSceneSDL.hpp"
+#include "NativePlaySDL.hpp"
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
@@ -96,6 +97,7 @@ int main(int argc, char** argv) {
     const char* screenshot = nullptr;
     const char* cameraId = nullptr;
     const char* sceneId = nullptr;
+    const char* playId = nullptr;
     bool verifyScene = false;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--window")) fullscreen = false;
@@ -106,6 +108,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshot = argv[++i];
         else if (!std::strcmp(argv[i], "--camera-feed") && i + 1 < argc) cameraId = argv[++i];
         else if (!std::strcmp(argv[i], "--scene-feed") && i + 1 < argc) sceneId = argv[++i];
+        else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else { std::fprintf(stderr, "Uso: scroll_nuevo [--window] [--size W H] [--seconds N] [--screenshot PNG] [--no-vsync]\n"); return 2; }
     }
@@ -114,10 +117,10 @@ int main(int argc, char** argv) {
     int result = 0;
     try {
         check(SDL_Init(SDL_INIT_VIDEO));
-        window = SDL_CreateWindow(sceneId ? "OpenFodder - SCROLL.NUEVO.3 - escena CD32" : cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
+        window = SDL_CreateWindow(playId ? "OpenFodder - SCROLL.NUEVO.4 - jugar CD32 M2P1" : sceneId ? "OpenFodder - SCROLL.NUEVO.3 - escena CD32" : cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
                                   SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
         check(window != nullptr);
-        if (cameraId && !fullscreen) check(SDL_SetWindowPosition(window, 0, 0));
+        if (cameraId && !fullscreen) check(SDL_SetWindowPosition(window, playId?64:0, playId?64:0));
         if (fullscreen) check(SDL_SetWindowFullscreen(window, true));
         renderer = SDL_CreateRenderer(window, nullptr); check(renderer != nullptr);
         const char* name = SDL_GetRendererName(renderer);
@@ -126,17 +129,19 @@ int main(int argc, char** argv) {
         const bool sync = !forcePacing && SDL_SetRenderVSync(renderer, 1) &&
                           SDL_GetRenderVSync(renderer, &vsync) && vsync == 1;
         if (!sync) { check(SDL_SetRenderVSync(renderer, 0)); vsync = 0; }
-        std::printf("%s SDL %d renderer=%s pacing=%s\n", sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
+        std::printf("%s SDL %d renderer=%s pacing=%s\n", playId ? "SCROLL.NUEVO.4" : sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
         if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene));
+        std::unique_ptr<NativePlaySDL> play;
+        if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId));}
         openfodder::NativeCameraFeed feed(cameraId, true);
         if (cameraId && !feed.valid()) throw "No se pudo crear el intercambio de camara original.";
         if (cameraId) std::printf("CAMERA_FEED_READY\n");
         const SDL_DisplayMode* display = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window));
         if (display) std::printf("pantalla=%dx%d refresh=%.3f Hz\n", display->w, display->h, display->refresh_rate);
-        std::printf("%s\n", cameraId ? "Entrada en ventana clasica | ESPACIO pausa solo visor | F11 ventana | ESC salir" : "TAB recorrido H/V/D | 1/2/3 eje fijo | flechas/WASD manual | R reiniciar | ESPACIO pausa | F11 ventana | ESC salir");
+        std::printf("%s\n", playId ? "Entrada en visor | P pausa | espacio arma | F11 | Ctrl+Q salir" : cameraId ? "Entrada en ventana clasica | ESPACIO pausa solo visor | F11 ventana | ESC salir" : "TAB recorrido H/V/D | 1/2/3 eje fijo | flechas/WASD manual | R reiniciar | ESPACIO pausa | F11 ventana | ESC salir");
         std::fflush(stdout);
 
         std::vector<Sample> samples; samples.reserve(32768); size_t dropped = 0;
@@ -158,6 +163,7 @@ int main(int argc, char** argv) {
             bool transition = false;
             SDL_Event event;
             while (SDL_PollEvent(&event)) {
+                if(play)play->event(event);
                 if (event.type == SDL_EVENT_QUIT) running = false;
                 if (event.type == SDL_EVENT_RENDER_DEVICE_RESET || event.type == SDL_EVENT_RENDER_TARGETS_RESET)
                     throw "El dispositivo GPU se ha reiniciado. Cierra y vuelve a abrir el prototipo.";
@@ -166,8 +172,9 @@ int main(int argc, char** argv) {
                 if (event.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || event.type == SDL_EVENT_WINDOW_DISPLAY_CHANGED) transition = true;
                 if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
                     const auto key = event.key.scancode;
-                    if (key == SDL_SCANCODE_ESCAPE) running = false;
-                    if (key == SDL_SCANCODE_SPACE) { paused = !paused; transition = true; }
+                    if (key == SDL_SCANCODE_ESCAPE && !play) running = false;
+                    if (key == SDL_SCANCODE_Q && (event.key.mod & SDL_KMOD_CTRL))running=false;
+                    if (key == SDL_SCANCODE_SPACE && !play) { paused = !paused; transition = true; }
                     if (key == SDL_SCANCODE_F11) { fullscreen = !fullscreen; check(SDL_SetWindowFullscreen(window, fullscreen)); transition = true; }
                     if (!cameraId && (key == SDL_SCANCODE_R || key == SDL_SCANCODE_TAB ||
                         (key >= SDL_SCANCODE_1 && key <= SDL_SCANCODE_3))) {
@@ -176,7 +183,7 @@ int main(int argc, char** argv) {
                     }
                 }
             }
-            if (!running) break;
+            if (!running) {if(play)play->quit();break;}
             const bool* keys = SDL_GetKeyboardState(nullptr);
             double dx = int(keys[SDL_SCANCODE_RIGHT] || keys[SDL_SCANCODE_D]) - int(keys[SDL_SCANCODE_LEFT] || keys[SDL_SCANCODE_A]);
             double dy = int(keys[SDL_SCANCODE_DOWN] || keys[SDL_SCANCODE_S]) - int(keys[SDL_SCANCODE_UP] || keys[SDL_SCANCODE_W]);
@@ -184,6 +191,7 @@ int main(int argc, char** argv) {
             if (transition || dt > .100) { eligible = begin + 500000000ULL; presented = 0; deadline = begin; }
             const double oldX = x, oldY = y;
             if(scene)scene->consume();
+            if(play)play->consume(scene->header().serial);
             int axis = previousAxis < 0 ? 0 : previousAxis;
             bool moving = false;
             if (cameraId) {
@@ -236,21 +244,29 @@ int main(int argc, char** argv) {
             if (axis != previousAxis) { if (!cameraId) eligible = begin + 500000000ULL; previousAxis = axis; }
             int outW = 0, outH = 0; check(SDL_GetRenderOutputSize(renderer, &outW, &outH));
             if (outW <= 0 || outH <= 0 || (!focused && !cameraId)) { SDL_Delay(20); presented = 0; deadline = SDL_GetTicksNS(); continue; }
-            const float scale = float(std::min(outW / nativeW, outH / nativeH));
-            SDL_Rect viewport{int((outW - nativeW * scale) / 2), int((outH - nativeH * scale) / 2),
-                              int(nativeW * scale), int(nativeH * scale)};
+            const double logicalW=play?play->width():nativeW,logicalH=play?play->height():nativeH;
+            const float scale = float(std::min(outW / logicalW, outH / logicalH));
+            SDL_Rect viewport{int((outW - logicalW * scale) / 2), int((outH - logicalH * scale) / 2),
+                              int(logicalW * scale), int(logicalH * scale)};
             check(SDL_SetRenderDrawColor(renderer, 12, 17, 20, 255)); check(SDL_RenderClear(renderer));
             check(SDL_SetRenderViewport(renderer, &viewport));
             // Fractional destination, full resident texture, hardware viewport clipping.
             // Repeat the same fixture if the real map exceeds it; never clamp the native camera to the fixture.
             const int tileX = int(std::floor(x / terrainSize)), tileY = int(std::floor(y / terrainSize));
-            if(scene)scene->draw(x,y,scale,batch.count?batch.samples[batch.count-1].scene:0);
+            if(play){
+                if(!play->fullUI()){
+                    SDL_Rect clip{int(48*scale),0,viewport.w-int(48*scale),viewport.h};check(SDL_SetRenderClipRect(renderer,&clip));
+                    scene->draw(x,y,scale,batch.count?batch.samples[batch.count-1].scene:0,48*scale);check(SDL_SetRenderClipRect(renderer,nullptr));
+                }
+                play->drawScreen(scale);play->drawCursor(scale);
+            }else if(scene)scene->draw(x,y,scale,batch.count?batch.samples[batch.count-1].scene:0);
             else for (int ty = tileY; ty <= int(std::floor((y + nativeH) / terrainSize)); ++ty)
                 for (int tx = tileX; tx <= int(std::floor((x + nativeW) / terrainSize)); ++tx) {
                     SDL_FRect destination{float((tx * terrainSize - x) * scale), float((ty * terrainSize - y) * scale), terrainSize * scale, terrainSize * scale};
                     check(SDL_RenderTexture(renderer, texture, nullptr, &destination));
                 }
             check(SDL_SetRenderViewport(renderer, nullptr));
+            if(!play){
             const float hudScale = outH >= 1800 ? 2.0f : 1.0f;
             check(SDL_SetRenderScale(renderer, hudScale, hudScale));
             check(SDL_SetRenderDrawColor(renderer, 10, 15, 18, 230));
@@ -261,6 +277,7 @@ int main(int argc, char** argv) {
                        axis == 0 ? "H" : axis == 1 ? "V" : "D", sync ? "VSync" : "pacing 60", outW, outH));
             check(SDL_RenderDebugText(renderer, 16, 32, sceneId ? "Escena CD32 | Entrada en ventana clasica | Maximizar: titulo | F11 | Esc" : cameraId ? "Terreno de prueba | Entrada en ventana clasica | Espacio pausa VISOR | F11 | Esc" : "TAB auto | 1/2/3 H/V/D | Flechas/WASD | R inicio | Espacio pausa | F11 | Esc"));
             check(SDL_SetRenderScale(renderer, 1, 1));
+            }
             const Uint64 ready = SDL_GetTicksNS();
             if (!sync) {
                 deadline += period;
@@ -274,16 +291,22 @@ int main(int argc, char** argv) {
             }
             check(SDL_RenderPresent(renderer));
             const Uint64 end = SDL_GetTicksNS();
+            if(play){
+                const auto& h=scene->header();
+                const uint64_t now=openfodder::NativeCameraFeed::nowNs();
+                play->presented(h.camera.scene,h.serial,x,y,play->matches(h.serial) && h.camera.active && now>=h.camera.ns && now-h.camera.ns<=100000000);
+            }
             if (moving && presented && begin >= eligible && !ending) {
                 if (samples.size() < samples.capacity()) samples.push_back({(end - presented) / 1e6,
                     (ready - begin) / 1e6, std::hypot(x - oldX, y - oldY), axis, outW, outH});
                 else ++dropped;
             }
             presented = end;
-            if (ending) running = false;
+            if (ending){if(play)play->quit();running = false;}
         }
         report(samples, dropped, name, vsync, sceneId!=nullptr);
         if(scene)scene->report();
+        if(play)play->report();
         if (cameraId) std::printf("NATIVE_CAMERA: published=%llu frames=%llu interpolated=%llu logic=%u..%u sample_p50/p95_ms=%.3f/%.3f age_p95_ms=%.3f range16=%lld..%lld,%lld..%lld buffer_ms=25\n",
             static_cast<unsigned long long>(previousPublished), static_cast<unsigned long long>(liveFrames), static_cast<unsigned long long>(interpolated), firstLogic, lastLogic,
             percentile(cameraPeriod, .5), percentile(cameraPeriod, .95), percentile(cameraAge, .95),

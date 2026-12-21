@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "Utils/NativePlaySource.hpp"
 #include <sstream>
 #include <cstdlib>
 #include <cstdio>
@@ -69,7 +70,8 @@ bool cWindow::InitWindow( const std::string& pWindowTitle ) {
         g_Fodder->mStartParams->ScreenFitEnabled() &&
         g_Fodder->mStartParams->mMouseAlternative && !g_Fodder->mParams->mMouseLocked;
     mWindow = SDL_CreateWindow(pWindowTitle.c_str(), GetWindowSize().mWidth, GetWindowSize().mHeight,
-        fitWindow ? SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY : 0);
+        (fitWindow ? SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY : 0) |
+        (openfodder::NativePlay().valid()?SDL_WINDOW_HIDDEN:0));
 	if (!mWindow) {
         g_Debugger->Error("Failed to create window");
 		exit( 1 );
@@ -162,6 +164,15 @@ bool cWindow::Cycle() {
 }
 
 void cWindow::EventCheck() {
+    if(openfodder::NativePlay().valid() && openfodder::NativePlay().feed.peerGone()){
+        openfodder::NativePlay().disconnected=true;
+        SDL_ShowWindow(mWindow);
+        mEvents.emplace_back(eEvent_MouseLeftUp);mEvents.emplace_back(eEvent_MouseRightUp);mEvents.emplace_back(eEvent_Focus);
+        for(unsigned key:{SDL_SCANCODE_LCTRL,SDL_SCANCODE_RCTRL,SDL_SCANCODE_LSHIFT,SDL_SCANCODE_RSHIFT,SDL_SCANCODE_LALT,SDL_SCANCODE_RALT}){
+            cEvent release{eEvent_KeyUp};release.mButton=key;mEvents.push_back(release);
+        }
+        std::fprintf(stderr,"NATIVE_PLAY: viewer stopped; complete classic window restored\n");
+    }
 	SDL_Event SysEvent;
     static float sMouseMotionRemainderX = 0.0f;
     static float sMouseMotionRemainderY = 0.0f;

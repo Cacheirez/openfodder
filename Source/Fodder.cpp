@@ -24,6 +24,7 @@
 #include "Utils/DirectionLUT.hpp"
 #include "Utils/NativeCameraFeed.hpp"
 #include "Utils/NativeSceneRecorder.hpp"
+#include "Utils/NativePlaySource.hpp"
 
 #ifdef WIN32
 #include <windows.h>
@@ -692,9 +693,14 @@ void cFodder::Interrupt_Redraw()
                 }
                 Sprites_Draw();
                 if (sceneRecorder.valid() && !mStartParams->mDisableVideo)
-                    sceneRecorder.end(mSurface->GetSurfaceBuffer(),mSurface->GetSurfaceBufferSize());
+                    sceneRecorder.end(mSurface->GetSurfaceBuffer(),mSurface->GetSurfaceBufferSize(),!openfodder::NativePlay().valid());
                 mGraphics->Sidebar_Copy_To_Surface(0, mSurface);
                 Mouse_DrawCursor();
+                if(openfodder::NativePlay().valid() && (sceneRecorder.worldValid() || sample.active)) {
+                    uint32_t colors[255];mSurface->CopyEffectivePalette(colors);
+                    if(openfodder::NativePlay().screen(mSurface->GetSurfaceBuffer(),mSurface->GetWidth(),mSurface->GetHeight(),colors,
+                        sample.scene,sceneRecorder.publication(),getWindowWidth(),getCameraHeight(),CaptureMissionVisualRoster(),sceneRecorder.worldValid()))sceneRecorder.publish();
+                }
             }
         }
         mSurface->VerifyMissionAudit(mSurfaceFinal);
@@ -2106,10 +2112,16 @@ void cFodder::Phase_Map_Overview_Show()
 
 void cFodder::eventProcess(const cEvent &pEvent)
 {
+    auto playPointer=[&](bool down){
+        std::atomic_store(&mNativePlayCurrent,pEvent.mPlayInput);
+        std::atomic_store(&mNativePlayDown,down?pEvent.mPlayInput:std::shared_ptr<const openfodder::NativePlayPointer>{});
+    };
     switch (pEvent.mType)
     {
 
     case eEvent_Focus:
+        if(pEvent.mPlayInput || std::atomic_load(&mNativePlayCurrent)){
+            if(!pEvent.mHasFocus)mMouse_EventLastButtonsPressed=0;playPointer(false);}
         mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mWindow_Focus = pEvent.mHasFocus;
         break;
@@ -2132,6 +2144,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftDown:
+        playPointer(true);
         mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
@@ -2140,6 +2153,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseRightDown:
+        playPointer(true);
         mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
@@ -2148,6 +2162,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseLeftUp:
+        playPointer(false);
         mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
@@ -2156,6 +2171,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseRightUp:
+        playPointer(false);
         mMissionVisualRightOrigin.reset();mMouse_HeldMissionInput.reset();
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
@@ -2164,6 +2180,7 @@ void cFodder::eventProcess(const cEvent &pEvent)
         break;
 
     case eEvent_MouseMove:
+        std::atomic_store(&mNativePlayCurrent,pEvent.mPlayInput);
         mMouse_EventLastPosition = pEvent.mPosition;
         mMouse_EventMissionInput = pEvent.mMissionInput;
         mMouse_EventLastPositionRelative = pEvent.mPositionRelative;
@@ -2194,6 +2211,16 @@ void cFodder::eventsProcess()
     }
     else
     {
+        if(!mParams->mDemoRecord && openfodder::NativePlay().valid()){
+            openfodder::NativePlayEvent native;
+            for(unsigned n=0;n<64 && openfodder::NativePlay().feed.event(native,false);++n){
+                cEvent event{eEventType(native.type)};event.mButton=native.button;
+                event.mPosition=cPosition(int(native.pointer.x),int(native.pointer.y));
+                event.mHasFocus=native.pointer.focus!=0;
+                event.mPlayInput=std::make_shared<const openfodder::NativePlayPointer>(native.pointer);
+                mWindow->EventGet()->push_back(event);++openfodder::NativePlay().inputEvents;
+            }
+        }
         for (auto Event : *mWindow->EventGet())
         {
             if (mParams->mDemoRecord)
@@ -3318,6 +3345,12 @@ void cFodder::Video_SurfaceRender(const bool pRestoreSurface, const bool pShrink
     const bool missionPresentation = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview &&
         !mInterruptCallback && pSurface == mSurface && pSkip && !pShrink &&
         !pSurface->isLoadedImage();
+    if(!missionPresentation && openfodder::NativePlay().valid() && !pSurface->isLoadedImage()) {
+        uint32_t colors[255];pSurface->CopyEffectivePalette(colors);
+        const uint32_t scene=(uint32_t(mGame_Data.mMission_Number)<<16)|uint16_t(mGame_Data.mMission_Phase);
+        openfodder::NativePlay().screen(pSurface->GetSurfaceBuffer(),pSurface->GetWidth(),pSurface->GetHeight(),colors,scene,0,
+            getWindowWidth(),getCameraHeight(),openfodder::MissionVisualRoster{},false,pShrink);
+    }
     if(!openfodder::MissionVisualPresentationEnabled() || !missionPresentation)mWindow->ResetMissionVisual();
     const int presentations = missionPresentation
         ? cSurface::MissionPresentationRepeats(mStartParams->mUnitTesting) : 1;
