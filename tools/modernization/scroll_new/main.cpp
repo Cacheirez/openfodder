@@ -1,0 +1,236 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SCROLL.NUEVO.1: autonomous presentation experiment; no game code or assets.
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <vector>
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#include <psapi.h>
+#pragma comment(lib, "psapi.lib")
+#endif
+
+namespace {
+constexpr int terrainSize = 2048;
+constexpr double viewW = 640, viewH = 450, speed = 96, leg = 8;
+constexpr Uint64 period = 1000000000ULL / 60;
+struct Sample { double interval, work, distance; int axis, w, h; };
+double percentile(std::vector<double> v, double q) {
+    if (v.empty()) return 0;
+    std::sort(v.begin(), v.end());
+    return v[static_cast<size_t>(std::ceil(q * v.size())) - 1];
+}
+void check(bool ok) { if (!ok) throw SDL_GetError(); }
+
+SDL_Texture* terrain(SDL_Renderer* renderer) {
+    // Synthetic fixture, generated once. No game RNG or commercial resources.
+    std::vector<Uint32> pixels(terrainSize * terrainSize);
+    for (int y = 0; y < terrainSize; ++y) for (int x = 0; x < terrainSize; ++x) {
+        const Uint32 hash = (Uint32(x) * 73856093u) ^ (Uint32(y) * 19349663u);
+        const int n = int((hash ^ (hash >> 13)) % 15) - 7;
+        const double road = 920 + 120 * std::sin(y / 180.0);
+        const double river = 1420 + 100 * std::sin(x / 220.0);
+        int r = 65 + n, g = 100 + n, b = 48 + n;
+        if (((x / 128) + (y / 128)) % 2) { r += 8; g += 6; }
+        if (std::abs(x - road) < 34) { r = 159 + n; g = 139 + n; b = 98 + n; }
+        if (std::abs(y - river) < 43) { r = 42 + n; g = 103 + n; b = 133 + n; }
+        // Stones, tufts and survey markers make subpixel motion easy to judge.
+        if (hash % 109 == 0) { r += 40; g += 33; b += 27; }
+        if ((x % 128 < 2 && y % 128 < 17) || (y % 128 < 2 && x % 128 < 17))
+            { r = 204; g = 191; b = 132; }
+        pixels[y * terrainSize + x] = 0xff000000u | (Uint32(r) << 16) | (Uint32(g) << 8) | Uint32(b);
+    }
+    SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+                                             SDL_TEXTUREACCESS_STATIC, terrainSize, terrainSize);
+    check(texture != nullptr);
+    if (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_LINEAR) ||
+        !SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_NONE) ||
+        !SDL_UpdateTexture(texture, nullptr, pixels.data(), terrainSize * 4)) {
+        SDL_DestroyTexture(texture); throw SDL_GetError();
+    }
+    return texture; // CPU pixels released; no further uploads during the loop.
+}
+
+void report(const std::vector<Sample>& samples, size_t dropped, const char* renderer, int vsync) {
+    std::printf("\nIntervalos entre retornos de SDL_RenderPresent; NO medicion de scanout.\n");
+    std::printf("renderer=%s vsync=%d textura=16 MiB uploads_terreno=1 muestras=%zu descartadas_por_limite=%zu\n",
+                renderer, vsync, samples.size(), dropped);
+    std::vector<Sample> groups;
+    for (const auto& s : samples) {
+        if (std::none_of(groups.begin(), groups.end(), [&](const Sample& g) {
+            return s.axis == g.axis && s.w == g.w && s.h == g.h;
+        })) groups.push_back(s);
+    }
+    for (const auto& group : groups) {
+        const int axis = group.axis;
+        std::vector<double> intervals, work, distances;
+        int w = 0, h = 0, gaps33 = 0, gaps50 = 0;
+        for (const auto& s : samples) if (s.axis == axis && s.w == group.w && s.h == group.h) {
+            intervals.push_back(s.interval); work.push_back(s.work); distances.push_back(s.distance);
+            gaps33 += s.interval > 33.333; gaps50 += s.interval > 50; w = s.w; h = s.h;
+        }
+        std::printf("%s salida_ultima=%dx%d n=%zu intervalo_ms p50=%.3f p95=%.3f p99=%.3f >33ms=%d >50ms=%d trabajo_p95_ms=%.3f paso_mundo_p50/p95=%.3f/%.3f\n",
+                    axis == 0 ? "H" : axis == 1 ? "V" : "D", w, h, intervals.size(),
+                    percentile(intervals, .50), percentile(intervals, .95), percentile(intervals, .99),
+                    gaps33, gaps50, percentile(work, .95), percentile(distances, .50), percentile(distances, .95));
+    }
+#ifdef _WIN32
+    PROCESS_MEMORY_COUNTERS memory{}; memory.cb = sizeof(memory);
+    if (GetProcessMemoryInfo(GetCurrentProcess(), &memory, sizeof(memory)))
+        std::printf("pico_working_set_MiB=%.2f\n", memory.PeakWorkingSetSize / 1048576.0);
+#endif
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    int width = 1280, height = 900;
+    double seconds = 0;
+    bool fullscreen = true, forcePacing = false;
+    const char* screenshot = nullptr;
+    for (int i = 1; i < argc; ++i) {
+        if (!std::strcmp(argv[i], "--window")) fullscreen = false;
+        else if (!std::strcmp(argv[i], "--no-vsync")) forcePacing = true;
+        else if (!std::strcmp(argv[i], "--size") && i + 2 < argc) {
+            width = std::atoi(argv[++i]); height = std::atoi(argv[++i]);
+        } else if (!std::strcmp(argv[i], "--seconds") && i + 1 < argc) seconds = std::atof(argv[++i]);
+        else if (!std::strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshot = argv[++i];
+        else { std::fprintf(stderr, "Uso: scroll_nuevo [--window] [--size W H] [--seconds N] [--screenshot PNG] [--no-vsync]\n"); return 2; }
+    }
+    if (width < 640 || height < 450 || width > 7680 || height > 4320 || seconds < 0) return 2;
+    SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
+    int result = 0;
+    try {
+        check(SDL_Init(SDL_INIT_VIDEO));
+        window = SDL_CreateWindow("OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
+                                  SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+        check(window != nullptr);
+        if (fullscreen) check(SDL_SetWindowFullscreen(window, true));
+        renderer = SDL_CreateRenderer(window, nullptr); check(renderer != nullptr);
+        const char* name = SDL_GetRendererName(renderer);
+        if (!name || !std::strcmp(name, "software")) throw "Se necesita un renderer GPU; no se acepta software silenciosamente.";
+        int vsync = 0;
+        const bool sync = !forcePacing && SDL_SetRenderVSync(renderer, 1) &&
+                          SDL_GetRenderVSync(renderer, &vsync) && vsync == 1;
+        if (!sync) { check(SDL_SetRenderVSync(renderer, 0)); vsync = 0; }
+        std::printf("SCROLL.NUEVO.1 SDL %d renderer=%s pacing=%s\n", SDL_GetVersion(), name,
+                    sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
+        texture = terrain(renderer);
+        const SDL_DisplayMode* display = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window));
+        if (display) std::printf("pantalla=%dx%d refresh=%.3f Hz\n", display->w, display->h, display->refresh_rate);
+        std::printf("TAB recorrido H/V/D | 1/2/3 eje fijo | flechas/WASD manual | R reiniciar | ESPACIO pausa | F11 ventana | ESC salir\n");
+        std::fflush(stdout);
+
+        std::vector<Sample> samples; samples.reserve(32768); size_t dropped = 0;
+        double x = 300, y = 300, elapsed = 0;
+        bool running = true, paused = false, manual = false, focused = true;
+        int selected = -1, previousAxis = -1;
+        Uint64 start = SDL_GetTicksNS(), last = start, presented = 0, eligible = start + 1000000000ULL;
+        Uint64 deadline = start;
+        while (running) {
+            const Uint64 begin = SDL_GetTicksNS();
+            const double dt = (begin - last) / 1e9; last = begin;
+            bool transition = false;
+            SDL_Event event;
+            while (SDL_PollEvent(&event)) {
+                if (event.type == SDL_EVENT_QUIT) running = false;
+                if (event.type == SDL_EVENT_RENDER_DEVICE_RESET || event.type == SDL_EVENT_RENDER_TARGETS_RESET)
+                    throw "El dispositivo GPU se ha reiniciado. Cierra y vuelve a abrir el prototipo.";
+                if (event.type == SDL_EVENT_WINDOW_FOCUS_LOST || event.type == SDL_EVENT_WINDOW_MINIMIZED) { focused = false; transition = true; }
+                if (event.type == SDL_EVENT_WINDOW_FOCUS_GAINED || event.type == SDL_EVENT_WINDOW_RESTORED) { focused = true; transition = true; }
+                if (event.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || event.type == SDL_EVENT_WINDOW_DISPLAY_CHANGED) transition = true;
+                if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+                    const auto key = event.key.scancode;
+                    if (key == SDL_SCANCODE_ESCAPE) running = false;
+                    if (key == SDL_SCANCODE_SPACE) { paused = !paused; transition = true; }
+                    if (key == SDL_SCANCODE_F11) { fullscreen = !fullscreen; check(SDL_SetWindowFullscreen(window, fullscreen)); transition = true; }
+                    if (key == SDL_SCANCODE_R || key == SDL_SCANCODE_TAB ||
+                        (key >= SDL_SCANCODE_1 && key <= SDL_SCANCODE_3)) {
+                        selected = key >= SDL_SCANCODE_1 && key <= SDL_SCANCODE_3 ? int(key - SDL_SCANCODE_1) : -1;
+                        elapsed = 0; x = y = 300; manual = false; transition = true;
+                    }
+                }
+            }
+            if (!running) break;
+            const bool* keys = SDL_GetKeyboardState(nullptr);
+            double dx = int(keys[SDL_SCANCODE_RIGHT] || keys[SDL_SCANCODE_D]) - int(keys[SDL_SCANCODE_LEFT] || keys[SDL_SCANCODE_A]);
+            double dy = int(keys[SDL_SCANCODE_DOWN] || keys[SDL_SCANCODE_S]) - int(keys[SDL_SCANCODE_UP] || keys[SDL_SCANCODE_W]);
+            if ((dx || dy) && !manual) { manual = true; transition = true; }
+            if (transition || dt > .100) { eligible = begin + 500000000ULL; presented = 0; deadline = begin; }
+            const double oldX = x, oldY = y;
+            int axis = previousAxis < 0 ? 0 : previousAxis;
+            bool moving = false;
+            if (focused && !paused && !transition && dt <= .100) {
+                if (manual) {
+                    const double length = std::hypot(dx, dy);
+                    if (length) { dx /= length; dy /= length; moving = true; }
+                    axis = dx && dy ? 2 : dy ? 1 : 0;
+                    x = std::clamp(x + dx * speed * dt, 0.0, terrainSize - viewW);
+                    y = std::clamp(y + dy * speed * dt, 0.0, terrainSize - viewH);
+                    moving = x != oldX || y != oldY;
+                } else {
+                    elapsed += dt;
+                    const double t = std::fmod(elapsed, selected < 0 ? 6 * leg : 2 * leg);
+                    axis = selected < 0 ? int(t / (2 * leg)) : selected;
+                    const double local = std::fmod(t, 2 * leg);
+                    const double distance = speed * (local <= leg ? local : 2 * leg - local);
+                    x = 300 + (axis != 1 ? distance * (axis == 2 ? std::sqrt(.5) : 1) : 0);
+                    y = 300 + (axis != 0 ? distance * (axis == 2 ? std::sqrt(.5) : 1) : 0);
+                    moving = true;
+                    if (int(elapsed / leg) != int((elapsed - dt) / leg)) eligible = begin + 500000000ULL;
+                }
+            }
+            if (axis != previousAxis) { eligible = begin + 500000000ULL; previousAxis = axis; }
+            int outW = 0, outH = 0; check(SDL_GetRenderOutputSize(renderer, &outW, &outH));
+            if (outW <= 0 || outH <= 0 || !focused) { SDL_Delay(20); presented = 0; deadline = SDL_GetTicksNS(); continue; }
+            const float scale = float(std::min(outW / viewW, outH / viewH));
+            SDL_Rect viewport{int((outW - viewW * scale) / 2), int((outH - viewH * scale) / 2),
+                              int(viewW * scale), int(viewH * scale)};
+            check(SDL_SetRenderDrawColor(renderer, 12, 17, 20, 255)); check(SDL_RenderClear(renderer));
+            check(SDL_SetRenderViewport(renderer, &viewport));
+            // Fractional destination, full resident texture, hardware viewport clipping.
+            SDL_FRect destination{float(-x * scale), float(-y * scale), terrainSize * scale, terrainSize * scale};
+            check(SDL_RenderTexture(renderer, texture, nullptr, &destination));
+            check(SDL_SetRenderViewport(renderer, nullptr));
+            const float hudScale = outH >= 1800 ? 2.0f : 1.0f;
+            check(SDL_SetRenderScale(renderer, hudScale, hudScale));
+            check(SDL_SetRenderDrawColor(renderer, 10, 15, 18, 230));
+            SDL_FRect panel{8, 8, 750, 42}; check(SDL_RenderFillRect(renderer, &panel));
+            check(SDL_SetRenderDrawColor(renderer, 240, 240, 220, 255));
+            check(SDL_RenderDebugTextFormat(renderer, 16, 16, "SCROLL.NUEVO.1 | %s %s | %s | %dx%d", paused ? "PAUSA" : manual ? "MANUAL" : "AUTO",
+                       axis == 0 ? "H" : axis == 1 ? "V" : "D", sync ? "VSync" : "pacing 60", outW, outH));
+            check(SDL_RenderDebugText(renderer, 16, 32, "TAB auto | 1/2/3 H/V/D | Flechas/WASD | R inicio | Espacio pausa | F11 | Esc"));
+            check(SDL_SetRenderScale(renderer, 1, 1));
+            const Uint64 ready = SDL_GetTicksNS();
+            if (!sync) {
+                deadline += period;
+                if (ready > deadline + period) deadline = ready;
+                if (ready < deadline) SDL_DelayPrecise(deadline - ready);
+            }
+            const bool ending = seconds > 0 && (ready - start) / 1e9 >= seconds;
+            if (ending && screenshot) {
+                SDL_Surface* image = SDL_RenderReadPixels(renderer, nullptr); check(image != nullptr);
+                const bool saved = SDL_SavePNG(image, screenshot); SDL_DestroySurface(image); check(saved);
+            }
+            check(SDL_RenderPresent(renderer));
+            const Uint64 end = SDL_GetTicksNS();
+            if (moving && presented && begin >= eligible && !ending) {
+                if (samples.size() < samples.capacity()) samples.push_back({(end - presented) / 1e6,
+                    (ready - begin) / 1e6, std::hypot(x - oldX, y - oldY), axis, outW, outH});
+                else ++dropped;
+            }
+            presented = end;
+            if (ending) running = false;
+        }
+        report(samples, dropped, name, vsync);
+    } catch (const char* error) {
+        std::fprintf(stderr, "ERROR: %s\n", error);
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "SCROLL.NUEVO.1", error, window); result = 1;
+    }
+    SDL_DestroyTexture(texture); SDL_DestroyRenderer(renderer); SDL_DestroyWindow(window); SDL_Quit();
+    return result;
+}
