@@ -555,6 +555,7 @@ public:
 	inline SDL_Surface* GetSurface() const { return mSDLSurface; }
 	inline SDL_Texture* GetTexture() const { return mTexture; };
 	inline uint8*		GetSurfaceBuffer() const { return mSurfaceBuffer; }
+    void CopyEffectivePalette(uint32_t* colors) const;
 	inline size_t		GetSurfaceBufferSize() const { return mSurfaceBufferSize; }
 
 	inline size_t		GetWidth() const { return mWidth; }

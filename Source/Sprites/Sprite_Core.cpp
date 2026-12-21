@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "Utils/NativeSceneRecorder.hpp"
 #include "Utils/IndexBounds.hpp"
 #include "Utils/SpriteFrameBounds.hpp"
 #include "Utils/SpriteDrawState.hpp"
@@ -92,8 +93,11 @@ void cFodder::Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, c
     // Capture before the pixel producer, without changing its visibility result.
     if(openfodder::MissionTemporalRetentionEnabled())
         (pDestination ? pDestination : mSurface)->RecordTemporalSprite(prepared);
-    if (visible && !mStartParams->mDisableVideo)
+    if (visible && !mStartParams->mDisableVideo) {
+        if(auto* r=openfodder::ActiveNativeSceneRecorder())r->actor({uint32_t(pDi-mSprites.data()),0,pDi->mPresentationGeneration,
+            int16_t(pDi->mSpriteType),pSpriteType,pFrame,pDi->mPosX,pDi->mPosY,pDi->mHeight,int16_t(pDi->mDirection),int16_t(pDi->mAnimState)});
         mGraphics->Video_Draw_8_Resolved(prepared, pDestination);
+    }
 }
 
 // Legacy adapter: resolve resources, prepare value-only geometry, then commit

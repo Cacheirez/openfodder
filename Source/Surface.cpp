@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "Utils/NativeSceneRecorder.hpp"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "Utils/stb_image.h"
@@ -228,6 +229,9 @@ openfodder::SurfaceDraw cSurface::CaptureDraw(int16 pSkipX, int16 pSkipY) const 
     return openfodder::CaptureSurfaceDraw(mSurfaceBuffer, mSurfaceBufferSize,
         mPaletteSDL, mSDLSurface->w, mSDLSurface->h, pSkipX, pSkipY);
 }
+void cSurface::CopyEffectivePalette(uint32_t* colors) const {
+    std::copy(mPaletteSDL,mPaletteSDL+255,colors);
+}
 
 void cSurface::draw(const int16 pSkipX, const int16 pSkipY) {
 	if (mIsLoadedImage)
@@ -334,6 +338,7 @@ void cSurface::mergeSurfaceBuffer(const cSurface* pFrom) {
 }
 
 void cSurface::clearBuffer(size_t pColor) {
+    if(auto* r=openfodder::ActiveNativeSceneRecorder())r->operation(4,uint8_t(pColor),this);
     RecordMissionSurface(openfodder::MissionLayerOperation::Clear, uint8(pColor));
 
 	memset(mSurfaceBuffer, (int) pColor, mSurfaceBufferSize);
@@ -392,12 +397,14 @@ bool cSurface::LoadPng(const std::string& pFile) {
 }
 
 void cSurface::Save() {
+    if(auto* r=openfodder::ActiveNativeSceneRecorder())r->operation(2,0,this);
     RecordMissionSurface(openfodder::MissionLayerOperation::Save);
 
 	memcpy( mSurfaceBufferSaved, mSurfaceBuffer, mSurfaceBufferSize );
 }
 
 void cSurface::Restore() {
+    if(auto* r=openfodder::ActiveNativeSceneRecorder())r->operation(3,0,this);
     RecordMissionSurface(openfodder::MissionLayerOperation::Restore);
 	
 	memcpy( mSurfaceBuffer, mSurfaceBufferSaved, mSurfaceBufferSize );

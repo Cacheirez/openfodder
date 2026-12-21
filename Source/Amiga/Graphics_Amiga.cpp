@@ -22,6 +22,7 @@
 
 #include "stdafx.hpp"
 #include "Utils/IndexedProducer.hpp"
+#include "Utils/NativeSceneRecorder.hpp"
 #include "Amiga/SpriteData_Amiga.hpp"
 #include <chrono>
 #include <algorithm>
@@ -775,6 +776,8 @@ void cGraphics_Amiga::MapTiles_Draw() {
         mFodder->mMapLoaded->getHeight(),mFodder->mMapTile_Ptr,mFodder->getWindowRows(),
         mFodder->getWindowColumns(),mFodder->mMapTile_RowOffset,mFodder->mMapTile_ColumnOffset);
     mSurface->RecordMissionTerrain(terrain);
+    if(auto* r=openfodder::ActiveNativeSceneRecorder())
+        if(r->target==mSurface)r->terrain(terrain,*mFodder->mMap);
     openfodder::RasterizeTerrain(terrain, mSurface->GetSurfaceBuffer(),
         mSurface->GetWidth(), mSurface->GetSurfaceBufferSize());
     mSurface->Save(); // Background for the subsequent sprite pass, once as before.
@@ -872,6 +875,7 @@ void cGraphics_Amiga::Video_Draw_8_Alt(const uint8* RowPalette) {
         mFodder->mDraw_Source_SkipPixelsPerRow=capture.sourceSkip;
         mFodder->mDraw_Dest_SkipPixelsPerRow=capture.destinationSkip;
     }
+    openfodder::RecordNativeScenePixels(capture.draw,mSurface);
     openfodder::RasterizeIndexedProducer(capture.draw,mSurface->GetSurfaceBuffer());
 }
 
@@ -890,6 +894,7 @@ void cGraphics_Amiga::Video_Draw_16_Offset(int16 pCx) {
         mFodder->mDraw_Source_SkipPixelsPerRow=capture.sourceSkip;
         mFodder->mDraw_Dest_SkipPixelsPerRow=capture.destinationSkip;
     }
+    openfodder::RecordNativeScenePixels(capture.draw,mSurface);
     openfodder::RasterizeIndexedProducer(capture.draw,mSurface->GetSurfaceBuffer());
 }
 
@@ -906,6 +911,7 @@ void cGraphics_Amiga::Video_Draw_16(const uint8* RowPallete) {
         mFodder->mDraw_Source_SkipPixelsPerRow=capture.sourceSkip;
         mFodder->mDraw_Dest_SkipPixelsPerRow=capture.destinationSkip;
     }
+    openfodder::RecordNativeScenePixels(capture.draw,mSurface);
     openfodder::RasterizeIndexedProducer(capture.draw,mSurface->GetSurfaceBuffer());
 }
 

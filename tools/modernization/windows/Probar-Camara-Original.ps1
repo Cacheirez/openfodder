@@ -1,12 +1,16 @@
 param(
     [switch] $Comprobar,
     [switch] $Ventana,
+    [switch] $Escena,
+    [switch] $VerificarEscena,
+    [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $out = Join-Path $repo 'build/scroll-camera'
 $viewer = Join-Path $repo 'build/scroll-nuevo/Release/scroll_camera.exe'
+if($Escena) { $out=Join-Path $repo 'build/scroll-scene';$viewer=Join-Path $repo 'build/scroll-nuevo/Release/scroll_scene.exe' }
 $engine = Join-Path $out 'engine/native_probe.exe'
 $devRoot = [Environment]::GetEnvironmentVariable('OPENFODDER_DEV_ROOT','User')
 if (!$devRoot) { throw 'Falta OPENFODDER_DEV_ROOT.' }
@@ -28,6 +32,9 @@ try {
     $env:USERPROFILE = Join-Path $session 'profile'
     $id = [Guid]::NewGuid().ToString('N')
     $argsViewer = @('--camera-feed',$id,'--seconds',"$Segundos")
+    if($Escena) { $argsViewer+=@('--scene-feed',$id) }
+    if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
+    if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -41,11 +48,19 @@ try {
     }
     if (!$ready) { throw 'El visor no confirmo su intercambio de camara.' }
     $env:OPENFODDER_CAMERA_FEED = $id
+    if($Escena) {
+        $env:OPENFODDER_SCENE_FEED=$id
+        if($VerificarEscena) { $env:OPENFODDER_SCENE_VERIFY='1' }
+        # Existing classic fit policy: maximise/resize the input window without
+        # changing logical viewport size; no SCR60 presentation is enabled.
+        $env:OPENFODDER_MISSION_SCREEN_TRANSFORM='1';$env:OPENFODDER_MISSION_SCREEN_FIT='1'
+    }
     $argsGame = '--appveyor --window --window-scale 2 --amiga --campaign "Cannon Fodder" --mission 2 --phase 1 --skipbriefing --skipintro --nosound --alternate-mouse'
     $empty = Join-Path $session 'empty-input.txt'; [IO.File]::WriteAllText($empty,'')
     $game = Start-Process -FilePath $engine -ArgumentList $argsGame -WorkingDirectory $data -WindowStyle Normal -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $session 'motor.log') -RedirectStandardError (Join-Path $session 'motor-error.log')
     $gameHandle = $game.Handle
-    Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.'
+    if($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
+    else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
     Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.'
     $display.WaitForExit(); $display.Refresh()
     Get-Content -LiteralPath $viewLog

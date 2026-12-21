@@ -9,6 +9,7 @@
 #include <cstring>
 #include <vector>
 #include "../../../Source/Utils/NativeCameraFeed.hpp"
+#include "NativeSceneSDL.hpp"
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
@@ -57,10 +58,10 @@ SDL_Texture* terrain(SDL_Renderer* renderer) {
     return texture; // CPU pixels released; no further uploads during the loop.
 }
 
-void report(const std::vector<Sample>& samples, size_t dropped, const char* renderer, int vsync) {
+void report(const std::vector<Sample>& samples, size_t dropped, const char* renderer, int vsync, bool scene) {
     std::printf("\nIntervalos entre retornos de SDL_RenderPresent; NO medicion de scanout.\n");
-    std::printf("renderer=%s vsync=%d textura=16 MiB uploads_terreno=1 muestras=%zu descartadas_por_limite=%zu\n",
-                renderer, vsync, samples.size(), dropped);
+    std::printf("renderer=%s vsync=%d %s muestras=%zu descartadas_por_limite=%zu\n",
+                renderer, vsync, scene?"terreno=cache_GPU_mutable":"textura=16_MiB uploads_terreno=1", samples.size(), dropped);
     std::vector<Sample> groups;
     for (const auto& s : samples) {
         if (std::none_of(groups.begin(), groups.end(), [&](const Sample& g) {
@@ -94,6 +95,8 @@ int main(int argc, char** argv) {
     bool fullscreen = true, forcePacing = false;
     const char* screenshot = nullptr;
     const char* cameraId = nullptr;
+    const char* sceneId = nullptr;
+    bool verifyScene = false;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--window")) fullscreen = false;
         else if (!std::strcmp(argv[i], "--no-vsync")) forcePacing = true;
@@ -102,6 +105,8 @@ int main(int argc, char** argv) {
         } else if (!std::strcmp(argv[i], "--seconds") && i + 1 < argc) seconds = std::atof(argv[++i]);
         else if (!std::strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshot = argv[++i];
         else if (!std::strcmp(argv[i], "--camera-feed") && i + 1 < argc) cameraId = argv[++i];
+        else if (!std::strcmp(argv[i], "--scene-feed") && i + 1 < argc) sceneId = argv[++i];
+        else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else { std::fprintf(stderr, "Uso: scroll_nuevo [--window] [--size W H] [--seconds N] [--screenshot PNG] [--no-vsync]\n"); return 2; }
     }
     if (width < 640 || height < 450 || width > 7680 || height > 4320 || seconds < 0) return 2;
@@ -109,7 +114,7 @@ int main(int argc, char** argv) {
     int result = 0;
     try {
         check(SDL_Init(SDL_INIT_VIDEO));
-        window = SDL_CreateWindow(cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
+        window = SDL_CreateWindow(sceneId ? "OpenFodder - SCROLL.NUEVO.3 - escena CD32" : cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
                                   SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
         check(window != nullptr);
         if (cameraId && !fullscreen) check(SDL_SetWindowPosition(window, 0, 0));
@@ -121,9 +126,11 @@ int main(int argc, char** argv) {
         const bool sync = !forcePacing && SDL_SetRenderVSync(renderer, 1) &&
                           SDL_GetRenderVSync(renderer, &vsync) && vsync == 1;
         if (!sync) { check(SDL_SetRenderVSync(renderer, 0)); vsync = 0; }
-        std::printf("%s SDL %d renderer=%s pacing=%s\n", cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
+        std::printf("%s SDL %d renderer=%s pacing=%s\n", sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
-        texture = terrain(renderer);
+        if(!sceneId)texture = terrain(renderer);
+        std::unique_ptr<NativeSceneSDL> scene;
+        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene));
         openfodder::NativeCameraFeed feed(cameraId, true);
         if (cameraId && !feed.valid()) throw "No se pudo crear el intercambio de camara original.";
         if (cameraId) std::printf("CAMERA_FEED_READY\n");
@@ -176,12 +183,14 @@ int main(int argc, char** argv) {
             if (!cameraId && (dx || dy) && !manual) { manual = true; transition = true; }
             if (transition || dt > .100) { eligible = begin + 500000000ULL; presented = 0; deadline = begin; }
             const double oldX = x, oldY = y;
+            if(scene)scene->consume();
             int axis = previousAxis < 0 ? 0 : previousAxis;
             bool moving = false;
             if (cameraId) {
                 feed.read(batch); // Snapshot copy only; never hold the IPC mutex during draw/VSync.
                 const uint64_t now = openfodder::NativeCameraFeed::nowNs();
                 const auto camera = openfodder::SampleNativeCamera(batch, now);
+                if(nativeActive!=camera.active)eligible=begin+500000000ULL;
                 nativeActive = camera.active;
                 if (camera.active && !paused) {
                     x = camera.x; y = camera.y; nativeW = camera.width; nativeH = camera.height;
@@ -189,7 +198,7 @@ int main(int argc, char** argv) {
                     moving = x != oldX || y != oldY;
                     ++liveFrames; interpolated += camera.interpolated;
                     const auto& newest = batch.samples[batch.count - 1];
-                    if (cameraAge.size() < cameraAge.capacity() && now >= newest.ns) cameraAge.push_back((now - newest.ns) / 1e6);
+                    if (cameraAge.size() < cameraAge.capacity() && now >= newest.ns && now-newest.ns<=100000000) cameraAge.push_back((now - newest.ns) / 1e6);
                     if (batch.published != previousPublished) {
                         if (batch.count < 2 || !openfodder::CameraContinuous(batch.samples[batch.count - 2], newest))
                             eligible = begin + 500000000ULL;
@@ -235,7 +244,8 @@ int main(int argc, char** argv) {
             // Fractional destination, full resident texture, hardware viewport clipping.
             // Repeat the same fixture if the real map exceeds it; never clamp the native camera to the fixture.
             const int tileX = int(std::floor(x / terrainSize)), tileY = int(std::floor(y / terrainSize));
-            for (int ty = tileY; ty <= int(std::floor((y + nativeH) / terrainSize)); ++ty)
+            if(scene)scene->draw(x,y,scale,batch.count?batch.samples[batch.count-1].scene:0);
+            else for (int ty = tileY; ty <= int(std::floor((y + nativeH) / terrainSize)); ++ty)
                 for (int tx = tileX; tx <= int(std::floor((x + nativeW) / terrainSize)); ++tx) {
                     SDL_FRect destination{float((tx * terrainSize - x) * scale), float((ty * terrainSize - y) * scale), terrainSize * scale, terrainSize * scale};
                     check(SDL_RenderTexture(renderer, texture, nullptr, &destination));
@@ -246,10 +256,10 @@ int main(int argc, char** argv) {
             check(SDL_SetRenderDrawColor(renderer, 10, 15, 18, 230));
             SDL_FRect panel{8, 8, 750, 42}; check(SDL_RenderFillRect(renderer, &panel));
             check(SDL_SetRenderDrawColor(renderer, 240, 240, 220, 255));
-            check(SDL_RenderDebugTextFormat(renderer, 16, 16, "%s | %s %s | %s | %dx%d", cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1",
+            check(SDL_RenderDebugTextFormat(renderer, 16, 16, "%s | %s %s | %s | %dx%d", sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1",
                        paused ? "PAUSA VISOR" : cameraId ? (nativeActive ? "CAMARA ORIGINAL" : "ESPERANDO CAMARA") : manual ? "MANUAL" : "AUTO",
                        axis == 0 ? "H" : axis == 1 ? "V" : "D", sync ? "VSync" : "pacing 60", outW, outH));
-            check(SDL_RenderDebugText(renderer, 16, 32, cameraId ? "Terreno de prueba | Entrada en ventana clasica | Espacio pausa VISOR | F11 | Esc" : "TAB auto | 1/2/3 H/V/D | Flechas/WASD | R inicio | Espacio pausa | F11 | Esc"));
+            check(SDL_RenderDebugText(renderer, 16, 32, sceneId ? "Escena CD32 | Entrada en ventana clasica | Maximizar: titulo | F11 | Esc" : cameraId ? "Terreno de prueba | Entrada en ventana clasica | Espacio pausa VISOR | F11 | Esc" : "TAB auto | 1/2/3 H/V/D | Flechas/WASD | R inicio | Espacio pausa | F11 | Esc"));
             check(SDL_SetRenderScale(renderer, 1, 1));
             const Uint64 ready = SDL_GetTicksNS();
             if (!sync) {
@@ -272,14 +282,15 @@ int main(int argc, char** argv) {
             presented = end;
             if (ending) running = false;
         }
-        report(samples, dropped, name, vsync);
+        report(samples, dropped, name, vsync, sceneId!=nullptr);
+        if(scene)scene->report();
         if (cameraId) std::printf("NATIVE_CAMERA: published=%llu frames=%llu interpolated=%llu logic=%u..%u sample_p50/p95_ms=%.3f/%.3f age_p95_ms=%.3f range16=%lld..%lld,%lld..%lld buffer_ms=25\n",
             static_cast<unsigned long long>(previousPublished), static_cast<unsigned long long>(liveFrames), static_cast<unsigned long long>(interpolated), firstLogic, lastLogic,
             percentile(cameraPeriod, .5), percentile(cameraPeriod, .95), percentile(cameraAge, .95),
             static_cast<long long>(minNativeX), static_cast<long long>(maxNativeX), static_cast<long long>(minNativeY), static_cast<long long>(maxNativeY));
     } catch (const char* error) {
         std::fprintf(stderr, "ERROR: %s\n", error);
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "SCROLL.NUEVO.1", error, window); result = 1;
+        if(seconds==0)SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Prototipo OpenFodder", error, window); result = 1;
     }
     SDL_DestroyTexture(texture); SDL_DestroyRenderer(renderer); SDL_DestroyWindow(window); SDL_Quit();
     return result;

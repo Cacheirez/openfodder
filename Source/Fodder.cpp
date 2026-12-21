@@ -23,6 +23,7 @@
 #include "stdafx.hpp"
 #include "Utils/DirectionLUT.hpp"
 #include "Utils/NativeCameraFeed.hpp"
+#include "Utils/NativeSceneRecorder.hpp"
 
 #ifdef WIN32
 #include <windows.h>
@@ -642,8 +643,9 @@ void cFodder::Interrupt_Redraw()
 
         // Read-only opt-in camera observer; no SCR60, rendering or game inputs.
         static openfodder::NativeCameraFeed cameraFeed(std::getenv("OPENFODDER_CAMERA_FEED"), false);
-        if (cameraFeed.valid()) {
-            openfodder::NativeCameraSample sample;
+        static openfodder::NativeSceneRecorder sceneRecorder(std::getenv("OPENFODDER_SCENE_FEED"));
+        openfodder::NativeCameraSample sample;
+        if (cameraFeed.valid() || sceneRecorder.valid()) {
             sample.ns = openfodder::NativeCameraFeed::nowNs();
             sample.scene = (uint32_t(mGame_Data.mMission_Number) << 16) | uint16_t(mGame_Data.mMission_Phase);
             sample.logic = mMission_EngineTicks; sample.irq = mInterruptTick;
@@ -679,11 +681,18 @@ void cFodder::Interrupt_Redraw()
         {
             if (mPhase_In_Progress && !mPhase_ShowMapOverview)
             {
+                if (sceneRecorder.valid() && !mStartParams->mDisableVideo) {
+                    uint32_t colors[255];mSurface->CopyEffectivePalette(colors);
+                    sceneRecorder.begin(sample,mSurface,uint32_t(mSurface->GetWidth()),uint32_t(mSurface->GetHeight()),
+                        uint32_t(mMapLoaded->getWidth()),uint32_t(mMapLoaded->getHeight()),mMapTile_DrawX,mMapTile_DrawY,colors);
+                }
                 if (!mStartParams->mDisableVideo)
                 {
                     mGraphics->MapTiles_Draw();
                 }
                 Sprites_Draw();
+                if (sceneRecorder.valid() && !mStartParams->mDisableVideo)
+                    sceneRecorder.end(mSurface->GetSurfaceBuffer(),mSurface->GetSurfaceBufferSize());
                 mGraphics->Sidebar_Copy_To_Surface(0, mSurface);
                 Mouse_DrawCursor();
             }

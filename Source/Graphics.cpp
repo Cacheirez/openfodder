@@ -22,6 +22,7 @@
  
 #include "stdafx.hpp"
 #include "Utils/IndexedProducer.hpp"
+#include "Utils/NativeSceneRecorder.hpp"
 #include <cmath>
 
 cGraphics::cGraphics() {
@@ -215,6 +216,7 @@ void cGraphics::Video_Draw_8_Prepared(const openfodder::SpriteDrawState& draw,
     mFodder->mDraw_Source_SkipPixelsPerRow = registers.sourceSkip;
     mFodder->mDraw_Dest_SkipPixelsPerRow = registers.destinationSkip;
     target->RecordMissionPixels(captured);
+    openfodder::RecordNativeScenePixels(captured,target);
     openfodder::RasterizeIndexedProducer(captured,output.pixels);
 }
 
@@ -248,6 +250,7 @@ void cGraphics::Video_Draw_8_Resolved(const openfodder::PreparedSpriteDraw& prep
     mFodder->mDraw_Source_SkipPixelsPerRow = registers.sourceSkip;
     mFodder->mDraw_Dest_SkipPixelsPerRow = registers.destinationSkip;
     if (prepared.isCursor && prepared.suppressCursorPixels) return;
+    if(auto* r=openfodder::ActiveNativeSceneRecorder())if(!prepared.isCursor)r->sprite(draw,layout,target);
     if (target->MissionAuditActive() && prepared.soldier.valid)
         target->RecordMissionSoldier(prepared);
     else if (target->MissionAuditActive())
