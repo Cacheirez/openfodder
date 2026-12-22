@@ -19,6 +19,7 @@ def build():
 #include "Utils/MissionVisualSelection.hpp"
 #include "Utils/MissionVisualInput.hpp"
 #include "Utils/MissionTemporalData.hpp"
+#include "Utils/NativePlaySource.hpp"
 #include <chrono>
 #include <cassert>
 #include <iostream>
@@ -37,7 +38,7 @@ struct cWindow{
 struct cFodder{
  int16 word_3A3BF=0,mSquad_Selected=0,mMouseX=0,mMouseY=0;
  int32_t mCameraX=0,mCameraY=0;
- struct Troop{sSprite* mSprite=nullptr;};struct Data{Troop mSoldiers_Allocated[9];}mGame_Data;
+ struct Troop{sSprite* mSprite=nullptr;};struct Data{Troop mSoldiers_Allocated[9];int16 mMission_Number=0,mMission_Phase=0;}mGame_Data;
  int8 mSquads_TroopCount[4]{};int mSquad_Member_Clicked_TroopInSameSquad=0;
  void* mSquad_Member_Clicked_TroopPtr=nullptr;sSprite* mSquad_Join_TargetSprite[4]{};
  int8 mSquad_Join_TargetSquad[4]{};int resets=0;
@@ -46,6 +47,12 @@ struct cFodder{
  uint64_t mPresentationScene=7;struct Params{bool mDemoPlayback=false,mDemoRecord=false;}params;Params* mParams=&params;
  std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
  std::shared_ptr<const openfodder::MissionVisualInput> mMissionVisualRightOrigin,mMouse_HeldMissionInput;
+ // This fixture exercises classic/SCR60 input with no remote session. Keep
+ // the real extracted function intact; native_play covers the SDL3 channel.
+ std::shared_ptr<const openfodder::NativePlayPointer> mNativePlayDown,mNativePlayCurrent,mNativePlayAdmittedDown;
+ openfodder::NativePlayPointer mNativePlayLive;bool mNativePlayRightAdmitted=false;
+ bool mPhase_In_Progress=false,mPhase_Paused=false,mPhase_ShowMapOverview=false;
+ void (*mInterruptCallback)()=nullptr;
  struct cPosition{int mX=0,mY=0;cPosition()=default;cPosition(int x,int y):mX(x),mY(y){}};
  cPosition mMouse_EventLastPosition,mMouse_HeldMissionPosition;bool mWindow_Focus=true;
  int mMouse_EventLastButtonsPressed=1,mSidebar_SmallMode=0,mMouse_Button_Left_Toggle=-1;

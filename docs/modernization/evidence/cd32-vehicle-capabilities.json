@@ -30,7 +30,7 @@
     },
     {
       "path": "Source/Sprites/Sprite_Core.cpp",
-      "sha256": "77b036383479d782556e8d4ba535783c8e55d6d4789a81be402b1efa9fd2b7d1",
+      "sha256": "392007813ad07e087b7757a85a36a10f8256f86f9159c9746bd1cd0b84624d2d",
       "functions": [
         "Sprite_Destroy",
         "Sprite_Get_Free_Max42",
@@ -83,7 +83,7 @@
     },
     {
       "path": "Source/Amiga/Graphics_Amiga.cpp",
-      "sha256": "4f253db48fc68d30e9a2c970003571e4294870f4a91dd7a35966396651fd1ed6",
+      "sha256": "bd3f6aff621e522a892fbc44071b580de0f60e8987119070ba78b78e7a64aed9",
       "functions": [
         "Map_Load_Resources"
       ]
