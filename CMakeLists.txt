@@ -248,6 +248,7 @@ if(Python3_Interpreter_FOUND)
             --emit "${_rocket_selector_fixture}"
         DEPENDS tools/modernization/check_rocket_selection.py tools/modernization/check_aim_selection.py
             tools/modernization/check_final_timer_equivalence.py tools/modernization/audit_contract.py
+            tools/modernization/native_viewer_contract.py
             tools/modernization/check_sprite_table_lengths.py ${GAMEENGINE_SOURCE} ${GAMEENGINE_HEADERS} VERBATIM)
     add_executable(openfodder_rocket_selector_tests "${_rocket_selector_fixture}")
     add_test(NAME soldier_rocket_original_selection COMMAND $<TARGET_FILE:openfodder_rocket_selector_tests>)
@@ -393,6 +394,7 @@ if(Python3_Interpreter_FOUND)
         DEPENDS tools/modernization/check_visual_selection.py Source/Mouse.cpp Source/Squad.cpp
             Source/Utils/MissionVisualSelection.hpp Source/Utils/MissionVisualInput.hpp
             tools/modernization/check_final_timer_equivalence.py tools/modernization/audit_contract.py
+            tools/modernization/native_viewer_contract.py
             tools/modernization/scr60_runtime_contract.py VERBATIM)
     add_executable(openfodder_visual_selection_tests "${CMAKE_CURRENT_BINARY_DIR}/visual_selection_test.cpp")
     target_include_directories(openfodder_visual_selection_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")

@@ -12,6 +12,8 @@ RUNTIME_HOOKS.append('    mWindow->ResetMissionVisual();\n    if(openfodder::Mis
 RUNTIME_HOOKS.append('    if(!openfodder::MissionVisualPresentationEnabled() || !missionPresentation)mWindow->ResetMissionVisual();\n')
 
 def without_scr60_runtime(source):
+    from native_viewer_contract import without_native_viewer
+    source = without_native_viewer(source)
     if 'void cFodder::Video_Sleep_Visual(' not in source:
         return source
     for part in RUNTIME_METHODS + RUNTIME_HOOKS:
@@ -22,6 +24,8 @@ def without_scr60_runtime(source):
     return source
 
 def without_scr60_world_mouse(source):
+    from native_viewer_contract import without_native_viewer
+    source = without_native_viewer(source)
     from scr60_hold_contract import without_scr60_hold_mouse
     source=without_scr60_hold_mouse(source)
     if 'bool cFodder::ReprojectMissionVisualMouse(' not in source:
@@ -37,6 +41,8 @@ PUBLISHER_WINDOW_CHANGES = [('cWindow::~cWindow() {\n\n    ResetMissionVisual();
 SHADER_WINDOW_CHANGES = [('    mMissionVisualShader.reset();\n', ''), ('    const auto* shaderOption=std::getenv("OPENFODDER_SCR60_SHADER");\n    if(shaderOption && (!std::strcmp(shaderOption,"1") || !std::strcmp(shaderOption,"control"))){\n        const auto properties=SDL_CreateProperties();\n        const bool configured=properties &&\n            SDL_SetStringProperty(properties,SDL_PROP_RENDERER_CREATE_NAME_STRING,"gpu") &&\n            SDL_SetPointerProperty(properties,SDL_PROP_RENDERER_CREATE_WINDOW_POINTER,mWindow) &&\n            SDL_SetBooleanProperty(properties,SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN,true);\n        if(configured)mRenderer=SDL_CreateRendererWithProperties(properties);\n        SDL_DestroyProperties(properties);\n        if(mRenderer){mShaderRenderer=true;SDL_GetRenderOutputSize(mRenderer,&mShaderOutputWidth,&mShaderOutputHeight);}\n        else std::fprintf(stderr,"SCR60_SHADER: GPU renderer unavailable; retaining CPU presentation\\n");\n    }\n    if(!mRenderer)mRenderer = SDL_CreateRenderer(mWindow, nullptr);\n', '\tmRenderer = SDL_CreateRenderer(mWindow, nullptr);\n'), ('    int shaderWidth=0,shaderHeight=0;\n    const bool shaderSize=mShaderRenderer && SDL_GetRenderOutputSize(mRenderer,&shaderWidth,&shaderHeight);\n    if(shaderSize && (shaderWidth!=mShaderOutputWidth || shaderHeight!=mShaderOutputHeight))\n        InvalidateScreenTransform(); // This transitional resized backbuffer cannot admit world input.\n', ''), ('    if(presented && shaderSize && !(SDL_GetWindowFlags(mWindow)&(SDL_WINDOW_HIDDEN|SDL_WINDOW_MINIMIZED))){\n        mShaderOutputWidth=shaderWidth;mShaderOutputHeight=shaderHeight;\n    }\n', '')]
 
 def without_scr60_publisher_window(source):
+    from native_viewer_contract import without_native_viewer
+    source = without_native_viewer(source)
     from scr60_hold_contract import without_scr60_hold_window
     source=without_scr60_hold_window(source)
     for current, parent in SHADER_WINDOW_CHANGES:

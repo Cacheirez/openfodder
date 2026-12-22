@@ -55,6 +55,7 @@ int unsetenv(const char*k){return _putenv_s(k,"");}
 #include "Utils/MissionHDInput.hpp"
 #include "Utils/PresentationOptions.hpp"
 #include "Utils/ResolvedSpriteResource.hpp"
+#include "Utils/NativePlay.hpp"
 using int16=int16_t;
 struct SDL_Window{};struct SDL_Renderer{};struct SDL_Texture{};
 constexpr unsigned SDL_WINDOW_HIDDEN=1,SDL_WINDOW_MINIMIZED=2;
@@ -89,7 +90,8 @@ struct Position{int mX=0,mY=0;};
 enum eEventType{eEvent_None,eEvent_Focus,eEvent_MouseEnter,eEvent_MouseLeave,eEvent_KeyDown,eEvent_KeyUp,
  eEvent_MouseLeftDown,eEvent_MouseRightDown,eEvent_MouseLeftUp,eEvent_MouseRightUp,eEvent_MouseMove,eEvent_MouseWheel,eEvent_Quit};
 struct cEvent{eEventType mType=eEvent_None;bool mHasFocus=false;int mButton=0;
- Position mPosition,mPositionRelative;std::shared_ptr<const openfodder::MissionVisualInput> mMissionInput;};
+ Position mPosition,mPositionRelative;std::shared_ptr<const openfodder::MissionVisualInput> mMissionInput;
+ std::shared_ptr<const openfodder::NativePlayPointer> mPlayInput;};
 struct cWindow{
  SDL_Window*mWindow=nullptr;SDL_Renderer*mRenderer=nullptr;bool mWindowMode=true;
  cDimension mScreenSize;std::mutex mScreenTransformMutex;
@@ -128,6 +130,7 @@ struct cFodder{
  uint64_t mPresentationScene=1;
  std::shared_ptr<const openfodder::MissionVisualInput> mMouse_EventMissionInput;
  std::shared_ptr<const openfodder::MissionVisualInput> mMissionVisualRightOrigin,mMouse_HeldMissionInput;
+ std::shared_ptr<const openfodder::NativePlayPointer> mNativePlayCurrent,mNativePlayDown;
  Position mMouse_HeldMissionPosition;
  Position mMouse_EventLastPosition,mMouse_EventLastPositionRelative,mMouse_EventLastWheel;
  int16 mInputMouseX=0,mInputMouseY=0;int mMouse_EventLastButtonsPressed=0,mMouseButtonStatus=0;

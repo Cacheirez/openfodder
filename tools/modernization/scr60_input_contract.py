@@ -18,6 +18,8 @@ REVIEWED_WINDOW_CHANGES = [
  ]
 
 def without_scr60_input(current):
+    from native_viewer_contract import without_native_viewer
+    current = without_native_viewer(current)
     for reviewed, parent in REVIEWED_WINDOW_CHANGES:
         assert current.count(reviewed) == 1, 'SCR60 input adapter changed; review real-method tests'
         current = current.replace(reviewed, parent, 1)
@@ -25,6 +27,8 @@ def without_scr60_input(current):
 
 
 def without_scr60_event_input(source):
+    from native_viewer_contract import without_native_viewer
+    source = without_native_viewer(source)
     from scr60_hold_contract import without_scr60_hold_events
     source=without_scr60_hold_events(source)
     store = '        mMouse_EventMissionInput = pEvent.mMissionInput;\n'

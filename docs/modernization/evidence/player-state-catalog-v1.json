@@ -103,7 +103,7 @@
     {
       "function": "Sprite_Update_Direction_Anim",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 2401,
+      "line": 2405,
       "sha256": "11f75cd8d856d2077837520c1990b3933f68a1234b0efab18c5e7cdf6d134887",
       "evidence": "human table offset 0x40, frame 0, original face quantization",
       "sheet_assignments": [
@@ -113,7 +113,7 @@
     {
       "function": "Sprite_Frame_Modifier_Update",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 940,
+      "line": 944,
       "sha256": "e93178ba0c446892f5cb50fe77a5241ea409dad42d83fc4a1f4d4550a7313f91",
       "evidence": "native clocks generate 0-1-2-1, not display FPS",
       "sheet_assignments": []
@@ -10763,32 +10763,32 @@
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1187,
+        "line": 1221,
         "code": "word_3BED5[0]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1188,
+        "line": 1222,
         "code": "word_3BED5[1]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1189,
+        "line": 1223,
         "code": "word_3BED5[2]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1190,
+        "line": 1224,
         "code": "word_3BED5[3]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1191,
+        "line": 1225,
         "code": "word_3BED5[4]=2;"
       },
       {
         "file": "Source/Fodder.hpp",
-        "line": 530,
+        "line": 534,
         "code": "uint16word_3BED5[5];"
       },
       {
@@ -10886,12 +10886,12 @@
     "Source/Sprites.hpp": "f5aeda70e310858e525c12ea3785c66d64cd519401da5faf7cc884c5d56c683a",
     "Source/Sprites.cpp": "9563951675de2e541ea90c4a47fb6e9451427fb5deae6763f3c68e2dbf603560",
     "Source/Sprites/Sprite_Troop.cpp": "ef0ba41fd7c531e9bb61c559fb1f6981091fbb82783c957fa951f2c3f8af224b",
-    "Source/Sprites/Sprite_Core.cpp": "77b036383479d782556e8d4ba535783c8e55d6d4789a81be402b1efa9fd2b7d1",
+    "Source/Sprites/Sprite_Core.cpp": "392007813ad07e087b7757a85a36a10f8256f86f9159c9746bd1cd0b84624d2d",
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",
-    "Source/Fodder.cpp": "adbbadd953d76830448e685c7b121bc3be4a9cc4847146cd4fd0d7e9745158ad",
-    "Source/Fodder.hpp": "455f07757b88bff6a0ff53cb688f37b0d24b4003a03cee608edcb22afc5a2ab4",
+    "Source/Fodder.cpp": "78c5ecbea3c080497c87a6e2cf494b12f440f5466dd77e1ccf9c7763ab23a37d",
+    "Source/Fodder.hpp": "014c8eb9514b2d313337cf3e99d35d7d9594a2e0cc328e9261b024492b82c8a5",
     "Source/Squad.cpp": "4fea7633314978cf1f6aeb2284144890c006a334d41e2460450e54093cbf4061",
     "Source/CampaignSelect.cpp": "0bc4d210f07a0a7ae0e4c880837ff2b30f0c9ab6567f3dfffe9d80ea11390078",
     "Source/WindowHD.cpp": "6b28de8568cb1f4257ca0025cbbc32c0cfd842ede6405ce6f5a6980515a63bb7",

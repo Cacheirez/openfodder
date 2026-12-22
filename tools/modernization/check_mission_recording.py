@@ -4,6 +4,7 @@ Synthetic resources, simulation and SDL. Not a real-video engine replay.
 import argparse, os, re, subprocess, tempfile
 from pathlib import Path
 from audit_contract import without_audit, without_soldier_hook, HOOKS
+from native_viewer_contract import without_native_viewer
 from check_final_timer_equivalence import function
 from check_pause_presentation import build_code
 BASELINE='fb44314e6baedd17691e7ac9c9ac9fedab495994'
@@ -17,6 +18,7 @@ def main():
  paths=['Source/Graphics.cpp','Source/PC/Graphics_PC.cpp','Source/Amiga/Graphics_Amiga.cpp','Source/Surface.cpp','Source/Fodder.cpp']
  current={p:(root/p).read_text() for p in paths}
  for p,s in current.items():
+  s=without_native_viewer(s)
   original=subprocess.check_output(['git','show',BASELINE+':'+p],cwd=root,text=True)
   if p=='Source/Graphics.cpp':
    # Only the two reviewed presentation hooks differ; functional cursor tests
@@ -26,13 +28,14 @@ def main():
     assert s.count(hook)==1, 'Cursor band hook changed; review HUD tests'
     s=s.replace(hook,'')
   assert without_audit(s)==original, 'Non-diagnostic producer change: '+p
- for hook in HOOKS: assert any(hook in without_soldier_hook(s) for s in current.values()), 'Unused canonical hook'
+ for hook in HOOKS: assert any(hook in without_soldier_hook(without_native_viewer(s)) for s in current.values()), 'Unused canonical hook'
  raw=lambda p,sig:function(current[p],sig,preserve_audit=True)
- code=build_code(root).split('struct Window{')[0]
+ code='#include "Utils/NativeSceneRecorder.hpp"\n#include "Utils/NativePlaySource.hpp"\n'+build_code(root).split('struct Window{')[0]
  for name in ('Save','Restore'):
   sig='void cSurface::'+name+'('
   code=code.replace(function(current['Source/Surface.cpp'],sig),raw('Source/Surface.cpp',sig))
  code+=raw('Source/Surface.cpp','void cSurface::clearBuffer(')+'\n'
+ code+=raw('Source/Surface.cpp','void cSurface::CopyEffectivePalette(')+'\n'
  code+=(root/'tools/modernization/mission_recording_fixture.inc').read_text()
  for sig in ('void cGraphics::Video_Draw_8_Prepared(', 'void cGraphics::Video_Draw_8_Resolved(', 'openfodder::SidebarDraw cGraphics::CaptureSidebarDraw(', 'void cGraphics::Sidebar_Copy_To_Surface_Common('):
   code+=raw('Source/Graphics.cpp',sig)+'\n'

@@ -9,7 +9,7 @@ using Buffer=std::shared_ptr<std::vector<uint8>>;
 struct Map { size_t getWidth()const{return 8;}size_t getHeight()const{return 8;} } map;
 struct Params {bool mUnitTesting=true;bool mDemoPlayback=false,mDemoRecord=false,mDisableVideo=false;};
 struct Recording {int ticks=0;void Tick(){++ticks;}};
-struct Game {Recording mDemoRecorded;};
+struct Game {Recording mDemoRecorded;uint16 mMission_Number=1,mMission_Phase=1;};
 struct Window {int frames=0,cycles=0;void ResetMissionVisual(){}bool MissionVisualClassicRecovery()const{return false;}std::vector<std::vector<uint32>> pixels;openfodder::MissionWindowInput CaptureMissionWindowInput()const{return {};}openfodder::MissionHDInput PrepareMissionHD(cSurface*,const openfodder::SealedMissionFrame&){return {};}void RenderAt(cSurface* s,bool=false,const openfodder::MissionHDInput* =nullptr){pixels.push_back(*s->CaptureRGBLayer().pixels);}void RenderShrunk(cSurface*){}void (*afterFrame)()=nullptr;void FrameEnd(){++frames;if(afterFrame)afterFrame();}void Cycle(){++cycles;}};
 struct cFodder;
 struct cGraphics {
@@ -49,6 +49,12 @@ struct cFodder {
  uint64_t mPresentationScene=1,mTemporalLogicSerial=0,mTemporalProducerSerial=0;
  int32 mCameraX=0,mCameraY=0;int16 mMission_EngineTicks=0,mInterruptTick=0,mMapTile_DrawX=0,mMapTile_DrawY=0;
  int getCameraWidth()const{return 48;}int getCameraHeight()const{return 32;}
+ int getWindowWidth()const{return getCameraWidth()+48;}
+ int16 mMouseX=0,mMouseY=0;
+ int getMapVisibleOriginX()const{return 0;}int getMapVisibleOriginY()const{return 0;}
+ int getMapVisibleWidthPixels()const{return int(mMapLoaded->getWidth()*16);}
+ int getMapVisibleHeightPixels()const{return int(mMapLoaded->getHeight()*16);}
+ openfodder::MissionVisualRoster CaptureMissionVisualRoster()const{return {};}
  std::function<void()> mInterruptCallback;
  Buffer mMap,mTile_BaseBlk,mTile_SubBlk;Map* mMapLoaded=&map;
  int32 mMapTile_Ptr=0;uint16 mMapTile_RowOffset=0,mMapTile_ColumnOffset=0;
