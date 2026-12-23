@@ -3,6 +3,7 @@ param(
     [switch] $Ventana,
     [switch] $Escena,
     [switch] $Jugar,
+    [switch] $Panoramico,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
@@ -14,6 +15,11 @@ $viewer = Join-Path $repo 'build/scroll-nuevo/Release/scroll_camera.exe'
 if($Escena) { $out=Join-Path $repo 'build/scroll-scene';$viewer=Join-Path $repo 'build/scroll-nuevo/Release/scroll_scene.exe' }
 if($Jugar) { $Escena=$true;$out=Join-Path $repo 'build/scroll-play';$viewer=Join-Path $repo 'build/scroll-nuevo/Release/scroll_play.exe' }
 $engine = Join-Path $out 'engine/native_probe.exe'
+if($Panoramico) {
+    if(!$Jugar) { throw 'El piloto 16:9 requiere -Jugar en M2P1.' }
+    $out=Join-Path $repo 'build/viewport-play'
+    $viewer=Join-Path $repo 'build/scroll-nuevo/Release/viewport_play.exe'
+}
 $devRoot = [Environment]::GetEnvironmentVariable('OPENFODDER_DEV_ROOT','User')
 if (!$devRoot) { throw 'Falta OPENFODDER_DEV_ROOT.' }
 # Existing read-only resources only; no SCR60 presentation, catalogs or flags.
@@ -34,6 +40,7 @@ try {
     $env:USERPROFILE = Join-Path $session 'profile'
     $id = [Guid]::NewGuid().ToString('N')
     $argsViewer = @('--camera-feed',$id,'--seconds',"$Segundos")
+    if($Panoramico) { $argsViewer+='--wide-play' }
     if($Escena) { $argsViewer+=@('--scene-feed',$id) }
     if($Jugar) { $argsViewer+=@('--play-feed',$id) }
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
@@ -69,6 +76,7 @@ try {
     elseif($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
     else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
     if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
+    if($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
     $display.WaitForExit(); $display.Refresh()
     Get-Content -LiteralPath $viewLog
     if($game.HasExited){$game.Refresh();Write-Output ("Motor exit="+$game.ExitCode)}

@@ -17,12 +17,13 @@ class NativeSceneSDL {
     bool healthy=false;
     bool verification=false;
     bool observer=false;
+    bool wideVerification=false;
     unsigned shadowVerifications=0;
     static void require(bool ok){if(!ok)throw SDL_GetError();}
 public:
     const openfodder::NativeSceneHeader& header()const{return frame->h;}
     uint64_t frames=0, terrainTiles=0, atlasUploads=0, overlayBytes=0, rejected=0, actors=0, shadows=0, verifiedPixels=0, inactive=0;
-    NativeSceneSDL(SDL_Renderer* r,const char* id,bool verify=false,bool observe=false):renderer(r),feed(id,!observe),verification(verify),observer(observe) {
+    NativeSceneSDL(SDL_Renderer* r,const char* id,bool verify=false,bool observe=false,bool wide=false):renderer(r),feed(id,!observe),verification(verify),observer(observe),wideVerification(wide) {
         if(!feed.valid())throw "No se pudo crear el canal de escena.";
         atlasPixels.resize(512*256);
     }
@@ -83,7 +84,7 @@ public:
         bool hasShadow=false;
         for(unsigned i=0;i<h.actorCount;++i){const auto type=frame->actors[i].type;const bool shadow=type==3 || type==22 || type==35;shadows+=shadow;hasShadow|=shadow;}
         healthy=true;
-        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(observer?32:64,observer?int(h.width)-32:0);if(hasShadow)++shadowVerifications;}
+        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(observer||wideVerification?32:64,observer||wideVerification?int(h.width)-32:0);if(hasShadow)++shadowVerifications;}
         return true;
     }
     void verifyPixels(int left=64,int width=0) {

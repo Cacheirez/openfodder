@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "../../../Source/Utils/NativePlayFeed.hpp"
+#include "Viewport16_9.hpp"
 #include <SDL3/SDL.h>
 #include <deque>
 #include <memory>
@@ -18,6 +19,7 @@ class NativePlaySDL {
     bool blocked=false,inside=false;
     bool freshImage=false;
     bool observer=false;
+    bool widePlay=false;
     int ww=0,wh=0,pw=0,ph=0;
     static void need(bool ok){if(!ok)throw SDL_GetError();}
     void queue(unsigned type,unsigned button,const openfodder::NativePlayPointer& p){
@@ -26,12 +28,14 @@ class NativePlaySDL {
     }
     openfodder::NativePlayPointer mouse(double x,double y)const{
         auto p=shown;p.focus=(SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS)!=0;
-        p.inside=shown.publication && freshImage && openfodder::NativePlayMap(x,y,ww,wh,pw,ph,int(screen->logicalW),int(screen->logicalH),p.x,p.y);
+        p.inside=shown.publication && freshImage && (widePlay?
+            Viewport16_9Map(x,y,ww,wh,pw,ph,fullUI(),p.x,p.y):
+            openfodder::NativePlayMap(x,y,ww,wh,pw,ph,int(screen->logicalW),int(screen->logicalH),p.x,p.y));
         return p;
     }
 public:
     uint64_t screens=0,events=0;
-    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false):renderer(r),window(w),feed(id,!observe),observer(observe){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
+    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false,bool wide=false):renderer(r),window(w),feed(id,!observe),observer(observe),widePlay(wide){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
     ~NativePlaySDL(){SDL_ShowCursor();SDL_DestroyTexture(cursor);SDL_DestroyTexture(pixels);}
     void flush(){if(observer)return;while(!pending.empty() && feed.event(pending.front(),true)){pending.pop_front();++events;}}
     void invalidate(){
@@ -93,7 +97,8 @@ public:
     void drawCursor(float scale){
         float mx=0,my=0;SDL_GetMouseState(&mx,&my);auto p=mouse(mx,my);
         if(!cursor || !p.inside || !p.focus){SDL_ShowCursor();return;}SDL_HideCursor();
-        SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)},dst{float(p.x+screen->cursorX)*scale,float(p.y+screen->cursorY)*scale,src.w*scale,src.h*scale};
+        const double cursorX=widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
+        SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)},dst{float(cursorX+screen->cursorX)*scale,float(p.y+screen->cursorY)*scale,src.w*scale,src.h*scale};
         if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
     }
     void presented(uint32_t scene,uint64_t publication,double cameraX,double cameraY,bool fresh){

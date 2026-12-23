@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "../../../Source/Utils/NativePlayFeed.hpp"
+#include "Viewport16_9.hpp"
 #include <memory>
 #include <cstdlib>
 unsigned checks=0;
@@ -12,6 +13,21 @@ int main(int argc,char** argv){
     need(!NativePlayMap(95,168,960,540,1920,1080,320,225,x,y));
     need(!NativePlayMap(864,168,960,540,1920,1080,320,225,x,y));
     need(!NativePlayMap(0,0,0,0,1920,1080,320,225,x,y));
+    // Same native intentions through the accepted wide framing, including
+    // fractional DPI/letterboxing, HUD priority and centred pause/map UI.
+    for(int pw:{1280,1920,3840})for(int ph:{720,1080,2160})for(int dpi:{100,125,150,175,200,300}){
+        const int ww=pw*100/dpi,wh=ph*100/dpi;
+        const double s=(std::min)(double(pw)/400,double(ph)/225),ox=std::floor((pw-400*s)/2),oy=std::floor((ph-225*s)/2);
+        auto map=[&](double u,bool ui){return Viewport16_9Map((ox+u*s)*ww/pw,(oy+70*s)*wh/ph,ww,wh,pw,ph,ui,x,y);};
+        for(double native:{0.0,20.0,47.5,48.0,153.25,319.5}){
+            need(map(Viewport16_9DisplayX(native,false),false));need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
+            need(map(Viewport16_9DisplayX(native,true),true));need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
+        }
+        for(double outside:{48.0,79.5,80.0,111.5,384.0,399.5})need(!map(outside,false));
+        need(!map(39.5,true));need(!map(360.0,true));
+    }
+    need(Viewport16_9Map(217.25,135,400,225,400,225,false,x,y));
+    need(x==153.25 && y==135);
     for(int pw:{640,1280,1920,3840})for(int ph:{450,900,1080,2160}){
         const double s=(std::min)(double(pw)/320,double(ph)/225),ox=std::floor((pw-320*s)/2),oy=std::floor((ph-225*s)/2);
         need(NativePlayMap(ox+100*s,oy+70*s,pw,ph,pw,ph,320,225,x,y));need(std::abs(x-100)<1e-9 && std::abs(y-70)<1e-9);
