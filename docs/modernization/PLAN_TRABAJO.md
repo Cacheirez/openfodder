@@ -1,43 +1,41 @@
 # Plan operativo — OpenFodder 3.1
-**22-12-2026 · Miguel acepta SCROLL.NUEVO.5 y el cierre del hito SCROLL.NUEVO. Fases 1–5 aceptadas; siguiente paso únicamente propuesto, sin autorización para iniciarlo.** Rama `modernization/windows-foundation` · PR #1 borrador, sin fusionar. Única autoridad operativa. [Reglas](../../AGENTS.md) · [Alcance H0–H10](ALCANCE_H0_H10.md).
+**22-12-2026 · VIEWPORT.16_9.1 autorizado por Miguel en M2P1; candidato de observación pendiente de valoración.** Rama `modernization/windows-foundation` · PR #1 borrador, sin fusionar. Única autoridad operativa. [Reglas](../../AGENTS.md) · [Alcance H0–H10](ALCANCE_H0_H10.md).
 
-## Control operativo — siguiente paso
-**SCROLL.NUEVO CERRADO Y ACEPTADO por Miguel. Sin tarea de implementación activa; pendiente decidir y autorizar el siguiente hito.**
-- Fases aceptadas: 1 `023d2c93`, fluida H/V/D; 2 `13c4fcf7`, cámara original fluida M2P1; 3 `ab3ff145`, terreno, actores y sombras fluidos M2P1. Ejecutables y lanzadores anteriores preservados para A/B.
-- Fase 4: HUD/cursor originales y eventos nativos desde el visor SDL3 independiente. Entrada ligada a la imagen presentada, inversa de cámara fraccionaria, identidad de selección y renovación del disparo mantenido tras admisión nativa. Sin arte nuevo, familias HD ni cambios de reglas/reloj/hilos lógicos.
-- H4 mínimo aceptado `b072bab1`, exe `d3947663…e033`, conservar. **SCR60 anterior congelado, NO aceptado**; shader `ab8a7875`, CPU `161ccc0e`, referencias/lanzadores/datos intactos. [Evidencia histórica](https://github.com/Cacheirez/openfodder/blob/ab8a7875e73531ea60946e23ab587007e2dc2058/docs/modernization/PLAN_TRABAJO.md). No optimizar ni reutilizar su arquitectura de presentación.
-- Siguiente propuesto: VIEWPORT.16_9.1, viabilidad y primer candidato 16:9 nativo acotado a M2P1, según H5.10. NO AUTORIZADO, NO INICIADO. CI PASS `535e451e` se conserva; este registro de aceptación es solo documental.
+## Control operativo — tarea única
+**VIEWPORT.16_9.1: detenerse para revisar con Miguel la información táctica lateral ANTES de integrarla en el juego.** SCROLL.NUEVO está aceptado y cerrado; no reabrir sus matrices válidas.
+- Autorización: M2P1, recursos actuales, comparación A/B y garantías conservadas. Sin nuevas familias, campaña ni ampliación automática de H4/H5.
+- Candidato: visor B separado, solo observador de los mismos canales del A aceptado. A mantiene la entrada y el encuadre clásico; B nunca publica puntero, eventos, cierre ni identidad de controlador. Source y motor intactos.
+- B compone 400×225 nativos (16:9), sin estirar: HUD original 48, leyenda provisional 32, mundo 320. Márgenes fiables del lienzo ya producido: +32 a la izquierda y +16 a la derecha; líneas delimitan los 272 píxeles clásicos. No es el diseño final de HUD/encuadre.
+- El dibujo adicional aprovecha operaciones nativas existentes; no activa entidades ni cambia visibilidad/selección lógica, `mWasDrawn`, RNG, reloj, colisiones o audio. Los márgenes no garantizan todos los actores fuera del dibujo clásico; no ampliar su censo antes de la revisión.
+- Lanzador `PROBAR_VIEWPORT_16_9.cmd`: A jugable y B de observación en la misma partida M2P1. TAB en B alterna encuadres; F11/ventana maximizable; Esc cierra solo B. UI/pausa originales centradas sin estirar. B termina al cambiar de escena.
+- Puerta actual: valorar utilidad/ventaja táctica y decidir encuadre/visibilidad adicional. PENDIENTE Miguel; no integrar controles panorámicos ni ampliar capturas/fases antes de esa decisión.
 
-## Propuesta siguiente — NO AUTORIZADA, NO INICIADA
-- **VIEWPORT.16_9.1:** A/B de M2P1 con composición 16:9 nativa, sin estirar la imagen clásica y con los recursos vigentes. Antes de ampliar el dibujo, separar visibilidad visual/lógica y presentar a Miguel la decisión sobre información táctica lateral.
-- **Garantías:** reglas, RNG, reloj, colisiones, selección/visibilidad clásica, `mWasDrawn`, orden/recortes/sombras y audio conservados; modo clásico y recuperación íntegros. HUD, cursor e inversa de entrada coherentes con la imagen presentada.
-- **Puerta de aceptación:** primer candidato visible y medible a 60 Hz en M2P1, comparación A/B y equivalencia lógica focal; detenerse para valoración antes de ampliar. Sin nuevas familias de arte, campaña, retirada de SCR60 ni cambio jugable. Esta propuesta no autoriza investigación de implementación, código, prototipo ni pruebas.
+## Arquitectura y garantías
+- Un bucle SDL por visor, renderer en su hilo principal, VSync confirmado sin segundo limitador; alternativa de pacing único. Recursos GPU persistentes, cámara visual interpolada sin extrapolación; cortar saltos, reinicios, pausas, límites y falta de muestras. Las mediciones SDL no son scanout.
+- Terreno GPU mutable y operaciones indexadas en orden; paleta/cero/OR/Save/Restore, sombras/anclas/recortes conservados. HUD y cursor nativos. Sin compositor SCR60 ni captura clásica final con HD superpuesto.
+- Modo clásico independiente y fallback íntegro. H3 `5e6a4f3834a0a491468ea659f45f8e5f4fb785a8`, referencias/censos/aserciones intocables. Marcha nativa 8 direcciones × 3 claves; sprites clásicos actuales, sin nuevo arte autorizado.
+- Objetivo 8 GB RAM/2 GB VRAM; medir, limitar y recuperar ante fallo. Prototipo temprano: build focal, comparación real y prueba de integración; CI/equivalencia adicionales solo al estabilizar cambios que lo requieran. No repetir matrices por documentación o lanzador.
 
-## Arquitectura objetivo y garantías
-- **Presentación:** un bucle SDL por visor, renderer en su hilo principal, reloj monótono y un present por frame. A 60 Hz comprobar VSync; sin doble regulador, IRQ clásica ni presents en `Video_Sleep_Visual`. Sin VSync, un único pacing independiente. Retornos SDL no son scanout. Ventana redimensionable/maximizable, barra accesible.
-- **Cámara:** coordenadas 16.16 y timestamps (~50 Hz), separadas de lógica (~16,7 Hz). Interpolar sin redondeo prematuro, extrapolación ni retraso de un paso lógico entero; cortar ante saltos, reinicios, pausas, límites/escenas y muestras ausentes. Buffer 25 ms/cuatro muestras, aceptado en fase 2.
-- **Composición:** terreno GPU persistente/mutable; capa de operaciones nativas indexadas de actores/objetos/sombras en orden. Conservar paleta/cero/OR/Save/Restore y oclusión. HUD nativo separado de 48×225; UI no mundial y cursor originales. No transferir toda la salida por frame ni superponer HD a captura clásica final. Sin arte nuevo.
-- **Simulación/entrada:** ticks, reglas, RNG, visibilidad, `mWasDrawn`, colisiones, dirección/frame, selección y audio nativos. Publicar HUD antes de su escena coherente; canales acotados, mutex de intercambio con espera cero, ningún draw/VSync bloquea productor. Inversa tras prioridad GUI; rechazar bandas, foco perdido, imagen caducada y escena/época distintas. INPUT.HOLD `edf40376` y selección pura reutilizados, sin compositor SCR60. Modo clásico independiente y restauración ante pérdida real del visor.
+## Evidencia del candidato VIEWPORT.16_9.1 (este commit)
+- Windows/VS2022 Release x64, SDL 3.4.0/Direct3D11, pantalla 3840×2160/60 Hz, ventanas 1280×720. Build focal `viewport_preview` y `test_native_scene_sdl` PASS; binarios aceptados conservan sus SHA256.
+- PASS control GPU existente: 7.662.288 píxeles clásicos, OR/cero/orden, Save/Restore, paleta y mutación de una tesela. PASS margen ampliado: 7.128.000 píxeles en 99 posiciones de borde/cabecera/cola; dos lectores de la misma escena. PASS aislamiento: B no modifica puntero ni cola/cierre del controlador.
+- PASS integración M2P1 A/B simultánea: B 783 escenas, 6.379 actores y 90 sombras acumulados, 3.816.000 píxeles verificados, 0 rechazos, 0 eventos de B. Publicador nativo: 792 verificaciones/0 fallos; controlador A conectado. Captura B inspeccionada, lienzo completo sin estirar.
+- B: intervalos p50 ~16,66 ms; p95 H/V/D 17,34/18,53/17,24 ms; 1 hueco >33 ms y 0 >50 ms en 432 muestras móviles; trabajo p95 hasta 1,98 ms, pico working set 65,40 MiB. No acredita scanout ni regularidad final.
+- Equivalencia por construcción: mismo proceso de simulación y canales A/B; ningún fichero Source ni configuración lógica cambiado. H3/0/1/N y CI válidos del cierre anterior se conservan; no se han vuelto a ejecutar ni se declara nueva CI PASS.
+- PENDIENTE valoración humana del encuadre y ventaja táctica, TAB/cierre independiente en uso y selección de política lateral. La inyección de TAB se detuvo al detectar entrada física; no competir con Miguel. No se acredita H5.10 completo ni juego panorámico integrado.
+- Capturas/logs locales ignorados en `build/viewport*`; no publicar datos privados. Candidatos anteriores, SCR60 y ZIP ajeno intactos. Próximo paso exclusivamente tras valoración de Miguel.
 
-## Secuencia y puertas
-| Paso | Estado y salida |
+## Hitos aceptados y recuperación
+| Paso | Estado y referencia |
 |---|---|
-| SCROLL.NUEVO.1 | ACEPTADO: GPU persistente, cámara autónoma, H/V/D en 1080p/4K. |
-| SCROLL.NUEVO.2 | ACEPTADO: cámara original fluida M2P1, pacing independiente, equivalencia acotada. |
-| SCROLL.NUEVO.3 | ACEPTADO: terreno mutable, actores y sombras existentes fluidos M2P1. |
-| SCROLL.NUEVO.4 | ACEPTADO jugando, incluida corrección del terreno `09d83368`; controles y audio aceptados en `62a89f18`. |
-| SCROLL.NUEVO.5 | ACEPTADO por Miguel, hito CERRADO. CI Windows/Linux, H3/0/1/N y sanitizadores PASS `535e451e`; SCR60 conservado congelado. |
+| SCROLL.NUEVO.1 | ACEPTADO `023d2c93`: GPU persistente, cámara autónoma H/V/D. |
+| SCROLL.NUEVO.2 | ACEPTADO `13c4fcf7`: cámara original fluida M2P1. |
+| SCROLL.NUEVO.3 | ACEPTADO `ab3ff145`: terreno mutable, actores y sombras. |
+| SCROLL.NUEVO.4 | ACEPTADO `62a89f18`: HUD/controles/audio; corrección de terreno aceptada `09d83368`. |
+| SCROLL.NUEVO.5 | ACEPTADO y CERRADO, técnico `535e451e85e577ec6998d35e9950fbf80bdd5e2f`; aceptación documentada `4acaef60`. |
+| VIEWPORT.16_9.1 | AUTORIZADO, prototipo B de observación; PENDIENTE valoración antes de integrar información adicional. |
 
-## Criterios y presupuesto
-Regularidad perceptible a 60 Hz, sin tirones sostenidos, pasos visibles ni artefactos/bordes. Medir p50/p95/p99, huecos >33/50 ms, desplazamiento, CPU/GPU/memoria y edad visual; separar arranque/resize/pausa. Objetivo 16,67 ms; PASS técnico no acredita aceptación. Equipo Miguel Ryzen 9800X3D/RTX 5070 Ti; objetivo 8 GB RAM/2 GB VRAM, sin exigir hardware no disponible.
-Método eficiente de AGENTS: SDK existentes, build focal, evidencias mínimas y pruebas por riesgo; sin matrices exhaustivas repetidas para prototipos. Sin dependencias nuevas, subagentes ni validadores duplicados. **Fuera de alcance activo:** 16:9 nativo, B, arte/campaña nuevos y H4 global.
-
-## Evidencia y recuperación (único registro del candidato)
-- Candidato técnico `535e451e85e577ec6998d35e9950fbf80bdd5e2f`. Source idéntico al juego aceptado `09d83368`; motor local `c6bbbcda…70b2`, visor `98e65dd2…57cf`, Windows/VS2022 Release x64 y SDL 3.4.0/Direct3D11. Este cierre modifica solo PLAN, sin invalidar las pruebas del candidato.
-- Diferencia: procedencia autorizada renovada (dos huellas de revisión de vehículos; tres huellas y ocho líneas del catálogo, sin cambiar su contenido). Arneses clásicos reconocen exclusivamente las adiciones exactas aceptadas del visor; aserciones originales intactas, mutaciones/conteos rechazados y pruebas reales ejecutadas con dependencias completas. H3 y censos intactos.
-- PASS [CI Windows](https://github.com/Cacheirez/openfodder/actions/runs/51011441124): 64/64 CTest y 29 demos. PASS [CI Linux](https://github.com/Cacheirez/openfodder/actions/runs/51011441038): 63/63 CTest Release y ASan, 29 demos; compilaciones, visor, C01/HD, pausa y publicación pertinentes completas. Referencias y arte intactos.
-- PASS H3 Windows/Linux: 11 fases y 11.361 estados canónicos idénticos a referencia fijada `5e6a4f38`. PASS [revisión offline](https://github.com/Cacheirez/openfodder/actions/runs/51011441135) y 121 tests de auditoría. Evidencia completa en los jobs/artefactos; no duplicar informes ni relanzar éxitos.
-- PASS Linux ASan/UBSan, LSan y TSan: motor completo con demos públicas y publicación/pausa activas; puertas estrictas superadas y sin hallazgos registrados. No equivale a instrumentar el IPC Win32 ni todas las pérdidas de GPU.
-- PASS reutilizado CD32 M1P1 frente a fase 3: 1.899 estados idénticos off/0/1/N; replay termina Phase Failed/entrada agotada, NO victoria. Pérdida real del visor restaura ventana clásica M2P1 con HUD/terreno/actores visibles; tecla automática no ejecutada al detectar entrada física. Logs locales ignorados `build/scroll-play/scroll5-*`.
-- Decisión SCR60: conservar congelado, sin retirada. Rutas opcionales CPU/shader y recuperación en `Window.cpp`, `WindowHD.cpp`, `Surface.hpp`; quitarlas ampliaría cambio/riesgo. El lanzador nuevo limpia sus flags. Candidatos anteriores, recuperación y ZIP ajeno intactos.
-- ACEPTACIÓN final y cierre del hito recibidos de Miguel. Prueba humana centrada en M2P1; H3 pública no cubre toda la campaña CD32 ni acredita scanout. PR #1 permanece borrador, sin fusionar. Siguiente propuesta pendiente de autorización, sin iniciar.
+- Source/motor del juego aceptado `09d83368`, motor `c6bbbcda…70b2`, visor A `98e65dd2…57cf`. H4 mínimo aceptado `b072bab1`, exe `d3947663…e033`, conservar. Ejecutables/lanzadores anteriores retenidos para A/B.
+- PASS previo [Windows](https://github.com/Cacheirez/openfodder/actions/runs/51011441124): 64/64 CTest, 29 demos; [Linux](https://github.com/Cacheirez/openfodder/actions/runs/51011441038): 63/63 CTest Release y ASan, 29 demos; H3 11 fases/11.361 estados idénticos en ambos. [Arte offline](https://github.com/Cacheirez/openfodder/actions/runs/51011441135) y 121 tests PASS; ASan/UBSan/LSan/TSan pertinentes completos sin hallazgos. No cubre todo IPC Win32/GPU/campaña CD32.
+- PASS previo CD32 M1P1 frente a fase 3: 1.899 estados idénticos off/0/1/N; final Phase Failed/entrada agotada, no victoria. Pérdida real de A restaura el clásico M2P1. Renovaciones autorizadas de huellas/líneas no alteran H3, censos ni aserciones; detalle en `535e451e`.
+- **SCR60 congelado, NO aceptado**: shader `ab8a7875`, CPU `161ccc0e`; rutas, referencias, datos y lanzadores preservados. [Evidencia histórica](https://github.com/Cacheirez/openfodder/blob/ab8a7875e73531ea60946e23ab587007e2dc2058/docs/modernization/PLAN_TRABAJO.md). No retirar ni reutilizar su arquitectura. Fuera del alcance actual: arte/campaña nuevos, producción HD, H4 global y juego panorámico integrado sin revisión.

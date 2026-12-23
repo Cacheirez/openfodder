@@ -17,6 +17,7 @@ class NativePlaySDL {
     unsigned buttons=0;
     bool blocked=false,inside=false;
     bool freshImage=false;
+    bool observer=false;
     int ww=0,wh=0,pw=0,ph=0;
     static void need(bool ok){if(!ok)throw SDL_GetError();}
     void queue(unsigned type,unsigned button,const openfodder::NativePlayPointer& p){
@@ -30,17 +31,19 @@ class NativePlaySDL {
     }
 public:
     uint64_t screens=0,events=0;
-    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id):renderer(r),window(w),feed(id,true){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
+    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false):renderer(r),window(w),feed(id,!observe),observer(observe){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
     ~NativePlaySDL(){SDL_ShowCursor();SDL_DestroyTexture(cursor);SDL_DestroyTexture(pixels);}
-    void flush(){while(!pending.empty() && feed.event(pending.front(),true)){pending.pop_front();++events;}}
+    void flush(){if(observer)return;while(!pending.empty() && feed.event(pending.front(),true)){pending.pop_front();++events;}}
     void invalidate(){
+        if(observer)return;
         ++epoch;auto p=shown;p.focus=0;p.inside=0;p.epoch=epoch;
         queue(5,1,p);queue(7,3,p);
         for(unsigned i=0;i<keys.size();++i)if(keys[i]){queue(2,i,p);keys[i]=false;}
         queue(11,0,p);blocked=buttons!=0;inside=false;shown={};feed.pointer(p,true);flush();SDL_ShowCursor();
     }
-    void quit(){auto p=shown;queue(10,0,p);flush();}
+    void quit(){if(observer)return;auto p=shown;queue(10,0,p);flush();}
     void event(const SDL_Event& e){
+        if(observer)return;
         if(e.type==SDL_EVENT_WINDOW_FOCUS_LOST || e.type==SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || e.type==SDL_EVENT_WINDOW_DISPLAY_CHANGED){invalidate();return;}
         if(e.type==SDL_EVENT_MOUSE_BUTTON_DOWN || e.type==SDL_EVENT_MOUSE_BUTTON_UP){
             const unsigned b=e.button.button==SDL_BUTTON_LEFT?1:e.button.button==SDL_BUTTON_RIGHT?2:0;if(!b)return;
@@ -74,7 +77,19 @@ public:
     int height()const{return int(screen->logicalH);}
     bool valid()const{return pixels!=nullptr;}
     bool matches(uint64_t frame)const{return fullUI() || screen->frame==frame;}
-    void drawScreen(float scale){if(!pixels)return;SDL_FRect dst{0,0,float(fullUI()?screen->logicalW:48)*scale,float(screen->logicalH)*scale};need(SDL_RenderTexture(renderer,pixels,nullptr,&dst));}
+    void drawScreen(float scale,float offsetX=0){if(!pixels)return;SDL_FRect dst{offsetX,0,float(fullUI()?screen->logicalW:48)*scale,float(screen->logicalH)*scale};need(SDL_RenderTexture(renderer,pixels,nullptr,&dst));}
+    void drawObservedCursor(float scale,bool wide,double cameraX,double cameraY){
+        openfodder::NativePlayPointer p;
+        if(!observer || !cursor || !feed.pointer(p) || !p.inside || !p.focus || p.scene!=screen->scene)return;
+        const auto now=openfodder::NativeCameraFeed::nowNs();
+        if(now<p.ns || now-p.ns>100000000)return;
+        double x=p.x,y=p.y;
+        if(fullUI()){if(wide)x+=40;}
+        else if(p.x>=48){x+=p.cameraX-cameraX+(wide?64:0);y+=p.cameraY-cameraY;}
+        SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)};
+        SDL_FRect dst{float(x+screen->cursorX)*scale,float(y+screen->cursorY)*scale,src.w*scale,src.h*scale};
+        if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
+    }
     void drawCursor(float scale){
         float mx=0,my=0;SDL_GetMouseState(&mx,&my);auto p=mouse(mx,my);
         if(!cursor || !p.inside || !p.focus){SDL_ShowCursor();return;}SDL_HideCursor();
@@ -82,6 +97,7 @@ public:
         if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
     }
     void presented(uint32_t scene,uint64_t publication,double cameraX,double cameraY,bool fresh){
+        if(observer)return;
         need(SDL_GetWindowSize(window,&ww,&wh));need(SDL_GetRenderOutputSize(renderer,&pw,&ph));
         const bool refocused=!shown.focus && (SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS);
         if(fullUI()){scene=screen->scene;publication=screen->serial;}

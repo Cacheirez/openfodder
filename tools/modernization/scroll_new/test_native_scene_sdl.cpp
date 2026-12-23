@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NativeSceneSDL.hpp"
+#include "NativePlaySDL.hpp"
 #include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
@@ -34,6 +35,7 @@ int main(int,char**){
         // left camera edge. Its first full tile belongs to the previous row;
         // it must not move the entire resident map one row-width sideways.
         NativeSceneRecorder recorder(id.c_str());
+        NativeSceneSDL observer(renderer,id.c_str(),false,true);
         std::vector<uint8_t> map(96+46*36*2),oracle(352*364);
         for(size_t i=0;i<map.size()/2;++i)map[i*2]=uint8_t(i%2);
         auto bank=std::make_shared<std::vector<uint8_t>>(256,0);
@@ -51,7 +53,18 @@ int main(int,char**){
             recorder.end(oracle.data(),oracle.size());
             if(!scene.consume())throw "Packed-edge scene rejected";
             scene.verifyPixels();
+            if(!observer.consume())throw "Observer missed publication";
+            observer.verifyPixels(32,320);
         }
+        observer.report();
+        const auto playId=id+"_play";NativePlayFeed owner(playId.c_str(),true);
+        NativePlaySDL reader(renderer,window,playId.c_str(),true);
+        NativePlayPointer marker;marker.publication=99;marker.scene=1;marker.focus=1;owner.pointer(marker,true);
+        SDL_Event event{};event.type=SDL_EVENT_WINDOW_FOCUS_LOST;reader.event(event);
+        reader.invalidate();reader.quit();reader.presented(1,100,0,0,true);reader.flush();
+        NativePlayPointer after;NativePlayEvent queued;
+        if(!owner.pointer(after) || after.publication!=99 || after.focus!=1 || owner.event(queued,false) || reader.events)throw "Observer wrote to input channel";
+        std::puts("PASS read-only observer: pointer, event queue and quit unchanged");
         scene.report();std::puts("PASS GPU scene: native pixels, OR/zero/order, Save/Restore, one-tile mutation, palette change, 99 packed-edge/header-tail positions");
     }catch(const char* e){std::fprintf(stderr,"FAIL GPU scene: %s\n",e);result=1;}
     SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();return result;
