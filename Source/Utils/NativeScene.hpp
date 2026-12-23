@@ -8,6 +8,7 @@
 namespace openfodder {
 constexpr size_t NativeSceneMaxWrites = 131072, NativeSceneMaxTiles = 2048;
 constexpr uint32_t NativeSceneWideWidth = 576;
+constexpr uint32_t NativeSceneWideOffsetY = 64;
 struct NativeSceneWrite { uint32_t offset; uint8_t value, operation; uint16_t reserved; };
 // operation: 0 replace (including zero), 1 bitwise OR, 2 Save, 3 Restore, 4 clear.
 struct NativeSceneTile { uint32_t offset; uint16_t id, x, y, startX, startY, reserved; };

@@ -84,22 +84,22 @@ public:
         bool hasShadow=false;
         for(unsigned i=0;i<h.actorCount;++i){const auto type=frame->actors[i].type;const bool shadow=type==3 || type==22 || type==35;shadows+=shadow;hasShadow|=shadow;}
         healthy=true;
-        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(h.version==3?48:observer||wideVerification?32:64,h.version==3?432:observer||wideVerification?int(h.width)-32:0);if(hasShadow)++shadowVerifications;}
+        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(h.version==3?48:observer||wideVerification?32:64,h.version==3?432:observer||wideVerification?int(h.width)-32:0,h.version==3?16+openfodder::NativeSceneWideOffsetY:16);if(hasShadow)++shadowVerifications;}
         return true;
     }
-    void verifyPixels(int left=64,int width=0) {
+    void verifyPixels(int left=64,int width=0,int top=16) {
         const auto& h=frame->h;
         if(!width)width=h.camera.width;
-        if(left<0 || width<=0 || h.camera.height<=0 || width+left>int(h.width) || h.camera.height+16>int(h.height))throw "Recorte nativo fuera del lienzo.";
+        if(left<0 || top<0 || width<=0 || h.camera.height<=0 || width+left>int(h.width) || h.camera.height+top>int(h.height))throw "Recorte nativo fuera del lienzo.";
         SDL_Texture* target=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,width,h.camera.height);require(target!=nullptr);
         require(SDL_SetRenderTarget(renderer,target));require(SDL_SetRenderDrawColor(renderer,0,0,0,255));require(SDL_RenderClear(renderer));
-        draw(h.originX+left,h.originY+16,1,h.camera.scene);
+        draw(h.originX+left,h.originY+top,1,h.camera.scene);
         SDL_Surface* read=SDL_RenderReadPixels(renderer,nullptr);require(read!=nullptr);
         SDL_Surface* rgb=SDL_ConvertSurface(read,SDL_PIXELFORMAT_ARGB8888);SDL_DestroySurface(read);require(rgb!=nullptr);
         bool equal=true;unsigned badX=0,badY=0;uint32_t expected=0,actual=0;
         for(unsigned y=0;y<unsigned(h.camera.height) && equal;++y)for(unsigned x=0;x<unsigned(width);++x) {
             actual=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(rgb->pixels)+y*rgb->pitch)[x];
-            expected=openfodder::NativeSceneColor(h,composition.indices[(y+16)*h.width+x+left]);
+            expected=openfodder::NativeSceneColor(h,composition.indices[(y+top)*h.width+x+left]);
             if(actual!=expected){equal=false;badX=x;badY=y;break;}++verifiedPixels;
         }
         SDL_DestroySurface(rgb);require(SDL_SetRenderTarget(renderer,nullptr));SDL_DestroyTexture(target);

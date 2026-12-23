@@ -102,6 +102,7 @@ int main(int argc, char** argv) {
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
     uint64_t fitWorldFrames=0,fitUiFrames=0,fitWaitingFrames=0,fitCoverageFailures=0;
+    uint64_t fitCameraResync=0;
     double fitShift=40;
     uint32_t pilotScene = 0;
     for (int i = 1; i < argc; ++i) {
@@ -277,6 +278,7 @@ int main(int argc, char** argv) {
                     if(fitShown || (h.serial && h.camera.active))throw "La escena panoramica no es valida; recuperar el modo clasico.";
                     ++fitWaitingFrames;
                 }else{
+                    if(AlignViewportFitCamera(h,play->fullUI(),x,y)){++fitCameraResync;eligible=begin+500000000ULL;presented=0;}
                     try{fitShift=DrawViewportFit(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);}
                     catch(const char*){++fitCoverageFailures;throw;}
                     if(play->fullUI())++fitUiFrames;else ++fitWorldFrames;
@@ -362,8 +364,8 @@ int main(int argc, char** argv) {
         report(samples, dropped, name, vsync, sceneId!=nullptr);
         if(scene)scene->report();
         if(play)play->report();
-        if(fitViewport)std::printf("VIEWPORT_COVERAGE: world=%llu ui_over_world=%llu waiting_hidden=%llu failures=%llu canvas=400x225 hud=48 world_width=352 reserve=0 checked_each_visible_present=1\n",
-            (unsigned long long)fitWorldFrames,(unsigned long long)fitUiFrames,(unsigned long long)fitWaitingFrames,(unsigned long long)fitCoverageFailures);
+        if(fitViewport)std::printf("VIEWPORT_COVERAGE: world=%llu ui_over_world=%llu waiting_hidden=%llu failures=%llu camera_resync=%llu canvas=400x225 hud=48 world_width=352 reserve=0 checked_each_visible_present=1\n",
+            (unsigned long long)fitWorldFrames,(unsigned long long)fitUiFrames,(unsigned long long)fitWaitingFrames,(unsigned long long)fitCoverageFailures,(unsigned long long)fitCameraResync);
         if (cameraId) std::printf("NATIVE_CAMERA: published=%llu frames=%llu interpolated=%llu logic=%u..%u sample_p50/p95_ms=%.3f/%.3f age_p95_ms=%.3f range16=%lld..%lld,%lld..%lld buffer_ms=25\n",
             static_cast<unsigned long long>(previousPublished), static_cast<unsigned long long>(liveFrames), static_cast<unsigned long long>(interpolated), firstLogic, lastLogic,
             percentile(cameraPeriod, .5), percentile(cameraPeriod, .95), percentile(cameraAge, .95),

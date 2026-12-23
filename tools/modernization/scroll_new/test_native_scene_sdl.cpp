@@ -44,7 +44,7 @@ int main(int,char**){
             (*bank)[row*2]=(*bank)[row*2+1]=255;
             (*bank)[160+row*2]=(*bank)[161+row*2]=255;
         }
-        NativeCameraSample camera;camera.active=1;camera.scene=1;camera.width=272;camera.height=225;camera.minX=16;camera.maxX=448;
+        NativeCameraSample camera;camera.active=1;camera.scene=1;camera.width=272;camera.height=225;camera.minX=16;camera.maxX=448;camera.maxY=351;
         for(int y:{0,1,15,16,31,32,336,337,351})for(int x:{0,1,15,16,17,31,32,48,128,309,432}) {
             const auto draw=PrepareTerrain(map,88-92+(x/16)*2+(y/16)*92,46,16,21,
                 uint16_t(y%16),uint16_t(x%16),TerrainFormat::Amiga,bank);
@@ -81,11 +81,11 @@ int main(int,char**){
             wideRecorder.operation(3,0,nullptr);
             RasterizeTerrain(draw,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
             if(!wideScene.consume() || !wideReader.transfer(*wideFrame,false))throw "Wide publication missed";
-            wideScene.verifyPixels(48,432);
+            wideScene.verifyPixels(48,432,16+NativeSceneWideOffsetY);
             NativeSceneComposition wideComposition;if(!wideComposition.compose(*wideFrame))throw "Wide composition invalid";
-            if(wideComposition.indices[80*NativeSceneWideWidth+458]!=33)throw "Wide sprite lost outside native clip";
+            if(wideComposition.indices[(80+NativeSceneWideOffsetY)*NativeSceneWideWidth+458]!=33)throw "Wide sprite lost outside native clip";
             for(unsigned row=16;row<241;++row)for(unsigned col=64;col<336;++col)
-                if(wideComposition.indices[row*NativeSceneWideWidth+col+64]!=oracle[row*352+col])throw "Wide capture changed native terrain/Restore";
+                if(wideComposition.indices[(row+NativeSceneWideOffsetY)*NativeSceneWideWidth+col+64]!=oracle[row*352+col])throw "Wide capture changed native terrain/Restore";
         }
         wideScene.report();std::puts("PASS wide capture: five edge positions, off-native sprite, original crop, Save/Restore");
         const auto uiId=id+"_ui";NativePlaySDL fitPlay(renderer,window,uiId.c_str());NativePlayFeed uiSource(uiId.c_str(),false);
@@ -105,6 +105,33 @@ int main(int,char**){
             SDL_DestroySurface(rgb);SDL_SetRenderTarget(renderer,nullptr);
         }
         SDL_DestroyTexture(uiTarget);std::puts("PASS full viewport: HUD/world and UI/world/HUD transitions without empty bands");
+        NativeCameraBatch fast;fast.count=3;
+        for(unsigned i=0;i<3;++i){auto& s=fast.samples[i];s=camera;s.ns=1000000000ULL+i*20000000ULL;s.irq=i+1;s.y16=int32_t(68+i*16)*65536;}
+        const auto buffered=SampleNativeCamera(fast,fast.samples[2].ns);
+        if(!buffered.interpolated || buffered.y>=100-16)throw "Fast-scroll fixture did not exceed the old top margin";
+        const auto fastTerrain=PrepareTerrain(map,88-92+(448/16)*2+(100/16)*92,46,16,21,100%16,0,TerrainFormat::Amiga,bank);
+        wideRecorder.begin(fast.samples[2],nullptr,352,364,46,36,448,100,h.palette.data());wideRecorder.terrain(fastTerrain,map);
+        RasterizeTerrain(fastTerrain,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
+        if(!wideScene.consume())throw "Fast scroll scene rejected";
+        wideScene.verifyPixels(48,432,16+NativeSceneWideOffsetY);
+        uiTarget=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,400,225);if(!uiTarget)throw SDL_GetError();
+        SDL_SetRenderTarget(renderer,uiTarget);
+        DrawViewportFit(renderer,wideScene,fitPlay,448,buffered.y,1,SDL_Rect{0,0,400,225},1);
+        SDL_SetRenderTarget(renderer,nullptr);SDL_DestroyTexture(uiTarget);
+        std::puts("PASS buffered fast scroll: 25 ms camera at 16 pixels/sample stays inside retained world");
+        camera.x16=20*65536;camera.y16=4*65536;
+        const auto cutTerrain=PrepareTerrain(map,88-92+2,46,16,21,4,4,TerrainFormat::Amiga,bank);
+        wideRecorder.begin(camera,nullptr,352,364,46,36,20,4,h.palette.data());wideRecorder.terrain(cutTerrain,map);
+        RasterizeTerrain(cutTerrain,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
+        if(!wideScene.consume())throw "Cut scene rejected";
+        double cutX=448,cutY=260;
+        if(ViewportFitCovered(wideScene.header(),false,cutX,cutY) ||
+            !AlignViewportFitCamera(wideScene.header(),false,cutX,cutY) || cutX!=20 || cutY!=4 ||
+            !ViewportFitCovered(wideScene.header(),false,cutX,cutY))throw "Camera cut did not retain coherent scene/input coordinates";
+        auto corrupt=wideScene.header();corrupt.width=100;cutX=448;cutY=260;
+        if(AlignViewportFitCamera(corrupt,false,cutX,cutY) || ViewportFitCovered(corrupt,false,cutX,cutY) || cutX!=448 || cutY!=260)
+            throw "Coherence recovery concealed invalid coverage";
+        std::puts("PASS independent camera cut: retained scene camera, unchanged rejection of corrupt coverage");
         camera.maxX=16;
         const auto narrowDraw=PrepareTerrain(map,88-92,46,16,21,0,0,TerrainFormat::Amiga,bank);
         wideRecorder.begin(camera,nullptr,352,364,46,36,16,0,h.palette.data());wideRecorder.terrain(narrowDraw,map);

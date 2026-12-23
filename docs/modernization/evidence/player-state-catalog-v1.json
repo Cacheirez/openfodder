@@ -103,7 +103,7 @@
     {
       "function": "Sprite_Update_Direction_Anim",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 2405,
+      "line": 2409,
       "sha256": "11f75cd8d856d2077837520c1990b3933f68a1234b0efab18c5e7cdf6d134887",
       "evidence": "human table offset 0x40, frame 0, original face quantization",
       "sheet_assignments": [
@@ -113,7 +113,7 @@
     {
       "function": "Sprite_Frame_Modifier_Update",
       "file": "Source/Sprites/Sprite_Core.cpp",
-      "line": 944,
+      "line": 948,
       "sha256": "e93178ba0c446892f5cb50fe77a5241ea409dad42d83fc4a1f4d4550a7313f91",
       "evidence": "native clocks generate 0-1-2-1, not display FPS",
       "sheet_assignments": []
@@ -10886,7 +10886,7 @@
     "Source/Sprites.hpp": "f5aeda70e310858e525c12ea3785c66d64cd519401da5faf7cc884c5d56c683a",
     "Source/Sprites.cpp": "9563951675de2e541ea90c4a47fb6e9451427fb5deae6763f3c68e2dbf603560",
     "Source/Sprites/Sprite_Troop.cpp": "ef0ba41fd7c531e9bb61c559fb1f6981091fbb82783c957fa951f2c3f8af224b",
-    "Source/Sprites/Sprite_Core.cpp": "392007813ad07e087b7757a85a36a10f8256f86f9159c9746bd1cd0b84624d2d",
+    "Source/Sprites/Sprite_Core.cpp": "6f27a2a554d6bc83aa8b887f0f7cd49822995b32a825f1392e36cdaf1eff934d",
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",

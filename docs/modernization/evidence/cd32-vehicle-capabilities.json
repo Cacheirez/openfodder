@@ -30,7 +30,7 @@
     },
     {
       "path": "Source/Sprites/Sprite_Core.cpp",
-      "sha256": "392007813ad07e087b7757a85a36a10f8256f86f9159c9746bd1cd0b84624d2d",
+      "sha256": "6f27a2a554d6bc83aa8b887f0f7cd49822995b32a825f1392e36cdaf1eff934d",
       "functions": [
         "Sprite_Destroy",
         "Sprite_Get_Free_Max42",

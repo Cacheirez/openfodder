@@ -72,7 +72,8 @@ public:
         if(ready && wide && h.camera.maxX-h.camera.minX+h.camera.width>=400){
             wideActive=true;
             CopyNativeScene(*wide,*frame);wide->h.version=3;wide->h.width=NativeSceneWideWidth;
-            wide->h.originX-=64;wide->h.tileCount=0;wide->h.writeCount=0;
+            wide->h.originX-=64;wide->h.originY-=int32_t(NativeSceneWideOffsetY);
+            wide->h.height+=2*NativeSceneWideOffsetY;wide->h.tileCount=0;wide->h.writeCount=0;
         }
     }
     void pixels(const IndexedProducerDraw& draw,const void* surface,bool includeWide=true) {
@@ -83,7 +84,7 @@ public:
             if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){h.valid=0;ready=false;return;}
             frame->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};orWrites+=w.bitwiseOr;
             if(wideActive && includeWide){
-                const auto offset=uint32_t((size_t(w.offset)/h.width)*NativeSceneWideWidth+size_t(w.offset)%h.width+64);
+                const auto offset=uint32_t((size_t(w.offset)/h.width+NativeSceneWideOffsetY)*NativeSceneWideWidth+size_t(w.offset)%h.width+64);
                 if(wide->h.writeCount==wide->writes.size()){h.valid=0;ready=false;return;}
                 wide->writes[wide->h.writeCount++]={offset,w.value,uint8_t(w.bitwiseOr?1:0),0};
             }
@@ -93,6 +94,8 @@ public:
         if(!ready || !wideActive || surface!=target)return;
         try{
         input.xBias+=64;input.viewWidth=int16_t(NativeSceneWideWidth-32);
+        input.mapY=int16_t(int(input.mapY)-int(NativeSceneWideOffsetY));
+        input.viewHeight=int16_t(int(input.viewHeight)+2*int(NativeSceneWideOffsetY));
         const auto draw=PrepareSpriteDraw(input);
         if(!draw.visible)return;
         const auto capture=CaptureSprite8Producer(draw,layout,NativeSceneWideWidth);
@@ -150,10 +153,10 @@ public:
                     size_t bad=0;
                     for(unsigned y=16;y<unsigned(frame->h.camera.height)+16 && equal;++y)
                         for(unsigned x=64;x<unsigned(frame->h.camera.width)+64;++x)
-                            if(reference.indices[size_t(y)*NativeSceneWideWidth+x+64]!=oracle[size_t(y)*frame->h.width+x]){equal=false;bad=size_t(y)*frame->h.width+x;break;}
+                            if(reference.indices[size_t(y+NativeSceneWideOffsetY)*NativeSceneWideWidth+x+64]!=oracle[size_t(y)*frame->h.width+x]){equal=false;bad=size_t(y)*frame->h.width+x;break;}
                     if(!equal){
                         if(!failures)std::fprintf(stderr,"NATIVE_WIDE_ORACLE: mismatch=%zu expected=%u actual=%u map=%ux%u base=%d,%d origin=%d,%d camera=%dx%d bounds=%d..%d writes=%u/%u\n",bad,
-                            unsigned(oracle[bad]),unsigned(reference.indices[(bad/frame->h.width)*NativeSceneWideWidth+bad%frame->h.width+64]),
+                            unsigned(oracle[bad]),unsigned(reference.indices[(bad/frame->h.width+NativeSceneWideOffsetY)*NativeSceneWideWidth+bad%frame->h.width+64]),
                             frame->h.mapWidth,frame->h.mapHeight,frame->h.mapBaseX,frame->h.mapBaseY,frame->h.originX,frame->h.originY,
                             frame->h.camera.width,frame->h.camera.height,frame->h.camera.minX,frame->h.camera.maxX,frame->h.writeCount,wide->h.writeCount);
                         ++failures;frame->h.valid=0;

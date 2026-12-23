@@ -1,6 +1,7 @@
 """Reviewed native-viewer additions in legacy isolated source fixtures.
 
-Only exact additions from accepted SCROLL.NUEVO.1-4 are reversed here.
+Only exact additions from accepted SCROLL.NUEVO.1-4 and VIEWPORT.16_9.3
+are reversed here.
 The original fixture assertions still compare every remaining byte; changed
 native or viewer code is not accepted by a broad regex or an ignored function.
 Actual viewer/engine tests execute current code without this normalization.
@@ -9,9 +10,11 @@ GPL-3.0-or-later.
 from functools import lru_cache
 
 REVIEW_BASE = 'f70e4693be6b86ec949ea230fb1fda1f58bc7ab0'
-REVIEW_HEAD = '09d8336819efa6c53bc53ff164aaaf0ca98f9e60'
+REVIEW_HEAD = '76315c87274bacbde3152f462e512014b0d07805'
 # (source path, exact reviewed block, corresponding prior block).
 CHANGES = [
+    ('Source/Sprites/Sprite_Core.cpp', '    if(prepared.resource && !mStartParams->mDisableVideo)\n        if(auto* r=openfodder::ActiveNativeSceneRecorder())\n            r->wideSprite(prepared.presentationGeometry,prepared.resource.layout,pDestination?pDestination:mSurface);\n', '', 1),
+    ('Source/Sprites/Sprite_Core.cpp', '    input.format = prepared.resource.layout.format;\n    prepared.presentationGeometry=input;\n    auto& draw = prepared.draw;\n', '    input.format = prepared.resource.layout.format;\n    auto& draw = prepared.draw;\n', 1),
     ('Source/Amiga/Graphics_Amiga.cpp', '\n#include "stdafx.hpp"\n#include "Utils/IndexedProducer.hpp"\n#include "Utils/NativeSceneRecorder.hpp"\n#include "Amiga/SpriteData_Amiga.hpp"\n#include <chrono>\n#include <algorithm>\n', '\n#include "stdafx.hpp"\n#include "Utils/IndexedProducer.hpp"\n#include "Amiga/SpriteData_Amiga.hpp"\n#include <chrono>\n#include <algorithm>\n', 1),
     ('Source/Amiga/Graphics_Amiga.cpp', '        mFodder->mMapLoaded->getHeight(),mFodder->mMapTile_Ptr,mFodder->getWindowRows(),\n        mFodder->getWindowColumns(),mFodder->mMapTile_RowOffset,mFodder->mMapTile_ColumnOffset);\n    mSurface->RecordMissionTerrain(terrain);\n    if(auto* r=openfodder::ActiveNativeSceneRecorder())\n        if(r->target==mSurface)r->terrain(terrain,*mFodder->mMap);\n    openfodder::RasterizeTerrain(terrain, mSurface->GetSurfaceBuffer(),\n        mSurface->GetWidth(), mSurface->GetSurfaceBufferSize());\n    mSurface->Save(); // Background for the subsequent sprite pass, once as before.\n', '        mFodder->mMapLoaded->getHeight(),mFodder->mMapTile_Ptr,mFodder->getWindowRows(),\n        mFodder->getWindowColumns(),mFodder->mMapTile_RowOffset,mFodder->mMapTile_ColumnOffset);\n    mSurface->RecordMissionTerrain(terrain);\n    openfodder::RasterizeTerrain(terrain, mSurface->GetSurfaceBuffer(),\n        mSurface->GetWidth(), mSurface->GetSurfaceBufferSize());\n    mSurface->Save(); // Background for the subsequent sprite pass, once as before.\n', 1),
     ('Source/Amiga/Graphics_Amiga.cpp', '        mFodder->mDraw_Source_SkipPixelsPerRow=capture.sourceSkip;\n        mFodder->mDraw_Dest_SkipPixelsPerRow=capture.destinationSkip;\n    }\n    openfodder::RecordNativeScenePixels(capture.draw,mSurface);\n    openfodder::RasterizeIndexedProducer(capture.draw,mSurface->GetSurfaceBuffer());\n}\n\n', '        mFodder->mDraw_Source_SkipPixelsPerRow=capture.sourceSkip;\n        mFodder->mDraw_Dest_SkipPixelsPerRow=capture.destinationSkip;\n    }\n    openfodder::RasterizeIndexedProducer(capture.draw,mSurface->GetSurfaceBuffer());\n}\n\n', 3),
