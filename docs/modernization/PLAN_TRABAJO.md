@@ -1,5 +1,5 @@
 # Plan operativo — OpenFodder 3.1
-**23-12-2026 · Miguel acepta VIEWPORT.16_9.3 (encuadre, bordes, pausa y mapa). Validaciones técnicas autorizadas y activas; CI pendiente del candidato consolidado.** Rama `modernization/windows-foundation` · PR #1 borrador, sin fusionar. Única autoridad operativa. [Reglas](../../AGENTS.md) · [Alcance](ALCANCE_H0_H10.md).
+**23-12-2026 · Miguel acepta VIEWPORT.16_9.3 (encuadre, bordes, pausa y mapa). Validaciones técnicas autorizadas y activas; Linux PASS; Windows cancelado por presupuesto, pendiente ejecución con 90 min.** Rama `modernization/windows-foundation` · PR #1 borrador, sin fusionar. Única autoridad operativa. [Reglas](../../AGENTS.md) · [Alcance](ALCANCE_H0_H10.md).
 
 ## Control operativo — tarea única
 **Completar las validaciones técnicas de VIEWPORT.16_9.3 aceptado, sin ampliar el piloto M2P1.** Miguel confirma ocupación 16:9, bordes, pausa y mapa correctos; autoriza continuar las validaciones manteniendo garantías. SCROLL.NUEVO aceptado y cerrado.
@@ -22,8 +22,8 @@
 - Último recorrido M2P1: 1.013 presentaciones cubiertas, 0 huecos/rechazos, 1 resincronización de cámara; 5.248.800 píxeles GPU, 845 verificaciones del motor/0 fallos. Ventana y maximizada; p50 ~16,67 ms/p95 hasta 16,88 ms, trabajo p95 hasta 2,17 ms, pico 67,40 MiB. No acredita scanout.
 - El registro inicial `sesion-20261223-013427` terminó por cobertura insuficiente y recuperó el clásico; no se declara PASS. Diagnóstico posterior capturó salto de cámara anterior a escena y el caso de desplazamiento rápido excedió los 16 px superiores. Ambos corregidos con datos retenidos y comprobados; sin modificar reloj, RNG, visibilidad lógica, `mWasDrawn`, selección, dirección/frame ni audio.
 - Equivalencia acotada M1P1 frente a baseline conservado: 1.899 estados idénticos off/N (final Phase Failed/entrada agotada, no victoria); mapa estrecho conserva canal/límites originales. Prueba real M2P1 con oráculo de píxeles, sin replay lógico de toda campaña. Aceptación humana de .3 incluida pausa/mapa recibida.
-- PENDIENTE CI Windows/Linux, H3 completo y sanitizadores del candidato consolidado. WSL local no arranca por disco ausente; no se repara/instala nada, se usa CI Linux. Los PASS históricos se conservan como antecedentes y no se atribuyen al Source nuevo.
-- Logs/capturas locales ignorados `build/viewport-validation*`; CI una vez por candidato estable, sin matrices duplicadas. Próximo paso: finalizar CI y actualizar este registro, sin ampliar el alcance.
+- PASS Linux y arte offline `5d839a4d`; Windows pasó CTest/H3/HD pero agotó 60 min durante seis claves y omitió empaquetado: CANCELLED, NO PASS. Presupuesto Windows ampliado a 90 min sin cambiar pruebas; ejecución manual solo Windows, Linux/arte válidos no se repiten. WSL local ausente, sin repararlo.
+- Logs locales `build/viewport-validation*`; artefactos en CI. Próximo paso: completar Windows (primer job no válido por límite), publicar ejecutables consolidados y registrar cierre técnico; no ampliar alcance.
 ## Hitos aceptados y recuperación
 | Paso | Estado y referencia |
 |---|---|
