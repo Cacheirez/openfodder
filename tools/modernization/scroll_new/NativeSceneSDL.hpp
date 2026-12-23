@@ -84,7 +84,7 @@ public:
         bool hasShadow=false;
         for(unsigned i=0;i<h.actorCount;++i){const auto type=frame->actors[i].type;const bool shadow=type==3 || type==22 || type==35;shadows+=shadow;hasShadow|=shadow;}
         healthy=true;
-        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(observer||wideVerification?32:64,observer||wideVerification?int(h.width)-32:0);if(hasShadow)++shadowVerifications;}
+        if(verification && (frames<=30 || frames%50==0 || (hasShadow && shadowVerifications<8))){verifyPixels(h.version==3?48:observer||wideVerification?32:64,h.version==3?432:observer||wideVerification?int(h.width)-32:0);if(hasShadow)++shadowVerifications;}
         return true;
     }
     void verifyPixels(int left=64,int width=0) {

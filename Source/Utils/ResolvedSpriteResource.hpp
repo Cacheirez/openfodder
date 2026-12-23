@@ -161,6 +161,7 @@ struct PreparedSpriteDraw {
     bool suppressCursorPixels = false; // Presentation only; retain legacy register effects.
     ResolvedSpriteResource resource;
     SpriteDrawState draw;
+    SpriteDrawInput presentationGeometry; // Pre-clip value; never commits visibility/registers.
     SoldierSemantic soldier;
     bool isCursor = false; // Presentation provenance only; never a sorting key.
     NativeAmiga8Frame nativeAmiga8;

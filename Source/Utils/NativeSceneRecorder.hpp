@@ -10,6 +10,8 @@ inline NativeSceneRecorder*& ActiveNativeSceneRecorder() {static thread_local Na
 class NativeSceneRecorder {
     NativeSceneFeed feed;
     std::unique_ptr<NativeSceneFrame> frame;
+    std::unique_ptr<NativeSceneFrame> wide;
+    bool wideActive=false;
     NativeSceneComposition reference;
     bool ready=false, verify=false;
     uint64_t serial=0, verified=0, failures=0, actors=0, shadows=0, orWrites=0;
@@ -17,6 +19,8 @@ public:
     const void* target=nullptr;
     NativeSceneRecorder(const char* id):feed(id,false) {
         if(feed.valid())try{frame.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
+        const char* w=std::getenv("OPENFODDER_SCENE_WIDE");
+        if(frame && w && std::string(w)=="1")try{wide.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
         const char* v=std::getenv("OPENFODDER_SCENE_VERIFY"); verify=v && std::string(v)=="1";
     }
     ~NativeSceneRecorder() {
@@ -30,6 +34,8 @@ public:
     void begin(const NativeCameraSample& camera,const void* surface,uint32_t w,uint32_t h,
                uint32_t mw,uint32_t mh,int32_t mapX,int32_t mapY,const uint32_t* palette) {
         ready=false;target=surface;
+        wideActive=false;
+        if(wide)wide->h=NativeSceneHeader{};
         frame->h=NativeSceneHeader{};auto& hdr=frame->h;
         hdr.serial=++serial;hdr.camera=camera;hdr.valid=camera.active;
         hdr.width=w;hdr.height=h;hdr.mapWidth=mw;hdr.mapHeight=mh;
@@ -60,25 +66,57 @@ public:
             }
         }
         ready=anchor && ValidNativeScene(h);if(!ready)h.valid=0;
+        // A smaller map cannot cover the wide world/UI without invention.
+        // Keep its complete native channel; the pilot viewer rejects it and
+        // the existing loss-of-viewer path restores the classical window.
+        if(ready && wide && h.camera.maxX-h.camera.minX+h.camera.width>=400){
+            wideActive=true;
+            CopyNativeScene(*wide,*frame);wide->h.version=3;wide->h.width=NativeSceneWideWidth;
+            wide->h.originX-=64;wide->h.tileCount=0;wide->h.writeCount=0;
+        }
     }
-    void pixels(const IndexedProducerDraw& draw,const void* surface) {
+    void pixels(const IndexedProducerDraw& draw,const void* surface,bool includeWide=true) {
         if(!ready || surface!=target)return;
         auto& h=frame->h;
         if(draw.writes.size()>frame->writes.size()-h.writeCount){h.valid=0;ready=false;return;}
         for(const auto& w:draw.writes) {
             if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){h.valid=0;ready=false;return;}
             frame->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};orWrites+=w.bitwiseOr;
+            if(wideActive && includeWide){
+                const auto offset=uint32_t((size_t(w.offset)/h.width)*NativeSceneWideWidth+size_t(w.offset)%h.width+64);
+                if(wide->h.writeCount==wide->writes.size()){h.valid=0;ready=false;return;}
+                wide->writes[wide->h.writeCount++]={offset,w.value,uint8_t(w.bitwiseOr?1:0),0};
+            }
         }
+    }
+    void wideSprite(SpriteDrawInput input,const SpriteRasterLayout& layout,const void* surface){
+        if(!ready || !wideActive || surface!=target)return;
+        try{
+        input.xBias+=64;input.viewWidth=int16_t(NativeSceneWideWidth-32);
+        const auto draw=PrepareSpriteDraw(input);
+        if(!draw.visible)return;
+        const auto capture=CaptureSprite8Producer(draw,layout,NativeSceneWideWidth);
+        auto& h=wide->h;
+        if(capture.writes.size()>wide->writes.size()-h.writeCount){frame->h.valid=0;ready=false;return;}
+        for(const auto& w:capture.writes){
+            if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){frame->h.valid=0;ready=false;return;}
+            wide->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};
+        }
+        }catch(const std::bad_alloc&){frame->h.valid=0;ready=false;}
     }
     void sprite(const SpriteDrawState& draw,const SpriteRasterLayout& layout,const void* surface) {
         if(!ready || surface!=target)return;
-        try{pixels(CaptureSprite8Producer(draw,layout,frame->h.width),surface);}
+        try{pixels(CaptureSprite8Producer(draw,layout,frame->h.width),surface,false);}
         catch(const std::bad_alloc&){frame->h.valid=0;ready=false;}
     }
     void operation(uint8_t kind,uint8_t color,const void* surface) {
         if(!ready || target!=surface)return;
         auto& h=frame->h;if(h.writeCount==frame->writes.size()){h.valid=0;ready=false;return;}
         frame->writes[h.writeCount++]={0,color,kind,0};
+        if(wideActive){
+            if(wide->h.writeCount==wide->writes.size()){h.valid=0;ready=false;return;}
+            wide->writes[wide->h.writeCount++]={0,color,kind,0};
+        }
     }
     void actor(NativeSceneActor actor) {
         if(!ready)return;
@@ -86,7 +124,11 @@ public:
         actor.order=h.writeCount;frame->actors[h.actorCount++]=actor;
         ++actors;shadows+=actor.type==3 || actor.type==22 || actor.type==35;
     }
-    void publish(){if(frame)feed.transfer(*frame,true);}
+    void publish(){if(frame){
+        if(wideActive){wide->h.valid=frame->h.valid;wide->h.actorCount=frame->h.actorCount;
+            std::copy_n(frame->actors.begin(),frame->h.actorCount,wide->actors.begin());}
+        feed.transfer(wideActive?*wide:*frame,true);
+    }}
     void end(const uint8_t* oracle,size_t bytes,bool publication=true) {
         ActiveNativeSceneRecorder()=nullptr;
         if(!ready)frame->h.valid=0;
@@ -103,6 +145,20 @@ public:
                     }
                     ++failures;frame->h.valid=0;
                 }else ++verified;
+                if(wideActive && frame->h.valid){
+                    bool equal=reference.compose(*wide);
+                    size_t bad=0;
+                    for(unsigned y=16;y<unsigned(frame->h.camera.height)+16 && equal;++y)
+                        for(unsigned x=64;x<unsigned(frame->h.camera.width)+64;++x)
+                            if(reference.indices[size_t(y)*NativeSceneWideWidth+x+64]!=oracle[size_t(y)*frame->h.width+x]){equal=false;bad=size_t(y)*frame->h.width+x;break;}
+                    if(!equal){
+                        if(!failures)std::fprintf(stderr,"NATIVE_WIDE_ORACLE: mismatch=%zu expected=%u actual=%u map=%ux%u base=%d,%d origin=%d,%d camera=%dx%d bounds=%d..%d writes=%u/%u\n",bad,
+                            unsigned(oracle[bad]),unsigned(reference.indices[(bad/frame->h.width)*NativeSceneWideWidth+bad%frame->h.width+64]),
+                            frame->h.mapWidth,frame->h.mapHeight,frame->h.mapBaseX,frame->h.mapBaseY,frame->h.originX,frame->h.originY,
+                            frame->h.camera.width,frame->h.camera.height,frame->h.camera.minX,frame->h.camera.maxX,frame->h.writeCount,wide->h.writeCount);
+                        ++failures;frame->h.valid=0;
+                    }
+                }
             }catch(const std::bad_alloc&){++failures;frame->h.valid=0;}
         }
         if(publication)publish();ready=false;target=nullptr;

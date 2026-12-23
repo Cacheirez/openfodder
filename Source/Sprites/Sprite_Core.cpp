@@ -93,6 +93,9 @@ void cFodder::Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, c
     // Capture before the pixel producer, without changing its visibility result.
     if(openfodder::MissionTemporalRetentionEnabled())
         (pDestination ? pDestination : mSurface)->RecordTemporalSprite(prepared);
+    if(prepared.resource && !mStartParams->mDisableVideo)
+        if(auto* r=openfodder::ActiveNativeSceneRecorder())
+            r->wideSprite(prepared.presentationGeometry,prepared.resource.layout,pDestination?pDestination:mSurface);
     if (visible && !mStartParams->mDisableVideo) {
         if(auto* r=openfodder::ActiveNativeSceneRecorder())r->actor({uint32_t(pDi-mSprites.data()),0,pDi->mPresentationGeneration,
             int16_t(pDi->mSpriteType),pSpriteType,pFrame,pDi->mPosX,pDi->mPosY,pDi->mHeight,int16_t(pDi->mDirection),int16_t(pDi->mAnimState)});
@@ -138,6 +141,7 @@ bool cFodder::Sprite_PrepareLegacyFrame(sSprite* pDi, int16 pSpriteType, int16 p
     input.viewWidth = getWindowWidth();
     input.viewHeight = g_Window->GetScreenSize().getHeight();
     input.format = prepared.resource.layout.format;
+    prepared.presentationGeometry=input;
     auto& draw = prepared.draw;
     draw = openfodder::PrepareSpriteDraw(input);
     CaptureSoldierSemantic(pDi, pSpriteType, pFrame, input, prepared);

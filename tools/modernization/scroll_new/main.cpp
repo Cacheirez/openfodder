@@ -11,6 +11,7 @@
 #include "../../../Source/Utils/NativeCameraFeed.hpp"
 #include "NativeSceneSDL.hpp"
 #include "NativePlaySDL.hpp"
+#include "ViewportFitSDL.hpp"
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
@@ -98,7 +99,10 @@ int main(int argc, char** argv) {
     const char* cameraId = nullptr;
     const char* sceneId = nullptr;
     const char* playId = nullptr;
-    bool verifyScene = false, observerPreview = false, widePlay = false, wide = true;
+    bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
+    bool fitShown=false;
+    uint64_t fitWorldFrames=0,fitUiFrames=0,fitWaitingFrames=0,fitCoverageFailures=0;
+    double fitShift=40;
     uint32_t pilotScene = 0;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--window")) fullscreen = false;
@@ -113,6 +117,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else if (!std::strcmp(argv[i], "--wide-preview")) observerPreview = true;
         else if (!std::strcmp(argv[i], "--wide-play")) widePlay = true;
+        else if (!std::strcmp(argv[i], "--wide-fit")) {widePlay=true;fitViewport=true;}
         else { std::fprintf(stderr, "Uso: scroll_nuevo [--window] [--size W H] [--seconds N] [--screenshot PNG] [--no-vsync]\n"); return 2; }
     }
     if (width < 640 || height < 450 || width > 7680 || height > 4320 || seconds < 0) return 2;
@@ -122,8 +127,8 @@ int main(int argc, char** argv) {
     int result = 0;
     try {
         check(SDL_Init(SDL_INIT_VIDEO));
-        window = SDL_CreateWindow(widePlay ? "OpenFodder - VIEWPORT.16_9.2 - jugar CD32 M2P1" : observerPreview ? "OpenFodder - B 16:9 SOLO VER - TAB A/B - controles en A" : playId ? "OpenFodder - SCROLL.NUEVO.4 - jugar CD32 M2P1" : sceneId ? "OpenFodder - SCROLL.NUEVO.3 - escena CD32" : cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
-                                  SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+        window = SDL_CreateWindow(fitViewport ? "OpenFodder - VIEWPORT.16_9.3 - encuadre completo M2P1" : widePlay ? "OpenFodder - VIEWPORT.16_9.2 - jugar CD32 M2P1" : observerPreview ? "OpenFodder - B 16:9 SOLO VER - TAB A/B - controles en A" : playId ? "OpenFodder - SCROLL.NUEVO.4 - jugar CD32 M2P1" : sceneId ? "OpenFodder - SCROLL.NUEVO.3 - escena CD32" : cameraId ? "OpenFodder - SCROLL.NUEVO.2 - camara original" : "OpenFodder - SCROLL.NUEVO.1 - prototipo independiente", width, height,
+                                  SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | (fitViewport?SDL_WINDOW_HIDDEN:0));
         check(window != nullptr);
         if (cameraId && !fullscreen) check(SDL_SetWindowPosition(window, observerPreview?1408:playId?64:0, playId?64:0));
         if (fullscreen) check(SDL_SetWindowFullscreen(window, true));
@@ -134,13 +139,13 @@ int main(int argc, char** argv) {
         const bool sync = !forcePacing && SDL_SetRenderVSync(renderer, 1) &&
                           SDL_GetRenderVSync(renderer, &vsync) && vsync == 1;
         if (!sync) { check(SDL_SetRenderVSync(renderer, 0)); vsync = 0; }
-        std::printf("%s SDL %d renderer=%s pacing=%s\n", widePlay ? "VIEWPORT.16_9.2" : observerPreview ? "VIEWPORT.16_9.1 SOLO VER" : playId ? "SCROLL.NUEVO.4" : sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
+        std::printf("%s SDL %d renderer=%s pacing=%s\n", fitViewport ? "VIEWPORT.16_9.3" : widePlay ? "VIEWPORT.16_9.2" : observerPreview ? "VIEWPORT.16_9.1 SOLO VER" : playId ? "SCROLL.NUEVO.4" : sceneId ? "SCROLL.NUEVO.3" : cameraId ? "SCROLL.NUEVO.2" : "SCROLL.NUEVO.1", SDL_GetVersion(), name,
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
         if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay));
         std::unique_ptr<NativePlaySDL> play;
-        if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay));}
+        if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
         if (cameraId && !feed.valid()) throw "No se pudo crear el intercambio de camara original.";
         if (cameraId) std::printf("CAMERA_FEED_READY\n");
@@ -202,7 +207,7 @@ int main(int argc, char** argv) {
                 const auto& h=scene->header();
                 if(!pilotScene)pilotScene=h.camera.scene;
                 if(h.camera.scene!=pilotScene){std::puts("VIEWPORT: fin de la escena piloto.");if(widePlay)play->quit();break;}
-                if(h.width!=352 || h.camera.width!=272 || h.camera.height!=225)throw "La vista piloto requiere el lienzo CD32 original.";
+                if(h.width!=(fitViewport?openfodder::NativeSceneWideWidth:352u) || h.version!=(fitViewport?3u:2u) || h.camera.width!=272 || h.camera.height!=225)throw "La vista piloto requiere su canal CD32 compatible.";
             }
             int axis = previousAxis < 0 ? 0 : previousAxis;
             bool moving = false;
@@ -265,7 +270,20 @@ int main(int argc, char** argv) {
             // Fractional destination, full resident texture, hardware viewport clipping.
             // Repeat the same fixture if the real map exceeds it; never clamp the native camera to the fixture.
             const int tileX = int(std::floor(x / terrainSize)), tileY = int(std::floor(y / terrainSize));
-            if(observerPreview || widePlay){
+            if(fitViewport){
+                const auto& h=scene->header();
+                const uint32_t sceneIdNow=batch.count?batch.samples[batch.count-1].scene:0;
+                if(!h.valid || !play->valid()){
+                    if(fitShown || (h.serial && h.camera.active))throw "La escena panoramica no es valida; recuperar el modo clasico.";
+                    ++fitWaitingFrames;
+                }else{
+                    try{fitShift=DrawViewportFit(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);}
+                    catch(const char*){++fitCoverageFailures;throw;}
+                    if(play->fullUI())++fitUiFrames;else ++fitWorldFrames;
+                    play->drawCursor(scale);
+                    if(!fitShown){check(SDL_ShowWindow(window));fitShown=true;}
+                }
+            }else if(observerPreview || widePlay){
                 const auto& h=scene->header();
                 check(SDL_SetRenderDrawColor(renderer,0,0,0,255));check(SDL_RenderFillRect(renderer,nullptr));
                 if(!play->fullUI()){
@@ -331,7 +349,7 @@ int main(int argc, char** argv) {
             if(play){
                 const auto& h=scene->header();
                 const uint64_t now=openfodder::NativeCameraFeed::nowNs();
-                play->presented(h.camera.scene,h.serial,x,y,play->matches(h.serial) && h.camera.active && now>=h.camera.ns && now-h.camera.ns<=100000000);
+                play->presented(h.camera.scene,h.serial,x,y,play->matches(h.serial) && h.camera.active && now>=h.camera.ns && now-h.camera.ns<=100000000,fitViewport?fitShift:40);
             }
             if (moving && presented && begin >= eligible && !ending) {
                 if (samples.size() < samples.capacity()) samples.push_back({(end - presented) / 1e6,
@@ -344,6 +362,8 @@ int main(int argc, char** argv) {
         report(samples, dropped, name, vsync, sceneId!=nullptr);
         if(scene)scene->report();
         if(play)play->report();
+        if(fitViewport)std::printf("VIEWPORT_COVERAGE: world=%llu ui_over_world=%llu waiting_hidden=%llu failures=%llu canvas=400x225 hud=48 world_width=352 reserve=0 checked_each_visible_present=1\n",
+            (unsigned long long)fitWorldFrames,(unsigned long long)fitUiFrames,(unsigned long long)fitWaitingFrames,(unsigned long long)fitCoverageFailures);
         if (cameraId) std::printf("NATIVE_CAMERA: published=%llu frames=%llu interpolated=%llu logic=%u..%u sample_p50/p95_ms=%.3f/%.3f age_p95_ms=%.3f range16=%lld..%lld,%lld..%lld buffer_ms=25\n",
             static_cast<unsigned long long>(previousPublished), static_cast<unsigned long long>(liveFrames), static_cast<unsigned long long>(interpolated), firstLogic, lastLogic,
             percentile(cameraPeriod, .5), percentile(cameraPeriod, .95), percentile(cameraAge, .95),

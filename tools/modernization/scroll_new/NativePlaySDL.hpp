@@ -20,6 +20,8 @@ class NativePlaySDL {
     bool freshImage=false;
     bool observer=false;
     bool widePlay=false;
+    bool fitViewport=false;
+    double worldShift=40;
     int ww=0,wh=0,pw=0,ph=0;
     static void need(bool ok){if(!ok)throw SDL_GetError();}
     void queue(unsigned type,unsigned button,const openfodder::NativePlayPointer& p){
@@ -28,14 +30,15 @@ class NativePlaySDL {
     }
     openfodder::NativePlayPointer mouse(double x,double y)const{
         auto p=shown;p.focus=(SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS)!=0;
-        p.inside=shown.publication && freshImage && (widePlay?
+        p.inside=shown.publication && freshImage && (fitViewport?
+            ViewportFitMap(x,y,ww,wh,pw,ph,fullUI(),worldShift,p.x,p.y):widePlay?
             Viewport16_9Map(x,y,ww,wh,pw,ph,fullUI(),p.x,p.y):
             openfodder::NativePlayMap(x,y,ww,wh,pw,ph,int(screen->logicalW),int(screen->logicalH),p.x,p.y));
         return p;
     }
 public:
     uint64_t screens=0,events=0;
-    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false,bool wide=false):renderer(r),window(w),feed(id,!observe),observer(observe),widePlay(wide){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
+    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false,bool wide=false,bool fit=false):renderer(r),window(w),feed(id,!observe),observer(observe),widePlay(wide),fitViewport(fit){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
     ~NativePlaySDL(){SDL_ShowCursor();SDL_DestroyTexture(cursor);SDL_DestroyTexture(pixels);}
     void flush(){if(observer)return;while(!pending.empty() && feed.event(pending.front(),true)){pending.pop_front();++events;}}
     void invalidate(){
@@ -97,12 +100,13 @@ public:
     void drawCursor(float scale){
         float mx=0,my=0;SDL_GetMouseState(&mx,&my);auto p=mouse(mx,my);
         if(!cursor || !p.inside || !p.focus){SDL_ShowCursor();return;}SDL_HideCursor();
-        const double cursorX=widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
+        const double cursorX=fitViewport?ViewportFitDisplayX(p.x,fullUI(),worldShift):widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
         SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)},dst{float(cursorX+screen->cursorX)*scale,float(p.y+screen->cursorY)*scale,src.w*scale,src.h*scale};
         if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
     }
-    void presented(uint32_t scene,uint64_t publication,double cameraX,double cameraY,bool fresh){
+    void presented(uint32_t scene,uint64_t publication,double cameraX,double cameraY,bool fresh,double shift=40){
         if(observer)return;
+        worldShift=shift;
         need(SDL_GetWindowSize(window,&ww,&wh));need(SDL_GetRenderOutputSize(renderer,&pw,&ph));
         const bool refocused=!shown.focus && (SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS);
         if(fullUI()){scene=screen->scene;publication=screen->serial;}

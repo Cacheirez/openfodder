@@ -4,6 +4,7 @@ param(
     [switch] $Escena,
     [switch] $Jugar,
     [switch] $Panoramico,
+    [switch] $EncuadreCompleto,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
@@ -19,6 +20,12 @@ if($Panoramico) {
     if(!$Jugar) { throw 'El piloto 16:9 requiere -Jugar en M2P1.' }
     $out=Join-Path $repo 'build/viewport-play'
     $viewer=Join-Path $repo 'build/scroll-nuevo/Release/viewport_play.exe'
+}
+if($EncuadreCompleto) {
+    if(!$Panoramico) { throw 'El encuadre completo requiere -Panoramico.' }
+    $out=Join-Path $repo 'build/viewport-fit'
+    $viewer=Join-Path $repo 'build/scroll-nuevo/Release/viewport_fit.exe'
+    $engine=Join-Path $out 'engine/native_probe.exe'
 }
 $devRoot = [Environment]::GetEnvironmentVariable('OPENFODDER_DEV_ROOT','User')
 if (!$devRoot) { throw 'Falta OPENFODDER_DEV_ROOT.' }
@@ -41,6 +48,7 @@ try {
     $id = [Guid]::NewGuid().ToString('N')
     $argsViewer = @('--camera-feed',$id,'--seconds',"$Segundos")
     if($Panoramico) { $argsViewer+='--wide-play' }
+    if($EncuadreCompleto) { $argsViewer+='--wide-fit' }
     if($Escena) { $argsViewer+=@('--scene-feed',$id) }
     if($Jugar) { $argsViewer+=@('--play-feed',$id) }
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
@@ -58,6 +66,7 @@ try {
     }
     if (!$ready) { throw 'El visor no confirmo su intercambio de camara.' }
     $env:OPENFODDER_CAMERA_FEED = $id
+    if($EncuadreCompleto) { $env:OPENFODDER_SCENE_WIDE='1' }
     if($Jugar) { $env:OPENFODDER_PLAY_FEED=$id }
     if($Escena) {
         $env:OPENFODDER_SCENE_FEED=$id
@@ -77,6 +86,7 @@ try {
     else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
     if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
     if($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
+    if($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
     $display.WaitForExit(); $display.Refresh()
     Get-Content -LiteralPath $viewLog
     if($game.HasExited){$game.Refresh();Write-Output ("Motor exit="+$game.ExitCode)}

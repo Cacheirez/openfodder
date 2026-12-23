@@ -7,6 +7,7 @@
 #include <vector>
 namespace openfodder {
 constexpr size_t NativeSceneMaxWrites = 131072, NativeSceneMaxTiles = 2048;
+constexpr uint32_t NativeSceneWideWidth = 576;
 struct NativeSceneWrite { uint32_t offset; uint8_t value, operation; uint16_t reserved; };
 // operation: 0 replace (including zero), 1 bitwise OR, 2 Save, 3 Restore, 4 clear.
 struct NativeSceneTile { uint32_t offset; uint16_t id, x, y, startX, startY, reserved; };
@@ -33,7 +34,7 @@ struct NativeSceneFrame {
     std::array<NativeSceneWrite,NativeSceneMaxWrites> writes{};
 };
 inline bool ValidNativeScene(const NativeSceneHeader& h) {
-    return h.version == 2 && h.valid && h.width && h.height && h.width <= 1024 && h.height <= 1024 &&
+    return (h.version == 2 || h.version == 3) && h.valid && h.width && h.height && h.width <= 1024 && h.height <= 1024 &&
         h.mapWidth && h.mapHeight && h.mapWidth <= 256 && h.mapHeight <= 256 &&
         h.mapEntries >= size_t(h.mapWidth)*h.mapHeight && h.mapEntries <= 65536 &&
         h.atlasBytes <= 65536 && h.atlasBytes >= 128 && h.tileCount <= NativeSceneMaxTiles &&
@@ -84,7 +85,17 @@ public:
             if (t.startX>15 || t.startY>15 || (size_t(t.y)+15-t.startY)*f.h.width+t.x+15>=count) return false;
             terrain.tiles.push_back({t.id,t.x,t.y,t.startX,t.startY,t.offset});
         }
-        RasterizeTerrain(terrain,indices.data(),f.h.width,count);
+        if(f.h.version==3){
+            // Presentation-only canvas: sample the same packed map, without
+            // reproducing the native row spill outside its visible crop.
+            for(unsigned y=0;y<f.h.height;++y)for(unsigned x=0;x<f.h.width;++x){
+                const int mx=f.h.originX+int(x)-f.h.mapBaseX,my=f.h.originY+int(y)-f.h.mapBaseY;
+                if(mx<0 || my<0)continue;
+                const size_t at=size_t(my/16)*f.h.mapWidth+unsigned(mx/16);
+                if(unsigned(mx/16)<f.h.mapWidth+2 && at<f.h.mapEntries)
+                    indices[size_t(y)*f.h.width+x]=NativeSceneTilePixel(f,f.map[at]&0x1ff,mx%16,my%16);
+            }
+        }else RasterizeTerrain(terrain,indices.data(),f.h.width,count);
         saved = indices; std::fill(savedMask.begin(),savedMask.end(),0);
         for (size_t i=0; i<f.h.writeCount; ++i) {
             const auto& w=f.writes[i];

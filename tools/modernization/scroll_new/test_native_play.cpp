@@ -22,9 +22,24 @@ int main(int argc,char** argv){
         for(double native:{0.0,20.0,47.5,48.0,153.25,319.5}){
             need(map(Viewport16_9DisplayX(native,false),false));need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
             need(map(Viewport16_9DisplayX(native,true),true));need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
+            need(ViewportFitMap((ox+(native+40)*s)*ww/pw,(oy+70*s)*wh/ph,ww,wh,pw,ph,true,40,x,y));need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
         }
         for(double outside:{48.0,79.5,80.0,111.5,384.0,399.5})need(!map(outside,false));
         need(!map(39.5,true));need(!map(360.0,true));
+        for(double camera:{16.0,48.25,200.5,448.0}){
+            const double visual=ViewportFitCamera(camera,16,448),shift=camera-visual;
+            need(visual>=16 && visual+352<=720);need(shift>=0 && shift<=80);
+            for(double native:{0.0,20.0,47.5,48.0,153.25,319.5}){
+                const double u=ViewportFitDisplayX(native,false,shift);
+                need(ViewportFitMap((ox+u*s)*ww/pw,(oy+70*s)*wh/ph,ww,wh,pw,ph,false,shift,x,y));
+                need(std::abs(x-native)<1e-8 && std::abs(y-70)<1e-8);
+            }
+            if(shift>0)need(!ViewportFitMap((ox+(48+shift/2)*s)*ww/pw,(oy+70*s)*wh/ph,ww,wh,pw,ph,false,shift,x,y));
+        }
+    }
+    for(int camera=16;camera<=448;++camera)for(double fraction:{0.0,.25,.5,.75})for(double width:{352.0,400.0}){
+        const double visual=ViewportFitCamera((std::min)(448.0,camera+fraction),16,448,width);
+        need(visual>=16 && visual+width<=720);
     }
     need(Viewport16_9Map(217.25,135,400,225,400,225,false,x,y));
     need(x==153.25 && y==135);

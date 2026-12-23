@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NativeSceneSDL.hpp"
 #include "NativePlaySDL.hpp"
+#include "ViewportFitSDL.hpp"
 #include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
@@ -43,7 +44,7 @@ int main(int,char**){
             (*bank)[row*2]=(*bank)[row*2+1]=255;
             (*bank)[160+row*2]=(*bank)[161+row*2]=255;
         }
-        NativeCameraSample camera;camera.active=1;camera.scene=1;camera.width=272;camera.height=225;
+        NativeCameraSample camera;camera.active=1;camera.scene=1;camera.width=272;camera.height=225;camera.minX=16;camera.maxX=448;
         for(int y:{0,1,15,16,31,32,336,337,351})for(int x:{0,1,15,16,17,31,32,48,128,309,432}) {
             const auto draw=PrepareTerrain(map,88-92+(x/16)*2+(y/16)*92,46,16,21,
                 uint16_t(y%16),uint16_t(x%16),TerrainFormat::Amiga,bank);
@@ -57,6 +58,60 @@ int main(int,char**){
             observer.verifyPixels(32,320);
         }
         observer.report();
+        // Wide presentation repeats pure preparation from the uncut input.
+        // Its map and operations must cover both map edges and sprites which
+        // the logical/native clip rejects; no entity/register is modified.
+        const auto wideId=id+"_wide";
+        NativeSceneSDL wideScene(renderer,wideId.c_str(),false);
+        const char* oldWide=std::getenv("OPENFODDER_SCENE_WIDE");const std::string savedWide=oldWide?oldWide:"";
+        _putenv_s("OPENFODDER_SCENE_WIDE","1");NativeSceneRecorder wideRecorder(wideId.c_str());
+        _putenv_s("OPENFODDER_SCENE_WIDE",savedWide.c_str());
+        NativeSceneFeed wideReader(wideId.c_str(),false);std::unique_ptr<NativeSceneFrame> wideFrame(new NativeSceneFrame);
+        std::vector<uint8_t> spriteBytes(40*16*4,0);for(int row=0;row<16;++row)for(int col=0;col<3;++col)spriteBytes[row*40+col]=255;
+        SpriteRasterLayout layout;layout.format=SpriteDrawFormat::Amiga8;layout.width=320;layout.height=16;layout.planes=4;
+        for(int edge:{16,48,200,432,448}){
+            const auto draw=PrepareTerrain(map,88-92+(edge/16)*2,46,16,21,0,uint16_t(edge%16),TerrainFormat::Amiga,bank);
+            wideRecorder.begin(camera,nullptr,352,364,46,36,edge,0,h.palette.data());wideRecorder.terrain(draw,map);
+            SpriteDrawInput input;input.source=spriteBytes.data();input.columns=3;input.rows=16;input.format=SpriteDrawFormat::Amiga8;
+            input.mapX=int16_t(edge);input.spriteX=int16_t(edge+330);input.spriteY=80;input.viewHeight=333;input.palette=32;
+            if(PrepareSpriteDraw(input).visible)throw "Wide fixture was visible to the native clip";
+            wideRecorder.wideSprite(input,layout,nullptr);
+            wideRecorder.operation(2,0,nullptr);
+            IndexedProducerDraw mutation;mutation.put(60*352+100,0);wideRecorder.pixels(mutation,nullptr);
+            wideRecorder.operation(3,0,nullptr);
+            RasterizeTerrain(draw,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
+            if(!wideScene.consume() || !wideReader.transfer(*wideFrame,false))throw "Wide publication missed";
+            wideScene.verifyPixels(48,432);
+            NativeSceneComposition wideComposition;if(!wideComposition.compose(*wideFrame))throw "Wide composition invalid";
+            if(wideComposition.indices[80*NativeSceneWideWidth+458]!=33)throw "Wide sprite lost outside native clip";
+            for(unsigned row=16;row<241;++row)for(unsigned col=64;col<336;++col)
+                if(wideComposition.indices[row*NativeSceneWideWidth+col+64]!=oracle[row*352+col])throw "Wide capture changed native terrain/Restore";
+        }
+        wideScene.report();std::puts("PASS wide capture: five edge positions, off-native sprite, original crop, Save/Restore");
+        const auto uiId=id+"_ui";NativePlaySDL fitPlay(renderer,window,uiId.c_str());NativePlayFeed uiSource(uiId.c_str(),false);
+        std::unique_ptr<NativePlayScreen> ui(new NativePlayScreen);ui->h=225;ui->logicalH=225;ui->logicalW=320;ui->scene=1;ui->frame=wideFrame->h.serial;
+        SDL_Texture* uiTarget=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,400,225);
+        if(!uiTarget)throw SDL_GetError();
+        for(unsigned mode:{0u,1u,0u}){
+            ui->mode=mode;ui->w=mode?320:48;std::fill_n(ui->pixels.begin(),ui->w*ui->h,0xffabcdefu);
+            if(!uiSource.screen(*ui,true) || !fitPlay.consume(ui->frame))throw "UI publication failed";
+            SDL_SetRenderTarget(renderer,uiTarget);SDL_SetRenderDrawColor(renderer,0,0,0,255);SDL_RenderClear(renderer);
+            DrawViewportFit(renderer,wideScene,fitPlay,448,0,1,SDL_Rect{0,0,400,225},1);
+            auto* pixels=SDL_RenderReadPixels(renderer,nullptr);if(!pixels)throw SDL_GetError();
+            auto* rgb=SDL_ConvertSurface(pixels,SDL_PIXELFORMAT_ARGB8888);SDL_DestroySurface(pixels);if(!rgb)throw SDL_GetError();
+            const auto* row=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(rgb->pixels)+200*rgb->pitch);
+            if(mode?(row[0]==0xff000000 || row[399]==0xff000000 || row[200]!=0xffabcdefu):
+                    (row[0]!=0xffabcdefu || row[48]==0xff000000 || row[79]==0xff000000 || row[399]==0xff000000))throw "Wide HUD/UI has an empty band";
+            SDL_DestroySurface(rgb);SDL_SetRenderTarget(renderer,nullptr);
+        }
+        SDL_DestroyTexture(uiTarget);std::puts("PASS full viewport: HUD/world and UI/world/HUD transitions without empty bands");
+        camera.maxX=16;
+        const auto narrowDraw=PrepareTerrain(map,88-92,46,16,21,0,0,TerrainFormat::Amiga,bank);
+        wideRecorder.begin(camera,nullptr,352,364,46,36,16,0,h.palette.data());wideRecorder.terrain(narrowDraw,map);
+        RasterizeTerrain(narrowDraw,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
+        if(!wideReader.transfer(*wideFrame,false) || wideFrame->h.version!=2 || wideFrame->h.width!=352 || wideFrame->h.camera.maxX!=16)
+            throw "Narrow map changed bounds instead of retaining the native channel";
+        std::puts("PASS narrow-map recovery: original channel and bounds retained");
         const auto playId=id+"_play";NativePlayFeed owner(playId.c_str(),true);
         NativePlaySDL reader(renderer,window,playId.c_str(),true);
         NativePlayPointer marker;marker.publication=99;marker.scene=1;marker.focus=1;owner.pointer(marker,true);
