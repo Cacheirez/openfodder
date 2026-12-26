@@ -1,5 +1,7 @@
 # SOMBRAS-HD-PILOTO — una marcha con sombra recuperada
 
+> Histórico. Las variantes de comparación se retiraron. Usar la [pintura con contacto](../../assets/modernization/ground-shadow-paint/README.md).
+
 18-11-2026. Hito de continuidad **en curso**. La aprobación visual de Miguel de las siete direcciones nuevas de daño cierra esa revisión; registrada en `b6a7171`. Este piloto mínimo estaba autorizado por el plan `ea730de`. **Muestra preparada y comprobada técnicamente; aceptación artística pendiente.** No se activa en el juego normal ni se extiende a otras poses.
 
 **Valoración posterior:** Miguel rechaza V1/V2 y precisa una proyección completa hacia abajo-derecha, fija en pantalla aunque el actor gire. Valora favorablemente la dirección y apariencia de la propuesta completa, pero pide eliminar la separación: ambos pies deben estar sobre la sombra. La versión vigente es la [corrección de contacto](#corrección-de-contacto--ambos-pies-sobre-la-sombra). Las muestras anteriores y sus pruebas se conservan como referencia histórica.
@@ -22,7 +24,7 @@ En `Sprite_Troop.cpp`, la rama ordinaria de animación 0 sale antes de la creaci
 
 ## Recurso y comparación
 
-[Activos, compositor offline, prompt y manifiesto](../../assets/modernization/demo-a1-shadow-walk-00-f1/README.md).
+[Activos, compositor offline, prompt y manifiesto](https://github.com/Cacheirez/openfodder/blob/a0e14c79c9ccd0265eba7e863d85d926d7fdd250/assets/modernization/demo-a1-shadow-walk-00-f1/README.md).
 
 `image_gen` integrado genera **solo un maestro de pintura de sombra**, RGBA 1254×1254; referencias: nativo y HD actual de esta pose. Recorte alfa explícito `[373,540,916,751]`. Se emplea el constructor existente para derivarlo en la zona lógica `[5,11,12,14]`, limitada después a los 16 píxeles de la máscara. El pequeño `compose.cpp` de autoría offline combina **cuerpo existente sobre sombra** con alfa recto. No es código del motor ni una capa añadida sobre la escena terminada.
 
@@ -78,7 +80,7 @@ Se comprobó y descartó una alternativa local de reducción corporal. **No form
 
 La sombra nueva solo modifica píxeles desde `Y=12,5` lógico. El centro de la parte expuesta queda aproximadamente en `(10,31; 13,07)`, frente a `(7,92; 12,42)` de la franja inferior del cuerpo usada como referencia de apoyo: derecha y abajo en ambas densidades. Son medidas de imagen, no cambios de coordenadas del actor ni una aceptación visual automática. La extensión inferior sigue limitada al marco nativo de 16×14; no se promete una sombra completa fuera de ese marco.
 
-[Activos V2 y compositor offline](../../assets/modernization/demo-a1-shadow-walk-00-f1-v2/README.md) · [Evidencia V2](evidence/sombras-hd-piloto-v2-20261118.json).
+[Activos V2 y compositor offline](https://github.com/Cacheirez/openfodder/blob/a0e14c79c9ccd0265eba7e863d85d926d7fdd250/assets/modernization/demo-a1-shadow-walk-00-f1-v2/README.md) · [Evidencia V2](evidence/sombras-hd-piloto-v2-20261118.json).
 
 Comparación local **original / V1 rechazada / V2**, a 8×/12× sobre el mismo fondo retenido:
 
@@ -107,7 +109,7 @@ V2 vuelve a ser rechazada. Haber retirado la parte alta y obtenido un centroide 
 
 ### Material concreto para revisión
 
-[Propuesta y generador offline](../../assets/modernization/demo-a1-shadow-walk-00-f1-projection/README.md). Una sola marcha frontal, a 8×/12×; **cuerpo completo idéntico byte a byte**, mismo tamaño, colocación y ancla. Toda la pintura de sombra se conserva, sin recortar, reflejar o regenerar; se traslada en pantalla +2 X / +3 Y dentro de una imagen de presentación 16×18. Los valores numéricos son una decisión provisional de esta comparación, no un offset universal aceptado. El centro de la sombra es aproximadamente `(10,77; 15,37)`, por debajo del cuerpo cuya celda termina en Y=14.
+[Propuesta y generador offline](https://github.com/Cacheirez/openfodder/blob/a0e14c79c9ccd0265eba7e863d85d926d7fdd250/assets/modernization/demo-a1-shadow-walk-00-f1-projection/README.md). Una sola marcha frontal, a 8×/12×; **cuerpo completo idéntico byte a byte**, mismo tamaño, colocación y ancla. Toda la pintura de sombra se conserva, sin recortar, reflejar o regenerar; se traslada en pantalla +2 X / +3 Y dentro de una imagen de presentación 16×18. Los valores numéricos son una decisión provisional de esta comparación, no un offset universal aceptado. El centro de la sombra es aproximadamente `(10,77; 15,37)`, por debajo del cuerpo cuya celda termina en Y=14.
 
 Comparativa local **HD actual sin sombra / V2 rechazada / propuesta completa**, en ambas densidades:
 

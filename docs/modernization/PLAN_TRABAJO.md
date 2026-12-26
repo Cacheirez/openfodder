@@ -16,6 +16,9 @@
 
 **Fuera del bloque:** nuevos recursos, interacción lateral, campaña completa, fusión de procesos, sustitución de SDL3, reapertura de SCR60, cambios generales de CI y cierre global H4/H5.10. Después, valorar escenarios representativos y una muestra mínima de terreno y soldado autorizados en este visor antes de producir más arte. Sin autorización automática.
 
+## Incidencia de sombras comunicada el 26-12-2026
+Pendiente de reproducir en el ejecutable de Miguel. Identificar lanzador, binario y manifiesto efectivo antes de atribuirla al arte. El lanzador panorámico limpia el entorno HD. Comprobar ambos bandos en movimiento y distinguir la ruta clásica de la HD. [Material vigente y retirado](../../assets/modernization/README.md). No dar por resuelta la imagen por validar un paquete.
+
 ## Referencia aceptada · VIEWPORT.16_9.3
 Miguel aceptó M2P1 y SCROLL.NUEVO. [Cierre anterior, candidatos y evidencias completas](https://github.com/Cacheirez/openfodder/blob/4e2cd99fa2416a171aefe3698241a1f604b1dfcc/docs/modernization/PLAN_TRABAJO.md). Las pruebas siguientes corresponden al piloto, no a SESION.CD32.1.
 - Composición: 400×225 = HUD 48 + escenario 352, sin reserva ni deformación. Cámara visual limitada al mapa, UI nativa sobre el mundo; HUD y área clásica marcada interactivos, laterales solo observación. Cámaras/selección lógicas independientes.

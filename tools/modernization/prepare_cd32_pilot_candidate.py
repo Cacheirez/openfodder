@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 import shutil
 
+from prepare_ground_shadows import require_cd32_ground_shadows
+
 from audit_cd32_census import audit, BANKS
 from audit_m1p3_scene import player_slots
 from generate_enemy_pose_table import contracts as enemy_slots
@@ -26,6 +28,7 @@ def prepare(base, snapshots, out):
     original = json.loads((base/'candidate-manifest.json').read_text())
     density = original['density']
     assert original['version'] == 4 and density in (8, 12)
+    require_cd32_ground_shadows(original)
     census, observed = audit(snapshots, base)
     assert census['metadata'] == 32, 'Inspect any new census before changing scope'
     manifest = copy.deepcopy(original)

@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import shutil
 
+from prepare_ground_shadows import require_cd32_ground_shadows
+
 EXE = '181614177ad717f463d443d68a8272ec0effd1acfd5de9b993a5f8d3869f9f62'
 SDL = '167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8'
 
@@ -140,6 +142,7 @@ def prepare(root):
         manifest = json.loads((base/'candidate-manifest.json').read_text())
         assert sha(base/'candidate-manifest.json') == summary['manifest_sha256']
         assert manifest['density'] == density and len(manifest['assets']) == 486
+        require_cd32_ground_shadows(manifest)
         for asset in manifest['assets']:
             assert Path(asset['file']).name == asset['file'] and sha(base/asset['file']) == asset['sha256']
         densities[str(density)] = dict(manifest_sha256=summary['manifest_sha256'],rgba_bytes=summary['rgba_bytes'])

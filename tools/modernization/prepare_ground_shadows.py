@@ -57,6 +57,31 @@ def split_enemy_shared_owners(result,assets,sources):
     return clones
 
 
+def require_cd32_ground_shadows(manifest):
+    """Reject incomplete HD packages before copying them into a playable review."""
+    density = manifest['density']
+    assets = {a['id']: a for a in manifest['assets']}
+    paint = {a['id']: a for a in load(PAINT / 'manifest.json')['assets']}
+    for name in ('placements', 'player-special-placements', 'enemy-v2-placements'):
+        for group in load(PAINT / (name + '.json'))['groups']:
+            plate = f'ground-shadow-{group["width"]}x3-{density}x'
+            for body in group['bodies']:
+                key = body['id']
+                if not key.endswith((f'-{density}', f'-{density}x')):
+                    continue
+                if group['family'] == 'walk' and key not in assets:
+                    raise ValueError(f'Missing CD32 walk body: {key}')
+                for identity in (key, 'owner36-' + key):
+                    if identity not in assets:
+                        continue
+                    owner = group['owner_type'] if identity == key else 36
+                    expected = dict(asset=plate, owner_type=owner,
+                                    x_quarters=group['x_quarters'], y_quarters=group['y_quarters'])
+                    if (assets[identity].get('ground_shadow') != expected or
+                            assets.get(plate, {}).get('sha256') != paint[plate]['sha256']):
+                        raise ValueError(f'Missing or incorrect ground shadow: {identity}')
+
+
 def prepare(base, out, placements_path=None):
     original = load(base)
     if original['version'] not in (2,3,4):

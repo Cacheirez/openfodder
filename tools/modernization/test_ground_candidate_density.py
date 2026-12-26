@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from prepare_ground_shadows import prepare
+from prepare_ground_shadows import PAINT, load, prepare, require_cd32_ground_shadows
 
 
 class GroundCandidateDensityTests(unittest.TestCase):
@@ -71,6 +71,31 @@ class GroundCandidateDensityTests(unittest.TestCase):
         self.owner_fixture();self.manifest['enemy_catalog']['poses'][1]['native_signatures']=['b'*64]
         with self.assertRaises(ValueError):self.run_prepare()
         self.assertFalse((self.root/'out').exists())
+
+
+    def test_cd32_requires_walk_shadows_for_both_sides(self):
+        for density in (8, 12):
+            assets = load(PAINT / 'manifest.json')['assets']
+            for name in ('placements', 'enemy-v2-placements'):
+                walks = []
+                for group in load(PAINT / (name + '.json'))['groups']:
+                    if group['family'] != 'walk':
+                        continue
+                    for body in group['bodies']:
+                        if body['id'].endswith((f'-{density}', f'-{density}x')):
+                            walks.append(dict(id=body['id'], ground_shadow=dict(
+                                asset=f'ground-shadow-{group["width"]}x3-{density}x',
+                                owner_type=group['owner_type'], x_quarters=group['x_quarters'],
+                                y_quarters=group['y_quarters'])))
+                self.assertEqual(len(walks), 24)
+                assets.extend(walks)
+            package = dict(density=density, assets=assets)
+            require_cd32_ground_shadows(package)
+            for actor in (assets[-1], assets[-25]):
+                shadow = actor.pop('ground_shadow')
+                with self.assertRaisesRegex(ValueError, 'ground shadow'):
+                    require_cd32_ground_shadows(package)
+                actor['ground_shadow'] = shadow
 
 
 if __name__=='__main__':unittest.main()
