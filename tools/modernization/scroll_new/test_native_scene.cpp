@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "../../../Source/Utils/NativeSceneFeed.hpp"
+#include "../../../Source/Utils/NativeSceneLayers.hpp"
 #include <memory>
 #include <cstdlib>
 int checks=0;
@@ -39,5 +40,25 @@ int main(int argc,char** argv){
     need(copy->h.serial==1 && copy->map[0]==1 && copy->map[32]==0x1234 && copy->atlas[160]==255);need(!reader.transfer(*copy,false));
     f->h.serial=2;f->h.valid=0;need(writer.transfer(*f,true) && reader.transfer(*copy,false));need(!ValidNativeScene(copy->h));
 #endif
-    std::printf("PASS native scene: %d checks (palette, zero/OR, order, Save/Restore, mutable terrain, bounded feed), bytes=%zu\n",checks,sizeof(NativeSceneFrame));
+    // Regression: a native write after an HD body must occlude it even when
+    // it writes zero, ORs the same index, or restores a saved HD composition.
+    f->h.valid=1;f->h.version=2;f->h.playerArt=1;f->h.playerCount=1;
+    f->h.writeCount=6;f->h.palette[0]=0;f->h.palette[1]=0x123456;f->h.palette[2]=0x345678;
+    f->writes[0]={10,2,0,0};f->writes[1]={11,2,0,0};
+    f->writes[2]={0,0,2,0};f->writes[3]={10,0,0,0};
+    f->writes[4]={11,0,1,0};f->writes[5]={0,0,3,0};
+    NativeScenePlayer body;body.begin=0;body.end=2;body.generation=1;body.scene=1;body.width=2;body.height=1;
+    f->players[0]=body;
+    NativeSceneComposition nativeOracle;NativeSceneLayers layers;
+    need(nativeOracle.compose(*f));layers.compose(*f,nativeOracle.indices);
+    need(layers.items.size()==1 && layers.items[0].player); // Restore recovers the body, not the later native writes.
+    f->h.writeCount=5;need(nativeOracle.compose(*f));layers.compose(*f,nativeOracle.indices);
+    need(layers.items.size()==2 && layers.items[0].player && !layers.items[1].player);
+    need(layers.native[layers.items[1].index][10]==0xff000000u);
+    need(layers.native[layers.items[1].index][11]==0xff345678u);
+    f->writes[5]={0,1,4,0};f->h.writeCount=6;need(nativeOracle.compose(*f));layers.compose(*f,nativeOracle.indices);
+    need(layers.items.size()==1 && !layers.items[0].player && layers.native[0][10]==0xff123456u);
+    f->players[0].end=7;bool rejected=false;
+    try{layers.compose(*f,nativeOracle.indices);}catch(const std::exception&){rejected=true;}need(rejected);
+    std::printf("PASS native scene: %d checks (palette, zero/OR, order, Save/Restore, mutable terrain, bounded feed, ordered HD layers), bytes=%zu\n",checks,sizeof(NativeSceneFrame));
 }

@@ -5,6 +5,7 @@ param(
     [switch] $Jugar,
     [switch] $Panoramico,
     [switch] $EncuadreCompleto,
+    [switch] $Protagonistas,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
@@ -31,6 +32,14 @@ $devRoot = [Environment]::GetEnvironmentVariable('OPENFODDER_DEV_ROOT','User')
 if (!$devRoot) { throw 'Falta OPENFODDER_DEV_ROOT.' }
 # Existing read-only resources only; no SCR60 presentation, catalogs or flags.
 $data = Join-Path $devRoot 'private/cd32-scr60-review-v2/data'
+if($Protagonistas) {
+    if(!$EncuadreCompleto -or !$Jugar) { throw 'El piloto de protagonistas requiere jugar en el encuadre completo M2P1.' }
+    $out=Join-Path $repo 'build/art-viewport'
+    $engine=Join-Path $out 'engine/native_probe.exe'
+    $viewer=Join-Path $repo 'build/scroll-nuevo/Release/viewport_player_art.exe'
+    $manifest=Join-Path $devRoot 'private/cd32-h4-minimum-review-v1/candidate/12x/candidate-manifest.json'
+    if(!(Test-Path -LiteralPath $manifest -PathType Leaf)) { throw 'Falta el catalogo de protagonistas conservado de H4 minimo.' }
+}
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
 }
@@ -53,6 +62,7 @@ try {
     if($Jugar) { $argsViewer+=@('--play-feed',$id) }
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
+    if($Protagonistas) { $argsViewer+=@('--player-art',('"'+$manifest+'"')) }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -67,6 +77,7 @@ try {
     if (!$ready) { throw 'El visor no confirmo su intercambio de camara.' }
     $env:OPENFODDER_CAMERA_FEED = $id
     if($EncuadreCompleto) { $env:OPENFODDER_SCENE_WIDE='1' }
+    if($Protagonistas) { $env:OPENFODDER_SCENE_PLAYER_ART=$manifest }
     if($Jugar) { $env:OPENFODDER_PLAY_FEED=$id }
     if($Escena) {
         $env:OPENFODDER_SCENE_FEED=$id
@@ -87,6 +98,7 @@ try {
     if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
     if($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
     if($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
+    if($Protagonistas) { Write-Output 'Piloto protagonistas M2P1: TAB alterna A clasico / B conjunto aceptado cuerpo+sombra HD. Sombras nativas independientes sin duplicar; enemigos y terreno clasicos. Pendiente de aceptacion.' }
     $display.WaitForExit(); $display.Refresh()
     Get-Content -LiteralPath $viewLog
     if($game.HasExited){$game.Refresh();Write-Output ("Motor exit="+$game.ExitCode)}

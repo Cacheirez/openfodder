@@ -23,7 +23,7 @@ namespace {
 constexpr int terrainSize = 2048;
 constexpr double viewW = 640, viewH = 450, speed = 96, leg = 8;
 constexpr Uint64 period = 1000000000ULL / 60;
-struct Sample { double interval, work, distance; int axis, w, h; };
+struct Sample { double interval, work, distance; int axis, w, h; bool hd=false; };
 double percentile(std::vector<double> v, double q) {
     if (v.empty()) return 0;
     std::sort(v.begin(), v.end());
@@ -60,24 +60,25 @@ SDL_Texture* terrain(SDL_Renderer* renderer) {
     return texture; // CPU pixels released; no further uploads during the loop.
 }
 
-void report(const std::vector<Sample>& samples, size_t dropped, const char* renderer, int vsync, bool scene) {
+void report(const std::vector<Sample>& samples, size_t dropped, const char* renderer, int vsync, bool scene,bool art=false) {
     std::printf("\nIntervalos entre retornos de SDL_RenderPresent; NO medicion de scanout.\n");
     std::printf("renderer=%s vsync=%d %s muestras=%zu descartadas_por_limite=%zu\n",
                 renderer, vsync, scene?"terreno=cache_GPU_mutable":"textura=16_MiB uploads_terreno=1", samples.size(), dropped);
     std::vector<Sample> groups;
     for (const auto& s : samples) {
         if (std::none_of(groups.begin(), groups.end(), [&](const Sample& g) {
-            return s.axis == g.axis && s.w == g.w && s.h == g.h;
+            return s.axis == g.axis && s.w == g.w && s.h == g.h && s.hd == g.hd;
         })) groups.push_back(s);
     }
     for (const auto& group : groups) {
         const int axis = group.axis;
         std::vector<double> intervals, work, distances;
         int w = 0, h = 0, gaps33 = 0, gaps50 = 0;
-        for (const auto& s : samples) if (s.axis == axis && s.w == group.w && s.h == group.h) {
+        for (const auto& s : samples) if (s.axis == axis && s.w == group.w && s.h == group.h && s.hd == group.hd) {
             intervals.push_back(s.interval); work.push_back(s.work); distances.push_back(s.distance);
             gaps33 += s.interval > 33.333; gaps50 += s.interval > 50; w = s.w; h = s.h;
         }
+        if(art)std::printf("%s ",group.hd?"B-HD":"A-clasico");
         std::printf("%s salida_ultima=%dx%d n=%zu intervalo_ms p50=%.3f p95=%.3f p99=%.3f >33ms=%d >50ms=%d trabajo_p95_ms=%.3f paso_mundo_p50/p95=%.3f/%.3f\n",
                     axis == 0 ? "H" : axis == 1 ? "V" : "D", w, h, intervals.size(),
                     percentile(intervals, .50), percentile(intervals, .95), percentile(intervals, .99),
@@ -98,6 +99,7 @@ int main(int argc, char** argv) {
     const char* screenshot = nullptr;
     const char* cameraId = nullptr;
     const char* sceneId = nullptr;
+    const char* playerArt = nullptr;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -114,6 +116,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshot = argv[++i];
         else if (!std::strcmp(argv[i], "--camera-feed") && i + 1 < argc) cameraId = argv[++i];
         else if (!std::strcmp(argv[i], "--scene-feed") && i + 1 < argc) sceneId = argv[++i];
+        else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else if (!std::strcmp(argv[i], "--wide-preview")) observerPreview = true;
@@ -123,6 +126,7 @@ int main(int argc, char** argv) {
     }
     if (width < 640 || height < 450 || width > 7680 || height > 4320 || seconds < 0) return 2;
     if((observerPreview || widePlay) && (!cameraId || !sceneId || !playId))return 2;
+    if(playerArt && !fitViewport)return 2;
     if(observerPreview && widePlay)return 2;
     SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
     int result = 0;
@@ -144,7 +148,8 @@ int main(int argc, char** argv) {
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
-        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay));
+        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay,playerArt));
+        if(playerArt)SDL_SetWindowTitle(window,"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
         std::unique_ptr<NativePlaySDL> play;
         if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
@@ -174,7 +179,8 @@ int main(int argc, char** argv) {
             bool transition = false;
             SDL_Event event;
             while (SDL_PollEvent(&event)) {
-                if(play && !observerPreview)play->event(event);
+                if(play && !observerPreview && !(playerArt &&
+                   (event.type==SDL_EVENT_KEY_DOWN || event.type==SDL_EVENT_KEY_UP) && event.key.scancode==SDL_SCANCODE_TAB))play->event(event);
                 if (event.type == SDL_EVENT_QUIT) running = false;
                 if (event.type == SDL_EVENT_RENDER_DEVICE_RESET || event.type == SDL_EVENT_RENDER_TARGETS_RESET)
                     throw "El dispositivo GPU se ha reiniciado. Cierra y vuelve a abrir el prototipo.";
@@ -185,6 +191,11 @@ int main(int argc, char** argv) {
                     const auto key = event.key.scancode;
                     if (key == SDL_SCANCODE_ESCAPE && (!play || observerPreview)) running = false;
                     if (key == SDL_SCANCODE_TAB && observerPreview) {wide=!wide;transition=true;}
+                    if (key == SDL_SCANCODE_TAB && playerArt && scene) {
+                        const bool hd=scene->togglePlayers();
+                        SDL_SetWindowTitle(window,hd?"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - A clasico - TAB A/B");
+                        std::printf("PLAYER_AB: %s\n",hd?"B-HD":"A-clasico");transition=true;
+                    }
                     if (key == SDL_SCANCODE_Q && (event.key.mod & SDL_KMOD_CTRL))running=false;
                     if (key == SDL_SCANCODE_SPACE && !play) { paused = !paused; transition = true; }
                     if (key == SDL_SCANCODE_F11) { fullscreen = !fullscreen; check(SDL_SetWindowFullscreen(window, fullscreen)); transition = true; }
@@ -355,13 +366,13 @@ int main(int argc, char** argv) {
             }
             if (moving && presented && begin >= eligible && !ending) {
                 if (samples.size() < samples.capacity()) samples.push_back({(end - presented) / 1e6,
-                    (ready - begin) / 1e6, std::hypot(x - oldX, y - oldY), axis, outW, outH});
+                    (ready - begin) / 1e6, std::hypot(x - oldX, y - oldY), axis, outW, outH,playerArt && scene->playersVisible()});
                 else ++dropped;
             }
             presented = end;
             if (ending){if(play)play->quit();running = false;}
         }
-        report(samples, dropped, name, vsync, sceneId!=nullptr);
+        report(samples, dropped, name, vsync, sceneId!=nullptr,playerArt!=nullptr);
         if(scene)scene->report();
         if(play)play->report();
         if(fitViewport)std::printf("VIEWPORT_COVERAGE: world=%llu ui_over_world=%llu waiting_hidden=%llu failures=%llu camera_resync=%llu canvas=400x225 hud=48 world_width=352 reserve=0 checked_each_visible_present=1\n",
@@ -373,6 +384,9 @@ int main(int argc, char** argv) {
     } catch (const char* error) {
         std::fprintf(stderr, "ERROR: %s\n", error);
         if(seconds==0)SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Prototipo OpenFodder", error, window); result = 1;
+    } catch (const std::exception& error) {
+        std::fprintf(stderr,"ERROR: %s\n",error.what());result=1;
+        if(seconds==0)SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Prototipo OpenFodder",error.what(),window);
     }
     SDL_DestroyTexture(texture); SDL_DestroyRenderer(renderer); SDL_DestroyWindow(window); SDL_Quit();
     return result;

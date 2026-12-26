@@ -95,7 +95,7 @@ void cFodder::Sprite_Draw_Frame(sSprite* pDi, int16 pSpriteType, int16 pFrame, c
         (pDestination ? pDestination : mSurface)->RecordTemporalSprite(prepared);
     if(prepared.resource && !mStartParams->mDisableVideo)
         if(auto* r=openfodder::ActiveNativeSceneRecorder())
-            r->wideSprite(prepared.presentationGeometry,prepared.resource.layout,pDestination?pDestination:mSurface);
+            r->wideSprite(prepared,pDestination?pDestination:mSurface,*pDi,pDi==&mSprite_Spare?mSprites.size():size_t(pDi-mSprites.data()),pSpriteType,pFrame,mPresentationScene,mSprites);
     if (visible && !mStartParams->mDisableVideo) {
         if(auto* r=openfodder::ActiveNativeSceneRecorder())r->actor({uint32_t(pDi-mSprites.data()),0,pDi->mPresentationGeneration,
             int16_t(pDi->mSpriteType),pSpriteType,pFrame,pDi->mPosX,pDi->mPosY,pDi->mHeight,int16_t(pDi->mDirection),int16_t(pDi->mAnimState)});

@@ -5,7 +5,7 @@
 #include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
-int main(int,char**){
+int main(int argc,char** argv){
     if(!SDL_Init(SDL_INIT_VIDEO))return 1;
     auto* window=SDL_CreateWindow("Scene GPU contract",640,450,SDL_WINDOW_HIDDEN|SDL_WINDOW_RESIZABLE);
     auto* renderer=window?SDL_CreateRenderer(window,nullptr):nullptr;
@@ -13,6 +13,90 @@ int main(int,char**){
     int result=0;
     try{
         using namespace openfodder;
+        if(argc==2){
+            const auto id="player_gpu_"+std::to_string(GetCurrentProcessId());
+            NativeSceneSDL hd(renderer,id.c_str(),false,false,true,argv[1]);NativeSceneFeed writer(id.c_str(),false);
+            NativeScenePlayerArt art(argv[1]);const auto& a=art.asset(0,0);
+            for(int direction=0;direction<8;++direction)for(int frameIndex=0;frameIndex<3;++frameIndex)
+                if(!art.asset(direction,frameIndex).groundShadow.pixels)throw "Accepted walking body lost its linked shadow";
+            std::unique_ptr<NativeSceneFrame> f(new NativeSceneFrame);auto& h=f->h;
+            h.valid=1;h.width=128;h.height=64;h.mapWidth=8;h.mapHeight=4;h.mapEntries=32;h.atlasBytes=128;
+            h.camera.active=1;h.camera.scene=1;h.camera.width=64;h.camera.height=32;h.playerArt=1;
+            h.palette[1]=0x123456;h.palette[2]=0x234567;
+            for(unsigned y=0;y<16;++y){f->atlas[y*2]=255;f->atlas[y*2+1]=255;}
+            for(unsigned y=0;y<4;++y)for(unsigned x=0;x<8;++x){unsigned i=y*8+x;f->tiles[h.tileCount++]={i*2,0,uint16_t(x*16),uint16_t(y*16),0,0,0};}
+            for(unsigned x=33;x<37;++x)f->writes[h.writeCount++]={36*128+x,2,0,0}; // Native shadow stays in its own turn.
+            auto& p=f->players[h.playerCount++];p.begin=h.writeCount;p.generation=1;p.scene=1;p.x=30;p.y=20;p.width=16;p.height=14;
+            for(unsigned y=20;y<34;++y)for(unsigned x=30;x<46;++x)f->writes[h.writeCount++]={y*128+x,2,0,0};
+            p.end=h.writeCount;
+            for(unsigned x=30;x<46;++x){
+                f->writes[h.writeCount++]={26*128+x,0,0,0};
+                f->writes[h.writeCount++]={27*128+x,0,1,0};
+                f->writes[h.writeCount++]={28*128+x,2,0,0};
+            }
+            ++h.serial;if(!writer.transfer(*f,true) || !hd.consume())throw "HD integration publication";
+            const int scale=13;auto* target=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,128*scale,64*scale);
+            if(!target || !SDL_SetRenderTarget(renderer,target))throw "HD integration target";
+            if(!hd.draw(0,0,float(scale),1))throw "HD integration draw";
+            auto* raw=SDL_RenderReadPixels(renderer,nullptr);auto* pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "HD integration readback";
+            auto pixel=[&](int x,int y){return reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(pixels->pixels)+(y*scale+scale/2)*pixels->pitch)[x*scale+scale/2];};
+            unsigned checked=0,different=0,transparent=0;
+            for(int y=20;y<34;++y)for(int x=30;x<46;++x){
+                const auto color=pixel(x,y);
+                if(y>=26 && y<=28){if(color!=(y==26?0xff000000u:0xff234567u))throw "Native occlusion after HD body changed";++checked;}
+                else {
+                    different+=color!=0xff234567u;bool clear=true;
+                    for(int sy=0;sy<12;++sy)for(int sx=0;sx<12;++sx)
+                        clear&=((*a.pixels)[size_t((y-20)*12+sy)*a.width*12+(x-30)*12+sx]>>24)==0;
+                    if(clear){if(color!=0xff123456u)throw "Classic body ghost behind transparent HD";++transparent;}
+                }
+            }
+            for(int x=33;x<37;++x){if(pixel(x,36)!=0xff234567u)throw "Native shadow changed";++checked;}
+            if(!different || !transparent)throw "HD integration did not test visible and transparent body pixels";
+            SDL_DestroySurface(pixels);hd.togglePlayers();if(!hd.draw(0,0,float(scale),1))throw "A/B classic draw";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels || pixel(32,23)!=0xff234567u)throw "A/B classic reference changed";
+            SDL_DestroySurface(pixels);hd.togglePlayers();
+            p.drawShadow=1;p.originX=p.x;p.originY=p.y;p.clipX=128;p.clipY=64;++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "Linked shadow publication";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "Linked shadow readback";
+            unsigned linkedPixels=0;
+            for(int y=34;y<36;++y)for(int x=35;x<44;++x)linkedPixels+=pixel(x,y)!=0xff123456u;
+            if(!linkedPixels || pixel(34,35)!=0xff123456u || pixel(45,35)!=0xff123456u)throw "Accepted linked shadow missing or misplaced";
+            SDL_DestroySurface(pixels);
+            const auto priorWrites=h.writeCount;
+            for(unsigned x=35;x<44;++x)f->writes[h.writeCount++]={35*128+x,0,0,0};++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "Linked shadow occlusion publication";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "Linked shadow occlusion readback";
+            for(int x=35;x<44;++x){if(pixel(x,35)!=0xff000000u)throw "Later native write did not occlude linked shadow";++checked;}
+            SDL_DestroySurface(pixels);h.writeCount=priorWrites;
+            h.ownedShadowCount=1;f->ownedShadows[0].slot=p.slot;f->ownedShadows[0].generation=p.generation;f->ownedShadows[0].scene=p.scene;++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "Native shadow owner publication";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "Native shadow owner readback";
+            for(int y=34;y<36;++y)for(int x=35;x<44;++x){if(pixel(x,y)!=0xff123456u)throw "Linked and native owned shadows were duplicated";++checked;}
+            SDL_DestroySurface(pixels);h.ownedShadowCount=0;p.clipY=34;++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "Linked shadow crop publication";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "Linked shadow crop readback";
+            for(int x=35;x<44;++x){if(pixel(x,35)!=0xff123456u)throw "Linked shadow escaped original crop";++checked;}
+            SDL_DestroySurface(pixels);p.clipY=64;
+            std::copy_n(h.palette.begin(),255,h.playerPaletteTarget.begin());h.palette.fill(0);h.playerPaletteTransition=1;++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "HD fade publication";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels)throw "HD fade readback";
+            for(int y=20;y<34;++y)for(int x=30;x<46;++x){if(pixel(x,y)!=0xff000000u)throw "HD body did not follow native black fade";++checked;}
+            SDL_DestroySurface(pixels);h.palette[1]=0x123456;h.palette[2]=0x234567;h.playerPaletteTransition=0;++h.serial;
+            if(!writer.transfer(*f,true) || !hd.consume() || !SDL_SetRenderTarget(renderer,target) || !hd.draw(0,0,float(scale),1))throw "HD fade recovery";
+            raw=SDL_RenderReadPixels(renderer,nullptr);pixels=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;SDL_DestroySurface(raw);
+            if(!pixels || pixel(32,23)==0xff000000u)throw "HD texture remained dark after fade";
+            SDL_DestroySurface(pixels);SDL_SetRenderTarget(renderer,nullptr);SDL_DestroyTexture(target);hd.report();
+            std::printf("PASS HD GPU integration: %u exact native occlusions/shadows, %u transparent cells without classic ghost, %u changed body cells, A/B classic retained\n",checked,transparent,different);
+            std::printf("PASS accepted body/shadow kit: 24 walking bindings, %u linked shadow cells outside body, original anchor/crop/order, no duplicate native owner shadow, fade/recovery\n",linkedPixels);
+        }else{
         const auto id="scene_gpu_"+std::to_string(GetCurrentProcessId());
         NativeSceneSDL scene(renderer,id.c_str(),true);NativeSceneFeed writer(id.c_str(),false);
         std::unique_ptr<NativeSceneFrame> f(new NativeSceneFrame);
@@ -148,6 +232,8 @@ int main(int,char**){
         if(!owner.pointer(after) || after.publication!=99 || after.focus!=1 || owner.event(queued,false) || reader.events)throw "Observer wrote to input channel";
         std::puts("PASS read-only observer: pointer, event queue and quit unchanged");
         scene.report();std::puts("PASS GPU scene: native pixels, OR/zero/order, Save/Restore, one-tile mutation, palette change, 99 packed-edge/header-tail positions");
+        }
     }catch(const char* e){std::fprintf(stderr,"FAIL GPU scene: %s\n",e);result=1;}
+    catch(const std::exception& e){std::fprintf(stderr,"FAIL GPU scene: %s\n",e.what());result=1;}
     SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();return result;
 }

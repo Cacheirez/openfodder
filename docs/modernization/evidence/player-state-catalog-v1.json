@@ -10886,7 +10886,7 @@
     "Source/Sprites.hpp": "f5aeda70e310858e525c12ea3785c66d64cd519401da5faf7cc884c5d56c683a",
     "Source/Sprites.cpp": "9563951675de2e541ea90c4a47fb6e9451427fb5deae6763f3c68e2dbf603560",
     "Source/Sprites/Sprite_Troop.cpp": "ef0ba41fd7c531e9bb61c559fb1f6981091fbb82783c957fa951f2c3f8af224b",
-    "Source/Sprites/Sprite_Core.cpp": "6f27a2a554d6bc83aa8b887f0f7cd49822995b32a825f1392e36cdaf1eff934d",
+    "Source/Sprites/Sprite_Core.cpp": "634f566b9c85fe2df3c0bacced84e54b8e70fd79da452201922b9b4754c428a2",
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",

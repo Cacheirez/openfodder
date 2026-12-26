@@ -16,6 +16,16 @@ struct NativeSceneActor {
     uint32_t slot, order; uint64_t generation;
     int16_t type, sheet, frame, x, y, height, direction, animation;
 };
+// Qualified presentation replacement. Native writes remain in the packet and
+// oracle; begin/end identify the original draw turn, never a final screenshot.
+struct NativeScenePlayer {
+    uint32_t begin=0,end=0,slot=0;
+    uint64_t generation=0,scene=0;
+    int16_t sheet=0,frame=0,x=0,y=0,sourceX=0,sourceY=0,width=0,height=0;
+    int16_t originX=0,originY=0,clipX=0,clipY=0;
+    uint32_t drawShadow=0;
+};
+struct NativeSceneOwnedShadow {uint32_t slot=0;uint64_t generation=0,scene=0;};
 struct NativeSceneHeader {
     uint32_t version = 2, valid = 0;
     uint64_t serial = 0;
@@ -25,6 +35,10 @@ struct NativeSceneHeader {
     uint32_t mapEntries = 0; // Packed source includes the native file header.
     int32_t originX = 0, originY = 0, mapBaseX = 0, mapBaseY = 0;
     std::array<uint32_t,256> palette{};
+    uint32_t playerArt=0,playerCount=0;
+    std::array<uint32_t,255> playerPaletteTarget{};
+    uint32_t playerPaletteTransition=0;
+    uint32_t ownedShadowCount=0;
 };
 struct NativeSceneFrame {
     NativeSceneHeader h;
@@ -33,13 +47,15 @@ struct NativeSceneFrame {
     std::array<NativeSceneTile,NativeSceneMaxTiles> tiles{};
     std::array<NativeSceneActor,512> actors{};
     std::array<NativeSceneWrite,NativeSceneMaxWrites> writes{};
+    std::array<NativeScenePlayer,512> players{};
+    std::array<NativeSceneOwnedShadow,512> ownedShadows{};
 };
 inline bool ValidNativeScene(const NativeSceneHeader& h) {
     return (h.version == 2 || h.version == 3) && h.valid && h.width && h.height && h.width <= 1024 && h.height <= 1024 &&
         h.mapWidth && h.mapHeight && h.mapWidth <= 256 && h.mapHeight <= 256 &&
         h.mapEntries >= size_t(h.mapWidth)*h.mapHeight && h.mapEntries <= 65536 &&
         h.atlasBytes <= 65536 && h.atlasBytes >= 128 && h.tileCount <= NativeSceneMaxTiles &&
-        h.writeCount <= NativeSceneMaxWrites && h.actorCount <= 512;
+        h.writeCount <= NativeSceneMaxWrites && h.actorCount <= 512 && h.playerCount <= 512 && h.playerArt <= 1 && h.playerPaletteTransition <= 1 && h.ownedShadowCount<=512;
 }
 inline void CopyNativeScene(NativeSceneFrame& to, const NativeSceneFrame& from) {
     to.h = from.h;
@@ -49,6 +65,8 @@ inline void CopyNativeScene(NativeSceneFrame& to, const NativeSceneFrame& from) 
     std::copy_n(from.tiles.begin(), to.h.tileCount, to.tiles.begin());
     std::copy_n(from.actors.begin(), to.h.actorCount, to.actors.begin());
     std::copy_n(from.writes.begin(), to.h.writeCount, to.writes.begin());
+    std::copy_n(from.players.begin(), to.h.playerCount, to.players.begin());
+    std::copy_n(from.ownedShadows.begin(), to.h.ownedShadowCount, to.ownedShadows.begin());
 }
 inline uint8_t NativeSceneTilePixel(const NativeSceneFrame& f, uint16_t id, int x, int y) {
     if (id > 0x1c0) id = 0;
@@ -72,7 +90,7 @@ class NativeSceneComposition {
 public:
     std::vector<uint8_t> indices, mask;
     std::vector<uint32_t> overlay;
-    bool compose(const NativeSceneFrame& f) {
+    bool compose(const NativeSceneFrame& f,uint32_t writeLimit=UINT32_MAX) {
         if (!ValidNativeScene(f.h)) return false;
         if(!atlas)atlas=std::make_shared<std::vector<uint8_t>>();
         const size_t count = size_t(f.h.width)*f.h.height;
@@ -98,7 +116,7 @@ public:
             }
         }else RasterizeTerrain(terrain,indices.data(),f.h.width,count);
         saved = indices; std::fill(savedMask.begin(),savedMask.end(),0);
-        for (size_t i=0; i<f.h.writeCount; ++i) {
+        for (size_t i=0; i<std::min(f.h.writeCount,writeLimit); ++i) {
             const auto& w=f.writes[i];
             if (w.operation==2) { saved=indices; savedMask=mask; }
             else if (w.operation==3) { indices=saved; mask=savedMask; }

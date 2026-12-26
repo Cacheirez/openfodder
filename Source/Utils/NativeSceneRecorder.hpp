@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "NativeSceneFeed.hpp"
+#include "NativeScenePlayerArt.hpp"
 #include "IndexedProducer.hpp"
 #include <cstdlib>
 #include <memory>
@@ -12,6 +13,9 @@ class NativeSceneRecorder {
     std::unique_ptr<NativeSceneFrame> frame;
     std::unique_ptr<NativeSceneFrame> wide;
     bool wideActive=false;
+    std::unique_ptr<NativeScenePlayerArt> playerArt;
+    uint64_t playerFailures=0,playerDraws=0;
+    bool playerUnavailable=false;
     NativeSceneComposition reference;
     bool ready=false, verify=false;
     uint64_t serial=0, verified=0, failures=0, actors=0, shadows=0, orWrites=0;
@@ -22,8 +26,13 @@ public:
         const char* w=std::getenv("OPENFODDER_SCENE_WIDE");
         if(frame && w && std::string(w)=="1")try{wide.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
         const char* v=std::getenv("OPENFODDER_SCENE_VERIFY"); verify=v && std::string(v)=="1";
+        if(const char* art=std::getenv("OPENFODDER_SCENE_PLAYER_ART"))try{
+            playerArt.reset(new NativeScenePlayerArt(art));
+        }catch(const std::exception& e){playerUnavailable=true;std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());}
     }
     ~NativeSceneRecorder() {
+        if(playerArt || playerUnavailable)std::fprintf(stderr,"NATIVE_PLAYER_ART: draws=%llu failures=%llu unavailable=%u\n",
+            (unsigned long long)playerDraws,(unsigned long long)playerFailures,unsigned(playerUnavailable));
         if(frame)std::fprintf(stderr,"NATIVE_SCENE: published=%llu busy=%llu verified=%llu failures=%llu actors=%llu shadows=%llu or_writes=%llu bytes=%zu\n",
             (unsigned long long)feed.transferred,(unsigned long long)feed.busy,(unsigned long long)verified,
             (unsigned long long)failures,(unsigned long long)actors,(unsigned long long)shadows,(unsigned long long)orWrites,sizeof(NativeSceneFrame));
@@ -37,7 +46,8 @@ public:
         wideActive=false;
         if(wide)wide->h=NativeSceneHeader{};
         frame->h=NativeSceneHeader{};auto& hdr=frame->h;
-        hdr.serial=++serial;hdr.camera=camera;hdr.valid=camera.active;
+        hdr.serial=++serial;hdr.camera=camera;hdr.valid=camera.active && !playerUnavailable;
+        hdr.playerArt=playerArt?1:0;
         hdr.width=w;hdr.height=h;hdr.mapWidth=mw;hdr.mapHeight=mh;
         hdr.originX=mapX-64;hdr.originY=mapY-16;
         std::copy_n(palette,255,hdr.palette.begin());
@@ -90,9 +100,39 @@ public:
             }
         }
     }
-    void wideSprite(SpriteDrawInput input,const SpriteRasterLayout& layout,const void* surface){
+    void wideSprite(const SpriteDrawInput& input,const SpriteRasterLayout& layout,const void* surface){
+        PreparedSpriteDraw prepared;prepared.presentationGeometry=input;prepared.resource.layout=layout;
+        wideSprite(prepared,surface);
+    }
+    template<class Sprite,class Surface,class Sprites> void wideSprite(const PreparedSpriteDraw& prepared,Surface* surface,const Sprite& sprite,
+                                         size_t slot,int16_t sheet,int16_t frameIndex,uint64_t scene,const Sprites& sprites){
+        if(!playerArt){wideSprite(prepared,surface);return;}
+        if(ready && wideActive && surface==target && surface){
+            wide->h.playerPaletteTarget=surface->missionPaletteTarget();
+            wide->h.playerPaletteTransition=surface->isPaletteAdjusting() && !surface->paletteMatchesTarget();
+        }
+        auto value=prepared;auto& s=value.soldier;
+        // Capture at this original producer point, including bodies clipped by
+        // the classic viewport. No SCR60 retention, visibility write or world
+        // lookup by a consumer; all values are read-only and own their resource.
+        s.valid=true;s.scene=scene;s.slot=slot;s.generation=sprite.mPresentationGeneration;
+        s.type=sprite.mSpriteType;s.sheet=sheet;s.frame=frameIndex;s.animation=sprite.mAnimState;
+        s.direction=sprite.mDirection;s.personType=sprite.mPersonType;s.inVehicle=sprite.mInVehicle;
+        s.geometry=prepared.presentationGeometry;s.geometry.source=nullptr;
+        if(const auto* row=FindCF1PlayerNativeSlot(1,s.type,sheet,frameIndex))s.segment=uint16_t(row->segment);
+        if(s.type==22)for(size_t ownerSlot=0;ownerSlot<sprites.size();++ownerSlot){
+            const auto& owner=sprites[ownerSlot];if(&owner!=sprite.mOwnerSprite)continue;
+            if(ownerSlot!=slot && sprite.mCurrentVehicle==&owner && owner.mPresentationGeneration && sprite.mAIAggression==0 && owner.mPersonType==0){
+                auto& n=value.nativeAmiga8;n.role=3;n.ownerSlot=ownerSlot;n.ownerGeneration=owner.mPresentationGeneration;n.scene=scene;
+            }
+            break;
+        }
+        wideSprite(value,surface);
+    }
+    void wideSprite(const PreparedSpriteDraw& prepared,const void* surface){
         if(!ready || !wideActive || surface!=target)return;
         try{
+        auto input=prepared.presentationGeometry;const auto& layout=prepared.resource.layout;
         input.xBias+=64;input.viewWidth=int16_t(NativeSceneWideWidth-32);
         input.mapY=int16_t(int(input.mapY)-int(NativeSceneWideOffsetY));
         input.viewHeight=int16_t(int(input.viewHeight)+2*int(NativeSceneWideOffsetY));
@@ -100,12 +140,26 @@ public:
         if(!draw.visible)return;
         const auto capture=CaptureSprite8Producer(draw,layout,NativeSceneWideWidth);
         auto& h=wide->h;
+        if(playerArt && prepared.soldier.type==22 && prepared.nativeAmiga8.role==3){
+            if(h.ownedShadowCount==wide->ownedShadows.size())throw std::length_error("player native shadow budget");
+            const auto& n=prepared.nativeAmiga8;auto& owner=wide->ownedShadows[h.ownedShadowCount++];
+            owner.slot=uint32_t(n.ownerSlot);owner.generation=n.ownerGeneration;owner.scene=n.scene;
+        }
+        NativeScenePlayer player;const bool replace=playerArt && playerArt->qualify(prepared,input,draw,h,player);
+        player.begin=h.writeCount;
         if(capture.writes.size()>wide->writes.size()-h.writeCount){frame->h.valid=0;ready=false;return;}
         for(const auto& w:capture.writes){
             if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){frame->h.valid=0;ready=false;return;}
             wide->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};
         }
+        if(replace){
+            if(h.playerCount==wide->players.size())throw std::length_error("player art command budget");
+            if(h.playerCount && player.scene!=wide->players[0].scene)throw std::invalid_argument("player art mixed semantic scenes");
+            player.end=h.writeCount;wide->players[h.playerCount++]=player;++playerDraws;
+        }
         }catch(const std::bad_alloc&){frame->h.valid=0;ready=false;}
+        catch(const std::exception& e){if(!playerFailures)std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());
+            ++playerFailures;frame->h.valid=0;ready=false;}
     }
     void sprite(const SpriteDrawState& draw,const SpriteRasterLayout& layout,const void* surface) {
         if(!ready || surface!=target)return;
