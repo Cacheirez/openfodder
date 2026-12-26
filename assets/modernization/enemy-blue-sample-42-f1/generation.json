@@ -1,0 +1,9 @@
+{
+  "generator": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Edit target: the supplied local image, an existing E01/v2 enemy game sprite, front-facing march pose 42/F1. Change ONLY the uniform textile (jacket, sleeves, trousers) and helmet paint from grey olive to recognizable DARK NAVY BLUE. Moderately painted C style. Preserve its exact pose, silhouette, geometry, composition, scale, all contours, transparent background and alpha. Keep upper-left lighting, readable midtone blue highlights and folds, soft painted texture and volume: avoid near-black featureless clothing. Suggested navy middle tones around #294768, lighter planes #47658A; dark creases remain natural. Helmet coherent navy/slate blue. Preserve face and hands skin, short dark beard, small brick-red neck cloth, reddish brown leather straps/pouches/boots, weapon and metals unchanged. No extra shadows, no new objects, no text. Do not recolour entire image. This is a colour-only revision of an existing fictional game asset. The previous original remains preserved.",
+  "reference": "assets/modernization/enemy-identity-v2/source.png",
+  "reference_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "source_sha256": "51b1704b1c53fab90e500f658d4836a03d82062accd6c717647b9cb4210204d5",
+  "status": "Preview only; failed alpha and protected-region invariants; no integration",
+  "original_output": "C:/Users/migue/.codex/generated_images/01a23701-65bc-7362-8cd6-05889c1e3f47/exec-2f64faa7-291b-4ca2-b5ad-93caff42c41e.png"
+}

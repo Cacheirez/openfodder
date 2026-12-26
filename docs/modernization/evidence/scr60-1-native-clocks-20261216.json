@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "PASS native clock observation; diagnostic executable only",
+  "platform": "Linux WSL2",
+  "backend": "SDL dummy/software",
+  "mode": "normal native CD32 M2P1 classic; 20 ms interrupt",
+  "exit_code": 0,
+  "elapsed_s": 5.882565190000008,
+  "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+  "production_source_edited": false,
+  "probe_injections": [
+    "clock observations",
+    "private resource search path",
+    "SDL P at interrupt 40, P 400 ms later, QUIT at 160"
+  ],
+  "clock": "steady_clock",
+  "interrupt": {
+    "count": 160,
+    "interval_count": 158,
+    "p50_ms": 20.05329,
+    "p95_ms": 20.237042,
+    "max_ms": 20.437964
+  },
+  "logic": {
+    "count": 53,
+    "interval_count": 51,
+    "p50_ms": 59.889581,
+    "p95_ms": 60.791985,
+    "max_ms": 60.815335
+  },
+  "present": {
+    "count": 160,
+    "interval_count": 158,
+    "p50_ms": 20.185421,
+    "p95_ms": 20.404169,
+    "max_ms": 21.444298
+  },
+  "mission_interrupt_deltas": [
+    3
+  ],
+  "paused_observations": 207,
+  "paused_counters_constant": true,
+  "event_log_sha256": "630bba020c059c921d928e304775db2540f38f2f1f62613bcb6903f026a5675b",
+  "executable_sha256": "f27d245cd7f56a06ee8ebe79fadefa8394eece6589edc9f2e932d2edecf3c27e",
+  "generated_sources": {
+    "Fodder.cpp": "cc092fad32239aa4f07360f317fd5e1b70ded8532bf22a49b6059bf2a9be8929",
+    "Start.cpp": "5c3d260f87388ab897b7c9cbbbf3dc40bc6c125e13823e02aef9cf985a4ae4d4"
+  },
+  "limitations": [
+    "Diagnostic observer adds overhead; not final cadence/latency acceptance",
+    "Classic fixture only; HD density/cost and real display pending SCR60.3-4",
+    "No replay/logic equivalence claim for diagnostic executable",
+    "No mission victory or human gameplay acceptance"
+  ],
+  "reused_replay_observation": {
+    "states": 1899,
+    "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+    "demo_tick_deltas": {
+      "1": 1898
+    },
+    "scope": "existing accepted H4 minimum accelerated control; not desktop wall-clock timing"
+  }
+}

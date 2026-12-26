@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 383143,
+  "mask_sha256": "2cbe1de7726d3e28a1b5c442e05d167028d7d47ffeb00a6631bccbc0d03680c4",
+  "alpha_sha256": "55b664b17d41c2e63611da13d5da74920478073f1242a470bf4207599055dc76",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/enemy-identity-v2/source.png",
+  "original_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revised_sha256": "ec519d3c651c3d89f22025d14a128c0ef13887955bd98c16559b04783759c088",
+  "size": [
+    948,
+    1659
+  ],
+  "config_sha256": "5416b7e99828bfa28ea472351634854b8f4778b6d1fd899204af3daf7d29af2c",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}

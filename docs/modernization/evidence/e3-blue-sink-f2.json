@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.SINK.F2",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 185,
+    "derivatives": 370
+  },
+  "poses": [
+    {
+      "sheet": 56,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-38-f2/manifest.json"
+    },
+    {
+      "sheet": 122,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-7a-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-sink-f2/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.SINK.F3 \u2014 hundimiento38/F3 y7A/F3 existentes; conservar contratos propiosPC/Amiga, rowsToSkip y recortes progresivos, alfa/anclas y ausencia de suelo/agua pintada nueva. Reutilizar maestro azul solo por SHA exacto, revisar y publicar antes de F4. Dentro del inventario autorizado."
+}

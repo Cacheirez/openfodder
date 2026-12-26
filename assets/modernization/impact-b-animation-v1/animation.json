@@ -1,0 +1,40 @@
+{
+  "frames": 4,
+  "variant": "B",
+  "master_canvas": [
+    1774,
+    887
+  ],
+  "base_crop": [
+    514,
+    121,
+    1457,
+    727
+  ],
+  "translations": [
+    0,
+    0,
+    -15,
+    8,
+    0,
+    0,
+    0,
+    0
+  ],
+  "crop_size": [
+    943,
+    606
+  ],
+  "logical_size": [
+    16,
+    6
+  ],
+  "paint_box": [
+    3,
+    0,
+    12,
+    6
+  ],
+  "contract": "Source registration only; no per-frame scale normalization or native/HD offset",
+  "status": "Technical export only; integration and gameplay review pending"
+}

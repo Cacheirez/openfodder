@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "PASS focused native audit; no HD terrain integration or visual acceptance",
+  "source_runtime": "7c492c98a8cdced4b42625736d539f01776418b5",
+  "base_sha256": "93ee8e723700168f3093f480552e432b777769bf2df1f02d9abcedd4a093ad6d",
+  "base_bytes": 51072,
+  "atlas_full_tiles": 399,
+  "captured_draws": 414,
+  "captured_distinct_ids": 89,
+  "surface": [
+    352,
+    364
+  ],
+  "native_cpp_decode_equivalence": {
+    "status": "PASS",
+    "indices": 128128,
+    "sha256": "a8200f1c10b1d19023b2b38fdd9c99decfc9866cef7c97d46296042d4d858853",
+    "validator_correction": "Initial rectangle guard rejected native extra columns. Corrected linear backing-store guard; game unchanged."
+  },
+  "h3": {
+    "status": "PASS",
+    "campaign": "Amiga The One",
+    "mission": 1,
+    "phase": 2,
+    "canonical_states": 1546
+  },
+  "sample": {
+    "id": 0,
+    "logical_size": [
+      16,
+      16
+    ],
+    "observations": 41,
+    "full_interior_observations": 40,
+    "family": "low grass only",
+    "shadow": "No separate owner/shadow command in this terrain tile; no new shadow requested"
+  },
+  "diagnostic_executable_sha256": "cca21c458202b55971af2e525c5ac39255207f95fad5838ee9b92ddcdc13a9c4",
+  "snapshot_metadata_sha256": "2aebbc4a8cb2dd81250a338cea1ad97b9f952db85995dff01fcf955aa5a8a7c0",
+  "engine_log_sha256": "6f1a4cb88066e473e26bda99154721b903ce9719cb3cf2628986aaa2ab541411",
+  "native_sample_png_sha256": "2cb78fa014c0deaa23c6875c30cdb0ed8e68852297ac0a1ffb0f0fca678f843a",
+  "private_evidence": "terrain-pilot-audit-v1 under the existing private 2026/11/19 visualization workspace; original native bytes/images excluded from Git",
+  "calculated_tile_rgba_bytes": {
+    "8x": 65536,
+    "12x": 147456
+  },
+  "limitations": [
+    "First stable terrain snapshot only, not all map states",
+    "No HD terrain published",
+    "No GPU/RAM/frametime measurement claimed",
+    "No commercial CD32 verification",
+    "No scroll or native 16:9",
+    "Global object/aerial shadow audit remains incomplete"
+  ],
+  "next": "PILOTO.TERRENO.M1P2.SAMPLE; one static grass sample, then human visual gate",
+  "m1p3": "User explicitly authorised bounded continuity with existing art; queued after sample, no concurrent active task"
+}

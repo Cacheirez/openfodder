@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "task": "CD32.M1P1.PILOT.CONTRACT",
+  "status": "PASS bounded candidate contracts/composition/rejections; runtime publication and Miguel review PENDING",
+  "runtime_source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "source_cmake_workflows_unchanged": true,
+  "recovery": {
+    "reason": "Former private HD candidate folder lost; restored from versioned masters/manifests and recaptured known public reference banks",
+    "protagonist_slots": 339,
+    "enemy_slots": 679,
+    "navy_descriptors_per_density": 296,
+    "ground_bodies_per_density": 237,
+    "swim_replacements_per_density": 32,
+    "existing_effect_slots_per_catalog": 16,
+    "retired_unreferenced_legacy_descriptors_omitted_per_density": 3,
+    "originals_and_prior_candidates_preserved": true,
+    "new_art_generated": false,
+    "changes_to_active_approved_rgba": false
+  },
+  "candidates": [
+    {
+      "status": "Prepared private candidate; runtime/composition qualification PENDING",
+      "density": 8,
+      "assets": 486,
+      "rgba_bytes": 26874368,
+      "evidence_rows": 92,
+      "body_contracts": 52,
+      "associated_contracts": 18,
+      "effect_contracts": 16,
+      "synthetic_independent_shadow_contracts": 6,
+      "added_signatures": {
+        "player_catalog": 24,
+        "enemy_catalog": 0
+      },
+      "protected_unqualified_cases": 2,
+      "manifest_sha256": "6f5076c1338a55743cac3ff885ef358afb77b4d338cbfb5aeb5f61750d835790",
+      "artwork_unchanged": true,
+      "limitations": [
+        "Only observed bodies and the complete walk extended to CD32",
+        "No CD32 CC/guard/vehicle/water/airborne qualification inferred",
+        "No visual acceptance or successful mission victory claimed"
+      ]
+    },
+    {
+      "status": "Prepared private candidate; runtime/composition qualification PENDING",
+      "density": 12,
+      "assets": 486,
+      "rgba_bytes": 60467328,
+      "evidence_rows": 92,
+      "body_contracts": 52,
+      "associated_contracts": 18,
+      "effect_contracts": 16,
+      "synthetic_independent_shadow_contracts": 6,
+      "added_signatures": {
+        "player_catalog": 24,
+        "enemy_catalog": 0
+      },
+      "protected_unqualified_cases": 2,
+      "manifest_sha256": "76f706af5458d9cb6580615aed7350be6b9e868ead0ae0fb4186af7ec689152e",
+      "artwork_unchanged": true,
+      "limitations": [
+        "Only observed bodies and the complete walk extended to CD32",
+        "No CD32 CC/guard/vehicle/water/airborne qualification inferred",
+        "No visual acceptance or successful mission victory claimed"
+      ]
+    }
+  ],
+  "qualification": [
+    {
+      "system": "Linux",
+      "sanitizer": "ASan/UBSan/LSan",
+      "density": 8,
+      "result": "PASS CD32 density=8 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "02d96c404d70fcdb94b03487488ba4b72ac7926b20ebb2d19e35b56a42598730"
+    },
+    {
+      "system": "Linux",
+      "sanitizer": "ASan/UBSan/LSan",
+      "density": 12,
+      "result": "PASS CD32 density=12 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "2bf7cc9f75abb1e90f48a8c5a755565ed6313974fbe872b33eb8ac57b826c7ce"
+    },
+    {
+      "system": "Windows",
+      "sanitizer": "MSVC ASan",
+      "density": 8,
+      "result": "PASS CD32 density=8 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "f9ac1f0d0b350b32b15d1f4f6ec9aa99317ba3b445721a338622c7d9d2fc4e79"
+    },
+    {
+      "system": "Windows",
+      "sanitizer": "MSVC ASan",
+      "density": 12,
+      "result": "PASS CD32 density=12 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "25ac4f6c5fd2859b9592bdb4c90011a31bd8155292d6691a1a5c494db458ab24"
+    },
+    {
+      "system": "Windows",
+      "sanitizer": "Clang UBSan /MT",
+      "density": 8,
+      "result": "PASS CD32 density=8 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "f9ac1f0d0b350b32b15d1f4f6ec9aa99317ba3b445721a338622c7d9d2fc4e79"
+    },
+    {
+      "system": "Windows",
+      "sanitizer": "Clang UBSan /MT",
+      "density": 12,
+      "result": "PASS CD32 density=12 slots=92 modern=74 classic=18 synthetic-shadows=6 compositions=554 rejections=10; not visual acceptance",
+      "log_sha256": "25ac4f6c5fd2859b9592bdb4c90011a31bd8155292d6691a1a5c494db458ab24"
+    }
+  ],
+  "native_contracts": {
+    "bodies": 52,
+    "associated": 18,
+    "synthetic_independent_shadows": 6,
+    "effects": 16,
+    "total": 92,
+    "new_native_signatures": {
+      "player": 24,
+      "enemy": 0
+    },
+    "unqualified_CC_and_guard_rejected": true
+  },
+  "scope": "Only original Cannon Fodder CD32 M1P1 mapm1. Required complete walk and observed bodies; verified classic objects stay in native order. No blanket CD32 catalog extension.",
+  "limitations": [
+    "Synthetic shadow cases do not prove gameplay observation or visual acceptance",
+    "CC/guard/vehicle/water/airborne CD32 changes are not inferred qualified",
+    "Only native registry/compositor under sanitizers, not a sanitized full game replay",
+    "No mission victory, HD runtime publication or user gameplay acceptance claimed"
+  ],
+  "recovery_location": "Private permanent root configured in OPENFODDER_DEV_ROOT; candidates private/cd32-pilot-candidate-v2, recovery recipes environment, logs logs",
+  "next_task": "CD32.M1P1.PILOT.QUALIFY: bounded runtime 0/1/5 presentations Windows/Linux, publication/actor continuity, then independent launcher and Miguel review"
+}

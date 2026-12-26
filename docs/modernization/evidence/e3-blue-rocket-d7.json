@@ -1,0 +1,24 @@
+{
+  "block": "E3.BLUE.ROCKET.D7",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 71,
+    "derivatives": 142
+  },
+  "poses": [
+    {
+      "sheet": 175,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-af-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-rocket-d7/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.SWIM.D0 \u2014 nataci\u00f3n frontal5A/F0,F1 existente; conservar agua/recorte/alfa y ausencia de suelo a\u00f1adido, proteger equipo, revisar8\u00d7/12\u00d7 y publicar antes de D1. Lanzacohetes8poses/16derivados terminado. Dentro del inventario autorizado."
+}

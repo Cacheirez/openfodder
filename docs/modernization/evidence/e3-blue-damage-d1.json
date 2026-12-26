@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.DAMAGE.D1",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 93,
+    "derivatives": 186
+  },
+  "poses": [
+    {
+      "sheet": 99,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-63-f0/manifest.json"
+    },
+    {
+      "sheet": 99,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-63-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-damage-d1/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.DAMAGE.D1.ALIAS \u2014 da\u00f1o21/F0,F1 existente; reutilizar maestros de63/F0,F1 solo por SHA exacto y mantener contratos/recortes propios. Revisar y publicar antes de D2(64/F0,F1). Dentro del inventario autorizado; no activar da\u00f1o incompleto."
+}

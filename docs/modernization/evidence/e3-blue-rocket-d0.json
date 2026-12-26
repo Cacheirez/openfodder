@@ -1,0 +1,24 @@
+{
+  "block": "E3.BLUE.ROCKET.D0",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 64,
+    "derivatives": 128
+  },
+  "poses": [
+    {
+      "sheet": 168,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a8-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-rocket-d0/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.ROCKET.D1 \u2014 lanzacohetesA9/F2 abajo-izquierda; proteger tubo/equipo con m\u00e1scara propia, conservar alfa/contratos/sombras, revisar8\u00d7/12\u00d7 y publicar antes de D2. Dentro del inventario autorizado."
+}

@@ -1,0 +1,66 @@
+{
+  "block": "E3.SWIM.SCALE.P3",
+  "status": "Master/native/density invariants PASS; internal scale inspection PASS; final gameplay pending",
+  "counts": {
+    "poses": 24,
+    "derivatives": 48
+  },
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1b-f0/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d3-v2/f0/manifest.json",
+      "sheet": 27,
+      "frame": 0,
+      "source_sha256": "d10bedc5f27191f8c6f43509c69f6ed12c2b41e2b5d12acba2ef3064615b258c",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1b-f0-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f0-8x",
+          "sha256": "35904e6d744177d4de737525e93fa5001522d4bbc025eb081a358d6b13a95435",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1b-f0-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f0-12x",
+          "sha256": "3b68ff44d548696b2f206dc66df5c76b9865abfb280bd1a7c67a4c4471b1c82b",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1b-f1/manifest.json",
+      "manifest": "assets/modernization/swim-scale-player-d3-v2/f1/manifest.json",
+      "sheet": 27,
+      "frame": 1,
+      "source_sha256": "0ecac06eb27c4024b0da37b84dfdb9c42f532f8a6fec2b66d07dba053b136018",
+      "assets": [
+        {
+          "density": 8,
+          "file": "player-pose-1b-f1-8x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f1-8x",
+          "sha256": "9972ba3f1fe1bd584e316f4f77783a794bceb6420ad24bc5263a5f500b0a06bf",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "player-pose-1b-f1-12x.rgba",
+          "height": 14,
+          "id": "player-pose-1b-f1-12x",
+          "sha256": "af74ecad55b2610e5bb804a609959d4a68d9dfd681f7522c9633165c635fb208",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ],
+  "review": "assets/modernization/swim-scale-player-d3-v2/review.png",
+  "next": "E3.SWIM.SCALE.P4 \u2014 nataci\u00f3n aliada1C/F0..1 trasera; reducir vista sobredimensionada seg\u00fan referencia aprobada conservando centro previo y apoyo del agua. Una direcci\u00f3n/dos frames, revisar8\u00d7/12\u00d7 y publicar antesP5. Fuentes/contratos existentes."
+}

@@ -1,0 +1,96 @@
+{
+  "status": "Complete V2 animation artwork; F0 reference approved; gameplay acceptance pending",
+  "pose": {
+    "type": 23,
+    "sheet": 150,
+    "frame": 3
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-blood-v2-96-f3-8x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f3-8x",
+      "sha256": "ab3d8054c332430756a1c2c5d1f238778b61a040cc451848974feda380f47c47",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-blood-v2-96-f3-12x.rgba",
+      "height": 6,
+      "id": "effect-blood-v2-96-f3-12x",
+      "sha256": "b1daeba4b90b2d98585a16e62a6746cf2056c0675a21ec034d9aced0429f42f8",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "62a48e45e8e5a48c57890cef67af332332a947750c3a3908b12339f37652c954",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      463,
+      173,
+      1485,
+      751
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      0,
+      3,
+      11,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 3,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel04-12: more exaggerated comic bleeding, almost spurts",
+    "contract": "Native command origin, geometry, height, emission and logical clock unchanged; HD paint extent deliberately larger",
+    "cast_shadow": "none",
+    "shared_animation_crop": true
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        41,
+        6,
+        114,
+        39
+      ],
+      "alpha_area": 7.526
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        61,
+        10,
+        171,
+        58
+      ],
+      "alpha_area": 7.532
+    }
+  ]
+}

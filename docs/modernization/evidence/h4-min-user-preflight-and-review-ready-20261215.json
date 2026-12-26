@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "task": "H4.MIN.REVIEW",
+  "status": "READY for human visual/gameplay review; no visual acceptance yet",
+  "candidate_commit": "adf3ece2fc673537ee5c8d6659a7a65acbe95965",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "user_confirmation": "Las tres comprobaciones han dado PASS. Habilita el arranque para que pueda probarlo.",
+  "preflights": {
+    "12x_hybrid": {
+      "status": "PASS",
+      "provenance": "user confirmation 2026-12-15"
+    },
+    "8x_hybrid": {
+      "status": "PASS",
+      "provenance": "user confirmation 2026-12-15"
+    },
+    "classic": {
+      "status": "PASS",
+      "provenance": "user confirmation 2026-12-15"
+    }
+  },
+  "provenance_limits": [
+    "Three PASS reported by Miguel in his normal Windows PowerShell console; no raw output supplied",
+    "Tool-host AuthorizationManager context not re-exercised; desktop script execution was observed via user transcript",
+    "No policy change, bypass, Unblock-File, alternative executor or automatic game launch"
+  ],
+  "gates": {
+    "qualified": true,
+    "technical_qualified": true,
+    "launch_ready": true
+  },
+  "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+  "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+  "script_sha256": "15cb35b17216234e59982f94e8afe64e17ac359951c2bf25cea84498aa47fa23",
+  "scope": "Original CD32 M1P1/mapm1, same actors/effects and grass cell10,2; original cadence and logical visibility; close after first phase",
+  "next": "Miguel maximizes/resizes, checks mouse and both soldiers, fires, pauses/resumes; reports visual/gameplay result and unseen cases. No implementation continuation before this gate."
+}

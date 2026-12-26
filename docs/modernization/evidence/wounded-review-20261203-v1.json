@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.REVIEW.WOUNDED",
+  "head": "63649bfae4d733861fe7b7a3bb6cd751ed2a63e1",
+  "status": "PASS read-only classification of observed bodies and independent blood; no global visual acceptance",
+  "question": "Are the badly wounded bleeding soldier sprites modernized?",
+  "answer": "Observed injury/death bodies are modernHD. The independent native blood effect is still classic.",
+  "input": {
+    "snapshots": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemigos-azules-nado-snapshots-20261203-154124",
+    "log": "C:/Users/migue/AppData/Local/Temp/OpenFodder-P1-EnemigosAzulesNado-hibrido-20261203-154124.log",
+    "log_sha256": "6d3299d4a9c61e876ec83a275bb06f39a7005a8dd1c40b65e2b99c8ed8bf4c4d",
+    "snapshot_count": 105,
+    "snapshot_limit": "Saved native walk metadata only; not screenshots of wounded frames"
+  },
+  "candidate_sha256": "f901da823a7169c44dd3a1515c56ab981e13870e2152984c00fc5dc1c55309f8",
+  "transactions": {
+    "published": 9737,
+    "unresolved": 0,
+    "missing": 0,
+    "classic_scene_recovery": 0
+  },
+  "body": {
+    "ally_damage_hd": 800,
+    "ally_observed_damage_slots": 13,
+    "enemy_damage_hd": 4799,
+    "enemy_observed_damage_slots": 16,
+    "checked_assets": [
+      {
+        "type": 0,
+        "sheet": 33,
+        "frame": 0,
+        "asset": "player-hitdeath-21-f0-12x",
+        "sha256": "f3b79c60db74a34420fda8557e1eefa15200102a135ccb9da3200944c4d8dd38",
+        "observed_presentations": 117
+      },
+      {
+        "type": 0,
+        "sheet": 33,
+        "frame": 1,
+        "asset": "player-hitdeath-21-f1-12x",
+        "sha256": "1e85b32bd6a55a44719a7d25433c9452d46808824bc15f86e7cd12b1bdf800d6",
+        "observed_presentations": 236
+      },
+      {
+        "type": 5,
+        "sheet": 99,
+        "frame": 0,
+        "asset": "enemy-v2-death-63-f0-12x",
+        "sha256": "5d72baf91acd2974ba1dc6bc6d3cc0161cb5c8b1d1e58fc5d26de4a7a4e89894",
+        "observed_presentations": 0
+      },
+      {
+        "type": 5,
+        "sheet": 99,
+        "frame": 1,
+        "asset": "enemy-v2-death-63-f1-12x",
+        "sha256": "966508956a2b7bdecef6a750d3653990191f6730b4bb0e11a03911c669d2bca1",
+        "observed_presentations": 0
+      }
+    ],
+    "player_keeps": [
+      {
+        "type": 0,
+        "sheet": 124,
+        "frame": 1,
+        "resolution_keep": 36,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      }
+    ],
+    "limits": "Enemy63/F0,F1HD verified in catalog but not observed in this run. Other injury/death poses observed as listed in private audit. Log publication proves resolution, not final artistic/gameplay acceptance."
+  },
+  "blood": {
+    "type": 23,
+    "sheet": 150,
+    "frames": [
+      {
+        "type": 23,
+        "sheet": 150,
+        "frame": 0,
+        "resolution_keep": 567,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      },
+      {
+        "type": 23,
+        "sheet": 150,
+        "frame": 1,
+        "resolution_keep": 1118,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      },
+      {
+        "type": 23,
+        "sheet": 150,
+        "frame": 2,
+        "resolution_keep": 1116,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      },
+      {
+        "type": 23,
+        "sheet": 150,
+        "frame": 3,
+        "resolution_keep": 1116,
+        "resolution_missing": 0,
+        "published_presentations": 0
+      }
+    ],
+    "kept_classic_presentations": 3917,
+    "modern_art_ids": [],
+    "effect_independent": true,
+    "source": {
+      "create": "Source/Sprites/Sprite_Effects.cpp:598",
+      "handler": "Source/Sprites/Sprite_Effects.cpp:249",
+      "bleeding_body_selector": "Source/Sprites/Sprite_Troop.cpp:910",
+      "creation_offset": [
+        3,
+        -8
+      ],
+      "height": "Copies parent height at creation; handler decrements positive height each logical tick",
+      "draw_order": "eSprite_Draw_OnTop",
+      "frame_clock": "field_12 initial/reset1; four frames0..3, native logical update, destroyed on frame4",
+      "shadow_limit": "No shadow creation call in the examined create/handler routines; full family shadow/palette/mask/clipping contract remains prerequisite if expansion authorised"
+    },
+    "limits": "Aggregate blood presentations cannot be attributed to a particular soldier from these records; keep is native effect preservation, not a missing-body fallback"
+  },
+  "swimming_acceptance": "swimming-size-acceptance-20261203.json",
+  "private_evidence": {
+    "directory": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\wounded-review-20261203-154124-v1",
+    "coverage_sha256": "dcbfd90411b8b61184048bed8461e33eb81c63455c4d1145e7f1565ad3cd8924",
+    "audit_sha256": "44ad6126593ba3db45a0bccbe47d33f8314f03de51dea203248c3e3edcf56c77",
+    "body_comparison": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\wounded-review-20261203-154124-v1\\wounded-bodies12x.png"
+  },
+  "validation": [
+    "Strict coverage parser checked every transaction and rejects incomplete/truncated records",
+    "Candidate manifest digest matches immutable reviewed package",
+    "Four inspected modern body RGBA files match descriptor SHA256",
+    "Observed body resolutionsHD; native blood0..3allkeep and no missing",
+    "Focused source inspection confirms blood is separate from body"
+  ],
+  "not_run": "No game, H3, sanitizers orCI rerun: read-only audit, runtime and art unchanged",
+  "next": "REVISION_MIGUEL_MALHERIDOS — cuerpoHD confirmado en registro154124(800presentaciones aliadas/4799enemigas de daño); desangrado aliado21/F0..1HD(117/236), sangre independiente23/96F0..3clásica(3917keep), sin missing ni fallback. Tamaños nadando aceptados por Miguel. Esperar valoración y decisión de alcance: modernizar el efecto de sangre sería familia visual adicional, requiere autorización y contrato nativo/sombras antes de arte. Esta consulta solo autoriza auditoría; sin B, familias/escenarios nuevos, scroll ni16:9."
+}

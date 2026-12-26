@@ -21,6 +21,7 @@
  */
 
 #include "stdafx.hpp"
+#include "Utils/NativePlaySource.hpp"
 
 const int16 MOUSE_POSITION_X_ADJUST = -32;
 const int16 MOUSE_POSITION_Y_ADJUST = 4;
@@ -39,6 +40,20 @@ void cFodder::Mouse_Setup() {
 }
 
 void cFodder::Mouse_Cursor_Handle() {
+    if(!mParams->mDemoPlayback && !mParams->mDemoRecord && std::atomic_load(&mNativePlayCurrent) && openfodder::NativePlay().valid()){
+        openfodder::NativePlayPointer pointer;
+        const uint32_t scene=(uint32_t(mGame_Data.mMission_Number)<<16)|uint16_t(mGame_Data.mMission_Phase);
+        const bool got=openfodder::NativePlay().feed.pointer(pointer);
+        if(got)mNativePlayLive=pointer;
+        const bool current=openfodder::NativePlayFresh(mNativePlayLive,scene,openfodder::NativeCameraFeed::nowNs());
+        mWindow->SetMissionCursorInBand(!current);
+        mMouseButtonStatus=current?mMouse_EventLastButtonsPressed:0;
+        if(!current){mNativePlayRightAdmitted=false;return;}
+        mInputMouseX=int16_t(std::floor(mNativePlayLive.x))-32;
+        mInputMouseY=int16_t(std::floor(mNativePlayLive.y))+4;
+        return;
+    }
+    RefreshMissionVisualRightHold();
 	static int32 CaptureBlockFrames = 0;
     static bool MouseCapturedGlobal = false;
 	const cDimension scale = mWindow->GetScale();
@@ -47,6 +62,9 @@ void cFodder::Mouse_Cursor_Handle() {
     const uint64 recaptureDelayMs = 150;
 
 	mMouseButtonStatus = mMouse_EventLastButtonsPressed;
+    if(mMissionVisualBlockedPress){
+        if(!mMouse_EventLastButtonsPressed)mMissionVisualBlockedPress=false;else mMouseButtonStatus=0;
+    }
 
     auto UpdateInputFromWindowPos = [&]() {
         float x = 0.0f;
@@ -88,6 +106,26 @@ void cFodder::Mouse_Cursor_Handle() {
     };
 
 	if (mStartParams->mMouseAlternative) {
+        static bool blockedPress=false;
+        int16 mappedX=0,mappedY=0;
+        const auto& position=mMouse_HeldMissionInput?mMouse_HeldMissionPosition:mMouse_EventLastPosition;
+        const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
+        const auto mapping=mWindow->MapMissionMouse(position.mX,
+            position.mY,mappedX,mappedY,input);
+        mWindow->SetMissionCursorInBand(mapping==openfodder::ScreenMouseResult::Band);
+        if(mapping!=openfodder::ScreenMouseResult::Classic) {
+            if(!mMouse_EventLastButtonsPressed)blockedPress=false;
+            if(mapping==openfodder::ScreenMouseResult::Blocked ||
+                mapping==openfodder::ScreenMouseResult::Band) {
+                if(mMouse_EventLastButtonsPressed)blockedPress=true;
+                mMouseButtonStatus=0;
+                return; // Keep prior cursor; never turn a band click into a map order.
+            }
+            mInputMouseX=mappedX;mInputMouseY=mappedY;
+            if(blockedPress)mMouseButtonStatus=0; // Release before re-entering with a held press.
+            return;
+        }
+        blockedPress=false;
 		mInputMouseX = (mMouse_EventLastPosition.mX / scale.getWidth()) + MOUSE_POSITION_X_ADJUST;
 		mInputMouseY = (mMouse_EventLastPosition.mY / scale.getHeight()) + MOUSE_POSITION_Y_ADJUST;
 		return;
@@ -286,6 +324,14 @@ void cFodder::Mouse_UpdateButtons() {
 
 }
 
+// Called only after the legacy DisableVideo guard and coordinate setup.
+void cFodder::Mouse_CommitCursorRequest() {
+    if (mMouseSpriteNew >= 0) {
+        mMouseSpriteCurrent = mMouseSpriteNew;
+        mMouseSpriteNew = -1;
+    }
+}
+
 void cFodder::Mouse_DrawCursor() {
     if (mParams->mDisableVideo)
         return;
@@ -293,10 +339,7 @@ void cFodder::Mouse_DrawCursor() {
     mVideo_Draw_PosX = (mMouseX + mMouseX_Offset) + SIDEBAR_WIDTH;
     mVideo_Draw_PosY = (mMouseY + mMouseY_Offset) + 12;
 
-    if (mMouseSpriteNew >= 0) {
-        mMouseSpriteCurrent = mMouseSpriteNew;
-        mMouseSpriteNew = -1;
-    }
+    Mouse_CommitCursorRequest();
 
     if (mGraphics)
         mGraphics->Mouse_DrawCursor();
@@ -403,6 +446,104 @@ void cFodder::Mouse_UpdateCursor() {
     }
 }
 
+// Only immutable image metadata and current native values are read here.
+openfodder::MissionVisualRoster cFodder::CaptureMissionVisualRoster() const {
+    openfodder::MissionVisualRoster out;out.selected=mSquad_Selected;
+    out.vehicle=mSquad_CurrentVehicle!=nullptr && mSquad_CurrentVehicle!=INVALID_SPRITE_PTR;
+    if(mSquad_Selected>=0 && mSquad_Selected<4){
+        const auto* leader=mSquads[mSquad_Selected][0];
+        out.leaderInVehicle=leader && leader!=INVALID_SPRITE_PTR && leader->mInVehicle;
+    }
+    for(size_t n=0;n<out.counts.size();++n)out.counts[n]=mSquads_TroopCount[n];
+    for(size_t n=0;n<out.allies.size();++n){
+        const auto* actor=mGame_Data.mSoldiers_Allocated[n].mSprite;
+        if(!actor || actor==INVALID_SPRITE_PTR)continue;
+        size_t slot=0;while(slot<mSprites.size() && &mSprites[slot]!=actor)++slot;
+        if(slot==mSprites.size() || !actor->mPresentationGeneration)continue;
+        out.allies[n]={mPresentationScene,actor->mPresentationGeneration,slot,
+            double(actor->mPosX),double(actor->mPosY),int16(actor->mHeight),int16(actor->field_32),true};
+    }
+    return out;
+}
+
+void cFodder::RefreshMissionVisualRightHold() {
+    mMouse_HeldMissionInput.reset();
+    if(!openfodder::MissionVisualPresentationEnabled() || mParams->mDemoPlayback ||
+       mParams->mDemoRecord || !mWindow_Focus || mMissionVisualBlockedPress ||
+       mMouse_EventLastButtonsPressed!=2 || mMouse_Button_LeftRight_Toggle2 ||
+       mMouse_EventMissionInput!=mMissionVisualRightOrigin){mMissionVisualRightOrigin.reset();return;}
+    if(!mMissionVisualRightOrigin)return;
+    const auto sample=mWindow->SampledMissionVisualPointer();
+    const auto now=uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+    if(openfodder::MissionVisualRightHoldCurrent(sample,mMissionVisualRightOrigin,
+            mMouse_EventMissionInput,mPresentationScene,now)){
+        mMouse_HeldMissionInput=sample.input;
+        mMouse_HeldMissionPosition=cPosition(int(sample.window.x),int(sample.window.y));
+    }
+}
+
+bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
+    if(!mParams->mDemoPlayback && !mParams->mDemoRecord && std::atomic_load(&mNativePlayCurrent) && openfodder::NativePlay().valid()){
+        const auto down=std::atomic_load(&mNativePlayDown);
+        if(down!=mNativePlayAdmittedDown){mNativePlayRightAdmitted=false;mNativePlayAdmittedDown=down;}
+        if(!mNativePlayLive.world)return !mPhase_In_Progress || mPhase_Paused || mPhase_ShowMapOverview || bool(mInterruptCallback);
+        if(!mMouse_EventLastButtonsPressed && !mButtonPressRight && mMouse_Button_Left_Toggle>=0)return true;
+        const uint32_t scene=(uint32_t(mGame_Data.mMission_Number)<<16)|uint16_t(mGame_Data.mMission_Phase);
+        const auto& p=mNativePlayRightAdmitted && mMouse_EventLastButtonsPressed==2?mNativePlayLive:down?*down:mNativePlayLive;
+        if(!openfodder::NativePlayFresh(p,scene,openfodder::NativeCameraFeed::nowNs()) || !down || p.epoch!=mNativePlayLive.epoch ||
+           !openfodder::NativePlayWorld(p,mCameraX>>16,mCameraY>>16,x,y))return false;
+        if(!mButtonPressRight && !mSquad_CurrentVehicle && mMouse_Button_Left_Toggle<0 && !mMouse_Button_LeftRight_Toggle2)
+            if(!openfodder::ReprojectMissionVisualSelection(p.roster,CaptureMissionVisualRoster(),mCameraX>>16,mCameraY>>16,x,y,
+                p.x+p.cameraX-47,p.y+p.cameraY+1))return false;
+        if(x<-32 || x>int(mWindow->GetScreenSize().getWidth())-33 || y<4 || y>int(mWindow->GetScreenSize().getHeight())+3)return false;
+        if(mButtonPressRight && mMouse_EventLastButtonsPressed==2 && !mMouse_Button_LeftRight_Toggle2)mNativePlayRightAdmitted=true;
+        return true;
+    }
+    const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
+    if(!openfodder::MissionVisualPresentationEnabled() || !input ||
+       mParams->mDemoPlayback || mParams->mDemoRecord)return true;
+    if(!input->visual){
+        // A right hold can start on a fitted native image before a temporal
+        // pair exists. The native world dispatch has already passed GUI/band
+        // priority; only its admitted hold may later use a physical sample.
+        const auto confirmed=mWindow->PresentedMissionInput();
+        if(!mMissionVisualBlockedPress && mButtonPressRight && mMouse_EventLastButtonsPressed==2 &&
+           !mMouse_Button_LeftRight_Toggle2 && confirmed && input->screen.valid &&
+           input->current(confirmed->epoch,1) && input->scene==mPresentationScene)
+            mMissionVisualRightOrigin=mMouse_EventMissionInput;
+        return true;
+    }
+    // A stationary pointer is not a new world intention. An expired event must
+    // not repeatedly tear down the visual pair while no button is active.
+    if(mMissionVisualBlockedPress)return false; // One recovery, then wait for release.
+    if(!mMouse_EventLastButtonsPressed && !mButtonPressRight &&
+       mMouse_Button_Left_Toggle>=0 && !mMouse_Button_LeftRight_Toggle2)return true;
+    auto reject=[&]{mMissionVisualBlockedPress|=mMouse_EventLastButtonsPressed!=0;
+        mWindow->RequestMissionNativeInput();return false;};
+    const auto confirmed=mWindow->PresentedMissionInput();
+    if(!confirmed || input->epoch!=confirmed->epoch || input->scene!=mPresentationScene ||
+       input->inputScene!=1 || !input->screen.valid ||
+       uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count())>input->expiresNs)return reject();
+    openfodder::ScreenPoint canvas;
+    const auto& position=mMouse_HeldMissionInput?mMouse_HeldMissionPosition:mMouse_EventLastPosition;
+    if(!input->screen.WindowToCanvas({double(position.mX),double(position.mY)},canvas) ||
+       !input->worldMouse(canvas,mCameraX>>16,mCameraY>>16,x,y))return reject();
+    if(!mButtonPressRight && !mSquad_CurrentVehicle && mMouse_Button_Left_Toggle<0 && !mMouse_Button_LeftRight_Toggle2){
+        if(!openfodder::ReprojectMissionVisualSelection(input->roster,CaptureMissionVisualRoster(),
+                mCameraX>>16,mCameraY>>16,x,y,
+                canvas.x+input->cameraX+(input->visualMapX-input->mapX)-47,
+                canvas.y+input->cameraY+(input->visualMapY-input->mapY)+1))return reject();
+    }
+    const auto size=mWindow->GetScreenSize();
+    const int left=MOUSE_POSITION_X_ADJUST+(mSidebar_SmallMode?16:0);
+    if(x<left || x>int(size.getWidth())+MOUSE_POSITION_X_ADJUST-1 ||
+       y<MOUSE_POSITION_Y_ADJUST || y>int(size.getHeight())+MOUSE_POSITION_Y_ADJUST-1)return reject();
+    if(mButtonPressRight && mMouse_EventLastButtonsPressed==2 && !mMouse_Button_LeftRight_Toggle2)
+        mMissionVisualRightOrigin=mMouse_EventMissionInput;
+    return true;
+}
+
 void cFodder::Mouse_Inputs_Check() {
     int16 Data0 = 0;
     int16 Data4 = 0;
@@ -450,6 +591,20 @@ void cFodder::Mouse_Inputs_Check() {
         (*this.*Loop_Element->mMouseInsideFuncPtr)();
         return;
     }
+
+    // GUI priority was resolved with screen coordinates. Only the world path
+    // sees the inverse; camera/cursor and subsequent callers retain the screen.
+    int16 worldX=mMouseX,worldY=mMouseY;
+    if(!ReprojectMissionVisualMouse(worldX,worldY))return;
+    const auto& input=mMouse_HeldMissionInput?mMouse_HeldMissionInput:mMouse_EventMissionInput;
+    struct RestoreScreenMouse {
+        volatile int16& x;volatile int16& y;int16 savedX,savedY;bool active;
+        ~RestoreScreenMouse(){if(active){x=savedX;y=savedY;}}
+    } screenMouse{mMouseX,mMouseY,mMouseX,mMouseY,
+        !mParams->mDemoPlayback && !mParams->mDemoRecord &&
+        ((openfodder::MissionVisualPresentationEnabled() && input && input->visual) ||
+         (std::atomic_load(&mNativePlayCurrent) && openfodder::NativePlay().valid() && mNativePlayLive.world))};
+    if(screenMouse.active){mMouseX=worldX;mMouseY=worldY;}
 
     if (!mButtonPressRight)
         goto loc_30814;

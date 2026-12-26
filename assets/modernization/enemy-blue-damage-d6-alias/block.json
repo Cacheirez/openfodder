@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.DAMAGE.D6.ALIAS",
+  "family": "death",
+  "sheet": 38,
+  "poses": [
+    {
+      "sheet": 38,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-26-f0/manifest.json"
+    },
+    {
+      "sheet": 38,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-26-f1/manifest.json"
+    }
+  ]
+}

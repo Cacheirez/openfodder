@@ -1,0 +1,79 @@
+{
+  "status": "PASS pertinent same-source Windows PR, Linux push and H6; duplicate Linux PR pending; Windows push canceled",
+  "commit": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+  "source_tree": "deaf07e3fc8e6cd88e68d2c29754ec4f0795b0f1",
+  "runs": [
+    {
+      "conclusion": "",
+      "databaseId": 50504409762,
+      "event": "pull_request",
+      "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+      "name": "linux-build",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50504409769,
+      "event": "pull_request",
+      "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+      "name": "H6 - offline density review",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50504409763,
+      "event": "pull_request",
+      "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+      "name": "Windows - modernization foundation",
+      "status": "completed"
+    },
+    {
+      "conclusion": "cancelled",
+      "databaseId": 50504398694,
+      "event": "push",
+      "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+      "name": "Windows - modernization foundation",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 50504398698,
+      "event": "push",
+      "headSha": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+      "name": "linux-build",
+      "status": "completed"
+    }
+  ],
+  "workflow_event_differences": "No test/build differences between push and PR; only notification/artifact conditions",
+  "windows_push": {
+    "status": "CANCELLED",
+    "duration_seconds": 3623,
+    "configured_timeout_minutes": 60,
+    "interrupted_step": "H6 - six-key batch publication and original Amiga H3",
+    "same_sha_pr_step": "PASS",
+    "manual_cancel_or_rerun": false
+  },
+  "h3": {
+    "each_os_phases": 11,
+    "each_os_canonical_states": 11361,
+    "pc_format_phases": 8,
+    "pc_format_states": 7956,
+    "amiga_the_one_phases": 3,
+    "amiga_the_one_states": 3405,
+    "pinned_reference": true,
+    "kills_home_and_was_drawn_mutations": true
+  },
+  "linux_sanitizers": {
+    "full_engine_asan_ubsan": "PASS",
+    "zero_findings": "PASS",
+    "lsan_public_demos": 29,
+    "active_publication_and_pause": "PASS",
+    "tsan_diagnostics_completed": true,
+    "global_optin_race_certification": false
+  },
+  "logs": {
+    "windows_sha256": "77dce56eecd17f6b20a0fb360edf05ba72becf7bbbd414aaf138065ff49cb03b",
+    "linux_sha256": "6722246740470e6a2b3a0c054c7c7ffdd06c546ca96373c583fbdcd9f7d1238c",
+    "raw_logs_private": true
+  }
+}

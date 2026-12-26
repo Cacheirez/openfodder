@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.3",
+  "date": "2026-12-14",
+  "status": "PASS local and CI5/5; launcher preflight BLOCKED by Windows AuthorizationManager; visual acceptance pending",
+  "candidate_commit": "adf3ece2fc673537ee5c8d6659a7a65acbe95965",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "runtime": [
+    {
+      "name": "cd32-windows-8x-n1",
+      "states": 1899,
+      "presentations": 1,
+      "published_commands": 9485,
+      "terrain_applied": 1897,
+      "manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 550808,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 323328,
+        "output_pixel_peak_bytes": 880896,
+        "sdl_texture_payload_peak_bytes": 880896,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 469300,
+          "max_ns": 279155800,
+          "p95_ns": 1863800,
+          "p99_ns": 2228400
+        },
+        "consume": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 983900,
+          "max_ns": 9991000,
+          "p95_ns": 7550800,
+          "p99_ns": 7962800
+        },
+        "compose": {
+          "count": 1898,
+          "samples": 1898,
+          "first_ns": 5804200,
+          "max_ns": 8926900,
+          "p95_ns": 6759400,
+          "p99_ns": 7063300
+        }
+      },
+      "elapsed_seconds": 21.572053399984725
+    },
+    {
+      "name": "cd32-windows-12x-n0",
+      "states": 1899,
+      "presentations": 0,
+      "published_commands": 0,
+      "terrain_applied": 0,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 550808,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 0,
+        "sdl_texture_payload_peak_bytes": 0,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 442000,
+          "max_ns": 433355400,
+          "p95_ns": 1684000,
+          "p99_ns": 1727900
+        },
+        "consume": {
+          "count": 0,
+          "samples": 0,
+          "first_ns": 0,
+          "max_ns": 0,
+          "p95_ns": 0,
+          "p99_ns": 0
+        },
+        "compose": {
+          "count": 0,
+          "samples": 0,
+          "first_ns": 0,
+          "max_ns": 0,
+          "p95_ns": 0,
+          "p99_ns": 0
+        }
+      },
+      "elapsed_seconds": 8.361120200017467
+    },
+    {
+      "name": "cd32-windows-12x-n1",
+      "states": 1899,
+      "presentations": 1,
+      "published_commands": 9485,
+      "terrain_applied": 1897,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 550808,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 1341952,
+        "sdl_texture_payload_peak_bytes": 1341952,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 673200,
+          "max_ns": 292006300,
+          "p95_ns": 1693600,
+          "p99_ns": 1913300
+        },
+        "consume": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 941200,
+          "max_ns": 9057300,
+          "p95_ns": 8369900,
+          "p99_ns": 8562700
+        },
+        "compose": {
+          "count": 1898,
+          "samples": 1898,
+          "first_ns": 5862900,
+          "max_ns": 8015800,
+          "p95_ns": 7522500,
+          "p99_ns": 7717800
+        }
+      },
+      "elapsed_seconds": 23.25587600003928
+    },
+    {
+      "name": "cd32-windows-12x-n5",
+      "states": 1899,
+      "presentations": 5,
+      "published_commands": 47425,
+      "terrain_applied": 9485,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 550808,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 1341952,
+        "sdl_texture_payload_peak_bytes": 1341952,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 391500,
+          "max_ns": 293569800,
+          "p95_ns": 1683600,
+          "p99_ns": 1854100
+        },
+        "consume": {
+          "count": 9500,
+          "samples": 9500,
+          "first_ns": 960900,
+          "max_ns": 9598800,
+          "p95_ns": 8350700,
+          "p99_ns": 8572200
+        },
+        "compose": {
+          "count": 9490,
+          "samples": 9490,
+          "first_ns": 5838800,
+          "max_ns": 8498200,
+          "p95_ns": 7534500,
+          "p99_ns": 7756500
+        }
+      },
+      "elapsed_seconds": 72.37759099999676
+    },
+    {
+      "name": "cd32-linux-8x-n1",
+      "states": 1899,
+      "presentations": 1,
+      "published_commands": 9485,
+      "terrain_applied": 1897,
+      "manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "executable_sha256": "1ba338a5a92b6e704c58633fdf302acd057db8d3ddaa4ebf1e55a82786fac843",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 551075,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 323328,
+        "output_pixel_peak_bytes": 880896,
+        "sdl_texture_payload_peak_bytes": 880896,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 1883076,
+          "max_ns": 601052885,
+          "p95_ns": 1107777,
+          "p99_ns": 1251840
+        },
+        "consume": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 1122198,
+          "max_ns": 9806820,
+          "p95_ns": 6155211,
+          "p99_ns": 6716860
+        },
+        "compose": {
+          "count": 1898,
+          "samples": 1898,
+          "first_ns": 3021844,
+          "max_ns": 6669494,
+          "p95_ns": 2904421,
+          "p99_ns": 3627072
+        }
+      },
+      "elapsed_seconds": 17.800225707000003
+    },
+    {
+      "name": "cd32-linux-12x-n0",
+      "states": 1899,
+      "presentations": 0,
+      "published_commands": 0,
+      "terrain_applied": 0,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "1ba338a5a92b6e704c58633fdf302acd057db8d3ddaa4ebf1e55a82786fac843",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 551075,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 0,
+        "sdl_texture_payload_peak_bytes": 0,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 1566189,
+          "max_ns": 813216387,
+          "p95_ns": 1030202,
+          "p99_ns": 1139045
+        },
+        "consume": {
+          "count": 0,
+          "samples": 0,
+          "first_ns": 0,
+          "max_ns": 0,
+          "p95_ns": 0,
+          "p99_ns": 0
+        },
+        "compose": {
+          "count": 0,
+          "samples": 0,
+          "first_ns": 0,
+          "max_ns": 0,
+          "p95_ns": 0,
+          "p99_ns": 0
+        }
+      },
+      "elapsed_seconds": 6.679489947
+    },
+    {
+      "name": "cd32-linux-12x-n1",
+      "states": 1899,
+      "presentations": 1,
+      "published_commands": 9485,
+      "terrain_applied": 1897,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "1ba338a5a92b6e704c58633fdf302acd057db8d3ddaa4ebf1e55a82786fac843",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 551075,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 1341952,
+        "sdl_texture_payload_peak_bytes": 1341952,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 941131,
+          "max_ns": 805674006,
+          "p95_ns": 1082123,
+          "p99_ns": 1190765
+        },
+        "consume": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 1183685,
+          "max_ns": 10862425,
+          "p95_ns": 6516484,
+          "p99_ns": 6899353
+        },
+        "compose": {
+          "count": 1898,
+          "samples": 1898,
+          "first_ns": 2728088,
+          "max_ns": 7039472,
+          "p95_ns": 3196168,
+          "p99_ns": 3789816
+        }
+      },
+      "elapsed_seconds": 18.400987126999997
+    },
+    {
+      "name": "cd32-linux-12x-n5",
+      "states": 1899,
+      "presentations": 5,
+      "published_commands": 47425,
+      "terrain_applied": 9485,
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "1ba338a5a92b6e704c58633fdf302acd057db8d3ddaa4ebf1e55a82786fac843",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "metrics": {
+        "incomplete": 0,
+        "sealed": 1899,
+        "retained_between_calls": 0,
+        "retained_at_exit": 0,
+        "input_owned_peak_bytes": 551075,
+        "input_shared_peak_bytes": 1713184,
+        "resolved_art_payload_peak_bytes": 727488,
+        "output_pixel_peak_bytes": 1341952,
+        "sdl_texture_payload_peak_bytes": 1341952,
+        "seal": {
+          "count": 1900,
+          "samples": 1900,
+          "first_ns": 1588364,
+          "max_ns": 803808672,
+          "p95_ns": 1124504,
+          "p99_ns": 1313149
+        },
+        "consume": {
+          "count": 9500,
+          "samples": 9500,
+          "first_ns": 1115894,
+          "max_ns": 14600509,
+          "p95_ns": 6503311,
+          "p99_ns": 6920300
+        },
+        "compose": {
+          "count": 9490,
+          "samples": 9490,
+          "first_ns": 3048515,
+          "max_ns": 9615978,
+          "p95_ns": 3228541,
+          "p99_ns": 3653019
+        }
+      },
+      "elapsed_seconds": 64.73627767400001
+    }
+  ],
+  "h3": {
+    "windows": {
+      "phases": 11,
+      "states": 11361,
+      "two_runs_per_campaign": true,
+      "reports_sha256": {
+        "pc": "07d7c45555f0049253ae50a003e0d50423b698fa751fe3d2060b8bafc1b231c4",
+        "amiga": "228ab2c7c53a4c594ce24eefee8c327876dcba7d4bbe3d3d1925cd4ee4b9115a"
+      },
+      "baseline": "tools/modernization/reference-gameplay-v1.json unchanged"
+    },
+    "linux": {
+      "phases": 11,
+      "states": 11361,
+      "two_runs_per_campaign": true,
+      "reports_sha256": {
+        "pc": "89094d58dc8614f20bff213ac72a0b89b0a745c58b47f5a7c9291b412e95a28b",
+        "amiga": "95fe1eb29743d63eb19a943bfbb4acdbdd511cecc927eae266a46abf663ecb61"
+      },
+      "baseline": "tools/modernization/reference-gameplay-v1.json unchanged"
+    }
+  },
+  "checks": {
+    "windows": "MSVC ASan /MD and Clang UBSan /MT, recording and actual HD/SDL methods, diagnostics off/on",
+    "linux": "GCC ASan/UBSan/LSan recording and screen; Clang21 ASan/UBSan/LSan actual HD/SDL and external assets",
+    "recording_each_compiler": "192 scenarios / 384 mission-pause transitions; digest 15155017350506417091",
+    "window": "five real RenderAt calls without live world; crop/transform identical; 544000 coordinates, 228 mission/216 overview/72 pause transitions, 864 GUI cases",
+    "external_assets": "128 SDL intervals / 256 commands / 96 density-variant entries",
+    "python_tests": 104,
+    "visibility_inventory": "15 field references / 9 files unchanged",
+    "frozen_art": "All catalogue-dependent decisions, keys, coloured pixel buffers and terrain prepared once; five exact SDL images after changing art options and removing live world; truncated census rejects before writes"
+  },
+  "logs": {
+    "min3c-recording.log": {
+      "recovery": "workspace build/h4-min/min3c-recording.log",
+      "sha256": "348380cbf69eb2192135cd3345e5e6bdb1c1c174924e6de7c926b618bad32476"
+    },
+    "min3c-recording-win-asan.log": {
+      "recovery": "workspace build/h4-min/min3c-recording-win-asan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    },
+    "min3c-recording-win-ubsan.log": {
+      "recovery": "workspace build/h4-min/min3c-recording-win-ubsan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    },
+    "min3c-recording-win-asan-metrics.log": {
+      "recovery": "workspace build/h4-min/min3c-recording-win-asan-metrics.log",
+      "sha256": "45ca19fb7e875de8a1accfb0427f57cd09a3dc997756201c41115834d1f30428"
+    },
+    "min3c-recording-win-ubsan-metrics.log": {
+      "recovery": "workspace build/h4-min/min3c-recording-win-ubsan-metrics.log",
+      "sha256": "d5967230829ba47384ab3692914983976dfe7b9d8c94d73bdf44a52480f2c5a9"
+    },
+    "min3c-hd-win-asan.log": {
+      "recovery": "workspace build/h4-min/min3c-hd-win-asan.log",
+      "sha256": "b9d7957d550bcfbed98f15e784d8cc14dc77c26f174513234cf2ee0bdde45c2b"
+    },
+    "min3c-hd-win-ubsan.log": {
+      "recovery": "workspace build/h4-min/min3c-hd-win-ubsan.log",
+      "sha256": "b9d7957d550bcfbed98f15e784d8cc14dc77c26f174513234cf2ee0bdde45c2b"
+    },
+    "min3c-hd-win-asan-metrics.log": {
+      "recovery": "workspace build/h4-min/min3c-hd-win-asan-metrics.log",
+      "sha256": "44b0d299b6b5fead9566db05101f7a922fea73ddb6b9a72733ad89aeb3d8f9fe"
+    },
+    "min3c-hd-win-ubsan-metrics.log": {
+      "recovery": "workspace build/h4-min/min3c-hd-win-ubsan-metrics.log",
+      "sha256": "4a3fd924315ef469b956177b8526caa7b6534d0377cfef903c16eb89e31ba929"
+    },
+    "min3c-screen.log": {
+      "recovery": "workspace build/h4-min/min3c-screen.log",
+      "sha256": "5b433862f6ec4a904bbfe201b84797128d12f5623c3c0b2af1b1b71e5d4a9e40"
+    },
+    "min3c-python.log": {
+      "recovery": "workspace build/h4-min/min3c-python.log",
+      "sha256": "35716a3bd52935b74a1855136ebe4f157e8e998b4939f07ced8ed355f74b905c"
+    },
+    "min3c-visibility.log": {
+      "recovery": "workspace build/h4-min/min3c-visibility.log",
+      "sha256": "5d0a6dfe5f0903b519e057e0e3a6df3f74b1a4ac4581acda985451adaded1097"
+    },
+    "min3c-window.log": {
+      "recovery": "workspace build/h4-min/min3c-window.log",
+      "sha256": "263b4249d8fbb783a5ab3268c50fb3036c87199ead3610be27dcd7b85f0c570c"
+    },
+    "min3c-coverage.log": {
+      "recovery": "workspace build/h4-min/min3c-coverage.log",
+      "sha256": "b45314c8eb0edd93c5e2e151df7a51506930d7b2a5902f9c8e7554871281b1dd"
+    },
+    "min3c-hybrid.log": {
+      "recovery": "workspace build/h4-min/min3c-hybrid.log",
+      "sha256": "4725b1fda59f871ec3407ec49706a07a2672bdc09697b3a8b2d337e5e12ddaca"
+    },
+    "min3c-external.log": {
+      "recovery": "workspace build/h4-min/min3c-external.log",
+      "sha256": "b20a299f17b4c445c7ddd2d7a907d25e78302dd94541bd1edcea88e089218184"
+    }
+  },
+  "cost_limits": [
+    "steady_clock times, Release engine; concurrent local workload, dummy/software SDL, not a 60Hz/GPU benchmark",
+    "bounded first 16384 samples per metric; every sample retained in these controls",
+    "input owned capacities plus shared resources deduplicated by buffer identity within each frame; artwork residency reported separately by manifest preflight",
+    "output and SDL texture numbers are pixel payloads, excluding allocator/map nodes, driver copies, GPU physical memory and rasterizer scratch arrays",
+    "Linux process VmHWM sampled at 500ms: observed OS peak excludes shutdown tail; Windows auxiliary monitor stopped after AuthorizationManager rejection without policy changes or bypass",
+    "first/max seal includes startup effects; percentile is not a bound for unobserved scenes",
+    "Resolved-art payload counts unique pixel buffers referenced by prepared decisions/terrain; overlaps the full registry RGBA preflight and must not be added to it as extra residency"
+  ],
+  "artwork_rgba_bytes": {
+    "8x": 26939904,
+    "12x": 60614784
+  },
+  "limitations": [
+    "bounded CD32 input exhaustion, no mission victory",
+    "visual/gameplay acceptance by Miguel pending",
+    "no new art, interpolation, scroll, viewport, simulation or logical visibility changes",
+    "legacy pause capture path preserved; other scene/GPU behavior requires its own evidence"
+  ],
+  "prior_accepted_pilot_coverage_comparison": {
+    "status": "PASS",
+    "normalization": "only source log path removed; table rows sorted, all other keys and values exact",
+    "cases": [
+      {
+        "name": "windows-8x-n1",
+        "entity_states": 1638,
+        "published_command_presentations": 9485,
+        "previous_coverage_sha256": "33031b379a500094d28f36cf471050dcfe8bd895e7556fb39e4d09632040e28a",
+        "current_coverage_sha256": "33031b379a500094d28f36cf471050dcfe8bd895e7556fb39e4d09632040e28a"
+      },
+      {
+        "name": "windows-12x-n0",
+        "entity_states": 0,
+        "published_command_presentations": 0,
+        "previous_coverage_sha256": "6368060b5cddc97918864a2b62405f58f36934f5f7ea11e5b79d06aa9c4a1acf",
+        "current_coverage_sha256": "6368060b5cddc97918864a2b62405f58f36934f5f7ea11e5b79d06aa9c4a1acf"
+      },
+      {
+        "name": "windows-12x-n1",
+        "entity_states": 1638,
+        "published_command_presentations": 9485,
+        "previous_coverage_sha256": "5f5f770298d0e519db83eaeb1bd9a9e375be77a90d62c4568385781303382fb9",
+        "current_coverage_sha256": "5f5f770298d0e519db83eaeb1bd9a9e375be77a90d62c4568385781303382fb9"
+      },
+      {
+        "name": "windows-12x-n5",
+        "entity_states": 1638,
+        "published_command_presentations": 47425,
+        "previous_coverage_sha256": "7c81327c008b102045494de8157dcd45bc113478e77f9be32afd6ce94b1f4a85",
+        "current_coverage_sha256": "7c81327c008b102045494de8157dcd45bc113478e77f9be32afd6ce94b1f4a85"
+      },
+      {
+        "name": "linux-8x-n1",
+        "entity_states": 1638,
+        "published_command_presentations": 9485,
+        "previous_coverage_sha256": "8ca8c91c8b34d6011e057ad8f38cf371e7eee8857bcbb10ccf5badb90a26bac7",
+        "current_coverage_sha256": "8ca8c91c8b34d6011e057ad8f38cf371e7eee8857bcbb10ccf5badb90a26bac7"
+      },
+      {
+        "name": "linux-12x-n0",
+        "entity_states": 0,
+        "published_command_presentations": 0,
+        "previous_coverage_sha256": "03f0754c66f5dbeb0297fdae08c6cdf2b3b057e295cdee673b4d769740a4aff4",
+        "current_coverage_sha256": "03f0754c66f5dbeb0297fdae08c6cdf2b3b057e295cdee673b4d769740a4aff4"
+      },
+      {
+        "name": "linux-12x-n1",
+        "entity_states": 1638,
+        "published_command_presentations": 9485,
+        "previous_coverage_sha256": "91257a78d006918e72781947943b5afe04e1ca7e6bfeac06eaa31c1db4bb88f2",
+        "current_coverage_sha256": "91257a78d006918e72781947943b5afe04e1ca7e6bfeac06eaa31c1db4bb88f2"
+      },
+      {
+        "name": "linux-12x-n5",
+        "entity_states": 1638,
+        "published_command_presentations": 47425,
+        "previous_coverage_sha256": "42c186138d09a402055328feab45c818a2dcda8b86285616566c06809ad9c03b",
+        "current_coverage_sha256": "42c186138d09a402055328feab45c818a2dcda8b86285616566c06809ad9c03b"
+      }
+    ]
+  },
+  "superseded_candidates": [
+    {
+      "commit": "63093944",
+      "limit": "window options were not yet sealed"
+    },
+    {
+      "commit": "7c5eb58b",
+      "limit": "auxiliary catalogue flags were still read during consumption; raw window-context reports retained in workspace build/h4-min/v2"
+    }
+  ],
+  "linux_process_memory": {
+    "method": "proc VmHWM, 500ms polling, OS peak observed before last live sample; excludes shutdown tail",
+    "processes_observed": 1,
+    "max_peak_observed_bytes": 93114368,
+    "sha256": "3e2a8160cabee3b5d8d98c8f5b1bc3db6e0e2b26d660abf433bbfc7cb71d260f",
+    "focused_run": "workspace build/h4-min/v3/cd32-linux-12x-n1-memory-profile"
+  },
+  "ci_evidence": "h4-min-3-ci-v1.json",
+  "review_evidence": "h4-min-3-review-v1.json"
+}

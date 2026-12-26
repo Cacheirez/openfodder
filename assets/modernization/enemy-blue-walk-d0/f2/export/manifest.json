@@ -1,0 +1,84 @@
+{
+  "status": "Authorized autonomous enemy art; internal inspection and exact export; not global visual/gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 66,
+    "frame": 2
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-blue-walk-42-f2-8x.rgba",
+      "height": 14,
+      "id": "enemy-blue-walk-42-f2-8x",
+      "sha256": "f1d8cb522859b9c5dd98cd1d343423bab6b1d45d68a3fe5acabcf37d61a77c15",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-blue-walk-42-f2-12x.rgba",
+      "height": 14,
+      "id": "enemy-blue-walk-42-f2-12x",
+      "sha256": "8c0f0b58012506b2020148ea740aed0112a7f208d61573673c19436db970ff6b",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "size": [
+      948,
+      1659
+    ],
+    "mode": "RGBA",
+    "sha256": "dedd79853a4ad325c3daa7da3c8202cedf158cdc5008d753afd0a0f4de59a49e",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      103,
+      174,
+      832,
+      1551
+    ],
+    "placement": {
+      "x": 4,
+      "y": 0,
+      "width": 7,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "4116173611679a8f1360342736b771305174835a6850b484221916cd7f44ce22",
+        "bbox": [
+          4,
+          0,
+          11,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "4116173611679a8f1360342736b771305174835a6850b484221916cd7f44ce22",
+        "bbox": [
+          4,
+          0,
+          11,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-42-f2/manifest.json",
+    "original_source_sha256": "66e696728a2c883f0d7644c066fdd25bf6c3dfd49ff3bf93a0a333af78d296a2",
+    "method": "Approved selective navy mask"
+  }
+}

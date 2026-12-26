@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "E3.IMPACT.VARIANTS A/B technical qualification; gameplay acceptance pending",
+  "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+  "source_tree_sha": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "cmake_blob_sha": "724a10960f5ada79799dd171691c24c495f64336",
+  "status": "PASS5/5 completed checks",
+  "runs": [
+    {
+      "id": 47645374590,
+      "workflow": "H6 - offline density review",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47645374590"
+    },
+    {
+      "id": 47645374598,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47645374598"
+    },
+    {
+      "id": 47645374580,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47645374580"
+    },
+    {
+      "id": 47645365283,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47645365283"
+    },
+    {
+      "id": 47645365255,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7c492c98a8cdced4b42625736d539f01776418b5",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47645365255"
+    }
+  ],
+  "coverage": [
+    "Windows full workflow twice:50CTest contracts, replay completion, PC/Amiga H3 pinned reference, HD8x/12x and pause transitions",
+    "Linux full workflow twice:50contracts, composition, H3, zero/one/five presentations, ASan/UBSan/LSan/TSan demos and active publication/pause",
+    "H6 offline density review"
+  ],
+  "source_equivalence": "Source/CMake and existing art unchanged since7c492c98; following handoff only adds launcher preparation tool and documentation/evidence",
+  "launcher_check": "PASS immediately before delivery:489assets,339protagonist/679enemy contracts, executable/manifest hashes",
+  "visual_acceptance": "Miguel favorably reviewed scoped A/B effect; interactive session contains inherited next-scene interruptions, not global/campaign acceptance; see impact-variants-review-20261206-v1.json",
+  "limits": [
+    "Only two cycles of type6/sheet0x96 F0..3; other projectile sheets remain classic",
+    "Variety selected per logical impact; not strict visible alternation",
+    "Graphic replay qualification M1P2; inherited full-campaign HD continuity limits remain",
+    "Commercial CD32 runtime not exercised; no new family/B/scroll/16:9 authorization"
+  ]
+}

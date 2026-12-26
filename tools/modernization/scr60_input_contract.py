@@ -1,0 +1,44 @@
+"""Reviewed SCR60 confirmed-image input additions, normalized only for classic audits.
+The real Window methods and both OFF/ON input paths are exercised by
+check_screen_transform_integration.py. No gameplay reference/hash is changed.
+"""
+REVIEWED_WINDOW_CHANGES = [
+    ('\twhile (SDL_PollEvent(&SysEvent)) {\n\n\t\tcEvent Event;\n        if(openfodder::MissionVisualPresentationEnabled())Event.mMissionInput=PresentedMissionInput();\n\n\t\tswitch (SysEvent.type) {\n        case SDL_EVENT_WINDOW_RESIZED:\n',
+     '\twhile (SDL_PollEvent(&SysEvent)) {\n\n\t\tcEvent Event;\n\n\t\tswitch (SysEvent.type) {\n        case SDL_EVENT_WINDOW_RESIZED:\n'),
+    ('        mPresentedScreenTransform=presented ? mPendingScreenTransform : openfodder::ScreenTransform{};\n        mPresentedScreenClassic=presented && mPendingScreenClassic;\n        mPresentedScreenScene=presented ? mPendingScreenScene : 0;\n        if(openfodder::MissionVisualPresentationEnabled()) {\n            mPresentedMissionInput.reset();\n            if(presented && mPresentedScreenScene) {\n                try {\n                    auto input=std::make_shared<openfodder::MissionVisualInput>();\n                    input->screen=mPresentedScreenTransform;input->classic=mPresentedScreenClassic;\n                    input->epoch=mScreenEpoch;input->publication=++mScreenPublication;\n                    input->inputScene=mPresentedScreenScene;\n                    input->scene=mPendingMissionScene;\n                    mPresentedMissionInput=std::move(input);\n                } catch(const std::bad_alloc&) {} // No image token means blocked input.\n            }\n        }\n        mPendingScreenTransform={};mPendingScreenClassic=false;mPendingScreenScene=0;\n        // OS cursor follows the pointer through letterbox bands; presentation only.\n        const bool systemCursor=mPresentedScreenTransform.valid && IsMissionCursorInBand();\n',
+     '        mPresentedScreenTransform=presented ? mPendingScreenTransform : openfodder::ScreenTransform{};\n        mPresentedScreenClassic=presented && mPendingScreenClassic;\n        mPresentedScreenScene=presented ? mPendingScreenScene : 0;\n        mPendingScreenTransform={};mPendingScreenClassic=false;mPendingScreenScene=0;\n        // OS cursor follows the pointer through letterbox bands; presentation only.\n        const bool systemCursor=mPresentedScreenTransform.valid && IsMissionCursorInBand();\n'),
+    ('    input.alternate=g_Fodder->mStartParams->mMouseAlternative;\n    input.mouseLocked=g_Fodder->mParams->mMouseLocked;\n    input.scene=FittedInputScene();\n    input.nativeScene=g_Fodder->mPresentationScene;\n    return input;\n}\n\n',
+     '    input.alternate=g_Fodder->mStartParams->mMouseAlternative;\n    input.mouseLocked=g_Fodder->mParams->mMouseLocked;\n    input.scene=FittedInputScene();\n    return input;\n}\n\n'),
+    ('    mPendingScreenTransform = drawn && inputAllowed ? transform : openfodder::ScreenTransform{};\n    mPendingScreenScene = drawn && inputAllowed ? inputScene : 0;\n    mPendingScreenClassic = drawn && !transform.valid;\n    mPendingMissionScene = pInput ? pInput->window.nativeScene : g_Fodder->mPresentationScene;\n}\n\nvoid cWindow::RenderShrunk( cSurface* pImage ) {\n',
+     '    mPendingScreenTransform = drawn && inputAllowed ? transform : openfodder::ScreenTransform{};\n    mPendingScreenScene = drawn && inputAllowed ? inputScene : 0;\n    mPendingScreenClassic = drawn && !transform.valid;\n}\n\nvoid cWindow::RenderShrunk( cSurface* pImage ) {\n'),
+    ('\nvoid cWindow::InvalidateScreenTransform() {\n    std::lock_guard<std::mutex> lock(mScreenTransformMutex);\n    ++mScreenEpoch;mPresentedMissionInput.reset();\n    mPendingScreenTransform={};mPresentedScreenTransform={};\n    mPendingScreenClassic=false;mPresentedScreenClassic=false;\n    mPendingScreenScene=0;mPresentedScreenScene=0;\n}\n\nstd::shared_ptr<const openfodder::MissionVisualInput> cWindow::PresentedMissionInput() {\n    std::lock_guard<std::mutex> lock(mScreenTransformMutex);\n    return mPresentedMissionInput;\n}\n\nopenfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mappedX,int16& mappedY,\n        const std::shared_ptr<const openfodder::MissionVisualInput>& confirmed) {\n    using openfodder::ScreenMouseResult;\n#ifdef EMSCRIPTEN\n    return ScreenMouseResult::Classic; // Browser presentation lifecycle is a separate adapter.\n',
+     '\nvoid cWindow::InvalidateScreenTransform() {\n    std::lock_guard<std::mutex> lock(mScreenTransformMutex);\n    mPendingScreenTransform={};mPresentedScreenTransform={};\n    mPendingScreenClassic=false;mPresentedScreenClassic=false;\n    mPendingScreenScene=0;mPresentedScreenScene=0;\n}\n\nopenfodder::ScreenMouseResult cWindow::MapMissionMouse(int x,int y,int16& mappedX,int16& mappedY) {\n    using openfodder::ScreenMouseResult;\n#ifdef EMSCRIPTEN\n    return ScreenMouseResult::Classic; // Browser presentation lifecycle is a separate adapter.\n'),
+    ('        return ScreenMouseResult::Classic;\n    if(!g_Fodder->mWindow_Focus)return ScreenMouseResult::Blocked;\n    openfodder::ScreenTransform t;\n    const bool visual=openfodder::MissionVisualPresentationEnabled();\n    {\n        std::lock_guard<std::mutex> lock(mScreenTransformMutex);\n        if(visual) {\n            if(!confirmed || !mPresentedMissionInput ||\n               !confirmed->current(mScreenEpoch,FittedInputScene()) ||\n               (confirmed->inputScene==1 && confirmed->scene!=g_Fodder->mPresentationScene))return ScreenMouseResult::Blocked;\n            if(confirmed->classic)return ScreenMouseResult::Classic;\n            t=confirmed->screen;\n        } else {\n            if(mPresentedScreenClassic)return ScreenMouseResult::Classic;\n            if(mPresentedScreenScene!=FittedInputScene())return ScreenMouseResult::Blocked;\n            t=mPresentedScreenTransform;\n        }\n    }\n    // Unsupported renderer configuration retains classic input; an invalidated\n    // snapshot must not reuse the geometry of a previous window/scene.\n    if(!t.valid)return ScreenMouseResult::Blocked;\n    int ww=0,wh=0,pw=0,ph=0;\n    if(!visual && (!SDL_GetWindowSize(mWindow,&ww,&wh) || !SDL_GetRenderOutputSize(mRenderer,&pw,&ph) ||\n       ww!=t.windowW || wh!=t.windowH || pw!=t.outputW || ph!=t.outputH))\n        return ScreenMouseResult::Blocked;\n    openfodder::ScreenPoint canvas;\n    if(!t.WindowToCanvas({double(x),double(y)},canvas)) {\n',
+     '        return ScreenMouseResult::Classic;\n    if(!g_Fodder->mWindow_Focus)return ScreenMouseResult::Blocked;\n    openfodder::ScreenTransform t;\n    {\n        std::lock_guard<std::mutex> lock(mScreenTransformMutex);\n        if(mPresentedScreenClassic)return ScreenMouseResult::Classic;\n        if(mPresentedScreenScene!=FittedInputScene())return ScreenMouseResult::Blocked;\n        t=mPresentedScreenTransform;\n    }\n    // Unsupported renderer configuration retains classic input; an invalidated\n    // snapshot must not reuse the geometry of a previous window/scene.\n    if(!t.valid)return ScreenMouseResult::Blocked;\n    int ww=0,wh=0,pw=0,ph=0;\n    if(!SDL_GetWindowSize(mWindow,&ww,&wh) || !SDL_GetRenderOutputSize(mRenderer,&pw,&ph) ||\n       ww!=t.windowW || wh!=t.windowH || pw!=t.outputW || ph!=t.outputH)\n        return ScreenMouseResult::Blocked;\n    openfodder::ScreenPoint canvas;\n    if(!t.WindowToCanvas({double(x),double(y)},canvas)) {\n'),
+ ]
+
+def without_scr60_input(current):
+    from native_viewer_contract import without_native_viewer
+    current = without_native_viewer(current)
+    for reviewed, parent in REVIEWED_WINDOW_CHANGES:
+        assert current.count(reviewed) == 1, 'SCR60 input adapter changed; review real-method tests'
+        current = current.replace(reviewed, parent, 1)
+    return current
+
+
+def without_scr60_event_input(source):
+    from native_viewer_contract import without_native_viewer
+    source = without_native_viewer(source)
+    from scr60_hold_contract import without_scr60_hold_events
+    source=without_scr60_hold_events(source)
+    store = '        mMouse_EventMissionInput = pEvent.mMissionInput;\n'
+    if store not in source:
+        return source
+    assert source.count(store) == 5, 'SCR60 event metadata stores changed; review actual event tests'
+    for event in ('MouseLeftDown', 'MouseRightDown', 'MouseLeftUp', 'MouseRightUp', 'MouseMove'):
+        block = ('    case eEvent_' + event + ':\n'
+                 '        mMouse_EventLastPosition = pEvent.mPosition;\n' + store +
+                 '        mMouse_EventLastPositionRelative = pEvent.mPositionRelative;\n')
+        assert source.count(block) == 1, 'SCR60 event branch changed; review actual event tests'
+        source = source.replace(block, block.replace(store, ''), 1)
+    return source

@@ -1,0 +1,113 @@
+{
+  "status": "PASS exact artwork export; not yet integrated",
+  "frames": 4,
+  "assets": 8,
+  "shared_crop": [
+    463,
+    173,
+    1485,
+    751
+  ],
+  "approved_F0_master_unchanged": true,
+  "checks": [
+    {
+      "frame": 0,
+      "density": 8,
+      "sha256": "6d98e6bd060dd20623daf226d77245efc130a2a1b3adbc2da5f41645c5232e57",
+      "bbox": [
+        24,
+        2,
+        119,
+        48
+      ],
+      "alpha_area": 22.516
+    },
+    {
+      "frame": 0,
+      "density": 12,
+      "sha256": "6c240f5a4237bda76f705be312da18683b47d22be97f188ca47b53d830dc38fe",
+      "bbox": [
+        36,
+        3,
+        178,
+        72
+      ],
+      "alpha_area": 22.525
+    },
+    {
+      "frame": 1,
+      "density": 8,
+      "sha256": "45d350b01422e23e162b31b1e80ce0145d155705cf96edfb1a9ba640687f9c88",
+      "bbox": [
+        24,
+        0,
+        120,
+        48
+      ],
+      "alpha_area": 23.134
+    },
+    {
+      "frame": 1,
+      "density": 12,
+      "sha256": "37f9af16926d1ca6699a1fec75a9a463237cd61419cb1af9b90c02283abb94a4",
+      "bbox": [
+        36,
+        0,
+        180,
+        72
+      ],
+      "alpha_area": 23.15
+    },
+    {
+      "frame": 2,
+      "density": 8,
+      "sha256": "5457bee7233f3b43aa19a76e05dd876706c69fd84015a135a0226dc0e454369f",
+      "bbox": [
+        36,
+        2,
+        119,
+        44
+      ],
+      "alpha_area": 15.402
+    },
+    {
+      "frame": 2,
+      "density": 12,
+      "sha256": "a5d4a1562cc36532b238a17d38e96fde0adda4b8406a8c4ddba00d2b22c3710b",
+      "bbox": [
+        54,
+        3,
+        178,
+        65
+      ],
+      "alpha_area": 15.405
+    },
+    {
+      "frame": 3,
+      "density": 8,
+      "sha256": "ab3d8054c332430756a1c2c5d1f238778b61a040cc451848974feda380f47c47",
+      "bbox": [
+        41,
+        6,
+        114,
+        39
+      ],
+      "alpha_area": 7.526
+    },
+    {
+      "frame": 3,
+      "density": 12,
+      "sha256": "b1daeba4b90b2d98585a16e62a6746cf2056c0675a21ec034d9aced0429f42f8",
+      "bbox": [
+        61,
+        10,
+        171,
+        58
+      ],
+      "alpha_area": 7.532
+    }
+  ],
+  "source_runtime_unchanged": true,
+  "gameplay_acceptance": "PENDING Miguel",
+  "next": "Integrate complete four-frame V2 in a new private candidate"
+}

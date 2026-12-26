@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.CORPSE.D5",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 137,
+    "derivatives": 274
+  },
+  "poses": [
+    {
+      "sheet": 111,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-6f-f0/manifest.json"
+    },
+    {
+      "sheet": 111,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-6f-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-corpse-d5/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.CORPSE.D5.ALIAS \u2014 cuerpos2D/F0,F1 existentes; reutilizar maestros de6F/F0,F1 solo por SHA exacto y mantener contratos/recortes propios. Revisar y publicar antes de D6(70/F0,F1). Dentro del inventario autorizado; no activar da\u00f1o incompleto."
+}
