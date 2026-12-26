@@ -37,8 +37,11 @@ if($Protagonistas) {
     $out=Join-Path $repo 'build/art-viewport'
     $engine=Join-Path $out 'engine/native_probe.exe'
     $viewer=Join-Path $repo 'build/scroll-nuevo/Release/viewport_player_art.exe'
-    $manifest=Join-Path $devRoot 'private/cd32-h4-minimum-review-v1/candidate/12x/candidate-manifest.json'
-    if(!(Test-Path -LiteralPath $manifest -PathType Leaf)) { throw 'Falta el catalogo de protagonistas conservado de H4 minimo.' }
+    $manifest=Join-Path $repo 'build/art-viewport/candidate-31/12x/candidate-manifest.json'
+    if(!(Test-Path -LiteralPath $manifest -PathType Leaf)) { throw 'Falta el paquete cualificado de protagonistas.' }
+    if((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne '645145B72B5D715535C8ABAAB7742981DB9C5BE51CBE84F851D34E37FF79BF9D') {
+        throw 'El manifiesto de protagonistas no coincide con el candidato cualificado.'
+    }
 }
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
