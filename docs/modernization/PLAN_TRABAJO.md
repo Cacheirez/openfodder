@@ -1,6 +1,8 @@
 # Plan operativo — OpenFodder 3.1
 **ENEMIGOS.SDL3.M2P1: puerta de cobertura FAIL; integración detenida.** Rama `modernization/windows-foundation` · PR #1 borrador, sin fusionar. [Reglas](../../AGENTS.md) · [Alcance](ALCANCE_H0_H10.md).
 
+**Aceptación transversal · 27-12-2026.** [Matriz del manual original](ACEPTACION_MANUAL_ORIGINAL.md) obligatoria para producto. Pendiente de ejecución. En M2P1 revisar los casos aplicables de interfaz, marcha, combate y enemigos junto con las sombras. En SESION.CD32.1 incluir CA02 y SE05–06, distinguiendo rendición de derrota. Registrar las variantes probadas sin anticipar el cierre global de H9. Se mantienen los límites y el bloqueo de la tarea actual.
+
 ## Tarea autorizada · enemigos tipo 5 en M2P1
 Miguel autoriza comprobar cobertura y, solo si pasa, preparar candidato A/B con pruebas ocultas. Detenerse ante carencias, sin ampliar alcance ni abrir ventanas de juego. Primer resultado/punto de revisión: cobertura coherente del tipo 5; no sustituir solo marcha y alternar arbitrariamente el mismo actor. SESION.CD32.1 pendiente, sin iniciar.
 - Alcance: infantería enemiga normal tipo 5, arte vigente azul y sombras verificadas; protagonistas aceptados intactos. Otros tipos/terreno clásicos. A/B clásico completo frente al conjunto modernizado; fallback clásico íntegro. Sin arte nuevo, material descartado, firmas añadidas ni campaña adicional.

@@ -120,6 +120,8 @@ Para el piloto, cruzar tipos/SPT/recursos y estados de la fase seleccionada. El 
 
 ## H8. Extender el resultado a Cannon Fodder 1
 
+Cruzar la matriz H8.3 con los [casos del manual original](ACEPTACION_MANUAL_ORIGINAL.md) por misión, fase, objetivo y condiciones aplicables. Registrar huecos de ejecución aunque exista cobertura de recursos.
+
 - [x] **H8.1 — Asistente / Miguel:** edición/campaña principal confirmada: Cannon Fodder 1 CD32, con datos originales recibidos y comprobados privadamente. Esto no acredita cobertura ni replays de sus 72 fases. Mantener esos datos fuera de GitHub.
 - [ ] **H8.2 — Asistente:** generar un inventario real de recursos y variantes de esa edición: biomas, tropas, civiles, vehículos, edificios, armas, interfaz y pantallas auxiliares.
 - [ ] **H8.3 — Asistente:** crear una matriz de cobertura por conjunto de recursos, con estados pendiente/provisional/final y escenarios que los ejercitan. **Avance:** censo CD32 de 72 fases/24 misiones, 72 IDs SPT incluyendo Null, cinco conjuntos de entorno; manejadores localizados. [Censo](CD32_CENSO_SPRITES.md). **Avance 2.28:** [capacidades de vehículos](CD32_CAPACIDADES_VEHICULOS.md), grafo parcial dinámico y escenarios con recursos contrastados. **Pendiente:** otras familias, ejecución/captura de esos estados, tiles y variantes; no confundir presencia estática con prueba jugable.
@@ -139,6 +141,7 @@ Para el piloto, cruzar tipos/SPT/recursos y estados de la fase seleccionada. El 
 - [ ] **H9.4 — Asistente / Miguel:** medir rendimiento y memoria en el PC de Miguel a 720p/1080p/1440p/UHD y 4:3 representativos. Objetivo inicial 60 Hz hasta UHD sujeto a medición p95/p99; 120/144 Hz donde sea viable. Registrar GPU/DPI/calidad y corregir cuellos de botella demostrados.
 - [ ] **H9.5 — Asistente:** verificar persistencia de opciones, mensajes comprensibles y recuperación ante recurso faltante o inválido.
 - [ ] **H9.6 — Asistente / Miguel:** realizar una sesión de juego suficientemente larga para cubrir varias fases y transiciones; anotar duración y cobertura real.
+- [ ] **H9.7 — Asistente / Miguel:** cerrar la [aceptación funcional del manual original](ACEPTACION_MANUAL_ORIGINAL.md) en las 72 fases y todas las condiciones aplicables. Requisito para la aceptación global y entrega H10. Documentar diferencias de edición y decisiones explícitas. Ningún FAIL o PENDIENTE aplicable permite el cierre.
 
 **Aceptación:** no hay errores bloqueantes conocidos en el alcance acordado; las limitaciones menores quedan identificadas y aceptadas. La cobertura y los monitores probados se describen, sin prometer compatibilidad universal.
 
