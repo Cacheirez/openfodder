@@ -16,9 +16,19 @@ class NativeSceneRecorder {
     std::unique_ptr<NativeScenePlayerArt> playerArt;
     uint64_t playerFailures=0,playerDraws=0;
     bool playerUnavailable=false;
+    bool reportedInvalid=false;
     NativeSceneComposition reference;
     bool ready=false, verify=false;
     uint64_t serial=0, verified=0, failures=0, actors=0, shadows=0, orWrites=0;
+    void invalidate(const char* reason,size_t requested=0){
+        if(!reportedInvalid && frame->h.camera.active){
+            reportedInvalid=true;const auto& h=frame->h;
+            std::fprintf(stderr,"NATIVE_SCENE_INVALID: reason=%s serial=%llu requested=%zu canvas=%ux%u tiles=%u writes=%u/%zu wide_writes=%u actors=%u players=%u camera=%d,%d\n",
+                reason,(unsigned long long)h.serial,requested,h.width,h.height,h.tileCount,h.writeCount,
+                frame->writes.size(),wide?wide->h.writeCount:0,h.actorCount,wide?wide->h.playerCount:0,h.camera.x16,h.camera.y16);
+        }
+        frame->h.valid=0;ready=false;
+    }
 public:
     const void* target=nullptr;
     NativeSceneRecorder(const char* id):feed(id,false) {
@@ -57,14 +67,14 @@ public:
     void terrain(const TerrainDraw& draw,const std::vector<uint8_t>& map) {
         auto& h=frame->h;
         if(draw.format!=TerrainFormat::Amiga || !draw.base || draw.base->size()>frame->atlas.size() ||
-           map.size()/2>frame->map.size() || map.size()<size_t(h.mapWidth)*h.mapHeight*2 || draw.tiles.size()>frame->tiles.size()) {h.valid=0;return;}
+           map.size()/2>frame->map.size() || map.size()<size_t(h.mapWidth)*h.mapHeight*2 || draw.tiles.size()>frame->tiles.size()) {invalidate("terrain_extent");return;}
         h.atlasBytes=uint32_t(draw.base->size());h.tileCount=uint32_t(draw.tiles.size());
         h.mapEntries=uint32_t(map.size()/2);
         std::copy(draw.base->begin(),draw.base->end(),frame->atlas.begin());
         for(size_t i=0;i<h.mapEntries;++i)frame->map[i]=uint16_t(map[i*2])|(uint16_t(map[i*2+1])<<8);
         bool anchor=false;
         for(size_t i=0;i<draw.tiles.size();++i) {
-            const auto& t=draw.tiles[i];if(t.mapByteOffset<0 || t.mapByteOffset>UINT32_MAX){h.valid=0;return;}
+            const auto& t=draw.tiles[i];if(t.mapByteOffset<0 || t.mapByteOffset>UINT32_MAX){invalidate("terrain_offset");return;}
             frame->tiles[i]={uint32_t(t.mapByteOffset),t.id,uint16_t(t.x),uint16_t(t.y),t.startX,t.startY,0};
             // Anchor inside the visible world, beyond the native left/top
             // overscan. At the left map edge, an earlier full tile can be the
@@ -76,7 +86,7 @@ public:
                 h.mapBaseY=h.originY+int32_t(t.y)-(tile/int32_t(h.mapWidth))*16;anchor=true;
             }
         }
-        ready=anchor && ValidNativeScene(h);if(!ready)h.valid=0;
+        ready=anchor && ValidNativeScene(h);if(!ready)invalidate(anchor?"terrain_header":"terrain_anchor");
         // A smaller map cannot cover the wide world/UI without invention.
         // Keep its complete native channel; the pilot viewer rejects it and
         // the existing loss-of-viewer path restores the classical window.
@@ -90,13 +100,13 @@ public:
     void pixels(const IndexedProducerDraw& draw,const void* surface,bool includeWide=true) {
         if(!ready || surface!=target)return;
         auto& h=frame->h;
-        if(draw.writes.size()>frame->writes.size()-h.writeCount){h.valid=0;ready=false;return;}
+        if(draw.writes.size()>frame->writes.size()-h.writeCount){invalidate("native_write_budget",draw.writes.size());return;}
         for(const auto& w:draw.writes) {
-            if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){h.valid=0;ready=false;return;}
+            if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){invalidate("native_write_bounds",size_t(w.offset));return;}
             frame->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};orWrites+=w.bitwiseOr;
             if(wideActive && includeWide){
                 const auto offset=uint32_t((size_t(w.offset)/h.width+NativeSceneWideOffsetY)*NativeSceneWideWidth+size_t(w.offset)%h.width+64);
-                if(wide->h.writeCount==wide->writes.size()){h.valid=0;ready=false;return;}
+                if(wide->h.writeCount==wide->writes.size()){invalidate("wide_write_budget");return;}
                 wide->writes[wide->h.writeCount++]={offset,w.value,uint8_t(w.bitwiseOr?1:0),0};
             }
         }
@@ -154,9 +164,9 @@ public:
         }
         NativeScenePlayer player;const bool replace=playerArt && playerArt->qualify(prepared,input,draw,h,player);
         player.begin=h.writeCount;
-        if(capture.writes.size()>wide->writes.size()-h.writeCount){frame->h.valid=0;ready=false;return;}
+        if(capture.writes.size()>wide->writes.size()-h.writeCount){invalidate("wide_sprite_budget",capture.writes.size());return;}
         for(const auto& w:capture.writes){
-            if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){frame->h.valid=0;ready=false;return;}
+            if(w.offset<0 || size_t(w.offset)>=size_t(h.width)*h.height){invalidate("wide_sprite_bounds",size_t(w.offset));return;}
             wide->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};
         }
         if(replace){
@@ -164,27 +174,27 @@ public:
             if(h.playerCount && player.scene!=wide->players[0].scene)throw std::invalid_argument("player art mixed semantic scenes");
             player.end=h.writeCount;wide->players[h.playerCount++]=player;++playerDraws;
         }
-        }catch(const std::bad_alloc&){frame->h.valid=0;ready=false;}
+        }catch(const std::bad_alloc&){invalidate("wide_allocation");}
         catch(const std::exception& e){if(!playerFailures)std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());
-            ++playerFailures;frame->h.valid=0;ready=false;}
+            ++playerFailures;invalidate("soldier_qualification");}
     }
     void sprite(const SpriteDrawState& draw,const SpriteRasterLayout& layout,const void* surface) {
         if(!ready || surface!=target)return;
         try{pixels(CaptureSprite8Producer(draw,layout,frame->h.width),surface,false);}
-        catch(const std::bad_alloc&){frame->h.valid=0;ready=false;}
+        catch(const std::bad_alloc&){invalidate("native_allocation");}
     }
     void operation(uint8_t kind,uint8_t color,const void* surface) {
         if(!ready || target!=surface)return;
-        auto& h=frame->h;if(h.writeCount==frame->writes.size()){h.valid=0;ready=false;return;}
+        auto& h=frame->h;if(h.writeCount==frame->writes.size()){invalidate("native_operation_budget");return;}
         frame->writes[h.writeCount++]={0,color,kind,0};
         if(wideActive){
-            if(wide->h.writeCount==wide->writes.size()){h.valid=0;ready=false;return;}
+            if(wide->h.writeCount==wide->writes.size()){invalidate("wide_operation_budget");return;}
             wide->writes[wide->h.writeCount++]={0,color,kind,0};
         }
     }
     void actor(NativeSceneActor actor) {
         if(!ready)return;
-        auto& h=frame->h;if(h.actorCount==frame->actors.size()){h.valid=0;ready=false;return;}
+        auto& h=frame->h;if(h.actorCount==frame->actors.size()){invalidate("actor_budget");return;}
         actor.order=h.writeCount;frame->actors[h.actorCount++]=actor;
         ++actors;shadows+=actor.type==3 || actor.type==22 || actor.type==35;
     }

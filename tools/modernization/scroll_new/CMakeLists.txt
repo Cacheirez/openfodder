@@ -44,3 +44,8 @@ endif()
 
 add_executable(test_cd32_enemy5_pilot ../test_cd32_enemy5_pilot.cpp)
 target_compile_features(test_cd32_enemy5_pilot PRIVATE cxx_std_17)
+if(WIN32)
+    add_executable(test_native_scene_failure test_native_scene_failure.cpp)
+    target_compile_features(test_native_scene_failure PRIVATE cxx_std_17)
+    add_test(NAME native_scene_failure COMMAND test_native_scene_failure)
+endif()

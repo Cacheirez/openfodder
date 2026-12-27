@@ -46,8 +46,8 @@ if($Protagonistas) {
     }
     if($Enemigos) {
         $out=Join-Path $repo 'build/enemy5-viewport'
-        $engine=Join-Path $out 'engine/native_probe.exe'
-        $viewer=Join-Path $out 'viewer/Release/viewport_player_art.exe'
+        $engine=Join-Path $out 'diagnostic-quiet/engine/native_probe.exe'
+        $viewer=Join-Path $out 'diagnostic-quiet/viewer/viewport_player_art.exe'
         $manifest=Join-Path $out 'candidate/12x/candidate-manifest.json'
         if(!(Test-Path -LiteralPath $manifest -PathType Leaf) -or (Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne '6816C4913AF023BD5AEA8DD3E81EC022DF94D48C38E5F0B630EA0F4BE197D933') {
             throw 'Falta el manifiesto cualificado de enemigos tipo 5 o no coincide.'

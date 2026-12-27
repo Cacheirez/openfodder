@@ -289,7 +289,11 @@ int main(int argc, char** argv) {
                 const auto& h=scene->header();
                 const uint32_t sceneIdNow=batch.count?batch.samples[batch.count-1].scene:0;
                 if(!h.valid || !play->valid()){
-                    if(fitShown || (h.serial && h.camera.active))throw "La escena panoramica no es valida; recuperar el modo clasico.";
+                    if(fitShown || (h.serial && h.camera.active)){
+                        std::fprintf(stderr,"VIEWPORT_INVALID: scene_valid=%u play_valid=%u ui=%u active=%u serial=%llu camera_scene=%u canvas=%ux%u writes=%u players=%u\n",
+                            h.valid,unsigned(play->valid()),unsigned(play->fullUI()),h.camera.active,(unsigned long long)h.serial,h.camera.scene,h.width,h.height,h.writeCount,h.playerCount);
+                        throw "La escena panoramica no es valida; recuperar el modo clasico.";
+                    }
                     ++fitWaitingFrames;
                 }else{
                     if(AlignViewportFitCamera(h,play->fullUI(),x,y)){++fitCameraResync;eligible=begin+500000000ULL;presented=0;}
