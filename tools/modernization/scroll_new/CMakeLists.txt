@@ -41,3 +41,6 @@ if(WIN32)
             $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:test_native_scene_sdl>)
     add_test(NAME native_scene_gpu COMMAND test_native_scene_sdl)
 endif()
+
+add_executable(test_cd32_enemy5_pilot ../test_cd32_enemy5_pilot.cpp)
+target_compile_features(test_cd32_enemy5_pilot PRIVATE cxx_std_17)

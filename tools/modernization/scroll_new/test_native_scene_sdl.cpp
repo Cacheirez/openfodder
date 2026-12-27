@@ -13,12 +13,44 @@ int main(int argc,char** argv){
     int result=0;
     try{
         using namespace openfodder;
-        if(argc==2){
+        if(argc==5 && std::string(argv[3])=="--live"){
+            // Observe an already created IPC channel. Both renderings use the
+            // same retained frame; never send input, quit or expose a window.
+            NativeSceneSDL hd(renderer,argv[4],true,true,true,argv[1],true);
+            auto* target=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,576,492);
+            if(!target)throw "Live GPU target";
+            uint64_t serial=0;unsigned pairs=0;bool different=false;
+            const auto deadline=SDL_GetTicks()+14000;
+            while(SDL_GetTicks()<deadline){
+                const bool ready=hd.consume();const auto& h=hd.header();
+                if(ready && h.camera.active && h.serial!=serial){
+                    serial=h.serial;
+                    if(!SDL_SetRenderTarget(renderer,target) || !hd.draw(h.originX,h.originY,1,h.camera.scene))throw "Live HD draw";
+                    auto* b=SDL_RenderReadPixels(renderer,nullptr);
+                    hd.togglePlayers();
+                    if(!hd.draw(h.originX,h.originY,1,h.camera.scene))throw "Live classic draw";
+                    auto* a=SDL_RenderReadPixels(renderer,nullptr);hd.togglePlayers();
+                    auto* aa=a?SDL_ConvertSurface(a,SDL_PIXELFORMAT_ARGB8888):nullptr;
+                    auto* bb=b?SDL_ConvertSurface(b,SDL_PIXELFORMAT_ARGB8888):nullptr;
+                    SDL_DestroySurface(a);SDL_DestroySurface(b);
+                    if(!aa || !bb)throw "Live A/B readback";
+                    for(int y=0;y<aa->h;++y)different|=std::memcmp(static_cast<const uint8_t*>(aa->pixels)+y*aa->pitch,
+                        static_cast<const uint8_t*>(bb->pixels)+y*bb->pitch,size_t(aa->w)*4)!=0;
+                    SDL_DestroySurface(aa);SDL_DestroySurface(bb);++pairs;
+                    if(!SDL_SetRenderTarget(renderer,nullptr))throw "Live target reset";
+                }
+                SDL_Delay(4);
+            }
+            SDL_DestroyTexture(target);hd.report();
+            if(pairs<50 || !different || hd.rejected || !hd.verifiedPixels)throw "Live A/B coverage";
+            std::printf("PASS live hidden M2P1 GPU: %u same-frame A/B pairs, distinct HD, native pixel oracle, no rejected scenes\n",pairs);
+        }else if(argc==2 || argc==3){
+            const bool enemy=argc==3;const int actor=enemy?5:0,firstSheet=enemy?0x42:0;
             const auto id="player_gpu_"+std::to_string(GetCurrentProcessId());
-            NativeSceneSDL hd(renderer,id.c_str(),false,false,true,argv[1]);NativeSceneFeed writer(id.c_str(),false);
-            NativeScenePlayerArt art(argv[1]);const auto& a=art.asset(0,0);
+            NativeSceneSDL hd(renderer,id.c_str(),false,false,true,argv[1],enemy);NativeSceneFeed writer(id.c_str(),false);
+            NativeScenePlayerArt art(argv[1],enemy);const auto& a=art.asset(firstSheet,0,actor);
             for(int direction=0;direction<8;++direction)for(int frameIndex=0;frameIndex<3;++frameIndex)
-                if(!art.asset(direction,frameIndex).groundShadow.pixels)throw "Accepted walking body lost its linked shadow";
+                if(!art.asset(firstSheet+direction,frameIndex,actor).groundShadow.pixels)throw "Accepted walking body lost its linked shadow";
             std::unique_ptr<NativeSceneFrame> f(new NativeSceneFrame);auto& h=f->h;
             h.valid=1;h.width=128;h.height=64;h.mapWidth=8;h.mapHeight=4;h.mapEntries=32;h.atlasBytes=128;
             h.camera.active=1;h.camera.scene=1;h.camera.width=64;h.camera.height=32;h.playerArt=1;
@@ -26,7 +58,7 @@ int main(int argc,char** argv){
             for(unsigned y=0;y<16;++y){f->atlas[y*2]=255;f->atlas[y*2+1]=255;}
             for(unsigned y=0;y<4;++y)for(unsigned x=0;x<8;++x){unsigned i=y*8+x;f->tiles[h.tileCount++]={i*2,0,uint16_t(x*16),uint16_t(y*16),0,0,0};}
             for(unsigned x=33;x<37;++x)f->writes[h.writeCount++]={36*128+x,2,0,0}; // Native shadow stays in its own turn.
-            auto& p=f->players[h.playerCount++];p.begin=h.writeCount;p.generation=1;p.scene=1;p.x=30;p.y=20;p.width=16;p.height=14;
+            auto& p=f->players[h.playerCount++];p.type=int16_t(actor);p.sheet=int16_t(firstSheet);p.begin=h.writeCount;p.generation=1;p.scene=1;p.x=30;p.y=20;p.width=16;p.height=14;
             for(unsigned y=20;y<34;++y)for(unsigned x=30;x<46;++x)f->writes[h.writeCount++]={y*128+x,2,0,0};
             p.end=h.writeCount;
             for(unsigned x=30;x<46;++x){

@@ -6,11 +6,13 @@ param(
     [switch] $Panoramico,
     [switch] $EncuadreCompleto,
     [switch] $Protagonistas,
+    [switch] $Enemigos,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
 )
 $ErrorActionPreference = 'Stop'
+if($Enemigos) { $Protagonistas=$true }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $out = Join-Path $repo 'build/scroll-camera'
 $viewer = Join-Path $repo 'build/scroll-nuevo/Release/scroll_camera.exe'
@@ -42,6 +44,15 @@ if($Protagonistas) {
     if((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne '645145B72B5D715535C8ABAAB7742981DB9C5BE51CBE84F851D34E37FF79BF9D') {
         throw 'El manifiesto de protagonistas no coincide con el candidato cualificado.'
     }
+    if($Enemigos) {
+        $out=Join-Path $repo 'build/enemy5-viewport'
+        $engine=Join-Path $out 'engine/native_probe.exe'
+        $viewer=Join-Path $out 'viewer/Release/viewport_player_art.exe'
+        $manifest=Join-Path $out 'candidate/12x/candidate-manifest.json'
+        if(!(Test-Path -LiteralPath $manifest -PathType Leaf) -or (Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne '6816C4913AF023BD5AEA8DD3E81EC022DF94D48C38E5F0B630EA0F4BE197D933') {
+            throw 'Falta el manifiesto cualificado de enemigos tipo 5 o no coincide.'
+        }
+    }
 }
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
@@ -66,6 +77,7 @@ try {
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if($Protagonistas) { $argsViewer+=@('--player-art',('"'+$manifest+'"')) }
+    if($Enemigos) { $argsViewer+='--enemy-type5' }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -81,6 +93,7 @@ try {
     $env:OPENFODDER_CAMERA_FEED = $id
     if($EncuadreCompleto) { $env:OPENFODDER_SCENE_WIDE='1' }
     if($Protagonistas) { $env:OPENFODDER_SCENE_PLAYER_ART=$manifest }
+    if($Enemigos) { $env:OPENFODDER_SCENE_ENEMY5_ART='1' }
     if($Jugar) { $env:OPENFODDER_PLAY_FEED=$id }
     if($Escena) {
         $env:OPENFODDER_SCENE_FEED=$id

@@ -100,6 +100,7 @@ int main(int argc, char** argv) {
     const char* cameraId = nullptr;
     const char* sceneId = nullptr;
     const char* playerArt = nullptr;
+    bool enemyType5=false;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -117,6 +118,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--camera-feed") && i + 1 < argc) cameraId = argv[++i];
         else if (!std::strcmp(argv[i], "--scene-feed") && i + 1 < argc) sceneId = argv[++i];
         else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
+        else if (!std::strcmp(argv[i], "--enemy-type5")) enemyType5=true;
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else if (!std::strcmp(argv[i], "--wide-preview")) observerPreview = true;
@@ -127,6 +129,7 @@ int main(int argc, char** argv) {
     if (width < 640 || height < 450 || width > 7680 || height > 4320 || seconds < 0) return 2;
     if((observerPreview || widePlay) && (!cameraId || !sceneId || !playId))return 2;
     if(playerArt && !fitViewport)return 2;
+    if(enemyType5 && !playerArt)return 2;
     if(observerPreview && widePlay)return 2;
     SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
     int result = 0;
@@ -148,8 +151,8 @@ int main(int argc, char** argv) {
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
-        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay,playerArt));
-        if(playerArt)SDL_SetWindowTitle(window,"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
+        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay,playerArt,enemyType5));
+        if(playerArt)SDL_SetWindowTitle(window,enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
         std::unique_ptr<NativePlaySDL> play;
         if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
@@ -193,7 +196,7 @@ int main(int argc, char** argv) {
                     if (key == SDL_SCANCODE_TAB && observerPreview) {wide=!wide;transition=true;}
                     if (key == SDL_SCANCODE_TAB && playerArt && scene) {
                         const bool hd=scene->togglePlayers();
-                        SDL_SetWindowTitle(window,hd?"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - A clasico - TAB A/B");
+                        SDL_SetWindowTitle(window,hd?(enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B"):"OpenFodder - ARTE.SDL3.M2P1 - A clasico - TAB A/B");
                         std::printf("PLAYER_AB: %s\n",hd?"B-HD":"A-clasico");transition=true;
                     }
                     if (key == SDL_SCANCODE_Q && (event.key.mod & SDL_KMOD_CTRL))running=false;

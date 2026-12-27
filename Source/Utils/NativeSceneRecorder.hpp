@@ -27,7 +27,8 @@ public:
         if(frame && w && std::string(w)=="1")try{wide.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
         const char* v=std::getenv("OPENFODDER_SCENE_VERIFY"); verify=v && std::string(v)=="1";
         if(const char* art=std::getenv("OPENFODDER_SCENE_PLAYER_ART"))try{
-            playerArt.reset(new NativeScenePlayerArt(art));
+            const char* enemy=std::getenv("OPENFODDER_SCENE_ENEMY5_ART");
+            playerArt.reset(new NativeScenePlayerArt(art,enemy && std::string(enemy)=="1"));
         }catch(const std::exception& e){playerUnavailable=true;std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());}
     }
     ~NativeSceneRecorder() {
@@ -120,10 +121,16 @@ public:
         s.direction=sprite.mDirection;s.personType=sprite.mPersonType;s.inVehicle=sprite.mInVehicle;
         s.geometry=prepared.presentationGeometry;s.geometry.source=nullptr;
         if(const auto* row=FindCF1PlayerNativeSlot(1,s.type,sheet,frameIndex))s.segment=uint16_t(row->segment);
+        if(playerArt->hasEnemies() && s.type==5)
+            if(const auto* row=FindCF1EnemyNativeSlot(1,s.type,sheet,frameIndex))s.segment=uint16_t(row->segment);
         if(s.type==22)for(size_t ownerSlot=0;ownerSlot<sprites.size();++ownerSlot){
             const auto& owner=sprites[ownerSlot];if(&owner!=sprite.mOwnerSprite)continue;
-            if(ownerSlot!=slot && sprite.mCurrentVehicle==&owner && owner.mPresentationGeneration && sprite.mAIAggression==0 && owner.mPersonType==0){
-                auto& n=value.nativeAmiga8;n.role=3;n.ownerSlot=ownerSlot;n.ownerGeneration=owner.mPresentationGeneration;n.scene=scene;
+            const bool allied=sprite.mAIAggression==0 && owner.mPersonType==0;
+            // The native shadow retains its owner's type at creation, even
+            // if a later destruction in this tick changes the owner's type.
+            const bool enemy=playerArt->hasEnemies() && sprite.mAIAggression==5 && owner.mPersonType>=0 && !s.geometry.height;
+            if(ownerSlot!=slot && sprite.mCurrentVehicle==&owner && owner.mPresentationGeneration && (allied || enemy)){
+                auto& n=value.nativeAmiga8;n.role=enemy?4:3;n.ownerSlot=ownerSlot;n.ownerGeneration=owner.mPresentationGeneration;n.scene=scene;
             }
             break;
         }
@@ -140,7 +147,7 @@ public:
         if(!draw.visible)return;
         const auto capture=CaptureSprite8Producer(draw,layout,NativeSceneWideWidth);
         auto& h=wide->h;
-        if(playerArt && prepared.soldier.type==22 && prepared.nativeAmiga8.role==3){
+        if(playerArt && prepared.soldier.type==22 && (prepared.nativeAmiga8.role==3 || prepared.nativeAmiga8.role==4)){
             if(h.ownedShadowCount==wide->ownedShadows.size())throw std::length_error("player native shadow budget");
             const auto& n=prepared.nativeAmiga8;auto& owner=wide->ownedShadows[h.ownedShadowCount++];
             owner.slot=uint32_t(n.ownerSlot);owner.generation=n.ownerGeneration;owner.scene=n.scene;

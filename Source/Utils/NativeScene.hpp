@@ -24,6 +24,7 @@ struct NativeScenePlayer {
     int16_t sheet=0,frame=0,x=0,y=0,sourceX=0,sourceY=0,width=0,height=0;
     int16_t originX=0,originY=0,clipX=0,clipY=0;
     uint32_t drawShadow=0;
+    int16_t type=0; // 0 accepted protagonists, 5 opt-in ordinary enemies.
 };
 struct NativeSceneOwnedShadow {uint32_t slot=0;uint64_t generation=0,scene=0;};
 struct NativeSceneHeader {
