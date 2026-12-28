@@ -76,25 +76,27 @@ inline void TestNativeBloodSDL(SDL_Renderer* renderer,const char* manifest,const
         const unsigned mw=wide?46:19,mh=wide?36:15;std::vector<uint8_t> map(84+mw*mh*2),pixels(352*364);
         auto tiles=std::make_shared<const std::vector<uint8_t>>(128,0);const auto terrain=PrepareTerrain(map,88-int64_t(mw)*2,mw,16,21,0,0,TerrainFormat::Amiga,tiles);
         auto packet=std::make_unique<NativeSceneFrame>();int surface=0;
-        for(int direction=0;direction<2;++direction)for(int frame=0;frame<4;++frame){
+        for(int direction=0;direction<2;++direction)for(int frame=0;frame<4;++frame)for(bool bottom:{false,true}){
+            if(bottom && !wide)continue;
             PreparedSpriteDraw p;auto& state=p.soldier;auto& g=p.presentationGeometry;auto& r=p.resource;
             state.valid=true;state.scene=1;state.slot=4;state.generation=3;state.type=23;state.sheet=150;state.frame=int16_t(frame);state.segment=1;
             for(unsigned tick=0;tick<256;++tick){state.blood=blood_direction::create({uint16_t(tick),1,4,30,30});if(int(state.blood.direction)==direction)break;}
-            g.format=SpriteDrawFormat::Amiga8;g.columns=2;g.rows=6;g.viewWidth=320;g.viewHeight=333;g.xBias=64;g.spriteX=30;g.spriteY=100;g.height=7;
+            g.format=SpriteDrawFormat::Amiga8;g.columns=2;g.rows=6;g.viewWidth=320;g.viewHeight=333;g.xBias=64;g.spriteX=30;g.spriteY=bottom?420:100;g.height=7;
             r.bytes=bank;r.offset=2272+frame*2;r.layout={SpriteDrawFormat::Amiga8,320,337,4};r.generation=1;
             p.draw=PrepareSpriteDraw(g);auto draw=p.draw;draw.source=r.source();
-            const auto writes=CaptureSprite8Producer(draw,r.layout,352);
+            const auto writes=draw.visible?CaptureSprite8Producer(draw,r.layout,352):IndexedProducerDraw{};
             recorder.begin(camera,&surface,352,364,mw,mh,16,0,h.palette.data());recorder.terrain(terrain,map);
             RasterizeTerrain(terrain,pixels.data(),352,pixels.size());
-            recorder.wideSprite(p,&surface);recorder.sprite(draw,r.layout,&surface);
+            recorder.wideSprite(p,&surface);if(draw.visible)recorder.sprite(draw,r.layout,&surface);
             for(const auto& w:writes.writes){auto& index=pixels[size_t(w.offset)];index=w.bitwiseOr?uint8_t(index|w.value):w.value;}
             recorder.end(pixels.data(),pixels.size());
             if(!receiver.transfer(*packet,false) || !packet->h.valid || packet->h.version!=(wide?3u:2u) || packet->h.playerCount!=1 ||
                packet->players[0].type!=23 || packet->players[0].frame!=frame || packet->players[0].variant!=direction)
                 throw "Blood native/wide producer or qualification coverage";
+            if(bottom && packet->players[0].y+packet->players[0].height!=int(packet->h.height))throw "Last valid canvas row not exercised";
             NativeSceneComposition native;NativeSceneLayers ordered;if(!native.compose(*packet))throw "Blood captured native composition";
             ordered.compose(*packet,native.indices);if(ordered.items.empty())throw "Blood captured command order";++captured;
-            if(direction==1 && frame==3){
+            if(direction==1 && frame==3 && !bottom){
                 state.blood.valid=false;
                 recorder.begin(camera,&surface,352,364,mw,mh,16,0,h.palette.data());recorder.terrain(terrain,map);
                 recorder.wideSprite(p,&surface);recorder.end(pixels.data(),pixels.size());
@@ -104,7 +106,7 @@ inline void TestNativeBloodSDL(SDL_Renderer* renderer,const char* manifest,const
         }
     }
     _putenv_s("OPENFODDER_SCENE_WIDE","");_putenv_s("OPENFODDER_SCENE_VERIFY","");_putenv_s("OPENFODDER_SCENE_PLAYER_ART","");_putenv_s("OPENFODDER_SCENE_ENEMY5_ART","");_putenv_s("OPENFODDER_SCENE_BLOOD_ART","");
-    std::printf("PASS blood capture: %u native/compact and wide frame/direction packets, source oracle, ordered composition and invalid-birth fallback unchanged\n",captured);
+    std::printf("PASS blood capture: %u native/compact and wide packets including last canvas row, source oracle, ordered composition and invalid-birth fallback unchanged\n",captured);
     SDL_DestroyTexture(target);gpu.report();
     if(cases<48 || !changed || !occlusion || !negative || gpu.rejected)throw "Blood GPU coverage";
     std::printf("PASS blood scene: %u A/B pairs, 8 frame/direction bindings, %u changed pixels, %u native zero/OR occlusions, %u negative-paint-origin cases, Save/Restore and missing-birth rejection\n",cases,changed,occlusion,negative);

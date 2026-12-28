@@ -63,7 +63,7 @@ if($Sesion) {
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
 if($Original) {
-    $out=Join-Path $repo 'build/cd32-original-blood'
+    $out=Join-Path $repo 'build/cd32-original-bounds'
     $engine=Join-Path $out 'engine/native_probe.exe'
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }

@@ -172,7 +172,9 @@ public:
         if(prepared.resource)input.source=prepared.resource.source();
         input.xBias+=64;input.viewWidth=int16_t(NativeSceneWideWidth-32);
         input.mapY=int16_t(int(input.mapY)-int(NativeSceneWideOffsetY));
-        input.viewHeight=int16_t(int(input.viewHeight)+2*int(NativeSceneWideOffsetY));
+        // ClipBottom uses an inclusive last row (viewHeight + 31), while
+        // the retained canvas height is a count. Never admit row height.
+        input.viewHeight=int16_t(std::min<int>(int(input.viewHeight)+2*int(NativeSceneWideOffsetY),int(wide->h.height)-32));
         const auto draw=PrepareSpriteDraw(input);
         if(!draw.visible)return;
         const auto capture=CaptureSprite8Producer(draw,layout,NativeSceneWideWidth);
@@ -195,8 +197,11 @@ public:
             player.end=h.writeCount;wide->players[h.playerCount++]=player;++playerDraws;
         }
         }catch(const std::bad_alloc&){invalidate("wide_allocation");}
-        catch(const std::exception& e){if(!playerFailures)std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());
-            ++playerFailures;invalidate("soldier_qualification");}
+        catch(const std::exception& e){if(!playerFailures){
+            const auto& g=prepared.presentationGeometry;const auto& s=prepared.soldier;
+            std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s type=%d sheet=%02x frame=%d slot=%zu xy=%d,%d height=%d map=%d,%d bias=%d rows=%d skip=%d view=%d,%d source=%zu available=%zu layout=%u,%u\n",
+                e.what(),int(s.type),unsigned(uint16_t(s.sheet)),int(s.frame),size_t(s.slot),int(g.spriteX),int(g.spriteY),int(g.height),int(g.mapX),int(g.mapY),int(g.xBias),int(g.rows),int(g.rowsToSkip),int(g.viewWidth),int(g.viewHeight),prepared.resource.offset,prepared.resource.available(),unsigned(prepared.resource.layout.width),unsigned(prepared.resource.layout.height));
+            }++playerFailures;invalidate("soldier_qualification");}
     }
     void sprite(const SpriteDrawState& draw,const SpriteRasterLayout& layout,const void* surface) {
         if(!ready || surface!=target)return;
