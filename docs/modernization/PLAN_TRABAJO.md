@@ -3,7 +3,10 @@
 
 **Aceptación transversal.** [Manual CD32](ACEPTACION_MANUAL_ORIGINAL.md) obligatorio, prevalece sobre disquetes; verificar controles Windows e ID aplicables sin ampliar tarea. SESION.CD32.1 incluirá CA02/SE05–06; no anticipar H9.
 
-## Tarea única autorizada · SESION.CD32.1
+## Preparación artística previa al siguiente hito · 28-12-2026
+[Plan artístico CD32 e índice de las 72 fases](PLAN_ARTISTICO_CD32.md) preparado sobre el 16:9 cerrado. Prioridad propuesta para revisión de producto antes de producir en serie: suelo variado de M2P1 con los soldados aceptados y después vegetación y objetos por familia. Quedan por localizar las teselas, estados dinámicos y variantes efectivas en datos privados. Sin generación ni integración de arte autorizada por este inventario.
+
+## SESION.CD32.1 · en espera del recorrido de Miguel
 Miguel autoriza avanzar pendientes hasta requerir validación de producto. Retomar [encargo existente](https://github.com/Cacheirez/openfodder/blob/a0e14c79/docs/modernization/PLAN_TRABAJO.md), sin más arte ni campaña global. Candidato separado; pilotos aceptados recuperables.
 - Pareja comprobada en campaña/datos CD32: M2P1→M2P2, mapas `mapm2`/`mapm3`, junbase compartido, 46×36 y 46×34 teselas (lector original, cabecera 0x54). Primer resultado: completar fase por flujo normal y recuperar control siguiente sin relanzar; derrota/rendición y reintento separados (CA02/SE05–06).
 - Presupuesto: dos iteraciones cambio/comprobación hasta primera demostración, incluidos auxiliares; no fabricar victoria, modificar partidas/datos, simulación o referencias. Revisar salida por cambio de escena, entradas obsoletas, recursos por mapa y procesos. Pruebas ocultas primero; recorrido real requiere Miguel, sin abrir ventanas automáticamente.

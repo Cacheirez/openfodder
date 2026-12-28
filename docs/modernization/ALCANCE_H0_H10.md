@@ -91,6 +91,8 @@ Para el piloto, cruzar tipos/SPT/recursos y estados de la fase seleccionada. El 
 
 ## H6. Dirección artística y cadena de recursos
 
+[Plan artístico CD32 y cobertura inicial por fase](PLAN_ARTISTICO_CD32.md) para H6–H8. El índice de tipos y entornos orienta H8.3. La cobertura dinámica y la aceptación visual se verifican por separado.
+
 - [ ] **H6.1 — Asistente:** conservar las muestras comparables del mismo soldado y fragmento de escenario, claramente identificadas como conceptos. **Parcial:** [tres direcciones A01/B01/C01 presentadas](H6_1_COMPARATIVA_ABC.md), con pose/escenario similares. Detalle, posición e integración de C01 aceptados en el HTML; falta comprobar el nuevo lote animado y su escena. Las láminas no son recursos integrados; C sí está aprobada como dirección y tiene una pose experimental aparte.
 - [x] **H6.2 — Miguel:** dirección elegida: **C — Pintado moderado**, por su toque Nintendo. A descartado; B no elegido. La aprobación del estilo no equivale a aceptar el recurso integrado.
 - [ ] **H6.3 — Asistente:** definir resolución de recursos, paleta, proporciones, contornos, sombras y nivel de detalle. Evaluar 2×/4× y densidades mayores cuando lo requiera UHD, sin multiplicar el tamaño lógico. Conservar maestros HD y derivar variantes automáticamente; fijar densidad tras probar 720p/1080p/1440p/4K con terreno y sprites juntos.
