@@ -7,11 +7,13 @@ param(
     [switch] $EncuadreCompleto,
     [switch] $Protagonistas,
     [switch] $Enemigos,
+    [switch] $Sesion,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
 )
 $ErrorActionPreference = 'Stop'
+if($Sesion) { $Enemigos=$true }
 if($Enemigos) { $Protagonistas=$true }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $out = Join-Path $repo 'build/scroll-camera'
@@ -54,6 +56,10 @@ if($Protagonistas) {
         }
     }
 }
+if($Sesion) {
+    $out=Join-Path $repo 'build/session-cd32'
+    $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
+}
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
 }
@@ -77,7 +83,7 @@ try {
     if($VerificarEscena) { $argsViewer+='--verify-scene-gpu' }
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if($Protagonistas) { $argsViewer+=@('--player-art',('"'+$manifest+'"')) }
-    if($Enemigos) { $argsViewer+='--enemy-type5' }
+    if($Enemigos) { $argsViewer+='--enemy-type5' };if($Sesion) { $argsViewer+='--session' }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -104,6 +110,7 @@ try {
     }
     $argsGame = '--appveyor --window --window-scale 2 --amiga --campaign "Cannon Fodder" --mission 2 --phase 1 --skipbriefing --skipintro --nosound --alternate-mouse'
     if($Jugar) { $argsGame=$argsGame.Replace(' --nosound','') }
+    if($Sesion) { $argsGame=$argsGame.Replace(' --skipbriefing','') }
     $empty = Join-Path $session 'empty-input.txt'; [IO.File]::WriteAllText($empty,'')
     $style=if($Jugar){'Hidden'}else{'Normal'}
     $game = Start-Process -FilePath $engine -ArgumentList $argsGame -WorkingDirectory $data -WindowStyle $style -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $session 'motor.log') -RedirectStandardError (Join-Path $session 'motor-error.log')
@@ -112,10 +119,19 @@ try {
     elseif($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
     else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
     if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
-    if($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
+    if($Sesion) { Write-Output 'SESION.CD32.1: M2P1 a M2P2 y reintento por flujo original. Sin victoria artificial; validacion jugando pendiente.' }
+    elseif($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
     if($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
-    if($Protagonistas) { Write-Output 'Piloto protagonistas M2P1: TAB alterna A clasico / B conjunto aceptado cuerpo+sombra HD. Sombras nativas independientes sin duplicar; enemigos y terreno clasicos. Pendiente de aceptacion.' }
-    $display.WaitForExit(); $display.Refresh()
+    if($Enemigos) { Write-Output 'TAB: A clasico / B protagonistas y enemigos tipo 5 con sombras. Otros actores y terreno clasicos.' }
+    elseif($Protagonistas) { Write-Output 'TAB: A clasico / B protagonistas con sombras. Enemigos y terreno clasicos.' }
+    if($Sesion) {
+        while(!$display.WaitForExit(250) -and !$game.HasExited) {}
+        if($game.HasExited -and !$display.HasExited) {
+            $null=$display.CloseMainWindow()
+            if(!$display.WaitForExit(3000)) { throw 'El visor no termino tras salir el motor.' }
+        }
+    }else { $display.WaitForExit() }
+    $display.Refresh()
     Get-Content -LiteralPath $viewLog
     if($game.HasExited){$game.Refresh();Write-Output ("Motor exit="+$game.ExitCode)}
     if ($display.ExitCode -ne 0) {

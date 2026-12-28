@@ -101,6 +101,7 @@ int main(int argc, char** argv) {
     const char* sceneId = nullptr;
     const char* playerArt = nullptr;
     bool enemyType5=false;
+    bool continuousSession=false;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -108,6 +109,8 @@ int main(int argc, char** argv) {
     uint64_t fitCameraResync=0;
     double fitShift=40;
     uint32_t pilotScene = 0;
+    uint32_t pendingScene=0;
+    uint64_t sessionChanges=0,sessionLastPresent=0,sessionMaxGap=0,sessionPresentations=0;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--window")) fullscreen = false;
         else if (!std::strcmp(argv[i], "--no-vsync")) forcePacing = true;
@@ -119,6 +122,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--scene-feed") && i + 1 < argc) sceneId = argv[++i];
         else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
         else if (!std::strcmp(argv[i], "--enemy-type5")) enemyType5=true;
+        else if (!std::strcmp(argv[i], "--session")) continuousSession=true;
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else if (!std::strcmp(argv[i], "--wide-preview")) observerPreview = true;
@@ -130,6 +134,7 @@ int main(int argc, char** argv) {
     if((observerPreview || widePlay) && (!cameraId || !sceneId || !playId))return 2;
     if(playerArt && !fitViewport)return 2;
     if(enemyType5 && !playerArt)return 2;
+    if(continuousSession && !fitViewport)return 2;
     if(observerPreview && widePlay)return 2;
     SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
     int result = 0;
@@ -153,6 +158,7 @@ int main(int argc, char** argv) {
         std::unique_ptr<NativeSceneSDL> scene;
         if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay,playerArt,enemyType5));
         if(playerArt)SDL_SetWindowTitle(window,enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
+        if(continuousSession)SDL_SetWindowTitle(window,"OpenFodder - SESION.CD32.1 - M2P1 / M2P2");
         std::unique_ptr<NativePlaySDL> play;
         if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
@@ -196,7 +202,8 @@ int main(int argc, char** argv) {
                     if (key == SDL_SCANCODE_TAB && observerPreview) {wide=!wide;transition=true;}
                     if (key == SDL_SCANCODE_TAB && playerArt && scene) {
                         const bool hd=scene->togglePlayers();
-                        SDL_SetWindowTitle(window,hd?(enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B"):"OpenFodder - ARTE.SDL3.M2P1 - A clasico - TAB A/B");
+                        SDL_SetWindowTitle(window,continuousSession?(hd?"OpenFodder - SESION.CD32.1 - B moderno":"OpenFodder - SESION.CD32.1 - A clasico"):
+                            hd?(enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B"):"OpenFodder - ARTE.SDL3.M2P1 - A clasico - TAB A/B");
                         std::printf("PLAYER_AB: %s\n",hd?"B-HD":"A-clasico");transition=true;
                     }
                     if (key == SDL_SCANCODE_Q && (event.key.mod & SDL_KMOD_CTRL))running=false;
@@ -220,8 +227,15 @@ int main(int argc, char** argv) {
             if(play)play->consume(scene->header().serial);
             if((observerPreview || widePlay) && scene->header().camera.active){
                 const auto& h=scene->header();
+                if(continuousSession && h.camera.scene!=131073 && h.camera.scene!=131074){
+                    std::puts("SESION.CD32.1: fin de la pareja M2P1/M2P2.");play->quit();break;
+                }
                 if(!pilotScene)pilotScene=h.camera.scene;
-                if(h.camera.scene!=pilotScene){std::puts("VIEWPORT: fin de la escena piloto.");if(widePlay)play->quit();break;}
+                if(h.camera.scene!=pilotScene){
+                    if(!continuousSession){std::puts("VIEWPORT: fin de la escena piloto.");if(widePlay)play->quit();break;}
+                    play->invalidate();pilotScene=h.camera.scene;pendingScene=0;++sessionChanges;
+                    eligible=begin+500000000ULL;presented=0;
+                }
                 if(h.width!=(fitViewport?openfodder::NativeSceneWideWidth:352u) || h.version!=(fitViewport?3u:2u) || h.camera.width!=272 || h.camera.height!=225)throw "La vista piloto requiere su canal CD32 compatible.";
             }
             int axis = previousAxis < 0 ? 0 : previousAxis;
@@ -288,7 +302,16 @@ int main(int argc, char** argv) {
             if(fitViewport){
                 const auto& h=scene->header();
                 const uint32_t sceneIdNow=batch.count?batch.samples[batch.count-1].scene:0;
-                if(!h.valid || !play->valid()){
+                const bool nativeUI=!batch.count || !batch.samples[batch.count-1].active;
+                if(continuousSession && play->valid() && play->fullUI() && nativeUI && (h.valid || !h.camera.active)){
+                    // Original intermediate UI owns its scene and input. It
+                    // needs no stale world from the previous mission phase.
+                    play->drawScreen(scale,40*scale);play->drawCursor(scale);++fitUiFrames;
+                    if(!fitShown){check(SDL_ShowWindow(window));fitShown=true;}
+                }else if(continuousSession && h.valid && sceneIdNow && h.camera.scene!=sceneIdNow){
+                    if(pendingScene!=sceneIdNow){play->invalidate();pendingScene=sceneIdNow;}
+                    ++fitWaitingFrames;SDL_Delay(1);continue;
+                }else if(!h.valid || !play->valid()){
                     if(fitShown || (h.serial && h.camera.active)){
                         std::fprintf(stderr,"VIEWPORT_INVALID: scene_valid=%u play_valid=%u ui=%u active=%u serial=%llu camera_scene=%u canvas=%ux%u writes=%u players=%u\n",
                             h.valid,unsigned(play->valid()),unsigned(play->fullUI()),h.camera.active,(unsigned long long)h.serial,h.camera.scene,h.width,h.height,h.writeCount,h.playerCount);
@@ -366,6 +389,10 @@ int main(int argc, char** argv) {
             }
             check(SDL_RenderPresent(renderer));
             const Uint64 end = SDL_GetTicksNS();
+            if(continuousSession){
+                if(sessionLastPresent)sessionMaxGap=(std::max)(sessionMaxGap,end-sessionLastPresent);
+                sessionLastPresent=end;++sessionPresentations;
+            }
             if(play){
                 const auto& h=scene->header();
                 const uint64_t now=openfodder::NativeCameraFeed::nowNs();
@@ -382,6 +409,9 @@ int main(int argc, char** argv) {
         report(samples, dropped, name, vsync, sceneId!=nullptr,playerArt!=nullptr);
         if(scene)scene->report();
         if(play)play->report();
+        if(continuousSession)std::printf("SESSION_CD32: changes=%llu presents=%llu longest_interval_ms=%.3f world=%llu ui=%llu waiting=%llu\n",
+            (unsigned long long)sessionChanges,(unsigned long long)sessionPresentations,sessionMaxGap/1e6,
+            (unsigned long long)fitWorldFrames,(unsigned long long)fitUiFrames,(unsigned long long)fitWaitingFrames);
         if(fitViewport)std::printf("VIEWPORT_COVERAGE: world=%llu ui_over_world=%llu waiting_hidden=%llu failures=%llu camera_resync=%llu canvas=400x225 hud=48 world_width=352 reserve=0 checked_each_visible_present=1\n",
             (unsigned long long)fitWorldFrames,(unsigned long long)fitUiFrames,(unsigned long long)fitWaitingFrames,(unsigned long long)fitCoverageFailures,(unsigned long long)fitCameraResync);
         if (cameraId) std::printf("NATIVE_CAMERA: published=%llu frames=%llu interpolated=%llu logic=%u..%u sample_p50/p95_ms=%.3f/%.3f age_p95_ms=%.3f range16=%lld..%lld,%lld..%lld buffer_ms=25\n",
