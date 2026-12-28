@@ -36,7 +36,8 @@ public:
                 const auto& p=f.players[player];
                 if(!f.h.playerArt || !p.generation || !p.scene || p.end<p.begin || p.end>f.h.writeCount ||
                    p.width<=0 || p.height<=0 || p.sourceX<0 || p.sourceY<0 ||
-                   (p.type!=0 && p.type!=5) || p.drawShadow>1 || (p.drawShadow && (p.clipX<=0 || p.clipY<=0 || p.clipX>int(f.h.width) || p.clipY>int(f.h.height))) ||
+                   (p.type!=0 && p.type!=5 && p.type!=23) || p.variant<0 || p.variant>(p.type==23?1:0) ||
+                   (p.type==23 && (p.drawShadow || p.sheet!=150 || p.frame<0 || p.frame>3 || p.clipX<=0 || p.clipY<=0 || p.clipX>int(f.h.width) || p.clipY>int(f.h.height))) || p.drawShadow>1 || (p.drawShadow && (p.clipX<=0 || p.clipY<=0 || p.clipX>int(f.h.width) || p.clipY>int(f.h.height))) ||
                    int64_t(p.y)*f.h.width+p.x<0 || int64_t(p.y+p.height-1)*f.h.width+p.x+p.width>int64_t(count) ||
                    (player && p.scene!=f.players[0].scene))
                     throw std::invalid_argument("player layers command");

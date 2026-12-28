@@ -103,6 +103,7 @@ int main(int argc, char** argv) {
     bool enemyType5=false;
     bool continuousSession=false;
     bool retailSession=false;
+    bool bloodEffects=false;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -124,6 +125,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
         else if (!std::strcmp(argv[i], "--enemy-type5")) enemyType5=true;
         else if (!std::strcmp(argv[i], "--session")) continuousSession=true;
+        else if (!std::strcmp(argv[i], "--blood-art")) bloodEffects=true;
         else if (!std::strcmp(argv[i], "--retail-session")) {continuousSession=true;retailSession=true;}
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
@@ -136,6 +138,7 @@ int main(int argc, char** argv) {
     if((observerPreview || widePlay) && (!cameraId || !sceneId || !playId))return 2;
     if(playerArt && !fitViewport)return 2;
     if(enemyType5 && !playerArt)return 2;
+    if(bloodEffects && !playerArt)return 2;
     if(continuousSession && !fitViewport)return 2;
     if(observerPreview && widePlay)return 2;
     SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
@@ -158,7 +161,7 @@ int main(int argc, char** argv) {
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
-        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,retailSession?false:widePlay,playerArt,enemyType5));
+        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,retailSession?false:widePlay,playerArt,enemyType5,bloodEffects));
         if(playerArt)SDL_SetWindowTitle(window,enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
         if(continuousSession)SDL_SetWindowTitle(window,"OpenFodder - SESION.CD32.1 - M2P1 / M2P2");
         if(retailSession)SDL_SetWindowTitle(window,"OpenFodder - CD32 original - inicio y sesion");
@@ -299,7 +302,7 @@ int main(int argc, char** argv) {
             const float scale = float(std::min(outW / logicalW, outH / logicalH));
             SDL_Rect viewport{int((outW - logicalW * scale) / 2), int((outH - logicalH * scale) / 2),
                               int(logicalW * scale), int(logicalH * scale)};
-            check(SDL_SetRenderDrawColor(renderer, 12, 17, 20, 255)); check(SDL_RenderClear(renderer));
+            check(SDL_SetRenderDrawColor(renderer, retailSession?0:12, retailSession?0:17, retailSession?0:20, 255)); check(SDL_RenderClear(renderer));
             check(SDL_SetRenderViewport(renderer, &viewport));
             // Fractional destination, full resident texture, hardware viewport clipping.
             // Repeat the same fixture if the real map exceeds it; never clamp the native camera to the fixture.
@@ -311,7 +314,8 @@ int main(int argc, char** argv) {
                 if(continuousSession && play->valid() && play->fullUI() && nativeUI && (h.valid || !h.camera.active)){
                     // Original intermediate UI owns its scene and input. It
                     // needs no stale world from the previous mission phase.
-                    play->drawScreen(scale,40*scale);play->drawCursor(scale);++fitUiFrames;
+                    if(retailSession)DrawViewportNativeUI(renderer,*play,scale);else play->drawScreen(scale,40*scale);
+                    play->drawCursor(scale);++fitUiFrames;
                     if(!fitShown){check(SDL_ShowWindow(window));fitShown=true;}
                 }else if(continuousSession && h.valid && sceneIdNow && h.camera.scene!=sceneIdNow){
                     if(pendingScene!=sceneIdNow){play->invalidate();pendingScene=sceneIdNow;}
@@ -326,7 +330,8 @@ int main(int argc, char** argv) {
                 }else{
                     if(!(retailSession && h.version==2) && AlignViewportFitCamera(h,play->fullUI(),x,y)){++fitCameraResync;eligible=begin+500000000ULL;presented=0;}
                     try{
-                        if(retailSession && h.version==2){DrawViewportCompact(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);fitShift=40;}
+                        if(retailSession && play->fullUI()){DrawViewportNativeUI(renderer,*play,scale);fitShift=40;}
+                        else if(retailSession && h.version==2){DrawViewportCompact(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);fitShift=40;}
                         else fitShift=DrawViewportFit(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);
                     }
                     catch(const char*){++fitCoverageFailures;throw;}

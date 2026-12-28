@@ -24,8 +24,10 @@ struct NativeScenePlayer {
     int16_t sheet=0,frame=0,x=0,y=0,sourceX=0,sourceY=0,width=0,height=0;
     int16_t originX=0,originY=0,clipX=0,clipY=0;
     uint32_t drawShadow=0;
-    int16_t type=0; // 0 accepted protagonists, 5 opt-in ordinary enemies.
+    int16_t type=0; // 0 protagonists, 5 ordinary enemies, 23 opt-in blood.
+    int16_t variant=0; // Blood direction only; consumes the existing two padding bytes.
 };
+static_assert(sizeof(NativeScenePlayer)==64,"Retain the native scene command ABI");
 struct NativeSceneOwnedShadow {uint32_t slot=0;uint64_t generation=0,scene=0;};
 struct NativeSceneHeader {
     uint32_t version = 2, valid = 0;

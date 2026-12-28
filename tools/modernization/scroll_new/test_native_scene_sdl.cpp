@@ -2,6 +2,7 @@
 #include "NativeSceneSDL.hpp"
 #include "NativePlaySDL.hpp"
 #include "ViewportFitSDL.hpp"
+#include "TestNativeBloodSDL.hpp"
 #include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
@@ -13,7 +14,9 @@ int main(int argc,char** argv){
     int result=0;
     try{
         using namespace openfodder;
-        if(argc==5 && std::string(argv[3])=="--live"){
+        if(argc==4 && std::string(argv[1])=="--blood"){
+            TestNativeBloodSDL(renderer,argv[2],argv[3]);
+        }else if(argc==5 && std::string(argv[3])=="--live"){
             // Observe an already created IPC channel. Both renderings use the
             // same retained frame; never send input, quit or expose a window.
             NativeSceneSDL hd(renderer,argv[4],true,true,true,argv[1],true);
@@ -220,6 +223,18 @@ int main(int argc,char** argv){
                     (row[0]!=0xffabcdefu || row[48]==0xff000000 || row[79]==0xff000000 || row[399]==0xff000000))throw "Wide HUD/UI has an empty band";
             SDL_DestroySurface(rgb);SDL_SetRenderTarget(renderer,nullptr);
         }
+
+        ui->mode=1;ui->w=320;std::fill_n(ui->pixels.begin(),ui->w*ui->h,0xffabcdefu);
+        if(!uiSource.screen(*ui,true) || !fitPlay.consume(ui->frame))throw "Retail UI publication failed";
+        SDL_SetRenderTarget(renderer,uiTarget);SDL_SetRenderDrawColor(renderer,12,17,20,255);SDL_RenderClear(renderer);
+        DrawViewportNativeUI(renderer,fitPlay,1);
+        auto* uiRead=SDL_RenderReadPixels(renderer,nullptr);auto* uiRgb=uiRead?SDL_ConvertSurface(uiRead,SDL_PIXELFORMAT_ARGB8888):nullptr;
+        SDL_DestroySurface(uiRead);if(!uiRgb)throw SDL_GetError();
+        for(int y=0;y<225;++y){const auto* row=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(uiRgb->pixels)+y*uiRgb->pitch);
+            for(int x=0;x<400;++x)if(row[x]!=(x<40 || x>=360?0xff000000u:0xffabcdefu))throw "Retail UI band or native pixels changed";}
+        SDL_DestroySurface(uiRgb);SDL_SetRenderTarget(renderer,nullptr);
+        ui->mode=0;ui->w=48;if(!uiSource.screen(*ui,true) || !fitPlay.consume(ui->frame))throw "Retail UI return failed";
+        std::puts("PASS retail UI: 90000 exact pixels, black sides replace retained world, native image unchanged");
         SDL_DestroyTexture(uiTarget);std::puts("PASS full viewport: HUD/world and UI/world/HUD transitions without empty bands");
         NativeCameraBatch fast;fast.count=3;
         for(unsigned i=0;i<3;++i){auto& s=fast.samples[i];s=camera;s.ns=1000000000ULL+i*20000000ULL;s.irq=i+1;s.y16=int32_t(68+i*16)*65536;}

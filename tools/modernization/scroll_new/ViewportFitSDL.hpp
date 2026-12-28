@@ -3,6 +3,13 @@
 #include "NativeSceneSDL.hpp"
 #include "NativePlaySDL.hpp"
 #include <cstdio>
+// A native full-screen presentation owns the entire viewport. Its side
+// bands are black, never retained terrain or the viewer background colour.
+inline void DrawViewportNativeUI(SDL_Renderer* renderer,NativePlaySDL& play,float scale){
+    if(!play.fullUI())throw "La presentacion requiere UI nativa completa.";
+    if(!SDL_SetRenderDrawColor(renderer,0,0,0,255) || !SDL_RenderFillRect(renderer,nullptr))throw SDL_GetError();
+    play.drawScreen(scale,40*scale);
+}
 // Small original maps cannot supply a wider world. Centre the untouched
 // 320-pixel native view, keeping its HUD/input coordinates and all map bounds.
 inline void DrawViewportCompact(SDL_Renderer* renderer,NativeSceneSDL& scene,NativePlaySDL& play,

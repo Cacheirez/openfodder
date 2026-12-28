@@ -38,7 +38,8 @@ public:
         const char* v=std::getenv("OPENFODDER_SCENE_VERIFY"); verify=v && std::string(v)=="1";
         if(const char* art=std::getenv("OPENFODDER_SCENE_PLAYER_ART"))try{
             const char* enemy=std::getenv("OPENFODDER_SCENE_ENEMY5_ART");
-            playerArt.reset(new NativeScenePlayerArt(art,enemy && std::string(enemy)=="1"));
+            const char* blood=std::getenv("OPENFODDER_SCENE_BLOOD_ART");
+            playerArt.reset(new NativeScenePlayerArt(art,enemy && std::string(enemy)=="1",blood && std::string(blood)=="1"));
         }catch(const std::exception& e){playerUnavailable=true;std::fprintf(stderr,"NATIVE_PLAYER_ART_FAILURE: %s\n",e.what());}
     }
     ~NativeSceneRecorder() {
@@ -128,6 +129,8 @@ public:
         // lookup by a consumer; all values are read-only and own their resource.
         s.valid=true;s.scene=scene;s.slot=slot;s.generation=sprite.mPresentationGeneration;
         s.type=sprite.mSpriteType;s.sheet=sheet;s.frame=frameIndex;s.animation=sprite.mAnimState;
+        s.blood=sprite.mBloodPresentation;
+        if(s.type==23)s.segment=1;
         s.direction=sprite.mDirection;s.personType=sprite.mPersonType;s.inVehicle=sprite.mInVehicle;
         s.geometry=prepared.presentationGeometry;s.geometry.source=nullptr;
         if(const auto* row=FindCF1PlayerNativeSlot(1,s.type,sheet,frameIndex))s.segment=uint16_t(row->segment);
@@ -147,9 +150,26 @@ public:
         wideSprite(value,surface);
     }
     void wideSprite(const PreparedSpriteDraw& prepared,const void* surface){
-        if(!ready || !wideActive || surface!=target)return;
+        if(!ready || surface!=target)return;
         try{
+        if(!wideActive){
+            // Native/small maps keep the exact original draw and its turn.
+            // The producer immediately following this hook writes this span.
+            if(!playerArt || !playerArt->hasBlood() || prepared.soldier.type!=23)return;
+            auto input=prepared.presentationGeometry;input.source=prepared.resource.source();
+            const auto draw=PrepareSpriteDraw(input);if(!draw.visible)return;
+            NativeScenePlayer player;auto& h=frame->h;
+            if(playerArt->qualify(prepared,prepared.presentationGeometry,draw,h,player)){
+                if(h.playerCount==frame->players.size())throw std::length_error("native blood command budget");
+                const auto capture=CaptureSprite8Producer(draw,prepared.resource.layout,h.width);
+                player.begin=h.writeCount;player.end=uint32_t(h.writeCount+capture.writes.size());
+                if(player.end>frame->writes.size())throw std::length_error("native blood write budget");
+                frame->players[h.playerCount++]=player;++playerDraws;
+            }
+            return;
+        }
         auto input=prepared.presentationGeometry;const auto& layout=prepared.resource.layout;
+        if(prepared.resource)input.source=prepared.resource.source();
         input.xBias+=64;input.viewWidth=int16_t(NativeSceneWideWidth-32);
         input.mapY=int16_t(int(input.mapY)-int(NativeSceneWideOffsetY));
         input.viewHeight=int16_t(int(input.viewHeight)+2*int(NativeSceneWideOffsetY));

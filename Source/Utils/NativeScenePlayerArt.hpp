@@ -2,6 +2,7 @@
 #pragma once
 #include "NativePlayerCatalog.hpp"
 #include "NativeEnemyCatalog.hpp"
+#include "NativeBloodCatalog.hpp"
 #include "NativeScene.hpp"
 #include <fstream>
 namespace openfodder {
@@ -11,9 +12,10 @@ class NativeScenePlayerArt {
     std::map<std::string,OrderedSoldierAsset> artwork;
     std::unique_ptr<NativePlayerCatalog> catalog;
     std::unique_ptr<NativeEnemyCatalog> enemies;
-    std::map<std::tuple<int,int,int>,std::string> bodies;
+    std::unique_ptr<NativeBloodCatalog> blood;
+    std::map<std::tuple<int,int,int,int>,std::string> bodies;
 public:
-    explicit NativeScenePlayerArt(const char* path,bool enemyType5=false) {
+    explicit NativeScenePlayerArt(const char* path,bool enemyType5=false,bool bloodEffects=false) {
         std::ifstream file(path,std::ios::binary|std::ios::ate);
         if(!file || file.tellg()<0 || file.tellg()>8*1024*1024)throw std::invalid_argument("player art manifest size");
         file.seekg(0);nlohmann::json root;file>>root;
@@ -24,6 +26,8 @@ public:
         // Validate the existing complete source catalog, but only type 5 will
         // enter the presentation map. Other enemy actors remain classic.
         if(enemyType5)for(const auto& pose:root.at("enemy_catalog").at("poses"))
+            for(const auto& id:pose.at("assets"))selected.insert(id.get<std::string>());
+        if(bloodEffects)for(const auto& pose:root.at("blood_catalog").at("poses"))
             for(const auto& id:pose.at("assets"))selected.insert(id.get<std::string>());
         std::set<std::string> decorated;
         for(const auto& row:root.at("assets"))if(selected.count(row.at("id").get<std::string>()) && row.count("ground_shadow")){
@@ -77,7 +81,7 @@ public:
             const int fmt=pose.at("format"),type=pose.at("type"),sheet=pose.at("sheet"),frame=pose.at("frame");
             const auto* slot=FindCF1PlayerNativeSlot(fmt,type,sheet,frame);
             if(fmt==1 && type==0 && slot && slot->role==1 && slot->produced && !slot->invisible)
-                bodies.emplace(std::make_tuple(0,sheet,frame),pose.at("assets").at("12").get<std::string>());
+                bodies.emplace(std::make_tuple(0,sheet,frame,0),pose.at("assets").at("12").get<std::string>());
         }
         if(enemyType5){
             const auto& enemy=root.at("enemy_catalog");
@@ -91,29 +95,39 @@ public:
                     if(pose.at("native_signatures")!=pose.at("no_write_signatures"))throw std::invalid_argument("enemy5 incomplete body coverage");
                     continue;
                 }
-                bodies.emplace(std::make_tuple(5,sheet,frame),pose.at("assets").at("12").get<std::string>());
+                bodies.emplace(std::make_tuple(5,sheet,frame,0),pose.at("assets").at("12").get<std::string>());
             }
         }
+        if(bloodEffects){
+            blood.reset(new NativeBloodCatalog(root.at("blood_catalog"),artwork,12));
+            if(root.at("blood_catalog").at("schema")!=2)throw std::invalid_argument("blood requires both accepted directions");
+            for(const auto& pose:root.at("blood_catalog").at("poses"))if(pose.at("format")==1)
+                bodies.emplace(std::make_tuple(23,150,int(pose.at("frame")),int(pose.at("direction"))),pose.at("assets").at("12").get<std::string>());
+        }
     }
+    bool hasBlood()const{return bool(blood);}
     bool hasEnemies()const{return bool(enemies);}
-    const std::map<std::tuple<int,int,int>,std::string>& poses() const {return bodies;}
-    const OrderedSoldierAsset& asset(int sheet,int frame,int type=0) const {return artwork.at(bodies.at({type,sheet,frame}));}
+    const std::map<std::tuple<int,int,int,int>,std::string>& poses() const {return bodies;}
+    const OrderedSoldierAsset& asset(int sheet,int frame,int type=0,int variant=0) const {return artwork.at(bodies.at({type,sheet,frame,variant}));}
     bool qualify(const PreparedSpriteDraw& prepared,const SpriteDrawInput& geometry,
                  const SpriteDrawState& draw,const NativeSceneHeader& h,NativeScenePlayer& out) const {
         const auto& s=prepared.soldier;
+        const bool effect=s.type==23 && blood;
         const bool enemy=s.type==5 && enemies;
-        if(!enemy && (s.type!=0 || s.personType!=0))return false;
+        if(!effect && !enemy && (s.type!=0 || s.personType!=0))return false;
         const auto* slot=FindCF1PlayerNativeSlot(1,0,s.sheet,s.frame);
         const auto* enemySlot=enemy?FindCF1EnemyNativeSlot(1,5,s.sheet,s.frame):nullptr;
-        if(enemy ? (!enemySlot || enemySlot->role!=2 || !enemySlot->produced) :
-                   (!slot || slot->role!=1 || !slot->produced))throw std::invalid_argument("soldier art unknown body slot");
+        if(effect){
+            if(s.sheet!=150 || s.frame<0 || s.frame>3 || s.segment!=1)throw std::invalid_argument("blood source slot");
+        }else if(enemy ? (!enemySlot || enemySlot->role!=2 || !enemySlot->produced) :
+                        (!slot || slot->role!=1 || !slot->produced))throw std::invalid_argument("soldier art unknown body slot");
         auto p=prepared;p.soldier.interval=h.serial;p.soldier.geometry=geometry;p.soldier.geometry.source=nullptr;
         p.draw=draw;p.draw.source=nullptr;
         auto& n=p.nativeAmiga8;const auto& r=p.resource;const auto& g=p.soldier.geometry;
         n={s.type,s.sheet,s.frame,s.segment,uint16_t(r.offset),g.columns,g.rows,g.modX,g.modY,
            s.scene,s.generation,s.slot,r.generation,r.bytes};
-        n.cf1=true;n.role=enemy?2:1;n.layout=r.layout;n.palette=r.palette;n.frameOffset=size_t(enemy?enemySlot->offset:slot->offset);
-        const auto a=enemy?enemies->resolve(p,12,h.width,size_t(h.width)*h.height,artwork):catalog->resolve(p,12,h.width,size_t(h.width)*h.height,artwork);
+        n.cf1=true;n.role=effect?0:enemy?2:1;n.layout=r.layout;n.palette=r.palette;n.frameOffset=effect?size_t(2272+s.frame*2):size_t(enemy?enemySlot->offset:slot->offset);
+        const auto a=effect?blood->resolve(p,12,h.width,size_t(h.width)*h.height,artwork,*catalog,true):enemy?enemies->resolve(p,12,h.width,size_t(h.width)*h.height,artwork):catalog->resolve(p,12,h.width,size_t(h.width)*h.height,artwork);
         if(a.decision==SoldierArtDecision::KeepClassic)return false; // Verified invisible marker, no invented body.
         if(a.decision!=SoldierArtDecision::Replace)throw std::invalid_argument("player art incomplete body coverage");
         const auto regs=PrepareSpriteRasterRegisters(draw,r.layout,h.width);
@@ -127,6 +141,10 @@ public:
         out.x=draw.x;out.y=draw.y;out.sourceX=int16_t(cropX);out.sourceY=int16_t(cropY);
         out.drawShadow=a.groundShadow.pixels?1:0;
         out.type=s.type;
+        if(effect){
+            if(!a.directionalBlood || g.rowsToSkip)throw std::invalid_argument("blood presentation rows/direction");
+            out.variant=int16_t(a.bloodDirection);out.drawShadow=0;
+        }
         out.originX=int16_t(g.modX+g.spriteX-g.mapX+g.xBias);
         out.originY=int16_t(int16_t(g.modY+g.spriteY-g.rows-g.height-g.mapY)+16);
         out.clipX=int16_t(std::min<int>(h.width,g.viewWidth+32));out.clipY=int16_t(std::min<int>(h.height,g.viewHeight+31));

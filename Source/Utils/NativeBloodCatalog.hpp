@@ -44,7 +44,8 @@ public:
         }
     }
     OrderedSoldierAsset resolve(const PreparedSpriteDraw& p,unsigned requested,size_t targetWidth,size_t targetSize,
-                               const std::map<std::string,OrderedSoldierAsset>& art,const NativePlayerCatalog& native) const {
+                               const std::map<std::string,OrderedSoldierAsset>& art,const NativePlayerCatalog& native,
+                               bool directionalPaint=CF1BloodDirectionsEnabled()) const {
         if(requested!=density)throw std::invalid_argument("blood catalog requested density");
         // This performs full provenance, bounds, prepared draw and retained bank SHA
         // validation, including a cropped draw. Unknown native resources never pass.
@@ -56,7 +57,7 @@ public:
            g.columns!=(pc?16:2) || g.rows!=6 || g.modX || g.modY || g.palette!=(pc?176:0) ||
            n.frameOffset!=size_t((pc?9088:2272)+s.frame*(pc?8:2)))
             throw std::invalid_argument("blood catalog native slot");
-        const bool enabled=CF1BloodDirectionsEnabled();
+        const bool enabled=directionalPaint;
         int direction=0;
         if(enabled){
             if(!directional || !s.blood.valid || s.blood.birth.effectSlot!=s.slot ||

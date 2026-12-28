@@ -14,20 +14,20 @@ class NativeSceneSDL {
     SDL_Texture *atlas=nullptr,*world=nullptr,*overlay=nullptr;
     std::unique_ptr<openfodder::NativeScenePlayerArt> playerArt;
     openfodder::NativeSceneLayers layers;
-    std::map<std::tuple<int,int,int>,SDL_Texture*> bodyTextures;
+    std::map<std::tuple<int,int,int,int>,SDL_Texture*> bodyTextures;
     std::map<const std::vector<uint32_t>*,SDL_Texture*> shadowTextures;
     std::vector<SDL_Texture*> layerTextures;
     uint64_t artBytes=0,layerBytes=0,playerFrames=0,playerUploads=0;
     bool showPlayers=true;
     std::array<uint32_t,255> playerPalette{},paletteTarget{},paletteReference{};
     openfodder::MissionPaletteTransfer paletteTransfer;
-    std::map<std::tuple<int,int,int>,uint64_t> textureRevision;
+    std::map<std::tuple<int,int,int,int>,uint64_t> textureRevision;
     std::map<const std::vector<uint32_t>*,uint64_t> shadowRevision;
     std::vector<uint32_t> tintedPixels;
     uint64_t paletteRevision=0,paletteUploads=0;
     uint32_t paletteScene=0;
     bool paletteTransition=false,paletteReferenceValid=false;
-    uint64_t shadowUploads=0,groundShadows=0;
+    uint64_t shadowUploads=0,groundShadows=0,bloodCommands[2]{};
     bool hasNativeShadow(const openfodder::NativeScenePlayer& p) const {
         for(size_t i=0;i<frame->h.ownedShadowCount;++i){const auto& owner=frame->ownedShadows[i];
             if(owner.slot==p.slot && owner.generation==p.generation && owner.scene==p.scene)return true;}
@@ -54,13 +54,13 @@ class NativeSceneSDL {
 public:
     const openfodder::NativeSceneHeader& header()const{return frame->h;}
     uint64_t frames=0, terrainTiles=0, atlasUploads=0, overlayBytes=0, rejected=0, actors=0, shadows=0, verifiedPixels=0, inactive=0;
-    NativeSceneSDL(SDL_Renderer* r,const char* id,bool verify=false,bool observe=false,bool wide=false,const char* art=nullptr,bool enemyType5=false):renderer(r),feed(id,!observe),verification(verify),observer(observe),wideVerification(wide) {
+    NativeSceneSDL(SDL_Renderer* r,const char* id,bool verify=false,bool observe=false,bool wide=false,const char* art=nullptr,bool enemyType5=false,bool bloodEffects=false):renderer(r),feed(id,!observe),verification(verify),observer(observe),wideVerification(wide) {
         if(!feed.valid())throw "No se pudo crear el canal de escena.";
         atlasPixels.resize(512*256);
         if(art){
-            playerArt.reset(new openfodder::NativeScenePlayerArt(art,enemyType5));
+            playerArt.reset(new openfodder::NativeScenePlayerArt(art,enemyType5,bloodEffects));
             try{for(const auto& pose:playerArt->poses()){
-                const auto& a=playerArt->asset(std::get<1>(pose.first),std::get<2>(pose.first),std::get<0>(pose.first));
+                const auto& a=playerArt->asset(std::get<1>(pose.first),std::get<2>(pose.first),std::get<0>(pose.first),std::get<3>(pose.first));
                 auto*& texture=bodyTextures[pose.first];
                 texture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STATIC,int(a.width*12),int(a.height*12));require(texture!=nullptr);
                 require(SDL_SetTextureScaleMode(texture,SDL_SCALEMODE_LINEAR));require(SDL_SetTextureBlendMode(texture,premultipliedBlend()));
@@ -154,8 +154,8 @@ public:
                 ++paletteRevision;
             }
             for(const auto& item:layers.items)if(item.player){
-                const auto& p=frame->players[item.index];const auto key=std::make_tuple(int(p.type),int(p.sheet),int(p.frame));
-                const auto& a=playerArt->asset(p.sheet,p.frame,p.type);
+                const auto& p=frame->players[item.index];const auto key=std::make_tuple(int(p.type),int(p.sheet),int(p.frame),int(p.variant));
+                const auto& a=playerArt->asset(p.sheet,p.frame,p.type,p.variant);
                 auto upload=[&](SDL_Texture* texture,const std::vector<uint32_t>& pixels,size_t width){
                     tintedPixels.resize(pixels.size());std::transform(pixels.begin(),pixels.end(),tintedPixels.begin(),[&](uint32_t color){return premultiply(paletteTransition?paletteTransfer.pixel(color):color);});
                     require(SDL_UpdateTexture(texture,nullptr,tintedPixels.data(),int(width*12*4)));++paletteUploads;
@@ -178,6 +178,7 @@ public:
                 require(SDL_SetTextureBlendMode(t,premultipliedBlend()));layerBytes+=bytes;
             }
             for(size_t i=0;i<layers.nativeCount;++i)require(SDL_UpdateTexture(layerTextures[i],nullptr,layers.native[i].data(),int(h.width*4)));
+            for(unsigned i=0;i<h.playerCount;++i)if(frame->players[i].type==23)++bloodCommands[frame->players[i].variant];
             if(h.playerCount)++playerFrames;
         }
         overlayBytes+=uint64_t(h.width)*h.height*4;++frames;actors+=h.actorCount;
@@ -214,9 +215,20 @@ public:
         if(!playerArt || !showPlayers || classic)require(SDL_RenderTexture(renderer,overlay,nullptr,&sprites));
         else for(const auto& item:layers.items){
             if(!item.player){require(SDL_RenderTexture(renderer,layerTextures[item.index],nullptr,&sprites));continue;}
-            const auto& p=frame->players[item.index];auto* texture=bodyTextures.at({p.type,p.sheet,p.frame});
-            const auto& a=playerArt->asset(p.sheet,p.frame,p.type);
+            const auto& p=frame->players[item.index];auto* texture=bodyTextures.at({p.type,p.sheet,p.frame,p.variant});
+            const auto& a=playerArt->asset(p.sheet,p.frame,p.type,p.variant);
             if(p.sourceX<0 || p.sourceY<0 || p.sourceX+p.width>int(a.width) || p.sourceY+p.height>int(a.height))throw "Recorte HD invalido.";
+            if(p.type==23){
+                const auto paint=openfodder::blood_direction::paint(openfodder::blood_direction::Direction(p.variant));
+                const float left=float(p.originX+paint.offsetX),top=float(p.originY+paint.offsetY);
+                const float x0=std::max(0.0f,left),y0=std::max(0.0f,top),x1=std::min(float(p.clipX),left+16),y1=std::min(float(p.clipY),top+6);
+                if(x1>x0 && y1>y0){
+                    SDL_FRect src{(x0-left)*12,(y0-top)*12,(x1-x0)*12,(y1-y0)*12};
+                    SDL_FRect dst{sprites.x+x0*scale,sprites.y+y0*scale,(x1-x0)*scale,(y1-y0)*scale};
+                    require(SDL_RenderTexture(renderer,texture,&src,&dst));
+                }
+                continue;
+            }
             if(p.drawShadow && !hasNativeShadow(p)){
                 const auto& shadow=a.groundShadow;if(!shadow.pixels)throw "Sombra HD sin vinculo.";
                 const float left=p.originX+shadow.xQuarters/4.0f,top=p.originY+shadow.yQuarters/4.0f;
@@ -244,6 +256,7 @@ public:
     void report() const {
         if(playerArt)std::printf("NATIVE_PLAYER_GPU: frames=%llu asset_uploads=%llu palette_uploads=%llu asset_bytes=%llu layer_bytes=%llu mode=%s\n",
             (unsigned long long)playerFrames,(unsigned long long)playerUploads,(unsigned long long)paletteUploads,(unsigned long long)artBytes,(unsigned long long)layerBytes,showPlayers?"B-HD":"A-clasico");
+        if(playerArt && playerArt->hasBlood())std::printf("NATIVE_BLOOD_GPU: right=%llu left=%llu ordered=1\n",(unsigned long long)bloodCommands[0],(unsigned long long)bloodCommands[1]);
         if(playerArt)std::printf("NATIVE_PLAYER_SHADOWS: asset_uploads=%llu linked_draws=%llu\n",(unsigned long long)shadowUploads,(unsigned long long)groundShadows);
         std::printf("NATIVE_SCENE_GPU: frames=%llu actors=%llu shadows=%llu atlas_uploads=%llu terrain_tiles=%llu overlay_bytes=%llu rejected=%llu inactive=%llu verified_pixels=%llu map_base=%d,%d canvas=%ux%u\n",
             (unsigned long long)frames,(unsigned long long)actors,(unsigned long long)shadows,(unsigned long long)atlasUploads,

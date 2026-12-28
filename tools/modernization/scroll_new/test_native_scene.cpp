@@ -60,5 +60,10 @@ int main(int argc,char** argv){
     need(layers.items.size()==1 && !layers.items[0].player && layers.native[0][10]==0xff123456u);
     f->players[0].end=7;bool rejected=false;
     try{layers.compose(*f,nativeOracle.indices);}catch(const std::exception&){rejected=true;}need(rejected);
+    f->h.writeCount=2;f->players[0]=body;f->players[0].type=23;f->players[0].sheet=150;
+    f->players[0].variant=1;f->players[0].clipX=int16_t(f->h.width);f->players[0].clipY=int16_t(f->h.height);
+    need(nativeOracle.compose(*f));layers.compose(*f,nativeOracle.indices);need(layers.items.size()==1 && layers.items[0].player);
+    f->players[0].variant=2;rejected=false;
+    try{layers.compose(*f,nativeOracle.indices);}catch(const std::exception&){rejected=true;}need(rejected);
     std::printf("PASS native scene: %d checks (palette, zero/OR, order, Save/Restore, mutable terrain, bounded feed, ordered HD layers), bytes=%zu\n",checks,sizeof(NativeSceneFrame));
 }
