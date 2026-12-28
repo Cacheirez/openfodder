@@ -37,7 +37,7 @@ class NativeSceneSDL {
     std::vector<uint8_t> previousAtlas;
     std::array<uint32_t,256> previousPalette{};
     std::vector<uint32_t> atlasPixels;
-    unsigned mapW=0,mapH=0,canvasW=0,canvasH=0;
+    unsigned mapW=0,mapH=0,mapColumns=0,canvasW=0,canvasH=0;
     bool healthy=false;
     bool verification=false;
     bool observer=false;
@@ -95,7 +95,11 @@ public:
         if(!openfodder::ValidNativeScene(h) || !composition.compose(*frame)){healthy=false;++rejected;return false;}
         if(playerArt && !h.playerArt)throw "Falta la captura semantica de protagonistas.";
         const unsigned packedRows=(h.mapEntries+h.mapWidth-1)/h.mapWidth;
-        const bool resized=mapW!=h.mapWidth || mapH!=packedRows;
+        // Narrow retail maps still draw the full native rectangle by reading
+        // across packed rows. Keep enough resident columns for that exact
+        // continuation, including the header-shifted first visible tile.
+        const unsigned columns=h.mapWidth+2+(h.version==2 && h.mapWidth*16<h.width?(h.width+15)/16:0);
+        const bool resized=mapW!=h.mapWidth || mapH!=packedRows || mapColumns!=columns;
         const bool recolor=!atlas || previousPalette!=h.palette || previousAtlas.size()!=h.atlasBytes ||
             !std::equal(previousAtlas.begin(),previousAtlas.end(),frame->atlas.begin());
         if(!atlas) {
@@ -109,15 +113,15 @@ public:
             previousPalette=h.palette;previousAtlas.assign(frame->atlas.begin(),frame->atlas.begin()+h.atlasBytes);
         }
         if(resized) {
-            SDL_DestroyTexture(world);world=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,int((h.mapWidth+2)*16),int((packedRows+2)*16));require(world!=nullptr);
+            SDL_DestroyTexture(world);world=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,int(columns*16),int((packedRows+2)*16));require(world!=nullptr);
             require(SDL_SetTextureBlendMode(world,SDL_BLENDMODE_NONE));require(SDL_SetTextureScaleMode(world,SDL_SCALEMODE_LINEAR));
-            mapW=h.mapWidth;mapH=packedRows;previousMap.assign(size_t(mapW+2)*(mapH+2),0xfffe);
+            mapW=h.mapWidth;mapH=packedRows;mapColumns=columns;previousMap.assign(size_t(mapColumns)*(mapH+2),0xfffe);
         }
         require(SDL_SetRenderTarget(renderer,world));
         // Keep native packed-map overscan: right-edge entries continue into
         // the next map row, while an exhausted map leaves the canvas zero.
-        for(unsigned y=0;y<mapH+2;++y)for(unsigned x=0;x<mapW+2;++x) {
-            const size_t i=size_t(y)*(mapW+2)+x, source=size_t(y)*mapW+x;
+        for(unsigned y=0;y<mapH+2;++y)for(unsigned x=0;x<mapColumns;++x) {
+            const size_t i=size_t(y)*mapColumns+x, source=size_t(y)*mapW+x;
             const uint16_t id=source<h.mapEntries?frame->map[source]&0x1ff:0xffff;
             if(recolor || previousMap[i]!=id) {
                 const unsigned safe=id<=0x1c0?id:0;
@@ -204,7 +208,7 @@ public:
     bool draw(double x,double y,float scale,uint32_t scene,float offsetX=0,bool classic=false) {
         if(!healthy || frame->h.camera.scene!=scene || !frame->h.camera.active)return false;
         const auto& h=frame->h;
-        SDL_FRect terrain{offsetX+float((h.mapBaseX-x)*scale),float((h.mapBaseY-y)*scale),float((mapW+2)*16)*scale,float((mapH+2)*16)*scale};
+        SDL_FRect terrain{offsetX+float((h.mapBaseX-x)*scale),float((h.mapBaseY-y)*scale),float(mapColumns*16)*scale,float((mapH+2)*16)*scale};
         require(SDL_RenderTexture(renderer,world,nullptr,&terrain));
         SDL_FRect sprites{offsetX+float((h.originX-x)*scale),float((h.originY-y)*scale),float(h.width)*scale,float(h.height)*scale};
         if(!playerArt || !showPlayers || classic)require(SDL_RenderTexture(renderer,overlay,nullptr,&sprites));

@@ -26,6 +26,7 @@ int main(int argc,char** argv){
         }
         for(double outside:{48.0,79.5,80.0,111.5,384.0,399.5})need(!map(outside,false));
         need(!map(39.5,true));need(!map(360.0,true));
+        for(double margin:{39.5,360.0})need(!ViewportFitMap((ox+margin*s)*ww/pw,(oy+70*s)*wh/ph,ww,wh,pw,ph,true,40,x,y));
         for(double camera:{16.0,48.25,200.5,448.0}){
             const double visual=ViewportFitCamera(camera,16,448),shift=camera-visual;
             need(visual>=16 && visual+352<=720);need(shift>=0 && shift<=80);

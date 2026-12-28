@@ -8,11 +8,13 @@ param(
     [switch] $Protagonistas,
     [switch] $Enemigos,
     [switch] $Sesion,
+    [switch] $Original,
     [switch] $VerificarEscena,
     [string] $Captura,
     [ValidateRange(0,600)][int] $Segundos = 0
 )
 $ErrorActionPreference = 'Stop'
+if($Original) { $Sesion=$true }
 if($Sesion) { $Enemigos=$true }
 if($Enemigos) { $Protagonistas=$true }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
@@ -60,6 +62,11 @@ if($Sesion) {
     $out=Join-Path $repo 'build/session-cd32'
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
+if($Original) {
+    $out=Join-Path $repo 'build/cd32-original'
+    $engine=Join-Path $out 'engine/native_probe.exe'
+    $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
+}
 foreach ($file in $viewer,$engine,(Join-Path $data 'Campaigns/Cannon Fodder.ofc')) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw ('Falta '+[IO.Path]::GetFileName($file)) }
 }
@@ -84,6 +91,7 @@ try {
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if($Protagonistas) { $argsViewer+=@('--player-art',('"'+$manifest+'"')) }
     if($Enemigos) { $argsViewer+='--enemy-type5' };if($Sesion) { $argsViewer+='--session' }
+    if($Original) { $argsViewer+='--retail-session' }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -111,17 +119,23 @@ try {
     $argsGame = '--appveyor --window --window-scale 2 --amiga --campaign "Cannon Fodder" --mission 2 --phase 1 --skipbriefing --skipintro --nosound --alternate-mouse'
     if($Jugar) { $argsGame=$argsGame.Replace(' --nosound','') }
     if($Sesion) { $argsGame=$argsGame.Replace(' --skipbriefing','') }
+    if($Original) {
+        $argsGame='--appveyor --window --window-scale 2 --amiga --campaign "Cannon Fodder" --skipintro=false --skiphill=false --skipbriefing=false --skipservice=false --unit-test=false --alternate-mouse'
+    }
     $empty = Join-Path $session 'empty-input.txt'; [IO.File]::WriteAllText($empty,'')
     $style=if($Jugar){'Hidden'}else{'Normal'}
     $game = Start-Process -FilePath $engine -ArgumentList $argsGame -WorkingDirectory $data -WindowStyle $style -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $session 'motor.log') -RedirectStandardError (Join-Path $session 'motor-error.log')
     $gameHandle = $game.Handle
-    if($Jugar) { Write-Output 'Jugar CD32 M2P1 desde el visor. P pausa, espacio arma, Esc nativo, F11 pantalla completa, Ctrl+Q salir. Ventana maximizable.' }
+    if($Original) { Write-Output 'Jugar CD32 desde el inicio original. P pausa, espacio arma, Esc nativo, F11 pantalla completa, Ctrl+Q salir. Ventana maximizable.' }
+    elseif($Jugar) { Write-Output 'Jugar CD32 M2P1 desde el visor. P pausa, espacio arma, Esc nativo, F11 pantalla completa, Ctrl+Q salir. Ventana maximizable.' }
     elseif($Escena) { Write-Output 'Escena CD32 M2P1 en GPU; entrada en ventana clasica. Ambas ventanas permiten maximizar.' }
     else { Write-Output 'Camara original en vivo sobre terreno sintetico. M2P1 interactiva; entrada solo en ventana clasica.' }
     if(!$Jugar) { Write-Output 'Espacio pausa solo el visor; F11 ventana; Esc cierra. La fase 1 aceptada se conserva.' }
-    if($Sesion) { Write-Output 'SESION.CD32.1: M2P1 a M2P2 y reintento por flujo original. Sin victoria artificial; validacion jugando pendiente.' }
+    if($Original) { Write-Output 'CD32 original: intro, reclutamiento, briefing y cierres nativos. Tramo inicial M1P1 a M2P2; validacion jugando pendiente.' }
+    elseif($Sesion) { Write-Output 'SESION.CD32.1: M2P1 a M2P2 y reintento por flujo original. Sin victoria artificial; validacion jugando pendiente.' }
     elseif($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
-    if($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
+    if($Original) { Write-Output 'Mapas estrechos: vista nativa centrada; mapas amplios: encuadre 16:9 vigente. Entrada lateral ampliada pendiente.' }
+    elseif($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
     if($Enemigos) { Write-Output 'TAB: A clasico / B protagonistas y enemigos tipo 5 con sombras. Otros actores y terreno clasicos.' }
     elseif($Protagonistas) { Write-Output 'TAB: A clasico / B protagonistas con sombras. Enemigos y terreno clasicos.' }
     if($Sesion) {

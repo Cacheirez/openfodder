@@ -651,7 +651,10 @@ void cFodder::Interrupt_Redraw()
             sample.scene = (uint32_t(mGame_Data.mMission_Number) << 16) | uint16_t(mGame_Data.mMission_Phase);
             sample.logic = mMission_EngineTicks; sample.irq = mInterruptTick;
             sample.x16 = mCameraX; sample.y16 = mCameraY;
-            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback && !mPhase_Finished;
+            // The original end timer still draws the text and celebrating
+            // soldiers. Keep that world available to the viewer; gameplay
+            // input remains governed by the unchanged mPhase_Finished checks.
+            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback;
             if (sample.active) {
                 sample.width = getCameraWidth(); sample.height = getCameraHeight();
                 sample.minX = int32_t(getMapVisibleOriginX()) * 16; sample.minY = int32_t(getMapVisibleOriginY()) * 16;

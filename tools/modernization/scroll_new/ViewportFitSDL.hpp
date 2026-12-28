@@ -3,6 +3,20 @@
 #include "NativeSceneSDL.hpp"
 #include "NativePlaySDL.hpp"
 #include <cstdio>
+// Small original maps cannot supply a wider world. Centre the untouched
+// 320-pixel native view, keeping its HUD/input coordinates and all map bounds.
+inline void DrawViewportCompact(SDL_Renderer* renderer,NativeSceneSDL& scene,NativePlaySDL& play,
+        double x,double y,float scale,const SDL_Rect& viewport,uint32_t sceneId){
+    const auto& h=scene.header();
+    if(h.version!=2 || h.width!=352 || h.camera.width!=272 || h.camera.height!=225)
+        throw "Vista nativa compacta incompatible.";
+    SDL_Rect clip{int(88*scale),0,int(272*scale),viewport.h};
+    if(!SDL_SetRenderClipRect(renderer,&clip))throw SDL_GetError();
+    const bool drawn=scene.draw(x,y,scale,sceneId,88*scale);
+    if(!SDL_SetRenderClipRect(renderer,nullptr))throw SDL_GetError();
+    if(!drawn)throw "Vista nativa compacta sin escena coherente.";
+    play.drawScreen(scale,40*scale);
+}
 inline bool ViewportFitCovered(const openfodder::NativeSceneHeader& h,bool ui,double x,double y){
     const double width=ui?400:352,vx=ViewportFitCamera(x,h.camera.minX,h.camera.maxX,width);
     return vx>=h.camera.minX && vx+width<=h.camera.maxX+h.camera.width+.00001 &&

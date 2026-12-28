@@ -255,6 +255,40 @@ int main(int argc,char** argv){
         if(!wideReader.transfer(*wideFrame,false) || wideFrame->h.version!=2 || wideFrame->h.width!=352 || wideFrame->h.camera.maxX!=16)
             throw "Narrow map changed bounds instead of retaining the native channel";
         std::puts("PASS narrow-map recovery: original channel and bounds retained");
+        if(!wideScene.consume())throw "Compact native publication missed";
+        fitPlay.compact(true);ui->mode=0;ui->w=48;ui->frame=wideFrame->h.serial;
+        std::fill_n(ui->pixels.begin(),ui->w*ui->h,0xffabcdefu);
+        if(!uiSource.screen(*ui,true) || !fitPlay.consume(ui->frame))throw "Compact HUD publication failed";
+        uiTarget=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,400,225);
+        if(!uiTarget)throw SDL_GetError();
+        SDL_SetRenderTarget(renderer,uiTarget);SDL_SetRenderDrawColor(renderer,0,0,0,255);SDL_RenderClear(renderer);
+        DrawViewportCompact(renderer,wideScene,fitPlay,16,0,1,SDL_Rect{0,0,400,225},1);
+        auto* compactRead=SDL_RenderReadPixels(renderer,nullptr);if(!compactRead)throw SDL_GetError();
+        auto* compactRgb=SDL_ConvertSurface(compactRead,SDL_PIXELFORMAT_ARGB8888);SDL_DestroySurface(compactRead);
+        if(!compactRgb)throw SDL_GetError();
+        for(int y=0;y<225;++y){
+            const auto* row=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(compactRgb->pixels)+y*compactRgb->pitch);
+            for(int x=0;x<400;++x){
+                const uint32_t expected=x<40 || x>=360?0xff000000u:x<88?0xffabcdefu:
+                    NativeSceneColor(wideFrame->h,oracle[(y+16)*352+x-88+64]);
+                if(row[x]!=expected)throw "Compact native view changed pixels, HUD anchor or map crop";
+            }
+        }
+        SDL_DestroySurface(compactRgb);SDL_SetRenderTarget(renderer,nullptr);SDL_DestroyTexture(uiTarget);
+        fitPlay.compact(false);
+        std::puts("PASS compact retail: 90000 exact pixels, native 272-world/HUD, centred 320 view, black margins");
+
+        // Retail M1P1 is 19 tiles wide. Its packed header puts the first
+        // visible tile well into a row; the native draw continues across the
+        // row boundary for more than the old two resident overscan columns.
+        std::vector<uint8_t> smallMap(84+19*15*2);
+        for(size_t i=0;i<smallMap.size()/2;++i)smallMap[i*2]=uint8_t(i%2);
+        const auto smallDraw=PrepareTerrain(smallMap,88-19*2,19,16,21,0,0,TerrainFormat::Amiga,bank);
+        wideRecorder.begin(camera,nullptr,352,364,19,15,16,0,h.palette.data());wideRecorder.terrain(smallDraw,smallMap);
+        RasterizeTerrain(smallDraw,oracle.data(),352,oracle.size());wideRecorder.end(oracle.data(),oracle.size());
+        if(!wideScene.consume())throw "Retail narrow map publication missed";
+        wideScene.verifyPixels();
+        std::puts("PASS retail 19-tile packed map: full native visible width and row continuation match oracle");
         const auto playId=id+"_play";NativePlayFeed owner(playId.c_str(),true);
         NativePlaySDL reader(renderer,window,playId.c_str(),true);
         NativePlayPointer marker;marker.publication=99;marker.scene=1;marker.focus=1;owner.pointer(marker,true);

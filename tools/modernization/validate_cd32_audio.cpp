@@ -21,8 +21,9 @@ static tSharedBuffer load(const std::string& path){
 int main(int argc,char** argv){try{
     if(argc!=2)throw std::runtime_error("usage: validator private-CD32-data-directory");
     const std::string root=std::string(argv[1])+"/";
-    for(const auto& item:std::vector<std::pair<std::string,int>>{{"jon",0},{"junbase",2},{"junbase",-15}}){
-        std::unique_ptr<Audio::Rjp1> stream(Audio::makeRjp1Stream(load(root+item.first+".sng"),load(root+item.first+".ins"),item.second));
+    for(const auto& item:std::vector<std::pair<std::string,int>>{{"jon",0},{"junbase",2},{"junbase",-15},{"jon",6},{"jon",12},{"warx4",1}}){
+        const auto instruments=item.first=="warx4"?std::string("warx1"):item.first;
+        std::unique_ptr<Audio::Rjp1> stream(Audio::makeRjp1Stream(load(root+item.first+".sng"),load(root+instruments+".ins"),item.second));
         if(!stream)throw std::runtime_error("native decoder rejected fixture");
         stream->mVolume=0x40;size_t nonzero=0;int peak=0;
         for(unsigned block=0;block<32;++block){

@@ -102,6 +102,7 @@ int main(int argc, char** argv) {
     const char* playerArt = nullptr;
     bool enemyType5=false;
     bool continuousSession=false;
+    bool retailSession=false;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -123,6 +124,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
         else if (!std::strcmp(argv[i], "--enemy-type5")) enemyType5=true;
         else if (!std::strcmp(argv[i], "--session")) continuousSession=true;
+        else if (!std::strcmp(argv[i], "--retail-session")) {continuousSession=true;retailSession=true;}
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
         else if (!std::strcmp(argv[i], "--verify-scene-gpu")) verifyScene = true;
         else if (!std::strcmp(argv[i], "--wide-preview")) observerPreview = true;
@@ -156,9 +158,10 @@ int main(int argc, char** argv) {
                     sync ? "VSync confirmado por SDL (sin segundo limitador)" : "reloj monotono 60 Hz (VSync desactivado)");
         if(!sceneId)texture = terrain(renderer);
         std::unique_ptr<NativeSceneSDL> scene;
-        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,widePlay,playerArt,enemyType5));
+        if(sceneId)scene.reset(new NativeSceneSDL(renderer,sceneId,verifyScene,observerPreview,retailSession?false:widePlay,playerArt,enemyType5));
         if(playerArt)SDL_SetWindowTitle(window,enemyType5?"OpenFodder - M2P1 - B protagonistas y enemigos tipo 5 HD - TAB A/B":"OpenFodder - ARTE.SDL3.M2P1 - B protagonistas HD - TAB A/B");
         if(continuousSession)SDL_SetWindowTitle(window,"OpenFodder - SESION.CD32.1 - M2P1 / M2P2");
+        if(retailSession)SDL_SetWindowTitle(window,"OpenFodder - CD32 original - inicio y sesion");
         std::unique_ptr<NativePlaySDL> play;
         if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
@@ -225,9 +228,10 @@ int main(int argc, char** argv) {
             const double oldX = x, oldY = y;
             if(scene)scene->consume();
             if(play)play->consume(scene->header().serial);
+            if(play && retailSession)play->compact(scene->header().version==2 && scene->header().width==352);
             if((observerPreview || widePlay) && scene->header().camera.active){
                 const auto& h=scene->header();
-                if(continuousSession && h.camera.scene!=131073 && h.camera.scene!=131074){
+                if(continuousSession && h.camera.scene!=131073 && h.camera.scene!=131074 && !(retailSession && h.camera.scene==65537)){
                     std::puts("SESION.CD32.1: fin de la pareja M2P1/M2P2.");play->quit();break;
                 }
                 if(!pilotScene)pilotScene=h.camera.scene;
@@ -236,7 +240,8 @@ int main(int argc, char** argv) {
                     play->invalidate();pilotScene=h.camera.scene;pendingScene=0;++sessionChanges;
                     eligible=begin+500000000ULL;presented=0;
                 }
-                if(h.width!=(fitViewport?openfodder::NativeSceneWideWidth:352u) || h.version!=(fitViewport?3u:2u) || h.camera.width!=272 || h.camera.height!=225)throw "La vista piloto requiere su canal CD32 compatible.";
+                const bool compact=retailSession && h.version==2 && h.width==352;
+                if((!compact && (h.width!=(fitViewport?openfodder::NativeSceneWideWidth:352u) || h.version!=(fitViewport?3u:2u))) || h.camera.width!=272 || h.camera.height!=225)throw "La vista piloto requiere su canal CD32 compatible.";
             }
             int axis = previousAxis < 0 ? 0 : previousAxis;
             bool moving = false;
@@ -319,8 +324,11 @@ int main(int argc, char** argv) {
                     }
                     ++fitWaitingFrames;
                 }else{
-                    if(AlignViewportFitCamera(h,play->fullUI(),x,y)){++fitCameraResync;eligible=begin+500000000ULL;presented=0;}
-                    try{fitShift=DrawViewportFit(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);}
+                    if(!(retailSession && h.version==2) && AlignViewportFitCamera(h,play->fullUI(),x,y)){++fitCameraResync;eligible=begin+500000000ULL;presented=0;}
+                    try{
+                        if(retailSession && h.version==2){DrawViewportCompact(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);fitShift=40;}
+                        else fitShift=DrawViewportFit(renderer,*scene,*play,x,y,scale,viewport,sceneIdNow);
+                    }
                     catch(const char*){++fitCoverageFailures;throw;}
                     if(play->fullUI())++fitUiFrames;else ++fitWorldFrames;
                     play->drawCursor(scale);

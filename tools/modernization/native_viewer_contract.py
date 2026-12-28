@@ -51,7 +51,18 @@ CHANGES = [
 @lru_cache(maxsize=24)
 def without_native_viewer(source):
     for path, reviewed, prior, expected in CHANGES:
-        if reviewed in source:
-            assert source.count(reviewed) == expected, 'Reviewed viewer addition count changed: ' + path
-            source = source.replace(reviewed, prior)
+        variants = [reviewed]
+        if path == 'Source/Fodder.cpp' and 'sample.active =' in reviewed:
+            old = '            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback && !mPhase_Finished;'
+            new = ('            // The original end timer still draws the text and celebrating\n'
+                   '            // soldiers. Keep that world available to the viewer; gameplay\n'
+                   '            // input remains governed by the unchanged mPhase_Finished checks.\n'
+                   '            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback;')
+            assert reviewed.count(old) == 1
+            variants.append(reviewed.replace(old, new))
+        count = sum(source.count(v) for v in variants)
+        if count:
+            assert count == expected, 'Reviewed viewer addition count changed: ' + path
+            for variant in variants:
+                source = source.replace(variant, prior)
     return source

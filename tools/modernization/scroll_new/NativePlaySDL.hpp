@@ -21,6 +21,7 @@ class NativePlaySDL {
     bool observer=false;
     bool widePlay=false;
     bool fitViewport=false;
+    bool compactWorld=false;
     double worldShift=40;
     int ww=0,wh=0,pw=0,ph=0;
     static void need(bool ok){if(!ok)throw SDL_GetError();}
@@ -31,7 +32,7 @@ class NativePlaySDL {
     openfodder::NativePlayPointer mouse(double x,double y)const{
         auto p=shown;p.focus=(SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS)!=0;
         p.inside=shown.publication && freshImage && (fitViewport?
-            ViewportFitMap(x,y,ww,wh,pw,ph,fullUI(),worldShift,p.x,p.y):widePlay?
+            ViewportFitMap(x,y,ww,wh,pw,ph,fullUI()||compactWorld,worldShift,p.x,p.y):widePlay?
             Viewport16_9Map(x,y,ww,wh,pw,ph,fullUI(),p.x,p.y):
             openfodder::NativePlayMap(x,y,ww,wh,pw,ph,int(screen->logicalW),int(screen->logicalH),p.x,p.y));
         return p;
@@ -80,6 +81,7 @@ public:
         need(SDL_UpdateTexture(cursor,nullptr,screen->cursor.data(),64*4));++screens;return true;
     }
     bool fullUI()const{return screen->mode==1;}
+    void compact(bool enabled){if(compactWorld!=enabled){invalidate();compactWorld=enabled;}}
     int width()const{return int(screen->logicalW);}
     int height()const{return int(screen->logicalH);}
     bool valid()const{return pixels!=nullptr;}
@@ -100,7 +102,7 @@ public:
     void drawCursor(float scale){
         float mx=0,my=0;SDL_GetMouseState(&mx,&my);auto p=mouse(mx,my);
         if(!cursor || !p.inside || !p.focus){SDL_ShowCursor();return;}SDL_HideCursor();
-        const double cursorX=fitViewport?ViewportFitDisplayX(p.x,fullUI(),worldShift):widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
+        const double cursorX=fitViewport?ViewportFitDisplayX(p.x,fullUI()||compactWorld,worldShift):widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
         SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)},dst{float(cursorX+screen->cursorX)*scale,float(p.y+screen->cursorY)*scale,src.w*scale,src.h*scale};
         if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
     }
