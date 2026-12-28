@@ -39,8 +39,13 @@ inline bool NativePlayMap(double px,double py,int ww,int wh,int pw,int ph,int lw
     x=(px*pw/ww-std::floor((pw-lw*scale)/2))/scale;y=(py*ph/wh-std::floor((ph-lh*scale)/2))/scale;
     return x>=0 && y>=0 && x<lw && y<lh;
 }
+// World tag 2 is the explicitly enabled wide viewport. Tag 0 remains UI,
+// tag 1 preserves the accepted native input contract and recorded intentions.
+inline bool NativePlayWide(const NativePlayPointer& p){return p.world==2;}
 inline bool NativePlayWorld(const NativePlayPointer& p,int camX,int camY,int16_t& x,int16_t& y) {
-    if(!p.world || p.x<48)return false;
+    if(NativePlayWide(p)){
+        if(p.x< -32 || p.x>=400 || p.y<0 || p.y>=225)return false;
+    }else if(p.world!=1 || p.x<48)return false;
     const double mx=std::floor(p.x+p.cameraX)-32-camX,my=std::floor(p.y+p.cameraY)+4-camY;
     if(!std::isfinite(mx) || !std::isfinite(my) || mx<-32768 || mx>32767 || my<-32768 || my>32767)return false;
     x=int16_t(mx);y=int16_t(my);return true;

@@ -27,7 +27,7 @@ class NativeSceneSDL {
     uint64_t paletteRevision=0,paletteUploads=0;
     uint32_t paletteScene=0;
     bool paletteTransition=false,paletteReferenceValid=false;
-    uint64_t shadowUploads=0,groundShadows=0,bloodCommands[2]{};
+    uint64_t shadowUploads=0,groundShadows=0,bloodCommands[2]{},compactAllies=0,compactEnemies=0;
     bool hasNativeShadow(const openfodder::NativeScenePlayer& p) const {
         for(size_t i=0;i<frame->h.ownedShadowCount;++i){const auto& owner=frame->ownedShadows[i];
             if(owner.slot==p.slot && owner.generation==p.generation && owner.scene==p.scene)return true;}
@@ -179,6 +179,7 @@ public:
             }
             for(size_t i=0;i<layers.nativeCount;++i)require(SDL_UpdateTexture(layerTextures[i],nullptr,layers.native[i].data(),int(h.width*4)));
             for(unsigned i=0;i<h.playerCount;++i)if(frame->players[i].type==23)++bloodCommands[frame->players[i].variant];
+            if(h.version==2)for(unsigned i=0;i<h.playerCount;++i){compactAllies+=frame->players[i].type==0;compactEnemies+=frame->players[i].type==5;}
             if(h.playerCount)++playerFrames;
         }
         overlayBytes+=uint64_t(h.width)*h.height*4;++frames;actors+=h.actorCount;
@@ -256,6 +257,7 @@ public:
     void report() const {
         if(playerArt)std::printf("NATIVE_PLAYER_GPU: frames=%llu asset_uploads=%llu palette_uploads=%llu asset_bytes=%llu layer_bytes=%llu mode=%s\n",
             (unsigned long long)playerFrames,(unsigned long long)playerUploads,(unsigned long long)paletteUploads,(unsigned long long)artBytes,(unsigned long long)layerBytes,showPlayers?"B-HD":"A-clasico");
+        if(playerArt)std::printf("NATIVE_COMPACT_GPU: allies=%llu enemies=%llu\n",(unsigned long long)compactAllies,(unsigned long long)compactEnemies);
         if(playerArt && playerArt->hasBlood())std::printf("NATIVE_BLOOD_GPU: right=%llu left=%llu ordered=1\n",(unsigned long long)bloodCommands[0],(unsigned long long)bloodCommands[1]);
         if(playerArt)std::printf("NATIVE_PLAYER_SHADOWS: asset_uploads=%llu linked_draws=%llu\n",(unsigned long long)shadowUploads,(unsigned long long)groundShadows);
         std::printf("NATIVE_SCENE_GPU: frames=%llu actors=%llu shadows=%llu atlas_uploads=%llu terrain_tiles=%llu overlay_bytes=%llu rejected=%llu inactive=%llu verified_pixels=%llu map_base=%d,%d canvas=%ux%u\n",

@@ -63,7 +63,7 @@ if($Sesion) {
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
 if($Original) {
-    $out=Join-Path $repo 'build/cd32-original-bounds'
+    $out=Join-Path $repo 'build/cd32-original-interactive'
     $engine=Join-Path $out 'engine/native_probe.exe'
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
@@ -91,7 +91,7 @@ try {
     if($Captura) { $argsViewer+=@('--screenshot',('"'+[IO.Path]::GetFullPath($Captura)+'"')) }
     if($Protagonistas) { $argsViewer+=@('--player-art',('"'+$manifest+'"')) }
     if($Enemigos) { $argsViewer+='--enemy-type5' };if($Sesion) { $argsViewer+='--session' }
-    if($Original) { $argsViewer+=@('--retail-session','--blood-art') }
+    if($Original) { $argsViewer+=@('--retail-session','--blood-art','--wide-input') }
     if ($Ventana) { $argsViewer += @('--window','--size','1920','1080') }
     $viewLog = Join-Path $session 'visor.log'
     $display = Start-Process -FilePath $viewer -ArgumentList $argsViewer -WorkingDirectory $session -WindowStyle Normal -PassThru -RedirectStandardOutput $viewLog -RedirectStandardError (Join-Path $session 'visor-error.log')
@@ -104,7 +104,7 @@ try {
         Start-Sleep -Milliseconds 50
     }
     if (!$ready) { throw 'El visor no confirmo su intercambio de camara.' }
-    if($Original) { $env:OPENFODDER_SCENE_BLOOD_ART='1' }
+    if($Original) { $env:OPENFODDER_SCENE_BLOOD_ART='1';$env:OPENFODDER_SCENE_COMPACT_ART='1' }
     $env:OPENFODDER_CAMERA_FEED = $id
     if($EncuadreCompleto) { $env:OPENFODDER_SCENE_WIDE='1' }
     if($Protagonistas) { $env:OPENFODDER_SCENE_PLAYER_ART=$manifest }
@@ -135,7 +135,7 @@ try {
     if($Original) { Write-Output 'CD32 original: intro, reclutamiento, briefing y cierres nativos. Tramo inicial M1P1 a M2P2; validacion jugando pendiente.' }
     elseif($Sesion) { Write-Output 'SESION.CD32.1: M2P1 a M2P2 y reintento por flujo original. Sin victoria artificial; validacion jugando pendiente.' }
     elseif($Panoramico) { Write-Output '16:9: HUD y zona entre lineas interactivos; los margenes laterales son de observacion. Piloto limitado a M2P1.' }
-    if($Original) { Write-Output 'Mapas estrechos: vista nativa centrada; mapas amplios: encuadre 16:9 vigente. Entrada lateral ampliada pendiente.' }
+    if($Original) { Write-Output 'Mapas estrechos: vista nativa centrada; mapas amplios: encuadre 16:9 vigente. Escenario 16:9 completo interactivo; HUD y UI nativos.' }
     elseif($EncuadreCompleto) { Write-Output 'Encuadre completo: HUD 48 + escenario 352, sin franja; camara visual ajustada a bordes. UI original sobre el escenario panoramico.' }
     if($Original) { Write-Output 'TAB: A clasico / B protagonistas y enemigos tipo 5 con sombras y sangre vigente. Otros efectos y terreno clasicos.' }
     elseif($Enemigos) { Write-Output 'TAB: A clasico / B protagonistas y enemigos tipo 5 con sombras. Otros actores y terreno clasicos.' }

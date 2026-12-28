@@ -32,3 +32,14 @@ inline bool ViewportFitMap(double px,double py,int ww,int wh,int pw,int ph,bool 
     return x>=48 && x<320;
 }
 inline double ViewportFitDisplayX(double x,bool ui,double shift){return x+(ui?40:x>=48?shift:0);}
+
+// Full world input is opt-in. The physical HUD keeps priority, while every
+// real world pixel maps to the world shown by the retained visual camera.
+inline bool ViewportFitWorldMap(double px,double py,int ww,int wh,int pw,int ph,double shift,double& x,double& y,bool& world){
+    world=false;
+    if(!openfodder::NativePlayMap(px,py,ww,wh,pw,ph,400,225,x,y))return false;
+    const double edge=std::round(x);if(std::abs(x-edge)<1e-10)x=edge;
+    if(x<48)return true;
+    world=true;x-=shift;
+    return x>=-32 && x<400;
+}

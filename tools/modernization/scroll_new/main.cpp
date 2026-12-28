@@ -103,7 +103,7 @@ int main(int argc, char** argv) {
     bool enemyType5=false;
     bool continuousSession=false;
     bool retailSession=false;
-    bool bloodEffects=false;
+    bool bloodEffects=false,fullWorldInput=false;
     const char* playId = nullptr;
     bool verifyScene = false, observerPreview = false, widePlay = false, fitViewport = false, wide = true;
     bool fitShown=false;
@@ -125,6 +125,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--player-art") && i + 1 < argc) playerArt = argv[++i];
         else if (!std::strcmp(argv[i], "--enemy-type5")) enemyType5=true;
         else if (!std::strcmp(argv[i], "--session")) continuousSession=true;
+        else if (!std::strcmp(argv[i], "--wide-input")) fullWorldInput=true;
         else if (!std::strcmp(argv[i], "--blood-art")) bloodEffects=true;
         else if (!std::strcmp(argv[i], "--retail-session")) {continuousSession=true;retailSession=true;}
         else if (!std::strcmp(argv[i], "--play-feed") && i + 1 < argc) playId = argv[++i];
@@ -140,6 +141,7 @@ int main(int argc, char** argv) {
     if(enemyType5 && !playerArt)return 2;
     if(bloodEffects && !playerArt)return 2;
     if(continuousSession && !fitViewport)return 2;
+    if(fullWorldInput && !fitViewport)return 2;
     if(observerPreview && widePlay)return 2;
     SDL_Window* window = nullptr; SDL_Renderer* renderer = nullptr; SDL_Texture* texture = nullptr;
     int result = 0;
@@ -166,7 +168,7 @@ int main(int argc, char** argv) {
         if(continuousSession)SDL_SetWindowTitle(window,"OpenFodder - SESION.CD32.1 - M2P1 / M2P2");
         if(retailSession)SDL_SetWindowTitle(window,"OpenFodder - CD32 original - inicio y sesion");
         std::unique_ptr<NativePlaySDL> play;
-        if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport));}
+        if(playId){if(!scene)throw "El juego requiere el canal de escena.";play.reset(new NativePlaySDL(renderer,window,playId,observerPreview,widePlay,fitViewport,fullWorldInput));}
         openfodder::NativeCameraFeed feed(cameraId, !observerPreview);
         if (cameraId && !feed.valid()) throw "No se pudo crear el intercambio de camara original.";
         if (cameraId) std::printf("CAMERA_FEED_READY\n");

@@ -1,8 +1,8 @@
 """Reviewed native-viewer additions in legacy isolated source fixtures.
 
 Only exact additions from accepted SCROLL.NUEVO.1-4 and VIEWPORT.16_9.3
-and the explicitly authorised ARTE.SDL3.M2P1 semantic-call replacement are
-reversed here. The exact call remains checked once, without ignoring its body.
+and the explicitly authorised ARTE.SDL3.M2P1 semantic-call replacement and
+CD32 wide-input adapters are reversed here. The exact call remains checked once, without ignoring its body.
 The original fixture assertions still compare every remaining byte; changed
 native or viewer code is not accepted by a broad regex or an ignored function.
 Actual viewer/engine tests execute current code without this normalization.
@@ -50,6 +50,15 @@ CHANGES = [
 
 @lru_cache(maxsize=24)
 def without_native_viewer(source):
+    wide_gui = ('    const bool wideWorld=mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback && !mParams->mDemoPlayback && !mParams->mDemoRecord && std::atomic_load(&mNativePlayCurrent) &&\n'
+                '        openfodder::NativePlay().valid() && openfodder::NativePlayWide(mNativePlayLive);\n'
+                '    for (sGUI_Element* Loop_Element = mGUI_Elements;; ++Loop_Element) {')
+    if wide_gui in source:
+        assert source.count(wide_gui) == 1, 'Wide native GUI admission count changed'
+        source = source.replace(wide_gui, '    for (sGUI_Element* Loop_Element = mGUI_Elements;; ++Loop_Element) {')
+        skip = '        if(wideWorld)continue; // Preserve GUI enable checks; only physical HUD pixels may hit its rectangles.\n'
+        assert source.count(skip) == 1, 'Wide native GUI hit test count changed'
+        source = source.replace(skip, '')
     for path, reviewed, prior, expected in CHANGES:
         variants = [reviewed]
         if path == 'Source/Fodder.cpp' and 'sample.active =' in reviewed:
@@ -58,6 +67,11 @@ def without_native_viewer(source):
                    '            // soldiers. Keep that world available to the viewer; gameplay\n'
                    '            // input remains governed by the unchanged mPhase_Finished checks.\n'
                    '            sample.active = mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback;')
+            assert reviewed.count(old) == 1
+            variants.append(reviewed.replace(old, new))
+        if path == 'Source/Mouse.cpp' and 'if(x<-32 || x>' in reviewed:
+            old = 'if(x<-32 || x>int(mWindow->GetScreenSize().getWidth())-33 || y<4 || y>int(mWindow->GetScreenSize().getHeight())+3)return false;'
+            new = 'if((!openfodder::NativePlayWide(p) && (x<-32 || x>int(mWindow->GetScreenSize().getWidth())-33)) || y<4 || y>int(mWindow->GetScreenSize().getHeight())+3)return false;'
             assert reviewed.count(old) == 1
             variants.append(reviewed.replace(old, new))
         count = sum(source.count(v) for v in variants)

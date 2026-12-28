@@ -12,7 +12,7 @@ class NativeSceneRecorder {
     NativeSceneFeed feed;
     std::unique_ptr<NativeSceneFrame> frame;
     std::unique_ptr<NativeSceneFrame> wide;
-    bool wideActive=false;
+    bool wideActive=false,compactArt=false;
     std::unique_ptr<NativeScenePlayerArt> playerArt;
     uint64_t playerFailures=0,playerDraws=0;
     bool playerUnavailable=false;
@@ -35,6 +35,7 @@ public:
         if(feed.valid())try{frame.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
         const char* w=std::getenv("OPENFODDER_SCENE_WIDE");
         if(frame && w && std::string(w)=="1")try{wide.reset(new NativeSceneFrame);}catch(const std::bad_alloc&){}
+        const char* compact=std::getenv("OPENFODDER_SCENE_COMPACT_ART");compactArt=compact && std::string(compact)=="1";
         const char* v=std::getenv("OPENFODDER_SCENE_VERIFY"); verify=v && std::string(v)=="1";
         if(const char* art=std::getenv("OPENFODDER_SCENE_PLAYER_ART"))try{
             const char* enemy=std::getenv("OPENFODDER_SCENE_ENEMY5_ART");
@@ -119,9 +120,10 @@ public:
     template<class Sprite,class Surface,class Sprites> void wideSprite(const PreparedSpriteDraw& prepared,Surface* surface,const Sprite& sprite,
                                          size_t slot,int16_t sheet,int16_t frameIndex,uint64_t scene,const Sprites& sprites){
         if(!playerArt){wideSprite(prepared,surface);return;}
-        if(ready && wideActive && surface==target && surface){
-            wide->h.playerPaletteTarget=surface->missionPaletteTarget();
-            wide->h.playerPaletteTransition=surface->isPaletteAdjusting() && !surface->paletteMatchesTarget();
+        if(ready && (wideActive || compactArt) && surface==target && surface){
+            auto& paletteHeader=wideActive?wide->h:frame->h;
+            paletteHeader.playerPaletteTarget=surface->missionPaletteTarget();
+            paletteHeader.playerPaletteTransition=surface->isPaletteAdjusting() && !surface->paletteMatchesTarget();
         }
         auto value=prepared;auto& s=value.soldier;
         // Capture at this original producer point, including bodies clipped by
@@ -155,10 +157,18 @@ public:
         if(!wideActive){
             // Native/small maps keep the exact original draw and its turn.
             // The producer immediately following this hook writes this span.
-            if(!playerArt || !playerArt->hasBlood() || prepared.soldier.type!=23)return;
+            if(!playerArt)return;
+            const auto& s=prepared.soldier;auto& h=frame->h;
+            if(compactArt && s.type==22 && (prepared.nativeAmiga8.role==3 || prepared.nativeAmiga8.role==4)){
+                if(h.ownedShadowCount==frame->ownedShadows.size())throw std::length_error("native owned shadow budget");
+                const auto& n=prepared.nativeAmiga8;auto& owner=frame->ownedShadows[h.ownedShadowCount++];
+                owner.slot=uint32_t(n.ownerSlot);owner.generation=n.ownerGeneration;owner.scene=n.scene;
+            }
+            if(s.type==23){if(!playerArt->hasBlood())return;}
+            else if(!compactArt || (s.type!=0 && s.type!=5))return;
             auto input=prepared.presentationGeometry;input.source=prepared.resource.source();
             const auto draw=PrepareSpriteDraw(input);if(!draw.visible)return;
-            NativeScenePlayer player;auto& h=frame->h;
+            NativeScenePlayer player;
             if(playerArt->qualify(prepared,prepared.presentationGeometry,draw,h,player)){
                 if(h.playerCount==frame->players.size())throw std::length_error("native blood command budget");
                 const auto capture=CaptureSprite8Producer(draw,prepared.resource.layout,h.width);

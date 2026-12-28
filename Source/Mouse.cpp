@@ -496,7 +496,7 @@ bool cFodder::ReprojectMissionVisualMouse(int16& x,int16& y) {
         if(!mButtonPressRight && !mSquad_CurrentVehicle && mMouse_Button_Left_Toggle<0 && !mMouse_Button_LeftRight_Toggle2)
             if(!openfodder::ReprojectMissionVisualSelection(p.roster,CaptureMissionVisualRoster(),mCameraX>>16,mCameraY>>16,x,y,
                 p.x+p.cameraX-47,p.y+p.cameraY+1))return false;
-        if(x<-32 || x>int(mWindow->GetScreenSize().getWidth())-33 || y<4 || y>int(mWindow->GetScreenSize().getHeight())+3)return false;
+        if((!openfodder::NativePlayWide(p) && (x<-32 || x>int(mWindow->GetScreenSize().getWidth())-33)) || y<4 || y>int(mWindow->GetScreenSize().getHeight())+3)return false;
         if(mButtonPressRight && mMouse_EventLastButtonsPressed==2 && !mMouse_Button_LeftRight_Toggle2)mNativePlayRightAdmitted=true;
         return true;
     }
@@ -560,6 +560,8 @@ void cFodder::Mouse_Inputs_Check() {
         return;
     }
 
+    const bool wideWorld=mPhase_In_Progress && !mPhase_Paused && !mPhase_ShowMapOverview && !mInterruptCallback && !mParams->mDemoPlayback && !mParams->mDemoRecord && std::atomic_load(&mNativePlayCurrent) &&
+        openfodder::NativePlay().valid() && openfodder::NativePlayWide(mNativePlayLive);
     for (sGUI_Element* Loop_Element = mGUI_Elements;; ++Loop_Element) {
 
         if (Loop_Element->field_0 == 0)
@@ -567,6 +569,7 @@ void cFodder::Mouse_Inputs_Check() {
 
         if ((*this.*Loop_Element->field_0)() < 0)
             return;
+        if(wideWorld)continue; // Preserve GUI enable checks; only physical HUD pixels may hit its rectangles.
 
         Data0 = mGUI_Mouse_Modifier_X + Loop_Element->mX;
 

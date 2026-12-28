@@ -21,7 +21,7 @@ class NativePlaySDL {
     bool observer=false;
     bool widePlay=false;
     bool fitViewport=false;
-    bool compactWorld=false;
+    bool compactWorld=false,fullWorldInput=false;
     double worldShift=40;
     int ww=0,wh=0,pw=0,ph=0;
     static void need(bool ok){if(!ok)throw SDL_GetError();}
@@ -31,6 +31,11 @@ class NativePlaySDL {
     }
     openfodder::NativePlayPointer mouse(double x,double y)const{
         auto p=shown;p.focus=(SDL_GetWindowFlags(window)&SDL_WINDOW_INPUT_FOCUS)!=0;
+        if(fullWorldInput && fitViewport && !fullUI() && !compactWorld){
+            bool world=false;
+            p.inside=shown.publication && freshImage && ViewportFitWorldMap(x,y,ww,wh,pw,ph,worldShift,p.x,p.y,world);
+            p.world=world?2:0;return p;
+        }
         p.inside=shown.publication && freshImage && (fitViewport?
             ViewportFitMap(x,y,ww,wh,pw,ph,fullUI()||compactWorld,worldShift,p.x,p.y):widePlay?
             Viewport16_9Map(x,y,ww,wh,pw,ph,fullUI(),p.x,p.y):
@@ -39,7 +44,7 @@ class NativePlaySDL {
     }
 public:
     uint64_t screens=0,events=0;
-    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false,bool wide=false,bool fit=false):renderer(r),window(w),feed(id,!observe),observer(observe),widePlay(wide),fitViewport(fit){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
+    NativePlaySDL(SDL_Renderer* r,SDL_Window* w,const char* id,bool observe=false,bool wide=false,bool fit=false,bool fullWorld=false):renderer(r),window(w),feed(id,!observe),observer(observe),widePlay(wide),fitViewport(fit),fullWorldInput(fullWorld){if(!feed.valid())throw "No se pudo crear el canal de juego.";}
     ~NativePlaySDL(){SDL_ShowCursor();SDL_DestroyTexture(cursor);SDL_DestroyTexture(pixels);}
     void flush(){if(observer)return;while(!pending.empty() && feed.event(pending.front(),true)){pending.pop_front();++events;}}
     void invalidate(){
@@ -102,7 +107,7 @@ public:
     void drawCursor(float scale){
         float mx=0,my=0;SDL_GetMouseState(&mx,&my);auto p=mouse(mx,my);
         if(!cursor || !p.inside || !p.focus){SDL_ShowCursor();return;}SDL_HideCursor();
-        const double cursorX=fitViewport?ViewportFitDisplayX(p.x,fullUI()||compactWorld,worldShift):widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
+        const double cursorX=fullWorldInput && fitViewport && !fullUI() && !compactWorld?p.x+(openfodder::NativePlayWide(p)?worldShift:0):fitViewport?ViewportFitDisplayX(p.x,fullUI()||compactWorld,worldShift):widePlay?Viewport16_9DisplayX(p.x,fullUI()):p.x;
         SDL_FRect src{0,0,float(screen->cursorW),float(screen->cursorH)},dst{float(cursorX+screen->cursorX)*scale,float(p.y+screen->cursorY)*scale,src.w*scale,src.h*scale};
         if(src.w>0 && src.h>0)need(SDL_RenderTexture(renderer,cursor,&src,&dst));
     }

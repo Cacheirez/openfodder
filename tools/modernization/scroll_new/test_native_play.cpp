@@ -48,6 +48,26 @@ int main(int argc,char** argv){
         const double s=(std::min)(double(pw)/320,double(ph)/225),ox=std::floor((pw-320*s)/2),oy=std::floor((ph-225*s)/2);
         need(NativePlayMap(ox+100*s,oy+70*s,pw,ph,pw,ph,320,225,x,y));need(std::abs(x-100)<1e-9 && std::abs(y-70)<1e-9);
     }
+    // Every displayed world pixel must preserve its ground intention, while
+    // the physical HUD is never shifted into the world. The legacy map above
+    // keeps its previous rejection behaviour for old candidates.
+    for(int pw:{1280,1920,3840})for(int dpi:{100,125,175,200})for(double shift:{0.0,40.0,80.0}){
+        const int ww=pw*100/dpi,ph=pw*225/400,wh=ph*100/dpi;
+        const double scale=double(pw)/400;
+        for(double display:{0.0,20.0,47.5,48.0,67.25,87.5,200.5,319.5,399.5}){
+            bool world=false;
+            need(ViewportFitWorldMap(display*scale*ww/pw,70*scale*wh/ph,ww,wh,pw,ph,shift,x,y,world));
+            need(world==(display>=48));need(std::abs(x-(world?display-shift:display))<1e-8 && std::abs(y-70)<1e-8);
+            NativePlayPointer point;point.world=world?2:0;point.x=x;point.y=y;point.cameraX=200;point.cameraY=100;
+            int16_t px=0,py=0;
+            if(world){need(NativePlayWorld(point,200,100,px,py));need(px==int(std::floor(display-shift))-32 && py==74);}
+            else need(!NativePlayWorld(point,200,100,px,py));
+        }
+        bool world=false;need(!ViewportFitWorldMap(400*scale*ww/pw,70*scale*wh/ph,ww,wh,pw,ph,shift,x,y,world));
+    }
+    NativePlayPointer external;external.world=2;external.x=20;external.y=100;external.cameraX=200;external.cameraY=100;
+    int16_t ex=0,ey=0;need(NativePlayWorld(external,201,101,ex,ey));need(ex==-13 && ey==103);
+    external.world=1;need(!NativePlayWorld(external,201,101,ex,ey));external.world=2;external.x=-33;need(!NativePlayWorld(external,200,100,ex,ey));
     NativePlayPointer p;p.ns=1000000000;p.publication=5;p.epoch=2;p.scene=3;p.inside=p.world=p.focus=1;p.x=52;p.y=70;p.cameraX=310.25;p.cameraY=200.75;
     need(NativePlayFresh(p,3,p.ns+100));need(!NativePlayFresh(p,3,p.ns+250000001));need(!NativePlayFresh(p,4,p.ns+100));need(!NativePlayFresh(p,3,p.ns-1));
     int16_t mx=0,my=0;need(NativePlayWorld(p,311,201,mx,my));need(mx==19 && my==73);
