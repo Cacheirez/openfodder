@@ -20,6 +20,8 @@ jobs:
         run: |
           git fetch --no-tags --depth 1 origin 5e6a4f3834a0a491468ea659f45f8e5f4fb785a8
           git cat-file -e 5e6a4f3834a0a491468ea659f45f8e5f4fb785a8:Source/Sprites/Sprite_Troop.cpp
+          git fetch --no-tags --depth 1 origin 23c31089e24834de4bf828ce8d362e912e659341
+          git cat-file -e 23c31089e24834de4bf828ce8d362e912e659341:Source/Mouse.cpp
       - name: H5.5 - screen transform mathematical contract
         run: python3 tools/modernization/check_screen_transform_contract.py
       - name: Install build tools

@@ -43,6 +43,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git cat-file -e 5e6a4f3834a0a491468ea659f45f8e5f4fb785a8:Source/Sprites/Sprite_Troop.cpp
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git fetch --no-tags --depth 1 origin 23c31089e24834de4bf828ce8d362e912e659341
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git cat-file -e 23c31089e24834de4bf828ce8d362e912e659341:Source/Mouse.cpp
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: H5.5 - screen transform mathematical contract
         run: python tools/modernization/check_screen_transform_contract.py
       - name: Test the audit gate
