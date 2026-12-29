@@ -111,3 +111,68 @@ inline void TestNativeBloodSDL(SDL_Renderer* renderer,const char* manifest,const
     if(cases<48 || !changed || !occlusion || !negative || gpu.rejected)throw "Blood GPU coverage";
     std::printf("PASS blood scene: %u A/B pairs, 8 frame/direction bindings, %u changed pixels, %u native zero/OR occlusions, %u negative-paint-origin cases, Save/Restore and missing-birth rejection\n",cases,changed,occlusion,negative);
 }
+
+// Exact presentation geometry retained in sesion-20261229-202923.
+inline void TestNativeEnemyCorner(SDL_Renderer* renderer,const char* manifest,const char* bankPath){
+    using namespace openfodder;
+    std::ifstream stream(bankPath,std::ios::binary|std::ios::ate);if(!stream || stream.tellg()!=53760)throw "Enemy corner bank extent";
+    auto bank=std::make_shared<std::vector<uint8_t>>(53760);stream.seekg(0);stream.read(reinterpret_cast<char*>(bank->data()),bank->size());
+    const auto id="enemy_corner_"+std::to_string(GetCurrentProcessId());NativeSceneFeed receiver(id.c_str(),true);
+    _putenv_s("OPENFODDER_SCENE_WIDE","1");_putenv_s("OPENFODDER_SCENE_VERIFY","1");_putenv_s("OPENFODDER_SCENE_PLAYER_ART",manifest);_putenv_s("OPENFODDER_SCENE_ENEMY5_ART","1");
+    NativeSceneRecorder recorder(id.c_str());
+    NativeCameraSample camera;camera.active=1;camera.scene=131073;camera.width=272;camera.height=225;camera.minX=16;camera.maxX=448;
+    camera.x16=26716397;camera.y16=17413728;
+    std::vector<uint8_t> map(84+46*36*2),pixels(352*364);auto tiles=std::make_shared<const std::vector<uint8_t>>(128,0);
+    const auto terrain=PrepareTerrain(map,-4,46,16,21,0,0,TerrainFormat::Amiga,tiles);
+    uint32_t palette[255]{};auto packet=std::make_unique<NativeSceneFrame>();int surface=0;
+    PreparedSpriteDraw p;auto& state=p.soldier;auto& g=p.presentationGeometry;auto& r=p.resource;
+    state.valid=true;state.scene=1;state.slot=19;state.generation=3;state.type=5;state.personType=1;state.sheet=0x59;state.frame=0;
+    const auto* slot=FindCF1EnemyNativeSlot(1,5,0x59,0);if(!slot)throw "Corner source table";
+    state.segment=slot->segment;g.format=SpriteDrawFormat::Amiga8;g.columns=slot->columns;g.rows=14;g.spriteX=277;g.spriteY=199;g.mapX=407;g.mapY=265;g.xBias=64;g.viewWidth=320;g.viewHeight=225;
+    r.bytes=bank;r.offset=6750;r.layout={SpriteDrawFormat::Amiga8,320,336,4};r.generation=1;
+    p.draw=PrepareSpriteDraw(g);
+    recorder.begin(camera,&surface,352,364,46,36,407,265,palette);recorder.terrain(terrain,map);RasterizeTerrain(terrain,pixels.data(),352,pixels.size());
+    recorder.wideSprite(p,&surface);if(p.draw.visible)throw "Regression was visible in the native camera";
+    recorder.end(pixels.data(),pixels.size());
+    if(!receiver.transfer(*packet,false) || !packet->h.valid || !packet->h.playerCount)throw "Observed enemy corner still rejects panoramic scene";
+    NativeSceneComposition native;NativeSceneLayers ordered;if(!native.compose(*packet))throw "Corner native composition";ordered.compose(*packet,native.indices);
+    auto& h=packet->h;
+    if(h.playerCount!=2 || packet->players[0].x!=0 || packet->players[0].height!=1 ||
+       packet->players[1].x!=-2 || packet->players[1].y!=1 || packet->players[1].drawShadow ||
+       !packet->players[0].drawShadow || packet->players[0].originX!=-2)
+        throw "Corner slices changed body anchor or duplicated shadow";
+    const auto channel=id+"_gpu";NativeSceneSDL gpu(renderer,channel.c_str(),false,false,false,manifest,true);
+    NativeSceneFeed writer(channel.c_str(),false);
+    auto* target=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_TARGET,h.width,h.height);
+    if(!target)throw SDL_GetError();
+    auto render=[&](){
+        ++h.serial;if(!writer.transfer(*packet,true) || !gpu.consume())throw "Corner GPU publication";
+        SDL_SetRenderTarget(renderer,target);SDL_SetRenderDrawColor(renderer,0,0,0,255);SDL_RenderClear(renderer);
+        if(!gpu.draw(h.originX,h.originY,1,h.camera.scene))throw "Corner GPU draw";
+        auto* raw=SDL_RenderReadPixels(renderer,nullptr);auto* image=raw?SDL_ConvertSurface(raw,SDL_PIXELFORMAT_ARGB8888):nullptr;
+        SDL_DestroySurface(raw);if(!image)throw SDL_GetError();return image;
+    };
+    auto* hd=render();gpu.togglePlayers();auto* classic=render();gpu.togglePlayers();unsigned changed=0;
+    for(unsigned y=0;y<h.height;++y)for(unsigned x=0;x<h.width;++x){
+        auto pixel=[&](SDL_Surface* s){return reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(s->pixels)+y*s->pitch)[x];};
+        if(pixel(classic)!=NativeSceneColor(h,native.indices[y*h.width+x]))throw "Corner classic differs from native oracle";
+        changed+=pixel(hd)!=pixel(classic);
+    }
+    SDL_DestroySurface(hd);SDL_DestroySurface(classic);if(!changed)throw "Corner HD invisible";
+    // Compare the split body against the same source raster at a safe origin.
+    // Shadows were exercised above; omit them only for this pixel translation.
+    packet->players[0].drawShadow=0;auto* split=render();
+    auto full=packet->players[1];full.x=6;full.y=0;full.sourceY=0;full.height=14;
+    full.begin=packet->players[0].begin;packet->players[0]=full;h.playerCount=1;
+    auto* safe=render();unsigned compared=0;
+    for(int y=0;y<14;++y)for(int x=0;x<16;++x){
+        const int address=y*int(h.width)-2+x;if(address<0)continue;
+        auto at=[](SDL_Surface* s,int x,int y){return reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(s->pixels)+y*s->pitch)[x];};
+        if(at(split,address%h.width,address/h.width)!=at(safe,6+x,y))throw "Corner body crop/wrap changed source pixels";
+        ++compared;
+    }
+    SDL_DestroySurface(split);SDL_DestroySurface(safe);SDL_SetRenderTarget(renderer,nullptr);SDL_DestroyTexture(target);
+    if(gpu.rejected)throw "Corner GPU rejected";
+    std::printf("PASS corner GPU: classic oracle, HD/shadow A/B, %u translated body pixels with first-row crop and packed wrap\n",compared);
+    std::puts("PASS exact enemy corner: 2 bounded commands, native oracle/order and classic writes preserved");
+}

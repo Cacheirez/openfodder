@@ -168,13 +168,17 @@ public:
             else if(!compactArt || (s.type!=0 && s.type!=5))return;
             auto input=prepared.presentationGeometry;input.source=prepared.resource.source();
             const auto draw=PrepareSpriteDraw(input);if(!draw.visible)return;
-            NativeScenePlayer player;
-            if(playerArt->qualify(prepared,prepared.presentationGeometry,draw,h,player)){
-                if(h.playerCount==frame->players.size())throw std::length_error("native blood command budget");
+            NativeScenePlayer player,continuation;
+            if(playerArt->qualify(prepared,prepared.presentationGeometry,draw,h,player,&continuation)){
+                if(h.playerCount+(continuation.height?2u:1u)>frame->players.size())throw std::length_error("native blood command budget");
                 const auto capture=CaptureSprite8Producer(draw,prepared.resource.layout,h.width);
                 player.begin=h.writeCount;player.end=uint32_t(h.writeCount+capture.writes.size());
                 if(player.end>frame->writes.size())throw std::length_error("native blood write budget");
-                frame->players[h.playerCount++]=player;++playerDraws;
+                if(continuation.height){
+                    continuation.begin=player.begin;continuation.end=player.end;player.end=player.begin;
+                    frame->players[h.playerCount++]=player;frame->players[h.playerCount++]=continuation;
+                }else frame->players[h.playerCount++]=player;
+                ++playerDraws;
             }
             return;
         }
@@ -194,7 +198,7 @@ public:
             const auto& n=prepared.nativeAmiga8;auto& owner=wide->ownedShadows[h.ownedShadowCount++];
             owner.slot=uint32_t(n.ownerSlot);owner.generation=n.ownerGeneration;owner.scene=n.scene;
         }
-        NativeScenePlayer player;const bool replace=playerArt && playerArt->qualify(prepared,input,draw,h,player);
+        NativeScenePlayer player,continuation;const bool replace=playerArt && playerArt->qualify(prepared,input,draw,h,player,&continuation);
         player.begin=h.writeCount;
         if(capture.writes.size()>wide->writes.size()-h.writeCount){invalidate("wide_sprite_budget",capture.writes.size());return;}
         for(const auto& w:capture.writes){
@@ -202,9 +206,14 @@ public:
             wide->writes[h.writeCount++]={uint32_t(w.offset),w.value,uint8_t(w.bitwiseOr?1:0),0};
         }
         if(replace){
-            if(h.playerCount==wide->players.size())throw std::length_error("player art command budget");
+            if(h.playerCount+(continuation.height?2u:1u)>wide->players.size())throw std::length_error("player art command budget");
             if(h.playerCount && player.scene!=wide->players[0].scene)throw std::invalid_argument("player art mixed semantic scenes");
-            player.end=h.writeCount;wide->players[h.playerCount++]=player;++playerDraws;
+            player.end=h.writeCount;
+            if(continuation.height){
+                continuation.begin=player.begin;continuation.end=player.end;player.end=player.begin;
+                wide->players[h.playerCount++]=player;wide->players[h.playerCount++]=continuation;
+            }else wide->players[h.playerCount++]=player;
+            ++playerDraws;
         }
         }catch(const std::bad_alloc&){invalidate("wide_allocation");}
         catch(const std::exception& e){if(!playerFailures){

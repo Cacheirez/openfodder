@@ -110,11 +110,37 @@ public:
     const std::map<std::tuple<int,int,int,int>,std::string>& poses() const {return bodies;}
     const OrderedSoldierAsset& asset(int sheet,int frame,int type=0,int variant=0) const {return artwork.at(bodies.at({type,sheet,frame,variant}));}
     bool qualify(const PreparedSpriteDraw& prepared,const SpriteDrawInput& geometry,
-                 const SpriteDrawState& draw,const NativeSceneHeader& h,NativeScenePlayer& out) const {
+                 const SpriteDrawState& draw,const NativeSceneHeader& h,NativeScenePlayer& out,NativeScenePlayer* continuation=nullptr) const {
+        if(continuation)*continuation=NativeScenePlayer{};
         const auto& s=prepared.soldier;
         const bool effect=s.type==23 && blood;
         const bool enemy=s.type==5 && enemies;
         if(!effect && !enemy && (s.type!=0 || s.personType!=0))return false;
+        // The native Amiga clip can retain x=-1/-2 at y=0. Prove the same
+        // retained raster at a safe translated origin, then split its signed
+        // first row into bounded commands. No validator or native write is
+        // relaxed; actual producer writes still undergo their original bounds.
+        if(draw.y==0 && draw.x<0 && draw.x>=-2){
+            auto safeGeometry=geometry;safeGeometry.xBias=int16_t(int(safeGeometry.xBias)+8);
+            const auto safeDraw=PrepareSpriteDraw(safeGeometry);
+            if(!safeDraw.visible || safeDraw.x!=draw.x+8 || safeDraw.y!=draw.y ||
+               safeDraw.sourceOffset!=draw.sourceOffset || safeDraw.columns!=draw.columns || safeDraw.rows!=draw.rows)
+                throw std::invalid_argument("corner raster translation changed native clip");
+            NativeScenePlayer full;
+            if(!qualify(prepared,safeGeometry,safeDraw,h,full))return false;
+            full.x=draw.x;full.originX=int16_t(int(full.originX)-8);
+            out=full;out.x=0;out.sourceX=int16_t(int(full.sourceX)-draw.x);out.width=int16_t(int(full.width)+draw.x);
+            if(out.width<=0)throw std::invalid_argument("empty corner crop");
+            if(!effect){
+                out.height=1;
+                if(full.height>1){
+                    if(!continuation)throw std::invalid_argument("corner requires bounded row continuation");
+                    *continuation=full;continuation->y=1;continuation->sourceY=int16_t(full.sourceY+1);
+                    continuation->height=int16_t(full.height-1);continuation->drawShadow=0;
+                }
+            }
+            return true;
+        }
         const auto* slot=FindCF1PlayerNativeSlot(1,0,s.sheet,s.frame);
         const auto* enemySlot=enemy?FindCF1EnemyNativeSlot(1,5,s.sheet,s.frame):nullptr;
         if(effect){

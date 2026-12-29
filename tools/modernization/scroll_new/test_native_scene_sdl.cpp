@@ -14,7 +14,9 @@ int main(int argc,char** argv){
     int result=0;
     try{
         using namespace openfodder;
-        if(argc==4 && std::string(argv[1])=="--blood"){
+        if(argc==4 && std::string(argv[1])=="--corner"){
+            TestNativeEnemyCorner(renderer,argv[2],argv[3]);
+        }else if(argc==4 && std::string(argv[1])=="--blood"){
             TestNativeBloodSDL(renderer,argv[2],argv[3]);
         }else if(argc==5 && std::string(argv[3])=="--live"){
             // Observe an already created IPC channel. Both renderings use the

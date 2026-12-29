@@ -63,7 +63,7 @@ if($Sesion) {
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
 if($Original) {
-    $out=Join-Path $repo 'build/cd32-original-interactive'
+    $out=Join-Path $repo 'build/cd32-original-corner'
     $engine=Join-Path $out 'engine/native_probe.exe'
     $viewer=Join-Path $out 'viewer/Release/viewport_session.exe'
 }
