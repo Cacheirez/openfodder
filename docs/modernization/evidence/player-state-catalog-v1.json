@@ -10763,27 +10763,27 @@
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1221,
+        "line": 1224,
         "code": "word_3BED5[0]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1222,
+        "line": 1225,
         "code": "word_3BED5[1]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1223,
+        "line": 1226,
         "code": "word_3BED5[2]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1224,
+        "line": 1227,
         "code": "word_3BED5[3]=2;"
       },
       {
         "file": "Source/Fodder.cpp",
-        "line": 1225,
+        "line": 1228,
         "code": "word_3BED5[4]=2;"
       },
       {
@@ -10890,7 +10890,7 @@
     "Source/Sprites/Sprite_Vehicle.cpp": "09ea6a9b0ddb9a7377cf014b6f20267ab1574e46b37b3273d22cbc10b8674d19",
     "Source/Amiga/SpriteData_Amiga.hpp": "72d283d5186d48f568dd02924bf2e2dd37569d5e30fe52f977a50a1aad112241",
     "Source/PC/SpriteData_PC.hpp": "6ffe13e86a5d83c4793f68d762e4f23ebe582b045be1cc6e5e9dd8cae66818ea",
-    "Source/Fodder.cpp": "78c5ecbea3c080497c87a6e2cf494b12f440f5466dd77e1ccf9c7763ab23a37d",
+    "Source/Fodder.cpp": "964ac79e383fdf951d6040a7618707e7a9ca17e658c7c40ca1140118b93f3024",
     "Source/Fodder.hpp": "014c8eb9514b2d313337cf3e99d35d7d9594a2e0cc328e9261b024492b82c8a5",
     "Source/Squad.cpp": "4fea7633314978cf1f6aeb2284144890c006a334d41e2460450e54093cbf4061",
     "Source/CampaignSelect.cpp": "0bc4d210f07a0a7ae0e4c880837ff2b30f0c9ab6567f3dfffe9d80ea11390078",
