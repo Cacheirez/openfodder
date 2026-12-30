@@ -26,7 +26,7 @@ class NativeSceneSDL {
     std::vector<uint32_t> tintedPixels;
     uint64_t paletteRevision=0,paletteUploads=0;
     uint32_t paletteScene=0;
-    bool paletteTransition=false,paletteReferenceValid=false;
+    bool paletteTransition=false,paletteReferenceValid=false,paletteBlack=false;
     uint64_t shadowUploads=0,groundShadows=0,bloodCommands[2]{},compactAllies=0,compactEnemies=0;
     bool hasNativeShadow(const openfodder::NativeScenePlayer& p) const {
         for(size_t i=0;i<frame->h.ownedShadowCount;++i){const auto& owner=frame->ownedShadows[i];
@@ -147,17 +147,21 @@ public:
             if(!paletteRevision || paletteScene!=h.camera.scene || current!=playerPalette || paletteTarget!=h.playerPaletteTarget || paletteTransition!=bool(h.playerPaletteTransition)){
                 if(paletteScene!=h.camera.scene)paletteReferenceValid=false;
                 paletteScene=h.camera.scene;playerPalette=current;paletteTarget=h.playerPaletteTarget;paletteTransition=h.playerPaletteTransition!=0;
-                if(paletteTransition){
+                // At the last native fade step the transition flag clears.
+                // Settled black must remain black, including retained frames;
+                // it is not a request to restore the original HD colours.
+                paletteBlack=std::all_of(current.begin(),current.end(),[](uint32_t color){return !(color&0x00ffffffu);});
+                if(paletteTransition && !paletteBlack){
                     if(paletteTransfer.build(paletteTarget,current)){paletteReference=paletteTarget;paletteReferenceValid=true;}
                     else if(!paletteReferenceValid || !paletteTransfer.build(paletteReference,current))throw "Fundido de paleta HD no cualificado.";
-                }else{paletteReference=current;paletteReferenceValid=true;}
+                }else if(!paletteBlack){paletteReference=current;paletteReferenceValid=true;}
                 ++paletteRevision;
             }
             for(const auto& item:layers.items)if(item.player){
                 const auto& p=frame->players[item.index];const auto key=std::make_tuple(int(p.type),int(p.sheet),int(p.frame),int(p.variant));
                 const auto& a=playerArt->asset(p.sheet,p.frame,p.type,p.variant);
                 auto upload=[&](SDL_Texture* texture,const std::vector<uint32_t>& pixels,size_t width){
-                    tintedPixels.resize(pixels.size());std::transform(pixels.begin(),pixels.end(),tintedPixels.begin(),[&](uint32_t color){return premultiply(paletteTransition?paletteTransfer.pixel(color):color);});
+                    tintedPixels.resize(pixels.size());std::transform(pixels.begin(),pixels.end(),tintedPixels.begin(),[&](uint32_t color){return premultiply(paletteBlack?(color&0xff000000u):paletteTransition?paletteTransfer.pixel(color):color);});
                     require(SDL_UpdateTexture(texture,nullptr,tintedPixels.data(),int(width*12*4)));++paletteUploads;
                 };
                 if(textureRevision[key]!=paletteRevision){upload(bodyTextures.at(key),*a.pixels,a.width);textureRevision[key]=paletteRevision;}

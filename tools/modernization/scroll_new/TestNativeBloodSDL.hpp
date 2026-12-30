@@ -124,7 +124,8 @@ inline void TestNativeEnemyCorner(SDL_Renderer* renderer,const char* manifest,co
     camera.x16=26716397;camera.y16=17413728;
     std::vector<uint8_t> map(84+46*36*2),pixels(352*364);auto tiles=std::make_shared<const std::vector<uint8_t>>(128,0);
     const auto terrain=PrepareTerrain(map,-4,46,16,21,0,0,TerrainFormat::Amiga,tiles);
-    uint32_t palette[255]{};auto packet=std::make_unique<NativeSceneFrame>();int surface=0;
+    uint32_t palette[255]{};for(unsigned i=1;i<16;++i)palette[i]=0x223344+i*0x080808;
+    auto packet=std::make_unique<NativeSceneFrame>();int surface=0;
     PreparedSpriteDraw p;auto& state=p.soldier;auto& g=p.presentationGeometry;auto& r=p.resource;
     state.valid=true;state.scene=1;state.slot=19;state.generation=3;state.type=5;state.personType=1;state.sheet=0x59;state.frame=0;
     const auto* slot=FindCF1EnemyNativeSlot(1,5,0x59,0);if(!slot)throw "Corner source table";

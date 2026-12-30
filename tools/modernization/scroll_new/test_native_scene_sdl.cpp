@@ -3,6 +3,7 @@
 #include "NativePlaySDL.hpp"
 #include "ViewportFitSDL.hpp"
 #include "TestNativeBloodSDL.hpp"
+#include "TestNativeCelebrationFade.hpp"
 #include "../../../Source/Utils/NativeSceneRecorder.hpp"
 #include <SDL3/SDL_main.h>
 #include <cstdlib>
@@ -14,7 +15,9 @@ int main(int argc,char** argv){
     int result=0;
     try{
         using namespace openfodder;
-        if(argc==4 && std::string(argv[1])=="--corner"){
+        if(argc==3 && std::string(argv[1])=="--fade"){
+            TestNativeCelebrationFade(renderer,argv[2]);
+        }else if(argc==4 && std::string(argv[1])=="--corner"){
             TestNativeEnemyCorner(renderer,argv[2],argv[3]);
         }else if(argc==4 && std::string(argv[1])=="--blood"){
             TestNativeBloodSDL(renderer,argv[2],argv[3]);
