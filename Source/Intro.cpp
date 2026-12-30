@@ -24,6 +24,12 @@
 #include "VideoMPEG.hpp"
 
 void cFodder::Intro_OpenFodder() {
+	// CD32 starts with its retail title sequence. The OpenFodder attract
+	// helicopter is separate from the briefing helicopter before each level.
+	if (mVersionCurrent->mDataPath == "Amiga_CD") {
+		mOpenFodder_Intro_Done = true;
+		return;
+	}
 
 	if (!mOpenFodder_Intro_Done && !mParams->mSkipIntro) {
 		bool CF2 = false;
