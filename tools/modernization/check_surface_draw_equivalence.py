@@ -12,6 +12,24 @@ from audit_contract import without_audit
 from options_presentation_contract import verify_options_presentation
 BASELINE = 'c6af094c49641018b6dea6dc77cbe731a7ea0218'
 
+# Only the reviewed CD32 startup return is outside the classic caller body.
+# No function, fade, Save/Restore call, or other platform is excluded.
+CD32_STARTUP = '''\t// CD32 starts with its retail title sequence. The OpenFodder attract
+\t// helicopter is separate from the briefing helicopter before each level.
+\tif (mVersionCurrent->mDataPath == "Amiga_CD") {
+\t\tmOpenFodder_Intro_Done = true;
+\t\treturn;
+\t}
+'''
+
+
+def canonical_intro_startup(source):
+    opening = 'void cFodder::Intro_OpenFodder() {\n'
+    reviewed = opening + CD32_STARTUP
+    assert source.count(reviewed) == 1, 'CD32 startup return changed or moved'
+    return source.replace(reviewed, opening, 1)
+
+
 def main():
     root = Path(__file__).resolve().parents[2]
     old = subprocess.check_output(['git','show',BASELINE+':Source/Surface.cpp'],cwd=root,text=True)
@@ -48,6 +66,7 @@ def main():
                 verify_options_presentation(s, reference)
                 continue
             if p.name=='Fodder.cpp': s=canonical_pause(s)
+            if p.name=='Intro.cpp': s=canonical_intro_startup(s)
             assert s==reference,p
     header=(root/'Source/Surface.hpp').read_text()
     palette=header[header.index('class cPalette {'):header.index('class cSurface {')]
