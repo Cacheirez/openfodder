@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.BLUE.CI.RESUME",
+  "status": "PASS all5pertinent CI checks; Miguel visual/gameplay acceptance PENDING",
+  "validated_head": "47393af66dbeb5fb539fe1792e0c18c1ffbabb11",
+  "pr": {
+    "number": 1,
+    "state": "OPEN",
+    "draft": true,
+    "branch": "modernization/windows-foundation"
+  },
+  "checks": [
+    {
+      "name": "model",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47068200617/job/144120547705"
+    },
+    {
+      "name": "windows-x64",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47068200716/job/144120547985"
+    },
+    {
+      "name": "windows-x64",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47068183768/job/144120491124"
+    },
+    {
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47068200495/job/144120547113"
+    },
+    {
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47068183621/job/144120489857"
+    }
+  ],
+  "prior_pending_linux": {
+    "conclusion": "success",
+    "headSha": "810034407ae6a2c1958d51ece3e56764dab99aae",
+    "status": "completed",
+    "url": "https://github.com/Cacheirez/openfodder/actions/runs/47000073525"
+  },
+  "unchanged_code_art_workflows_since": "810034407ae6a2c1958d51ece3e56764dab99aae",
+  "local_tests_not_repeated": "Existing104tests/native679contracts at8x12x/sanitizers/M1P2/launcher -Comprobar evidence retained; no code/art changes requiring repetition",
+  "inventory": {
+    "poses": 267,
+    "derivatives": 560
+  },
+  "obsolete_runs_cancelled": 34,
+  "previous_evidence": [
+    "enemy-blue-integration-v1.json",
+    "enemy-blue-ci-v1.json",
+    "enemy-blue-ci-cancellation-v1.json"
+  ],
+  "review": {
+    "guide": "docs/modernization/REVISION_ENEMIGOS_AZULES_P1.md",
+    "launcher": "C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/PROBAR_ENEMIGOS_AZULES_P1.cmd",
+    "launcher_present": true,
+    "private_candidate": "enemy-blue-review-v1/candidate"
+  },
+  "limitations": [
+    "TechnicalCI success is not Miguel gameplay acceptance",
+    "4B/F0PC+Amiga remains audited classic exception",
+    "GuardDC,rocket36,leader106 absent from M1P2; composition coverage separate"
+  ],
+  "next": "REVISION_MIGUEL_ENEMIGOS_AZULES — revisión visual/jugable del candidato azul267poses/560derivados mediante PROBAR_ENEMIGOS_AZULES_P1.cmd. CI pertinente5/5SUCCESS sobre47393af6; anteriorLinux47000073525tambiénSUCCESS. Valorar diferenciación frente al pelotón, continuidad, sombras/oclusiones/recortes y comunicar registro/capturas. Color aprobado y PASS técnico no equivalen a aceptación final;4B/F0clásico conocido y guardiaDC/36/106no observados enM1P2. Esperar valoración de Miguel; solo corregir defectos comunicados dentro del hito. Sin B, familias/escenarios nuevos, scroll ni16:9.",
+  "publication_note": "Following commit contains documentation/evidence only; this PASS is explicitly tied to47393af6, not to unobserved follow-up checks."
+}

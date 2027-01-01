@@ -1,0 +1,34 @@
+{
+  "block": "E3.BLUE.LEADER.DA",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 267,
+    "derivatives": 560
+  },
+  "poses": [
+    {
+      "sheet": 218,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-da-f0/manifest.json"
+    },
+    {
+      "sheet": 218,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-da-f1/manifest.json"
+    },
+    {
+      "sheet": 218,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-da-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-leader-da/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.I \u2014 integrar el inventario azul267poses/560derivados en un candidato privado y lanzador nuevos, conservando originales/candidatos anteriores, IDs, contratos, protagonista, sombras y Amiga no-write. Verificar cualificaci\u00f3n de suelo y hashes de cuerpo, presupuesto64MiB, composici\u00f3n/fallback y pruebas focales pertinentes antes de ofrecer revisi\u00f3n jugable a Miguel. Sin B ni familias nuevas; aceptaci\u00f3n jugando pendiente."
+}

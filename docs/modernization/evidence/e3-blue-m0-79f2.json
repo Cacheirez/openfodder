@@ -1,0 +1,24 @@
+{
+  "block": "E3.BLUE.M0.79F2",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 216,
+    "derivatives": 458
+  },
+  "poses": [
+    {
+      "sheet": 121,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-79-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-m0-79-f2/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.LEADER.D8.D0 \u2014 l\u00edder106D8/F0..2 frontal existente soloPC; conservar identidad/silueta propia, apoyo12, suelo cualificado y Amiga no-write firmado. Una direcci\u00f3n/tres frames, m\u00e1scaras selectivas, alfa/contratos/recortes exactos; revisar y publicar antes deD1. Variantes72..79 terminadas24poses/74derivados. Dentro del inventario autorizado; sin civiles nuevos ni activaci\u00f3n de rutas."
+}

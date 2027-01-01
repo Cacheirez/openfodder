@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "block": "E3.BLUE.I",
+  "status": "PASS technical blue inventory/integration/native composition/sanitizers/replay/launcher; Miguel review PENDING",
+  "art_head": "36c3c686",
+  "runtime_source": "a192e5c2f813215ff32459042277ee41f04c1e26",
+  "runtime_source_unchanged": true,
+  "inventory": {
+    "poses": 267,
+    "derivatives": 560
+  },
+  "integration": {
+    "schema": 1,
+    "block": "E3.BLUE.I",
+    "status": "Candidate integrity/contact PASS; native composition/replay/review pending",
+    "inventory": {
+      "poses": 267,
+      "derivatives": 560
+    },
+    "registry_sha256": "94f72b56c528b1a53315e875d3a96ec97b1a1dc890ff2fa6bef8c71c1127470c",
+    "previous": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-leader-complete-technical-v1",
+    "candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1",
+    "densities": {
+      "8": {
+        "assets": 473,
+        "unique_files": 457,
+        "asset_bytes": 26653184,
+        "replaced_body_descriptors": 296,
+        "qualified_derivatives": 280,
+        "owner36_shared_descriptors": 16,
+        "ground_contacts_rechecked": 155,
+        "unchanged_descriptors": 177,
+        "source_manifest_sha256": "2e5cf97dad421e238fdd3c50c639b52983e157b4747fc9c97f10c8c1d3f50ab1",
+        "manifest_sha256": "1945287d9e35024d76db18e6ade837e33e58e2997f687144fa0c7ca925b6a6e2"
+      },
+      "12": {
+        "assets": 473,
+        "unique_files": 457,
+        "asset_bytes": 59969664,
+        "replaced_body_descriptors": 296,
+        "qualified_derivatives": 280,
+        "owner36_shared_descriptors": 16,
+        "ground_contacts_rechecked": 155,
+        "unchanged_descriptors": 177,
+        "source_manifest_sha256": "a8f0d59f2db825ea281d7842fbc4d2a2ac3bfda077ea4216901de397beea6123",
+        "manifest_sha256": "22866aa9ee82721ea79ad44b5c7b3e7773d9bcfc2b4cfc59f67b3af197a7a003"
+      }
+    },
+    "guarantees": [
+      "Only 560 qualified enemy RGB files replaced, including 32 owner36 shared descriptors",
+      "All alpha and geometry exact",
+      "Player catalog, enemy catalog, signatures, empty Amiga commands and bindings unchanged",
+      "Independent/ground shadows, ground attachments and all other bytes unchanged",
+      "Four legacy enemy descriptors remain unreachable and frozen; no active old body retained",
+      "4B/F0 missing-art exception remains explicit; no runtime source changed"
+    ]
+  },
+  "validation": {
+    "win": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1\\validator-8-win.log",
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1\\validator-12-win.log",
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "8": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1\\validator-8-linux.log",
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "12": {
+        "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-technical-v1\\validator-12-linux.log",
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "result": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "replay": {
+    "win": {
+      "platform": "win",
+      "logical_states": 1546,
+      "hd_publications": 4635,
+      "actor_metrics": {
+        "0": {
+          "states": 330,
+          "modern": 18913,
+          "classic": 36,
+          "missing": 0
+        },
+        "5": {
+          "states": 292,
+          "modern": 6524,
+          "classic": 171,
+          "missing": 0
+        },
+        "22": {
+          "states": 32,
+          "modern": 1740,
+          "classic": 0,
+          "missing": 0
+        },
+        "36": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        },
+        "106": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        }
+      },
+      "empty_marker_keeps": 171,
+      "visible_classic_enemy_bodies": 0,
+      "limitations": [
+        "GuardDC, rocket36 and leader106 not observed; composition qualification is separate",
+        "Technical replay, not visual/gameplay acceptance"
+      ],
+      "executable_sha256": "e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab",
+      "coverage_sha256": "63b02d22913db6d3b894b00612c2b1996fb6fd61f3d172572e5918a202405827",
+      "engine_log_sha256": "0524dccfa37e1203dc1f8d98c376cb9d52a63b63c1d2b1c8ca2da47937eb5459"
+    },
+    "linux": {
+      "platform": "linux",
+      "logical_states": 1546,
+      "hd_publications": 4635,
+      "actor_metrics": {
+        "0": {
+          "states": 330,
+          "modern": 18913,
+          "classic": 36,
+          "missing": 0
+        },
+        "5": {
+          "states": 292,
+          "modern": 6524,
+          "classic": 171,
+          "missing": 0
+        },
+        "22": {
+          "states": 32,
+          "modern": 1740,
+          "classic": 0,
+          "missing": 0
+        },
+        "36": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        },
+        "106": {
+          "states": 0,
+          "modern": 0,
+          "classic": 0,
+          "missing": 0
+        }
+      },
+      "empty_marker_keeps": 171,
+      "visible_classic_enemy_bodies": 0,
+      "limitations": [
+        "GuardDC, rocket36 and leader106 not observed; composition qualification is separate",
+        "Technical replay, not visual/gameplay acceptance"
+      ],
+      "executable_sha256": "3d4835c5dbd24d0b7d7a11671985ba3dcd274280c3aa8b43a8fdcc0a5c190298",
+      "coverage_sha256": "72083d571e9120e7e76322431bdf35a4b73216fc5f4cd94f53d60571059979cc",
+      "engine_log_sha256": "09edbe86b100dede1da48ed2cc7a62009127fca9879326e9a04b0201c8dbc153"
+    }
+  },
+  "review": {
+    "schema": 1,
+    "status": "PASS actual CMD -Comprobar exit0; Miguel gameplay PENDING",
+    "directory": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\enemy-blue-review-v1",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\PROBAR_ENEMIGOS_AZULES_P1.cmd",
+    "frozen_previous_launchers": 12,
+    "manifest_sha256": "22866aa9ee82721ea79ad44b5c7b3e7773d9bcfc2b4cfc59f67b3af197a7a003",
+    "executable_sha256": "e3029320f31aae51259e3acd3709c63ac97edf034d73753d6f42d1304b8b46ab",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "launcher_sha256": "b9f894a6934c3981acd2549a693cd92fdd0a2e02ee750dfdc0520d210a0bc120",
+    "script_sha256": "9baed4487040e191d97dc5aed830526dbf0ffa1a145e1cd9d78b92650beff9b0"
+  },
+  "tests": {
+    "python": "11/11 PASS selective pixels, native formats, shared owner digest/geometry/activation rejection",
+    "diff_check": "PASS",
+    "full_H3_Window_A2": "Historical valid Source-a192 checks retained, not repeated; no Source/native validator changes",
+    "CI": "PASS all5checks on47393af6:Windows push/PR,Linux push/PR,H6. Previously pendingLinux47000073525alsoSUCCESS. See enemy-blue-ci-complete-v1.json. No visual/gameplay acceptance inferred.",
+    "python_full_discovery": "104/104 PASS Windows, 3.715s; same command as workflow audit gate"
+  },
+  "reproduction": {
+    "python": "3.14.0",
+    "pillow": "11.3.0",
+    "builder_sha256": "40e967271efce7b8132a97a78202ef1c62c3d0ee7367dbac9cd09581b2f5192d",
+    "validators": {
+      "win": "6a9d287aea882e79047a7d48c67fdcf314b1fc7d5aa422681fc29b2794662b01",
+      "linux": "3386bbd1fb78daaf663076b5daad9b33a85e6e3601662b52828ab299a7a10d87"
+    },
+    "sanitizers": {
+      "win": "Existing ASan+UBSan binary; detect_leaks=0 (LSan covered on Linux)",
+      "linux": "Existing ASan+UBSan+LSan binary; detect_leaks=1, exitcode=23"
+    },
+    "commands": [
+      "python -B tools/modernization/prepare_enemy_blue_candidate.py --previous <private>/enemy-leader-complete-technical-v1 --out <new-private>/enemy-blue-technical-v1",
+      "python -B tools/modernization/check_enemy_blue_replay.py --workspace <private> --platform win",
+      "wsl -- python3 -B <repo>/tools/modernization/check_enemy_blue_replay.py --workspace <private> --platform linux",
+      "python -B tools/modernization/prepare_enemy_blue_review.py --workspace <private>",
+      "PROBAR_ENEMIGOS_AZULES_P1.cmd -Comprobar"
+    ],
+    "requirements": "tools/modernization/requirements-art.txt, Pillow==11.3.0"
+  },
+  "resolved_findings": [
+    "Preflight rejected stale shared-file SHA for 16 owner36 descriptors per density; corrected by exact canonical-byte/geometry equality, owner-specific shadow metadata retained. No partial candidate created.",
+    "First Bash runner had CRLF; normalized to LF before actual Linux validation. No game failure.",
+    "71 authoring reuse records archived as original_authoring_reuse; all267 blue exports state original manifest/source provenance explicitly. Pixels and geometry unchanged."
+  ],
+  "limitations": [
+    "4B/F0 PC+Amiga classic, isolated generation rejection preserved",
+    "GuardDC,rocket36,leader106 absent from M1P2; native/composition proof separate",
+    "Colour approval and technical PASS do not constitute Miguel visual/gameplay acceptance"
+  ],
+  "next": "REVISION_MIGUEL_ENEMIGOS_AZULES — esperar valoración visual/jugable del candidato azul267poses/560derivados, preparado con PROBAR_ENEMIGOS_AZULES_P1.cmd. Indicar diferenciación respecto al pelotón, continuidad y defectos con registro/capturas. Color aprobado no equivale a aceptación final; 4B/F0clásico conocido y guardiaDC/36/106no observados enM1P2. Corregir observaciones dentro del mismo hito; sin B, familias/escenarios nuevos, scroll ni16:9."
+}

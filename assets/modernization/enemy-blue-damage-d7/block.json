@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.DAMAGE.D7",
+  "family": "death",
+  "sheet": 105,
+  "poses": [
+    {
+      "sheet": 105,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-69-f0/manifest.json"
+    },
+    {
+      "sheet": 105,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-69-f1/manifest.json"
+    }
+  ]
+}

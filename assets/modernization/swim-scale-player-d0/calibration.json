@@ -1,0 +1,74 @@
+{
+  "actor": "player",
+  "direction": 0,
+  "target": "Miguel approved enemyD2 helmet width at native scale",
+  "frames": [
+    {
+      "frame": 0,
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f0/manifest.json",
+      "source_sha256": "79ff9dcada1f761881f3e2d7b31055c5da5e558f87a056ce875ae57ab6ae995b",
+      "helmet_source_bbox": [
+        467,
+        346,
+        869,
+        662
+      ],
+      "body_colour_bbox": [
+        352,
+        617,
+        967,
+        873
+      ],
+      "water_anchor_baseline": 12,
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.013400389357560027,
+      "crop": [
+        245,
+        315,
+        1290,
+        912
+      ],
+      "placement": [
+        2,
+        4,
+        14,
+        8
+      ],
+      "actual_helmet_width": 5.385645933014354
+    },
+    {
+      "frame": 1,
+      "original_manifest": "assets/modernization/demo-a1-player-swim-18-f1/manifest.json",
+      "source_sha256": "545a5bf5f3884c8afdb112cefcbdb1662dfb196f6289e0aa11f4d115de33e884",
+      "helmet_source_bbox": [
+        467,
+        346,
+        869,
+        662
+      ],
+      "body_colour_bbox": [
+        357,
+        417,
+        968,
+        874
+      ],
+      "water_anchor_baseline": 12,
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.013400389357560027,
+      "crop": [
+        245,
+        315,
+        1290,
+        912
+      ],
+      "placement": [
+        2,
+        4,
+        14,
+        8
+      ],
+      "actual_helmet_width": 5.385645933014354
+    }
+  ],
+  "private_candidate": "C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/enemy-blue-review-v1/candidate"
+}

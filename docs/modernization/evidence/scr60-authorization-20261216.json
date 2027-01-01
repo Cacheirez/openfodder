@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "milestone": "SCR60",
+  "status": "AUTHORIZED; implementation not started; handoff requested to a new thread",
+  "user_statement": "autorizo **SCR60.1–4**, prepara el prompt para continuarlo en un nuevo hilo",
+  "authorized_blocks": ["SCR60.1", "SCR60.2", "SCR60.3", "SCR60.4"],
+  "scope_authority": "PROPUESTA_SCROLL_VISUAL_60HZ.md as prepared in81410dea and authorization recorded here; current unique task is always read from PLAN_TRABAJO.md",
+  "first_unique_task": "SCR60.1: temporal/clock/thread/input/region contract and one suitable CD32 phase or fixture with reproducible native control",
+  "autonomy": "One active task at a time; publish evidence/commit and update operational plan and continuity after each verified microblock; continue within SCR60.1-4 without routine confirmation when dependencies pass",
+  "human_gate": "Miguel visual/gameplay assessment after SCR60.4 technical qualification; earlier intervention for real blockers, new scope, unclear decisions or exhausted retry budget per AGENTS.md",
+  "baseline": {
+    "h4_minimum": "COMPLETED and explicitly accepted2026-12-16",
+    "source_commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+    "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+    "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+    "proposal_commit": "81410dea8d49153600adbaab66d16e855a27b8d8",
+    "technical_evidence": "Reuse qualified H4 evidence while identities and affected scope remain unchanged; new implementation requires pertinent validation"
+  },
+  "not_authorized": ["subagents", "model change", "new art production or families", "16:9 implementation", "phase B", "global H4 closure", "new tooling installations or reconstructions without consultation"],
+  "handoff_prompt": "PROMPT_SCR60_NUEVO_HILO.md",
+  "changes_in_this_handoff": "Authorization, proposal status, operational handover and prompt only; no engine/art/data/cadence change"
+}

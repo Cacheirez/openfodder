@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.FALL.D1",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 151,
+    "derivatives": 302
+  },
+  "poses": [
+    {
+      "sheet": 177,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-b1-f0/manifest.json"
+    },
+    {
+      "sheet": 185,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-b9-f0/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-fall-d1/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.FALL.D2 \u2014 ca\u00eddaB2/F0 yBA/F0 perfil izquierdo existentes, mismo maestro con contratos propios de persona; conservar altura y sombras independientes sin suelo a\u00f1adido, alfa/recortes exactos, revisar y publicar antes de D3. Dentro del inventario autorizado."
+}

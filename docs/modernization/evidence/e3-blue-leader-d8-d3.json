@@ -1,0 +1,34 @@
+{
+  "block": "E3.BLUE.LEADER.D8.D3",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 228,
+    "derivatives": 482
+  },
+  "poses": [
+    {
+      "sheet": 216,
+      "frame": 9,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f9/manifest.json"
+    },
+    {
+      "sheet": 216,
+      "frame": 10,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f10/manifest.json"
+    },
+    {
+      "sheet": 216,
+      "frame": 11,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-d8-f11/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-leader-d8-d3/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.LEADER.D8.D4 \u2014 l\u00edder106D8/F12..14 existente soloPC, una direcci\u00f3n/tres frames; conservar identidad, alfa, contratos, recortes, apoyo12, suelo cualificado y Amiga no-write. Revisar y publicar antes deD5. Dentro del inventario autorizado, sin activar rutas."
+}

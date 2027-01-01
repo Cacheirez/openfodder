@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "commit": "23e7208d5800289d46c0a66589c52c3f12378cdd",
+  "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
+  "runs": [
+    {
+      "id": 49177815595,
+      "name": "linux-build",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49177815595"
+    },
+    {
+      "id": 49177815589,
+      "name": "Windows - modernization foundation",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49177815589"
+    },
+    {
+      "id": 49177825350,
+      "name": "linux-build",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49177825350"
+    },
+    {
+      "id": 49177825277,
+      "name": "Windows - modernization foundation",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49177825277"
+    },
+    {
+      "id": 49177825311,
+      "name": "H6 - offline density review",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/49177825311"
+    }
+  ],
+  "note": "Production Source unchanged since 1664dbe9; subsequent commits repair fixture context and update one catalog provenance hash only. Local extended OR-overlap validation also passed six sanitizer runs."
+}

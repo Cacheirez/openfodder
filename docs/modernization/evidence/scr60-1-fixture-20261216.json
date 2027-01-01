@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "block": "SCR60.1",
+  "status": "PASS fixture identity and route",
+  "verified_cd32_files": 266,
+  "resource_set_sha256": "1a99982b49cae7066070ba3dccdba69eb660933930c007d9c7c3f7b54ce178c2",
+  "fixture": {
+    "id": "SCR60-CD32-MAPM2-CAMERA-v1",
+    "kind": "private diagnostic",
+    "source_phase": "CD32 Cannon Fodder M2P1",
+    "phase_name": "BRIDGE OVER THE RIVER PIE",
+    "map_tiles": [
+      46,
+      36
+    ],
+    "camera_view": [
+      288,
+      225
+    ],
+    "native_camera_bounds": [
+      16,
+      0,
+      432,
+      351
+    ],
+    "initial_camera": [
+      16,
+      0
+    ],
+    "route_pixels": [
+      [
+        16,
+        0
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        15
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        96,
+        96
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        96,
+        96
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        416,
+        0
+      ],
+      [
+        432,
+        0
+      ],
+      [
+        432,
+        351
+      ],
+      [
+        16,
+        351
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "route_sha256": "f30815f6063a3a803353772cd1ef4278db4c2aafc9bf614bd4b9b5c8b8dc23a4",
+    "resources": {
+      "mapm2.map": "f6133c12c0fbe40998348943f764c0ca84f7b0cd9d488d8587acb09c468df618",
+      "mapm2.spt": "fa0f76d4707d8862986b411ba25c98f9a3110f355ee8d241c13df6ec2bb2ea44",
+      "junbase.blk": "067a4df9811900fc6d26932569d85e8119cd5cb5422282bd730e5265188e36ad",
+      "junsub0.blk": "938272ce0655025285c108633c62d61c15b717f0160989b6ef093fa50b6dece4",
+      "junarmy.lbm": "a0296d0b4bae62358cd03db4e54218dbad179017e1d59f8563f04f8f982d0d64",
+      "juncopt.lbm": "f27d60dba319197993610f86847a75079753c55c79f0346fd566c956f28e78e1"
+    },
+    "campaign_sha256": "b99ca76b38f86b7c061e74d97fa7783cd7ba1417e9e2965fbdd673897fa766a2",
+    "terrain": "verified classic; mapm1 HD patch disabled",
+    "actors": "not instantiated in camera baseline; existing qualified ordered fixtures are complementary controls"
+  },
+  "control": {
+    "implementation": "PrepareTerrain/RasterizeTerrain",
+    "native_source_sha256": "ba8e7d992f01b25360d3a72427c23e4d0985eedba8cfb1d60f75f11c40606d5d",
+    "probe": "tools/modernization/validate_scr60_native.cpp",
+    "status": "run native probe separately; no image equivalence claimed here"
+  },
+  "limitations": [
+    "No live M2P1 qualification, victory or human acceptance",
+    "Long route segments are discontinuities, not compatible temporal pairs",
+    "Actor/sombra/occlusion controls remain mandatory in SCR60.2",
+    "Only source cadence audited; effective wall-clock cadence pending SCR60.3-4"
+  ]
+}

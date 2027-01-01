@@ -1,0 +1,122 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 119,
+    "frame": 2
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-77-f2-pc-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-77-f2-pc-8x",
+      "sha256": "06a6d17f5cfb0f93ffce0612c2e2bb725b22d80472f444036bb4dce538a263da",
+      "width": 16,
+      "native_formats": [
+        0
+      ]
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-77-f2-pc-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-77-f2-pc-12x",
+      "sha256": "e3db2c48d43a84c75ec7e651f48b4f03eea902b3953f23f7c4bfc8c29da165df",
+      "width": 16,
+      "native_formats": [
+        0
+      ]
+    },
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-77-f2-amiga-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-77-f2-amiga-8x",
+      "sha256": "2f988556e94eeac52b7945847c3363a762e85253f2796226f4a17ba7dff2483d",
+      "width": 16,
+      "native_formats": [
+        1
+      ]
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-77-f2-amiga-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-77-f2-amiga-12x",
+      "sha256": "6d1a711c984ee19cdc0ceb2f32389c9a6b646d8d75f0daa41f411f5d01bbadd1",
+      "width": 16,
+      "native_formats": [
+        1
+      ]
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      948,
+      1659
+    ],
+    "mode": "RGBA",
+    "sha256": "e08d4b786cf34af5165497561d940c3d2821b8c93454530a5586a6d88f9e0059",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      82,
+      93,
+      849,
+      1583
+    ],
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "5e09481ea0e23f566e124334ce04414dea76cce744f8679dd9fdb3a60e394608",
+        "bbox": [
+          3,
+          0,
+          13,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "fc7b6ef4ffabddb1700510030bdbe547cea847ab7148a9e72f31da05ec1775fa",
+        "bbox": [
+          4,
+          0,
+          15,
+          11
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands",
+    "placements_by_format": {
+      "0": {
+        "x": 4,
+        "y": 0,
+        "width": 7,
+        "height": 14
+      },
+      "1": {
+        "x": 7,
+        "y": 1,
+        "width": 5,
+        "height": 10
+      }
+    }
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-77-f2/manifest.json",
+    "original_source_sha256": "acdb2823de2837773e0d4f27c1a9ef7a828b6650690056c970434979425cd9d0",
+    "method": "Approved selective navy mask"
+  }
+}

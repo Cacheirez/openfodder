@@ -1,0 +1,22 @@
+{
+  "block": "E3.BLUE.GRENADE.D2",
+  "family": "pose",
+  "sheet": 76,
+  "poses": [
+    {
+      "sheet": 76,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4c-f0/manifest.json"
+    },
+    {
+      "sheet": 76,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4c-f1/manifest.json"
+    },
+    {
+      "sheet": 76,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4c-f2/manifest.json"
+    }
+  ]
+}

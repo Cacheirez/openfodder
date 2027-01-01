@@ -1,0 +1,125 @@
+{
+  "status": "PASS technical V2 integration; final Miguel gameplay review pending",
+  "date": "2026-12-04",
+  "runtime_commit": "60680918",
+  "runtime_source_and_CMake_unchanged": true,
+  "art_commit": "f43d7a08",
+  "scope": "CF1 independent bleeding type23 sheet96 F0..3 only; bullet impacts type6 unchanged",
+  "frames": 4,
+  "derivatives": 8,
+  "assets": 477,
+  "tests": {
+    "win": {
+      "blood-8": {
+        "sha256": "c446b708c8d1feedaea0926f1cf44f44bc261e538b866f5f3588dd4ba22495e6",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "f3c17b60f27e643e543d2e3e5953555b92a6e76e8a1d1c9502182c285bb6f706",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "0d3d0a5963ea8a0c95d325ca2eb22a1b43115e1c36ff9beb7924a71d4e9c4988",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "93bb58454c05a57c7e5a0916273666a5d381700ee4a2ff19c842bed022cbe29e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    },
+    "linux": {
+      "blood-8": {
+        "sha256": "45e7823336a5e21f2439f2401a4071f07e6eddc7a0d9c08d90ebe15d0b3627da",
+        "summary": [
+          "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "blood-12": {
+        "sha256": "3dc3a49569c52cd8233a1c46ba6051e19c844c7cf1cee3862d529202d6d7b7aa",
+        "summary": [
+          "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects"
+        ]
+      },
+      "enemy_technical-8": {
+        "sha256": "359d9b570d7a52bed1a42f31f5a873fb5d70d3fe20f831b45f4fb008776cabef",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=8, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      },
+      "enemy_technical-12": {
+        "sha256": "092b2c4b321b12a36385abd0e7e66a669212a6f6290e6315a346817a04c3b51e",
+        "summary": [
+          "PASS private enemy candidate: 679 retained native draws, density=12, modern=607, classic=72, resource-specific no-write=66, modern-owned-shadows=6, ground-components=210, aim-owner-transitions=48, format-native-anchors=32, fall-height-transitions=96, initial-person-shadow-associations=6, initial-aim-source-rejections=16, initial-aim-off-state-exclusions=32, sinking-native-crops=288, slide-ground-transitions=144, slide-ground-exclusions=432, guard-contacts=1, guard-exclusions=8; not gameplay acceptance",
+          "PASS leader: contacts=51, signed-empty=51, off-state-exclusions=408, invalid-person-rejections=102"
+        ]
+      }
+    }
+  },
+  "candidates": {
+    "8": {
+      "sha256": "19c23bad4f17f61583d0e3a9d9ff65d143afe6cfe4c3a4eb45f6987db9a1d03a",
+      "bytes": 26751488,
+      "blood_slots": 8
+    },
+    "12": {
+      "sha256": "ba75ca8b7d766c28a653774ea308a3d76d40914379fa136deb584ae2525e22dd",
+      "bytes": 60190848,
+      "blood_slots": 8
+    }
+  },
+  "replay": {
+    "win": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "67af7df83c42a2f9355bf69f5e17f0d75a9facd2dedbb91f786a14e77c6d3c99"
+    },
+    "linux": {
+      "status": "PASS technical; gameplay acceptance pending",
+      "h3": "PASS: 1 demo phases, 1546 canonical states match pinned baseline",
+      "blood_presentations": 1791,
+      "outcomes": {
+        "published": 4635
+      },
+      "executable_sha256": "a06015d7aa1c8da946c889c7eac4cfb242525e7f2cd9a60dba089ccf446d5e2d"
+    }
+  },
+  "review_launcher": {
+    "executable_sha256": "67af7df83c42a2f9355bf69f5e17f0d75a9facd2dedbb91f786a14e77c6d3c99",
+    "manifest_sha256": "ba75ca8b7d766c28a653774ea308a3d76d40914379fa136deb584ae2525e22dd",
+    "sdl_sha256": "167790565d69e62a3ba357a22299cb10a8480452a9f392524fefe127779143c8",
+    "launcher": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\Probar-P1-SangreV2.ps1",
+    "launcher_sha256": "34736abb45b214b6e95738d9fd4057e34c13d78d44072737676194d6f9894922",
+    "source_launcher_sha256": "a3cfd738cabbeaff67b5a7231b4699a9514f1f2bd9475c04e81a95443c8260b9",
+    "candidate": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-v2-review-v1\\candidate",
+    "assets": 477,
+    "blood_slots": 8,
+    "version": 2,
+    "status": "PASS ready for review; current asset hashes checked"
+  },
+  "reused_checks": {
+    "ci": "blood-ci-v1.json: five Windows/Linux/H6 checks passed for identical runtime60680918",
+    "full_H3": "blood-integration-v1.json: 11phases/11361states passed with identical executable; not rerun for art-only revision",
+    "new_validation": "Current V2 candidates requalified for composition at8x/12x with WindowsASan/UBSan and LinuxASan/UBSan/LSan; M1P2 replay rerun with V2 on both systems"
+  },
+  "limitations": [
+    "Final visual/gameplay acceptance pending",
+    "Full-campaign modern continuity remains limited by previously verified recoveries; no new whole-campaign claim",
+    "CD32 commercial data/gameplay unexercised",
+    "Bullet impact blood type6/96 remains classic and outside scope"
+  ]
+}

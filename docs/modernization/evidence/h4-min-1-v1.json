@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.1",
+  "date": "2026-12-14",
+  "status": "PASS focused; milestone qualification pending",
+  "base_commit": "f0b2d50b",
+  "source_sha256": {
+    "Source/Fodder.cpp": "c1de8416019609032d5b5bacc3f48361467db3913f7cf3582a2532f715156ded",
+    "Source/Surface.hpp": "8fd219a8c36b0589809f85b5ab3908bf3e197507cca2c68822e66b4fa7d3f3d5",
+    "Source/Utils/MissionFrame.hpp": "3cdeb14e996323338d978c51ec4e289db570a267a4111e35b322af3c8ac8cbac"
+  },
+  "checks": {
+    "recording_each_platform": {
+      "scenarios": 192,
+      "mission_pause_transitions": 384,
+      "digest": "15155017350506417091",
+      "modes": [
+        "classic",
+        "recorded-0",
+        "recorded-1",
+        "recorded-5"
+      ],
+      "pose": [
+        "off",
+        "on"
+      ],
+      "linux": "GCC ASan/UBSan/LSan detect_leaks=1",
+      "windows": [
+        "MSVC ASan /MD",
+        "Clang UBSan /MT"
+      ]
+    },
+    "retention": "owned commands compose after resource destruction and source mutation; immutable classic output; different destination and obsolete interval rejected without publication",
+    "single_seal": "synthetic mutation between first and fifth consumers does not change outputs",
+    "regressions": {
+      "mission_schedules": 240,
+      "retained_frames": 672,
+      "pause_schedules": 144,
+      "python_tests": 104,
+      "visibility_inventory": "15 occurrences / 9 files unchanged"
+    }
+  },
+  "logs": {
+    "min1-recording.log": {
+      "recovery": "workspace build/h4-min/min1-recording.log",
+      "sha256": "6a36da295b217cea64dece3d4e4f29c901cded320cc94c1ea154990970da040f"
+    },
+    "min1-recording-win-asan.log": {
+      "recovery": "workspace build/h4-min/min1-recording-win-asan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    },
+    "min1-recording-win-ubsan.log": {
+      "recovery": "workspace build/h4-min/min1-recording-win-ubsan.log",
+      "sha256": "b02942b909507db8719f0246a0ac26d110338fa4bb8ea17d4f0f0c5666d2a930"
+    },
+    "min1-visibility.log": {
+      "recovery": "workspace build/h4-min/min1-visibility.log",
+      "sha256": "5d0a6dfe5f0903b519e057e0e3a6df3f74b1a4ac4581acda985451adaded1097"
+    },
+    "min1-mission.log": {
+      "recovery": "workspace build/h4-min/min1-mission.log",
+      "sha256": "6b3de4f2c71d49c119c3e442aa72ce38a87d49fc21272131741cd71ee471bbc6"
+    },
+    "min1-pause.log": {
+      "recovery": "workspace build/h4-min/min1-pause.log",
+      "sha256": "fd117ade5fdc0f6cc93015311e130f4ae530b629bf9bbc144280c8ca803ba523"
+    },
+    "min1-python.log": {
+      "recovery": "workspace build/h4-min/min1-python.log",
+      "sha256": "3c628fb96bc308b788c929c4737662ca7711013169b339761c6fda2a2c6e2eb9"
+    }
+  },
+  "limitations": [
+    "Synthetic simulation/SDL in recording fixture; no new real-game replay or GPU acceptance",
+    "Full H3, CI, HD consumer and cost deferred to authorized subsequent microblocks",
+    "Compiler getenv deprecation warnings on Windows are not sanitizer findings",
+    "Test guard corrected for fixture scenarios with zero calls; final complete matrix PASS"
+  ],
+  "next": "H4.MIN.2 authorized; freeze HD mission context and consume the same sealed input"
+}

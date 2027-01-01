@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 182958,
+  "mask_sha256": "b1d33651a4cf3a64913256880915599d6067d6c7d3e7512d740b81ce4e8de806",
+  "alpha_sha256": "8258f54332e799a5b32a978e595198fc699675fc42d65b09f602d18e38790bf1",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/demo-a1-enemy-v2-death-64-f0/source.png",
+  "original_sha256": "6a96e9cfdf10594704f2ac7436b4a5a895c662d723805b1a2e1a177598fe1dbb",
+  "revised_sha256": "4909f01d764f8eb39e83950ce9f425ddc7c86f53842afe6ff2b80576e3c37f6e",
+  "size": [
+    1254,
+    1254
+  ],
+  "config_sha256": "9f09a3cc475b7e800b32f7e138409b7bd474add6bb255fe060c6e374fcd8261b",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "block": "SCR60.4",
+  "status": "EN CURSO; idle input correction local PASS, candidate CI and final qualification pending",
+  "previous_qualified_source": "18894e2e98c421d5e578ae1edb56b668402ece9f",
+  "cause": "Expired visual mouse event requested native recovery every idle tick and repeatedly destroyed the temporal pair",
+  "change": "No active world button/toggle: retain native idle path without a recovery request. Rejected held press: one recovery then wait for release. New expired click still rejected.",
+  "tests": {
+    "selection": 27500,
+    "idle_observations": 64,
+    "held_observations": 16,
+    "actual_screen_coordinates": 544000,
+    "gui_window_cases": 864,
+    "python": 104,
+    "sanitizers": "Windows ASan and UBSan separate; Linux ASan/UBSan/LSan for actual selection, ASan/UBSan for actual Window input suite"
+  },
+  "normal_linux_before": {
+    "publications": 34,
+    "camera_positions": 15
+  },
+  "normal_linux_after": {
+    "publications": 271,
+    "camera_positions": 147,
+    "after_pause": 259,
+    "effective_commands": {
+      "HD": 1547,
+      "classic": 813,
+      "translated": 4
+    }
+  },
+  "limitations": [
+    "Normal diagnostic run is not an equivalence replay or mission victory",
+    "Windows real display12x measurement in progress; 8x, final lifecycle and independent review copy pending",
+    "No weakening of age/scene/identity checks for an active physical intention; classic OFF and replay path retain native behavior"
+  ]
+}

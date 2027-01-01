@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.SLIDE.D7",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 179,
+    "derivatives": 358
+  },
+  "poses": [
+    {
+      "sheet": 164,
+      "frame": 7,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a4-f7/manifest.json"
+    },
+    {
+      "sheet": 167,
+      "frame": 7,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a7-f7/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-slide-d7/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.SINK.F0 \u2014 hundimiento frontal38/F0 y7A/F0 existentes, con derivados propiosPC/Amiga; conservar rowsToSkip, recortes progresivos, alfa/anclas y ausencia de suelo/agua pintada nueva. Revisar una fase peque\u00f1a y publicar antes de F1. Deslizamiento16poses/32derivados terminado. Dentro del inventario autorizado."
+}

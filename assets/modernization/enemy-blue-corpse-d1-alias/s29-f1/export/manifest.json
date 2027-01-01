@@ -1,0 +1,92 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 41,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-death-29-f1-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-29-f1-8x",
+      "sha256": "2ecf243f873c0597456fa96d580ec97c9ce0eb148549f3eceda2381668088492",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-death-29-f1-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-death-29-f1-12x",
+      "sha256": "fa79f91e6cb85c8df0c91c0ef2724dd083f6c4780ad7fdfc0257148f24a37b93",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "7eab1d44f0ebc26dd20c255487c89492dd73d8da7843495573ebf655d088d69b",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      313,
+      297,
+      950,
+      1020
+    ],
+    "placement": {
+      "x": 3,
+      "y": 2,
+      "width": 8,
+      "height": 9
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "88d44e666f5f32512ba30deca214967296141f0570a6d653fd95b67b757287cb",
+        "bbox": [
+          2,
+          2,
+          12,
+          11
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "88d44e666f5f32512ba30deca214967296141f0570a6d653fd95b67b757287cb",
+        "bbox": [
+          2,
+          2,
+          12,
+          11
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-death-29-f1/manifest.json",
+    "original_source_sha256": "af128f43db9d37ced1a72589f3d490766f0b1591d02def170697c1e8d059eea7",
+    "method": "Approved selective navy mask"
+  },
+  "original_authoring_reuse": {
+    "source_manifest": "assets/modernization/demo-a1-enemy-v2-death-6b-f1/manifest.json",
+    "source_sha256": "af128f43db9d37ced1a72589f3d490766f0b1591d02def170697c1e8d059eea7",
+    "generation_metadata_sha256": "01abd1f582c9b57fabdbce1be173e97ccf9bcf989c63458916ad5b177b1de360",
+    "reason": "Same native second-injury table action/direction/frame, distinct type5 person0 contract; authoring reuse, not native alias"
+  }
+}

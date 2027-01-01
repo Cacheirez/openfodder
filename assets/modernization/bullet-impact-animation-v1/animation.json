@@ -1,0 +1,30 @@
+{
+  "frames": 4,
+  "densities": [
+    8,
+    12
+  ],
+  "master_canvas": [
+    1774,
+    887
+  ],
+  "shared_crop": [
+    481,
+    111,
+    1424,
+    717
+  ],
+  "placement": {
+    "x": 3,
+    "y": 0,
+    "width": 12,
+    "height": 6
+  },
+  "direction": "right",
+  "logical_size": [
+    16,
+    6
+  ],
+  "native_clock": "unchanged; engine selects F0..3",
+  "status": "Technical export; Miguel gameplay review pending"
+}

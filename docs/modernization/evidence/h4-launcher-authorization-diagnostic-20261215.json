@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "task": "H4.MIN.3.PREFLIGHT authorization diagnosis, read-only",
+  "head": "577d9a7f",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "script_sha256": "dbfbd96426288892636593a9d6147eb20cb1952e8a1208f081c27f24f9d61d5b",
+  "script_matches_review_evidence": true,
+  "current_shell": {
+    "version": "7.7.0",
+    "effective_policy": "RemoteSigned",
+    "policies": {
+      "MachinePolicy": "Undefined",
+      "UserPolicy": "Undefined",
+      "Process": "Undefined",
+      "CurrentUser": "Undefined",
+      "LocalMachine": "RemoteSigned"
+    },
+    "language_mode": "FullLanguage"
+  },
+  "script": {
+    "authenticode": "NotSigned",
+    "alternate_streams": [
+      ":$DATA"
+    ],
+    "internet_zone_identifier_present": false
+  },
+  "launcher_native_powershell_query": {
+    "operation": "Get-ExecutionPolicy via system WindowsPowerShell powershell.exe -NoLogo -NoProfile -Command, not -File",
+    "status": "BLOCKED read",
+    "observed": "Get-ExecutionPolicy: Acceso denegado al Registro solicitado; System.Security.SecurityException",
+    "effective_policy": "UNKNOWN; do not infer from PowerShell7"
+  },
+  "interpretation": [
+    "No evidence of an Internet download mark requiring Unblock-File",
+    "PowerShell7 effective RemoteSigned does not establish native WindowsPowerShell effective policy",
+    "Registry denial from the tool-launched native process may be context-specific; cause not established",
+    "AuthorizationManager alone does not establish that execution policy must be weakened"
+  ],
+  "safety": {
+    "launcher_retried": false,
+    "game_launched": false,
+    "policy_changed": false,
+    "file_unblocked": false,
+    "alternate_executor_used_to_launch": false
+  },
+  "next": "Miguel opens system Windows PowerShell normally from desktop, without administrator privileges, and returns version, Get-ExecutionPolicy -List and effective Get-ExecutionPolicy output; choose authorized resolution only after this evidence",
+  "source": "https://learn.microsoft.com/en-gb/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1"
+}

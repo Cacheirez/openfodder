@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "PASS verified identical CD32 reference copies",
+  "source_manifest_sha256": "9b9d1b403ab2a4c4818968e1fefe4c895df3f7a37e78f4ab038f0c8be32d34ac",
+  "copies": [
+    {
+      "files": 277,
+      "expected": 266,
+      "verified": 266,
+      "missing": [],
+      "different": [],
+      "extra_count": 11
+    },
+    {
+      "files": 277,
+      "expected": 266,
+      "verified": 266,
+      "missing": [],
+      "different": [],
+      "extra_count": 11
+    }
+  ],
+  "complete_name_content_sets_identical": true,
+  "expected_resource_fingerprints": [
+    "53fca37b4417f4fa017f5b8169c957b79360c83a5200ed1dfb40dee2f785bc3d",
+    "53fca37b4417f4fa017f5b8169c957b79360c83a5200ed1dfb40dee2f785bc3d"
+  ],
+  "selection": {
+    "edition": "CF1 Amiga_CD retail",
+    "campaign": "Cannon Fodder",
+    "mission": 1,
+    "phase": 1,
+    "mission_name": "THE SENSIBLE INITIATION",
+    "phase_name": "IT'S A JUNGLE OUT THERE",
+    "map_name": "mapm1",
+    "map_size_tiles": [
+      19,
+      15
+    ],
+    "map_size_logical_pixels": [
+      304,
+      240
+    ],
+    "base": "junbase.blk",
+    "sub": "junsub0.blk",
+    "map_sha256": "879a47a8571945dbbf13223f48c302c259a70f76d2eb7237c3e45a2967f540b8",
+    "campaign_sha256": "b99ca76b38f86b7c061e74d97fa7783cd7ba1417e9e2965fbdd673897fa766a2",
+    "reason": "Small first original jungle map; direct CD32 data reference, not inferred demo equivalence"
+  },
+  "limitations": [
+    "File identity and phase selection only; no decoded raster/HD/visual acceptance yet",
+    "Extra files counted for copy identity, not treated as required CD32 data",
+    "Original folders read only; no resources published or launchers changed"
+  ]
+}

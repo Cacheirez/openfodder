@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "BLOCKED environment; not a game defect",
+  "head": "500e2483",
+  "task": "CD32.M1P1.PILOT.CONTRACT",
+  "completed": "Census and isolated classic controls published; no new candidate, Source or artwork changes",
+  "attempts": [
+    {
+      "hypothesis": "Reuse qualified OpenFodderD3 toolchain",
+      "command": "wsl -d OpenFodderD3 -- sh -lc <locate existing compiler>",
+      "observed": "WSL/Service/CreateInstance/MountDisk/HCS/ERROR_PATH_NOT_FOUND: missing ext4.vhdx"
+    },
+    {
+      "hypothesis": "Use already registered Ubuntu as alternative",
+      "command": "wsl -d Ubuntu -- sh -lc <command -v clang++; command -v g++; command -v cmake; uname -m>",
+      "observed": "Distribution starts x86_64; none of clang++, g++, cmake found"
+    }
+  ],
+  "expected_environment_root": "C:/Users/migue/.codex/visualizations/2026/11/06/01a1b328-fed4-7e22-8351-edd56f133b83/openfodder-d3-crops",
+  "missing": [
+    "linux-wsl/ext4.vhdx",
+    "win23"
+  ],
+  "available_windows_compiler": "Visual Studio bundled clang 19.1.5; not the previously qualified ASan23 runtime",
+  "attempts_exhausted": true,
+  "identical_retries": 0,
+  "download_or_external_tool_changes": false,
+  "correction": "The 256-row constraint is on legacy OrderedSoldierRegistry::canKeepNativeAmiga8, not the current NativePlayerCatalog path. Current pilot validates actual bounded layout and bank/pose identity; no Source change justified by that legacy finding.",
+  "pending": [
+    "Prepare bounded private CD32 candidate",
+    "Current candidate-specific composition/rejection tests",
+    "CD32 Windows/Linux equivalence and pertinent sanitizers",
+    "Independent qualified HD launcher",
+    "Miguel gameplay review",
+    "Minimal HD terrain after human gate"
+  ],
+  "recovery": "Restore or identify relocated qualified openfodder-d3-crops environment before continuing; preserve current private census folders and all original resources"
+}

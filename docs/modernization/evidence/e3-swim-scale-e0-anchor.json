@@ -1,0 +1,66 @@
+{
+  "block": "E3.SWIM.SCALE.E0.ANCHOR",
+  "status": "Master/native/density invariants PASS; internal scale inspection PASS; final gameplay pending",
+  "counts": {
+    "poses": 18,
+    "derivatives": 36
+  },
+  "poses": [
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f0/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f0/manifest.json",
+      "sheet": 90,
+      "frame": 0,
+      "source_sha256": "b4dbbce6367145410d2cc63e001af2319d5797aed6c3677f111648a36119a023",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f0-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-8x",
+          "sha256": "27a22526012910384b02fdc6b74657cb5454d56c8614591980f48f3c03ce309f",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f0-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f0-12x",
+          "sha256": "462a1b68c83364082495e3d98409428e584ef6ce3e897139fca0d1b988a0b4e0",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    },
+    {
+      "original_manifest": "assets/modernization/enemy-blue-swim-d0/s5a-f1/export/manifest.json",
+      "manifest": "assets/modernization/swim-scale-enemy-d0-v2/f1/manifest.json",
+      "sheet": 90,
+      "frame": 1,
+      "source_sha256": "381c219a89c1721e0a6fce01f29e21974a6d1e327af51dcb70c1d7f7015accc6",
+      "assets": [
+        {
+          "density": 8,
+          "file": "enemy-v2-pose-5a-f1-8x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-8x",
+          "sha256": "c51c966c6435292f3839d2fbf7d34a758309109acdf4bff1cf9b4ff18c5b9b87",
+          "width": 16
+        },
+        {
+          "density": 12,
+          "file": "enemy-v2-pose-5a-f1-12x-proportions-v2.rgba",
+          "height": 14,
+          "id": "enemy-v2-pose-5a-f1-12x",
+          "sha256": "dc9b1d090ad10928e2b2b15e1b51de214fa16c7cd2bbf9572552b58830abad59",
+          "width": 16
+        }
+      ],
+      "internal_visual": "Inspected12x8xagainst same-direction walking scale",
+      "miguel": "General scale criterion approved; individual final gameplay pending"
+    }
+  ],
+  "review": "assets/modernization/swim-scale-enemy-d0-v2/review.png",
+  "next": "E3.SWIM.SCALE.P1 \u2014 nataci\u00f3n aliada19/F0..1, una direcci\u00f3n/dos frames; recuperar receta heredada con igualdad RGBA, medir casco propio y aplicar escala aprobada conservando apoyo. Revisar8\u00d7/12\u00d7 y publicar antesP2. Solo nataci\u00f3n existente."
+}

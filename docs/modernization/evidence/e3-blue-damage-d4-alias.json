@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.DAMAGE.D4.ALIAS",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 107,
+    "derivatives": 214
+  },
+  "poses": [
+    {
+      "sheet": 36,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-24-f0/manifest.json"
+    },
+    {
+      "sheet": 36,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-24-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-damage-d4-alias/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.DAMAGE.D5 \u2014 da\u00f1o67/F0,F1 trasera derecha; conservar sangre/piel/altura y sombras independientes, alfa/contratos/recortes exactos, revisar y publicar. Despu\u00e9s25/F0,F1 como reutilizaci\u00f3n exacta en microbloque propio antes de D6. Dentro del inventario autorizado; no activar da\u00f1o incompleto."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "status": "Technical HD publication confirmed; user reports thin/different-looking soldiers, especially enemies. Visual acceptance NOT granted.",
+  "user_scope": "Prioritise phases/resources representative of Amiga CD32; avoid spending time on demo-specific variants",
+  "session": {
+    "metadata": 85,
+    "native_banks": [
+      "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9"
+    ],
+    "geometry": [
+      [
+        1,
+        2,
+        14,
+        336
+      ]
+    ],
+    "native_hash_verified": true,
+    "outcomes": {
+      "published": 7759
+    },
+    "unresolved": 0,
+    "hd_command_presentations": 42114,
+    "hd_body_presentations": {
+      "0": 29527,
+      "5": 10118
+    },
+    "log_sha256": "dd2541dc0c4bd5d22c41095ba305c7eaaf3c25f7d107a91cfd56c9300ff030a1",
+    "deduplicated_reasons": {
+      "missing-audit-interval density=12": 1,
+      "black-palette density=12": 1,
+      "ordered-published density=12": 1
+    }
+  },
+  "renderer": {
+    "source": "Source/Versions.cpp sGameVersion::GetGraphics",
+    "finding": "CF1 Amiga retail/CD32 and The One select cGraphics_Amiga; CF2 uses cGraphics_Amiga2. No per-biome alternate renderer found in this path.",
+    "demo_table": "Source/Amiga/Graphics_Amiga.cpp SetActiveSpriteSheet uses separate TheOne source table for that release",
+    "resource_loading": "Map_Load_Resources decodes mFilenameArmy / mFilenameCopt LBM resources for the map"
+  },
+  "artwork": {
+    "registered_assets_unchanged": 489,
+    "all_registered_rgba_hashes_verified": true,
+    "per_pose_player_enemy_asset_mapping_unchanged": true,
+    "source_native_width_height": [
+      16,
+      14
+    ],
+    "conclusion": "Not evidence of alternate HD files. Captures contain native banks and JSON, not game screenshots; visible thinness cause unresolved."
+  },
+  "cd32_reference": {
+    "source": "Source/Versions_Files.hpp",
+    "source_sha256": "9b9d1b403ab2a4c4818968e1fefe4c895df3f7a37e78f4ab038f0c8be32d34ac",
+    "shared_filenames": 40,
+    "declared_identical": 3,
+    "selected": [
+      {
+        "file": "junarmy.lbm",
+        "cd32_declared_md5": "F67D7D3C2B96A588BFB0AAE33FE1E186",
+        "the_one_declared_md5": "11542A9B6CF13408C43F66950936E06E",
+        "identical_declared_file": false
+      },
+      {
+        "file": "juncopt.lbm",
+        "cd32_declared_md5": "44BE34CE48631669760CE3439C44DBF8",
+        "the_one_declared_md5": "E9DC3CC39203D141ECA2F1B64B38CCFF",
+        "identical_declared_file": false
+      },
+      {
+        "file": "junbase.blk",
+        "cd32_declared_md5": "B1023928A64C59D8F49CAF7E28A17624",
+        "the_one_declared_md5": "8F33B228AAE418C9C18CDA948D86E054",
+        "identical_declared_file": false
+      },
+      {
+        "file": "junbase.pal",
+        "cd32_declared_md5": "27DA36F06898A9549A1E4AF4CAC4D8B7",
+        "the_one_declared_md5": "27DA36F06898A9549A1E4AF4CAC4D8B7",
+        "identical_declared_file": true
+      },
+      {
+        "file": "icearmy.lbm",
+        "cd32_declared_md5": "D998F6677275711FD56C0027504F8BCF",
+        "the_one_declared_md5": "CEB74AFA8DA5C7BF7B778A44202CEFC4",
+        "identical_declared_file": false
+      },
+      {
+        "file": "icecopt.lbm",
+        "cd32_declared_md5": "408D680145CB92BD9D851462D31BC1FE",
+        "the_one_declared_md5": "1360E0CBA79FEBE2FDFD245F0D428C88",
+        "identical_declared_file": false
+      },
+      {
+        "file": "icebase.blk",
+        "cd32_declared_md5": "EEDF2742BA789E29E23A0F00D749164A",
+        "the_one_declared_md5": "03A65415BCC7CD4324334DCE4653FF2C",
+        "identical_declared_file": false
+      },
+      {
+        "file": "icebase.pal",
+        "cd32_declared_md5": "7EA341E95E1974422106E040F20F9DF2",
+        "the_one_declared_md5": "7EA341E95E1974422106E040F20F9DF2",
+        "identical_declared_file": true
+      },
+      {
+        "file": "mapm1.map",
+        "cd32_declared_md5": "87CFEDC0E35228FE3FC6A8115714671F",
+        "the_one_declared_md5": "45DB6C9BD73A5EC451FB9E2BEE3F91FE",
+        "identical_declared_file": false
+      },
+      {
+        "file": "mapm2.map",
+        "cd32_declared_md5": "BFD5C98299D6BCAD35C05EDCC21E2B6A",
+        "the_one_declared_md5": "864F0438B1F846AF648A3CA348AB9397",
+        "identical_declared_file": false
+      },
+      {
+        "file": "mapm3.map",
+        "cd32_declared_md5": "0338E1163FC61D5033B1730DED2C7E9A",
+        "the_one_declared_md5": "10CF513F74AFAD4043EEDDAFDC004D20",
+        "identical_declared_file": false
+      }
+    ],
+    "meaning": "Declared file identities, not decoded pixel equivalence. Different container hashes alone do not prove different raster content, incompatible geometry or a different engine.",
+    "snow_present_in_cd32_manifest": true,
+    "actual_cd32_dataset_available_in_current_replay_package": false
+  },
+  "decision": "Defer further snow/demo-specific visual correction pending CD32 relevance; preserve technical result and visual issue separately. Select actual CD32 phase/resource reference before new art or broad demo continuity.",
+  "pending": "Local CD32 data path requested; no commercial data downloaded or published; no game/art/launcher changes"
+}

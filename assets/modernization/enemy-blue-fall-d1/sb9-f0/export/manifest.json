@@ -1,0 +1,93 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 185,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-b9-f0-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-b9-f0-8x",
+      "sha256": "e1a050f779694f99001b7f5ba3059851f31fa5ee7f69a998a0f04a0fb40b5db0",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-b9-f0-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-b9-f0-12x",
+      "sha256": "08368d41d61691724625cf91880ce4c2f464c0bd89cf0266535559fc9283f8da",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "74d34a6616406fd6fb9477f4582350a6e41667a58fe0f1614ae9fdf15be33db8",
+    "generator": "Authorized deterministic selective navy mask; original master retained",
+    "reused_from": "assets/modernization/demo-a1-enemy-v2-pose-72-f1/source.png"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      278,
+      211,
+      956,
+      1077
+    ],
+    "placement": {
+      "x": 4,
+      "y": 3,
+      "width": 7,
+      "height": 9
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "49a1e0cd71869b3bef6dffc710c6a32fad88b4c98d3fb5ec537bb27090a587ef",
+        "bbox": [
+          4,
+          1,
+          11,
+          12
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "49a1e0cd71869b3bef6dffc710c6a32fad88b4c98d3fb5ec537bb27090a587ef",
+        "bbox": [
+          4,
+          1,
+          11,
+          12
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-b9-f0/manifest.json",
+    "original_source_sha256": "544414a4c38df726f607fe1fb50158cfce895d0c1de1175703a23f020456fb8c",
+    "method": "Approved selective navy mask"
+  },
+  "original_authoring_reuse": {
+    "source_manifest": "assets/modernization/demo-a1-enemy-v2-pose-72-f1/manifest.json",
+    "source_sha256": "544414a4c38df726f607fe1fb50158cfce895d0c1de1175703a23f020456fb8c",
+    "generation_metadata_sha256": "93c4891dc1c08fd3befd6517a3de8114e48282df8871f5b7141527920e075122",
+    "reason": "Exact native body/geometry/offset/palette equality verified; own falling actor/person contracts and independent shadow semantics retained"
+  }
+}

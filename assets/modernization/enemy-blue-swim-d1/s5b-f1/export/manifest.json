@@ -1,0 +1,94 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 91,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-pose-5b-f1-8x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-5b-f1-8x",
+      "sha256": "51228d2b26cbb74c4eac520fdeb2839c5b01db88476342ad5d3b70f6496bab37",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-pose-5b-f1-12x-proportions-v2.rgba",
+      "height": 14,
+      "id": "enemy-v2-pose-5b-f1-12x",
+      "sha256": "87c3b419491f52d7cb2c0369f11170294e0d5c32c0b20f68e18738a2a54b7156",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1341,
+      1173
+    ],
+    "mode": "RGBA",
+    "sha256": "2ca662f6e5efb549b5eca67deee18590c539c16c6683e3dcd956a65b20e56563",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      85,
+      355,
+      1228,
+      839
+    ],
+    "placement": {
+      "x": 1,
+      "y": 9,
+      "width": 12,
+      "height": 5
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "03549fbc40c0bf033c0ad10b370475049f5c26cc5cf555e6e2cc199aee55f0b8",
+        "bbox": [
+          1,
+          2,
+          14,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "03549fbc40c0bf033c0ad10b370475049f5c26cc5cf555e6e2cc199aee55f0b8",
+        "bbox": [
+          1,
+          2,
+          14,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "revisions": [
+    {
+      "name": "proportions-v2",
+      "date": "2026-11-26",
+      "previous_manifest": "manifest-before-proportions-v2.json",
+      "reason": "Near-uniform quantized scale and shared direction anchor; originals preserved"
+    }
+  ],
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-pose-5b-f1/manifest.json",
+    "original_source_sha256": "a090105ac86f6156b1c916587675beba71238c6ca24781c7145603a04295241f",
+    "method": "Approved selective navy mask"
+  }
+}

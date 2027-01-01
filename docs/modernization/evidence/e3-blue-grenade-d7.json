@@ -1,0 +1,34 @@
+{
+  "block": "E3.BLUE.GRENADE.D7",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 63,
+    "derivatives": 126
+  },
+  "poses": [
+    {
+      "sheet": 81,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-51-f0/manifest.json"
+    },
+    {
+      "sheet": 81,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-51-f1/manifest.json"
+    },
+    {
+      "sheet": 81,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-51-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-grenade-d7/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.ROCKET.D0 \u2014 lanzacohetes frontalA8/F2 existente y auditado; proteger tubo/equipo, conservar alfa/contratos/sombras, revisar8\u00d7/12\u00d7 y publicar antes de D1. Granada23poses/46derivados terminada con excepci\u00f3n4B/F0 intacta. Dentro del inventario autorizado."
+}

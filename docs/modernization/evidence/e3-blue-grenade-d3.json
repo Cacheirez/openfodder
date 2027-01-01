@@ -1,0 +1,34 @@
+{
+  "block": "E3.BLUE.GRENADE.D3",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 51,
+    "derivatives": 102
+  },
+  "poses": [
+    {
+      "sheet": 77,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4d-f0/manifest.json"
+    },
+    {
+      "sheet": 77,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4d-f1/manifest.json"
+    },
+    {
+      "sheet": 77,
+      "frame": 2,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-4d-f2/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-grenade-d3/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.GRENADE.D4 \u2014 granada4E/F0..2, trasera central; m\u00e1scaras por frame para equipo, alfa/contratos intactos, revisar y publicar antes de D5.4B/F0 conserva excepci\u00f3n sin reintento."
+}

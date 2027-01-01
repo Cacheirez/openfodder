@@ -1,0 +1,29 @@
+{
+  "block": "E3.BLUE.CORPSE.D1.ALIAS",
+  "status": "PASS exact pixel/geometry invariants and internal visual inspection; Miguel gameplay pending",
+  "counts": {
+    "poses": 127,
+    "derivatives": 254
+  },
+  "poses": [
+    {
+      "sheet": 41,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-29-f0/manifest.json"
+    },
+    {
+      "sheet": 41,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-29-f1/manifest.json"
+    }
+  ],
+  "review": "assets/modernization/enemy-blue-corpse-d1-alias/review.png",
+  "guarantees": [
+    "Original masters/derivatives preserved",
+    "Master/derivative alpha identical",
+    "Reproducible mask, outside-mask and protected pixels identical",
+    "Native contracts/crop/placement retained",
+    "Frozen protagonists and independent shadows untouched"
+  ],
+  "next": "E3.BLUE.CORPSE.D3 \u2014 cuerpos ca\u00eddos6D/F0,F1 trasera izquierda; conservar sangre/piel/pies y sombras independientes, alfa/contratos/recortes exactos, revisar y publicar. Despu\u00e9s2B/F0,F1 como reutilizaci\u00f3n exacta en microbloque propio antes de D4.6C/2A fuera del registro art\u00edstico auditado, sin claves nuevas. Dentro del inventario autorizado."
+}

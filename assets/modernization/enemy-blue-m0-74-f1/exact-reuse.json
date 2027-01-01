@@ -1,0 +1,15 @@
+{
+  "basis": "Byte-exact RGBA from previously internally inspected blue art; no new visual/gameplay acceptance",
+  "assets": [
+    {
+      "density": 8,
+      "sha256": "3d80a0ec36daefbf78d832fc542c68b5ec2707346d90c155edfb874a22b90f1f",
+      "previously_inspected": "assets/modernization/enemy-blue-fall-d7/sb7-f0/export/enemy-v2-pose-b7-f0-8x.rgba"
+    },
+    {
+      "density": 12,
+      "sha256": "e8cb1a8317d4a0658735c8515420d788d3e11020b33924ce8bdc4e1cfbf0f3c8",
+      "previously_inspected": "assets/modernization/enemy-blue-fall-d7/sb7-f0/export/enemy-v2-pose-b7-f0-12x.rgba"
+    }
+  ]
+}

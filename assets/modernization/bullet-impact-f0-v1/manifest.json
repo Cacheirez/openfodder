@@ -1,0 +1,96 @@
+{
+  "status": "Impact F0 artistic sample only; not activated; Miguel review pending",
+  "pose": {
+    "type": 6,
+    "sheet": 150,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "effect-impact-96-f0-8x.rgba",
+      "height": 6,
+      "id": "effect-impact-96-f0-8x",
+      "sha256": "163199e8057a799fc70cd89f4514692289e8fd424fd01a32a2ed034f087e5312",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "effect-impact-96-f0-12x.rgba",
+      "height": 6,
+      "id": "effect-impact-96-f0-12x",
+      "sha256": "c644c1784391a62927d13cb8ec1218f6946e963fc007f7cac1311e906c7b7414",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "source.png",
+    "sha256": "216b31ba8bdb7f0b515fec3734b9778a1b730183a119f516ed835d0bd164a555",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "generator": "built-in image_gen; original alpha preserved"
+  },
+  "export": {
+    "builder": "existing C++ batch and ordered asset builders",
+    "crop": [
+      484,
+      204,
+      1287,
+      714
+    ],
+    "logical_size": [
+      16,
+      6
+    ],
+    "native_paint_bbox": [
+      3,
+      4,
+      7,
+      6
+    ],
+    "revised_hd_paint_box": {
+      "x": 3,
+      "y": 0,
+      "width": 12,
+      "height": 6
+    },
+    "authorization": "Miguel06-12: impact audit, first sample and integration after approved reference",
+    "contract": "Native type6/0x96 command geometry, position, height, OnTop order and one-frame-per-update clock retained; sample not integrated",
+    "cast_shadow": "none",
+    "native_contract": "docs/modernization/evidence/bullet-impact-contract-v1.json"
+  },
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        0,
+        120,
+        48
+      ],
+      "alpha_area": 29.355
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        0,
+        180,
+        72
+      ],
+      "alpha_area": 29.36
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "scope": "CF1 independent blood type23 sheet0x96 F0..3",
+  "frames": [
+    {
+      "format": 0,
+      "frame": 0,
+      "offset": 9088,
+      "width": 16,
+      "height": 6,
+      "palette": 176,
+      "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+      "signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+      "bbox": [
+        3,
+        4,
+        7,
+        6
+      ],
+      "nonzero": 6,
+      "counts": {
+        "0": 90,
+        "15": 5,
+        "14": 1
+      },
+      "colors": {
+        "14": "500000",
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 0,
+      "frame": 1,
+      "offset": 9096,
+      "width": 16,
+      "height": 6,
+      "palette": 176,
+      "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+      "signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+      "bbox": [
+        2,
+        3,
+        8,
+        6
+      ],
+      "nonzero": 5,
+      "counts": {
+        "0": 91,
+        "15": 5
+      },
+      "colors": {
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 0,
+      "frame": 2,
+      "offset": 9104,
+      "width": 16,
+      "height": 6,
+      "palette": 176,
+      "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+      "signature": "9614e67be992611a2b5cf0c1fa86ea32ef1159ee486dbca01371089fadb5b76e",
+      "bbox": [
+        1,
+        2,
+        9,
+        5
+      ],
+      "nonzero": 3,
+      "counts": {
+        "0": 93,
+        "15": 3
+      },
+      "colors": {
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 0,
+      "frame": 3,
+      "offset": 9112,
+      "width": 16,
+      "height": 6,
+      "palette": 176,
+      "resource_sha256": "7dbed19eb8767876e88f8dea9a736aabbb0649ab8111d3ceae0a863d2997dfbd",
+      "signature": "67ddc8c6a8d788e7a27db2d8cefcd28c0428e54f1aab55ba4b04213f6a70a16d",
+      "bbox": [
+        0,
+        3,
+        11,
+        6
+      ],
+      "nonzero": 3,
+      "counts": {
+        "0": 93,
+        "14": 1,
+        "15": 2
+      },
+      "colors": {
+        "14": "500000",
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 1,
+      "frame": 0,
+      "offset": 2272,
+      "width": 16,
+      "height": 6,
+      "palette": 0,
+      "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+      "signature": "99b8d8c6183869500d5e91a2d4b52536c927a22f998eda5f42f9852749aa5885",
+      "bbox": [
+        3,
+        4,
+        7,
+        6
+      ],
+      "nonzero": 6,
+      "counts": {
+        "0": 90,
+        "15": 5,
+        "14": 1
+      },
+      "colors": {
+        "14": "500000",
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 1,
+      "frame": 1,
+      "offset": 2274,
+      "width": 16,
+      "height": 6,
+      "palette": 0,
+      "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+      "signature": "12a490f1a1fd1c43291c0401c11c1d68340a1df7dfbec7ca92c71dcf0c54d3c1",
+      "bbox": [
+        2,
+        3,
+        8,
+        6
+      ],
+      "nonzero": 5,
+      "counts": {
+        "0": 91,
+        "15": 5
+      },
+      "colors": {
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 1,
+      "frame": 2,
+      "offset": 2276,
+      "width": 16,
+      "height": 6,
+      "palette": 0,
+      "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+      "signature": "9614e67be992611a2b5cf0c1fa86ea32ef1159ee486dbca01371089fadb5b76e",
+      "bbox": [
+        1,
+        2,
+        9,
+        5
+      ],
+      "nonzero": 3,
+      "counts": {
+        "0": 93,
+        "15": 3
+      },
+      "colors": {
+        "15": "f00000"
+      }
+    },
+    {
+      "format": 1,
+      "frame": 3,
+      "offset": 2278,
+      "width": 16,
+      "height": 6,
+      "palette": 0,
+      "resource_sha256": "3dd8d73e4700b42f081f25b25b547b5bd76c9124580ecbd5e01729527e9d8f11",
+      "signature": "67ddc8c6a8d788e7a27db2d8cefcd28c0428e54f1aab55ba4b04213f6a70a16d",
+      "bbox": [
+        0,
+        3,
+        11,
+        6
+      ],
+      "nonzero": 3,
+      "counts": {
+        "0": 93,
+        "14": 1,
+        "15": 2
+      },
+      "colors": {
+        "14": "500000",
+        "15": "f00000"
+      }
+    }
+  ],
+  "pc_amiga_indices_equal": true,
+  "source_contract": {
+    "offset": [
+      3,
+      -8
+    ],
+    "initial_height": "copy parent",
+    "movement": "fixed XY; height decremented each logical update while nonzero",
+    "lifetime": "field_12 initial/reset 1; four frames, nominal two logical updates each",
+    "order": "eSprite_Draw_OnTop",
+    "shadow": "none created; Clear resets mHasShadow and owner",
+    "sources": [
+      "Source/Sprites/Sprite_Effects.cpp:249",
+      "Source/Sprites/Sprite_Effects.cpp:598",
+      "Source/Sprites/Sprite_Core.cpp:1715",
+      "Source/Sprites.cpp:786"
+    ],
+    "pending": [
+      "CD32 retained bank/runtime",
+      "HD ordered composition and clipping",
+      "Miguel visual review"
+    ]
+  }
+}

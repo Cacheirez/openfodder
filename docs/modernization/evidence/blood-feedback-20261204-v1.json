@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "runtime_commit": "60680918",
+  "status": "Read-only technical audit; artistic feedback requires new sample",
+  "log_sha256": "af8f5435f782e51137b25ddb3cd9f9ab61a72db08cd4b26601b050f83832cfd0",
+  "snapshots": {
+    "json_count": 68,
+    "bin_count": 1,
+    "limit": "Native resource metadata, not visual gameplay screenshots"
+  },
+  "transactions": 9666,
+  "outcomes": {
+    "published": 9666
+  },
+  "unresolved": 0,
+  "bleeding_hd": 4837,
+  "impact_classic": 912,
+  "slots": [
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 10272,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 909,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 4,
+      "published_presentations": 0,
+      "resolution_keep": 1668,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 5,
+      "published_presentations": 0,
+      "resolution_keep": 1668,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 6,
+      "published_presentations": 0,
+      "resolution_keep": 1668,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 127,
+      "frame": 7,
+      "published_presentations": 0,
+      "resolution_keep": 1668,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 228,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 1,
+      "published_presentations": 0,
+      "resolution_keep": 228,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 2,
+      "published_presentations": 0,
+      "resolution_keep": 228,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 150,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 228,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 0,
+      "published_presentations": 0,
+      "resolution_keep": 630,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 1,
+      "published_presentations": 0,
+      "resolution_keep": 402,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 2,
+      "published_presentations": 0,
+      "resolution_keep": 525,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 3,
+      "published_presentations": 0,
+      "resolution_keep": 36,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 4,
+      "published_presentations": 0,
+      "resolution_keep": 72,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 5,
+      "published_presentations": 0,
+      "resolution_keep": 138,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 6,
+      "published_presentations": 0,
+      "resolution_keep": 51,
+      "resolution_missing": 0
+    },
+    {
+      "type": 6,
+      "sheet": 157,
+      "frame": 7,
+      "published_presentations": 0,
+      "resolution_keep": 27,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 0,
+      "published_presentations": 720,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 1,
+      "published_presentations": 1379,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 2,
+      "published_presentations": 1370,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    },
+    {
+      "type": 23,
+      "sheet": 150,
+      "frame": 3,
+      "published_presentations": 1368,
+      "resolution_keep": 0,
+      "resolution_missing": 0
+    }
+  ],
+  "source_contract": {
+    "bleeding": "type23 sheet96; multiple troop damage/death paths, not only wounded stationary soldier",
+    "impact": "type6 bullet changes to sheet96 F0..3 at collision; remains distinct native actor",
+    "sources": [
+      "Source/Sprites/Sprite_Troop.cpp:899",
+      "Source/Sprites/Sprite_Troop.cpp:926",
+      "Source/Sprites/Sprite_Troop.cpp:956",
+      "Source/Sprites/Sprite_Troop.cpp:1051",
+      "Source/Sprites/Sprite_Projectiles.cpp:574",
+      "Source/Sprites/Sprite_Core.cpp:278"
+    ]
+  },
+  "feedback": {
+    "date": "2026-12-04",
+    "artistic": "Exaggerated comic bleeding, almost spurts; previous beads too restrained",
+    "acceptance": "Not accepted globally; new F0 preview before remaining frames/integration"
+  },
+  "next": "One revised bleeding F0 sample; impact modernization remains identified and pending scope/plan"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "task": "H4.MIN.3.PREFLIGHT",
+  "status": "Desktop script authorization observed; manual preflights pending",
+  "candidate_commit": "adf3ece2fc673537ee5c8d6659a7a65acbe95965",
+  "source_tree": "d5760c5dcac517660fdf97cc52f0c2b865ab5a05",
+  "user_evidence": {
+    "native_version": "5.1.26100.10248",
+    "effective_policy": "RemoteSigned",
+    "scope": "CurrentUser",
+    "other_scopes": "MachinePolicy/UserPolicy/Process/LocalMachine Undefined",
+    "invocation": "Probar-CD32-H4-Minimo.ps1 -Comprobar in the same normal desktop console",
+    "observed": "Script reaches line13 and throws internal candidate qualification guard; OperationStopped/RuntimeException, not AuthorizationManager",
+    "limit": "Does not prove tool-launched native process registry access or CMD wrapper execution"
+  },
+  "artifact_identity": "Source/CI/executable/SDL checked unchanged; CI5/5 reused",
+  "script_change": {
+    "before_sha256": "dbfbd96426288892636593a9d6147eb20cb1952e8a1208f081c27f24f9d61d5b",
+    "after_sha256": "15cb35b17216234e59982f94e8afe64e17ac359951c2bf25cea84498aa47fa23",
+    "only_change": "Explicit non-Comprobar launch_ready guard; old script backed up privately",
+    "static_validation": "AST parses without errors; exact text comparison confirms only the new launch guard",
+    "script_executed_by_tools": false
+  },
+  "gates": {
+    "qualified": true,
+    "technical_qualified": true,
+    "launch_ready": false
+  },
+  "preflights": {
+    "12x": "PENDING user desktop result",
+    "8x": "PENDING user desktop result",
+    "classic": "PENDING user desktop result"
+  },
+  "safety": {
+    "policy_changed": false,
+    "unblock_file_used": false,
+    "bypass_used": false,
+    "tool_context_launcher_retried": false,
+    "game_launched": false
+  },
+  "next": "Miguel runs the same PS1 with -Comprobar -Densidad12, -Comprobar -Densidad8, and -Comprobar -Modo clasico in the same normal console; after three PASS record results and enable visual review"
+}

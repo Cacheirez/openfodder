@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "status": "PASS artwork export only; integration/gameplay review pending",
+  "scope": "E3.IMPACT.B.F1\u20133 one direction/family",
+  "masters": 4,
+  "derivatives": 8,
+  "approved_BF0_source_and_derivatives_unchanged": true,
+  "frames": [
+    {
+      "frame": 0,
+      "source_sha256": "f0f1c5bb91caac263f233669d8e976a14f4cee3110b83653dc038e083bebb4e5",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            24,
+            4,
+            100,
+            48
+          ],
+          "alpha_area": 21.347
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            36,
+            7,
+            150,
+            72
+          ],
+          "alpha_area": 21.352
+        }
+      ],
+      "crop": [
+        514,
+        121,
+        1457,
+        727
+      ]
+    },
+    {
+      "frame": 1,
+      "source_sha256": "ddb4bd9eba900d03f676c11cbb6ba5756997379d33511ff1cae25036d9d21fa2",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            24,
+            0,
+            108,
+            48
+          ],
+          "alpha_area": 27.151
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            36,
+            0,
+            162,
+            72
+          ],
+          "alpha_area": 27.129
+        }
+      ],
+      "crop": [
+        499,
+        129,
+        1442,
+        735
+      ]
+    },
+    {
+      "frame": 2,
+      "source_sha256": "e1afe430b8702070e9ee26ed5e52486144aac900c51f3f7402f1fc81bb362cd3",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            33,
+            7,
+            96,
+            41
+          ],
+          "alpha_area": 5.08
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            49,
+            11,
+            144,
+            61
+          ],
+          "alpha_area": 5.085
+        }
+      ],
+      "crop": [
+        514,
+        121,
+        1457,
+        727
+      ]
+    },
+    {
+      "frame": 3,
+      "source_sha256": "3263af5d93f29351f6ce64078657c6d8b5bca33b8bfb8067e0a342cb38579dec",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            37,
+            8,
+            85,
+            37
+          ],
+          "alpha_area": 2.628
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            56,
+            13,
+            127,
+            55
+          ],
+          "alpha_area": 2.627
+        }
+      ],
+      "crop": [
+        514,
+        121,
+        1457,
+        727
+      ]
+    }
+  ],
+  "authoring_crop_size": [
+    943,
+    606
+  ],
+  "registration_translations": [
+    [
+      0,
+      0
+    ],
+    [
+      -15,
+      8
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "registration_note": "Original F1 source selected and registered by translating the source crop only; fixed scale, master alpha untouched. One attempted ImageGen placement correction was not selected because its footprint did not fit fixed scale. No repeated regeneration or manual bitmap edits.",
+  "discarded_correction_private_path": "C:\\Users\\migue\\.codex\\generated_images\\01a23701-65bc-7362-8cd6-05889c1e3f47\\exec-7e7daf98-2125-45e5-95b2-95e990e26dff.png",
+  "source_changes": "None; A and every runtime/launcher unchanged",
+  "pending": [
+    "Real logical onset/capture/catalog integration and validation",
+    "Miguel gameplay review"
+  ]
+}

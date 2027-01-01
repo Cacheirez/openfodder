@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "block": "SCR60.3",
+  "status": "EN CURSO; local integration and native audio call equivalence PASS, candidate CI pending",
+  "base": "3993ee2d06150f4c58f7d1d1f95c02ec8bfc362a",
+  "implementation_base": "f55c6b2f969f3b73fa580bbbc8f4ce0bc9765861",
+  "base_ci": "Windows PR, Linux push/PR and H6 PASS; Windows push cancelled, not 5/5",
+  "changes": [
+    "Main-thread SDL consumer outside producer mutex; two endpoints with owned art and transient scope/RGB/UI only",
+    "Confirmed image inverse for physical world/selection; same scene/slot/generation/action or native recovery",
+    "Qualified ground translations in original command order; independent body/shadow freeze together when unprovable",
+    "Resource unqualified is a real rejection with full classic recovery, never missing-HD exemption",
+    "Deterministic 0/1/5/irregular unit schedule; production rational deadline up to 60 Hz with no catchup"
+  ],
+  "matrix": [
+    {
+      "system": "windows",
+      "mode": "ON",
+      "N": "0",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 0,
+          "visual": 0,
+          "moved": 0,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "d4c8f13cab8823d68e3df8bfd7503c27dc18dfece0a9533bf50b3ec4a83789a6",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "ON",
+      "N": "1",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 952,
+          "visual": 952,
+          "moved": 11,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "e2120e8f67b516e8cbba15c05e9a6ed39a1c6e14d6f9fd0472365bc718bccaa3",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "ON",
+      "N": "5",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 4670,
+          "visual": 4670,
+          "moved": 80,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "ecde9702db1c68cff7dd460fee44c80f133a72ce974e9288ed6caa0d5f64b440",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "ON",
+      "N": "irregular",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 460,
+          "visual": 460,
+          "moved": 5,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "b083d66bfec52241677db64d27c2e4c34bc60368aeee1e177eb1d67829517f7e",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "OFF",
+      "N": "0",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "69d41baf4f1f18d4d2c144c2edb68d67084b3ad1c1175545c788548fe9475fd7",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "OFF",
+      "N": "1",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "331529e1209a21ceffcdf0aac5df246d7514872a287235391926139c69c6242c",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "OFF",
+      "N": "5",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "596df99a486affffc2fc71caff2ecad8cab5fbb3e0b1fa63e9ec04abf3d61e91",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "windows",
+      "mode": "OFF",
+      "N": "irregular",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "61644b484a675d8b70450aa53add872911cf57fcd58c2f699918790c1c33cf96",
+      "executable_sha256": "1dc03ac0d23cbac4a164921028fdd60a87b1c5a2d93edf2cf9b2b26053d19275"
+    },
+    {
+      "system": "linux",
+      "mode": "ON",
+      "N": "0",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 0,
+          "visual": 0,
+          "moved": 0,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "358e91895467edd2e3647852818ee6bf9b4f35ca15e3288f8ec61d62e68bb4be",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "ON",
+      "N": "1",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 947,
+          "visual": 947,
+          "moved": 14,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "c4434a0c1f50ecc2c3e1edd6a0c572269762cf0d131984058047d594d38dd94c",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "ON",
+      "N": "5",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 4670,
+          "visual": 4670,
+          "moved": 80,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "eca116854b672eae8eb2dee361de261e780654476c0f5cba7b9d6575a602d4f7",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "ON",
+      "N": "irregular",
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 400,
+          "visual": 400,
+          "moved": 6,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "result_sha256": "fe061c3975683fc43db430987ab5861a829360d35e2f6c67e428d8a717d3b374",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "OFF",
+      "N": "0",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "c8c118b401010b1719384b94674bc1fbbf283bed034df781306444415c0a762d",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "OFF",
+      "N": "1",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "987ff39b91af5597eb7797619bb9f4639c4dc3895679eda2b7e78122ed753539",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "OFF",
+      "N": "5",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "3191dae692a5b573fcd4cd02f0afca2fed53ba5ffbe248b765b0fdcf0f4515e1",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    },
+    {
+      "system": "linux",
+      "mode": "OFF",
+      "N": "irregular",
+      "states": 1899,
+      "visual": [],
+      "result_sha256": "3643791aafd3065bebbe4e568ffdb1c27755bfd23c80801527f08152ca4c7c06",
+      "executable_sha256": "281a4266a29a6187a886bb59b516651e7397f3fed0d6e510494a714e0ba7cc8f"
+    }
+  ],
+  "tests": {
+    "native_selection_cases": 27500,
+    "physical_inverse": "actual engine methods, fractional shown hotspot and stale epoch/identity/age rejection",
+    "runtime_coordinator_cases_per_system": 128,
+    "translated_oracle_pixels_per_system": 10223616,
+    "motion_plan_cases_per_system": 14,
+    "visual_space": "39 endpoints / 99792 fractional samples / 425784 raster samples / 12 rejects",
+    "sdl": "1152000 pixels / 40 rejects-recoveries / no live textures",
+    "recording": "192 scenarios / 384 transitions, digest 15155017350506417091",
+    "python_tests": 104,
+    "sanitizers": "Windows ASan and Linux ASan/UBSan/LSan for pertinent C++ suites; prior functional Window integration/HUD/cursor PASS"
+  },
+  "normal_clock_diagnostic": {
+    "counts": {
+      "stage": 161,
+      "visual": 96
+    },
+    "stage": {
+      "count": 161,
+      "p50_ms": 1.522685,
+      "p95_ms": 2.84367,
+      "p99_ms": 2.86107,
+      "max_ms": 2.994861
+    },
+    "compose_upload_present": {
+      "count": 96,
+      "p50_ms": 4.485995,
+      "p95_ms": 4.849777,
+      "p99_ms": 5.622441,
+      "max_ms": 6.271782
+    },
+    "intervals": {
+      "count": 95,
+      "p50_ms": 16.367456,
+      "p95_ms": 18.509461,
+      "p99_ms": 19.546613,
+      "max_ms": 19.595632
+    },
+    "interpolated": 94,
+    "camera_positions": 9,
+    "density": 12,
+    "cost_log_sha256": "4c55de3aec3d3ee84795f82bc2173f43a305117709f806c9e261f0a19ab58dd6",
+    "no_mixer": true
+  },
+  "limitations": [
+    "16 bounded M1P1 controls end by input exhaustion, not mission victory",
+    "Normal M2P1 observer SDL dummy/software, three physical pointer events, pause frozen and interrupt delta3; no real display or audible acceptance",
+    "v7 changes only unknown-resource rejection branches; successful v6 paths unchanged, new audio checks will use v7",
+    "SCR60.4 not started; no new H3 full run or final independent review copy yet",
+    "No new art/signatures, native base/H3 references/pilot/private data/ZIP unchanged"
+  ],
+  "audio_calls": [
+    {
+      "system": "windows",
+      "N": 0,
+      "states": 1899,
+      "calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      }
+    },
+    {
+      "system": "windows",
+      "N": 5,
+      "states": 1899,
+      "calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      }
+    },
+    {
+      "system": "linux",
+      "N": 0,
+      "states": 1899,
+      "calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      }
+    },
+    {
+      "system": "linux",
+      "N": 5,
+      "states": 1899,
+      "calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      }
+    }
+  ],
+  "audio_limit": "Native Amiga SDL enabled with dummy device, same 271 music/FX calls for N0/N5; audible review pending. NO_MIXER disables PC mixer, not native Amiga backend.",
+  "published_implementation": "18510d08",
+  "ci_initial_failure": {
+    "run": 50442646895,
+    "step": "Build",
+    "cause": "Legacy HD fixture extracted entire WindowHD.cpp tail: new runtime not declared and shared registry helper absent",
+    "fix": "Extract five actual HD methods including shared registry; all old assertions preserved",
+    "local_fix": "Windows ASan PASS; Linux ASan/UBSan/LSan PASS",
+    "log_sha256": "84c5205a6766f954e7cfed7ccdf4403d13d74d444b1435370145ca3a1b38d0ee"
+  },
+  "windows_ubsan": "PASS motion pixel oracle, body/shadow plan, actual physical selection and actual runtime coordinator",
+  "guard_control": [
+    {
+      "system": "windows",
+      "density": 8,
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 955,
+          "visual": 955,
+          "moved": 18,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "audio_calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      },
+      "executable_sha256": "05a9d59057cc83a18f337500ea4d706ef9c09f858e0cd6d8f0db84e2e03bb401"
+    },
+    {
+      "system": "linux",
+      "density": 8,
+      "states": 1899,
+      "visual": [
+        {
+          "observed": 1870,
+          "published": 933,
+          "visual": 933,
+          "moved": 13,
+          "extra": 0,
+          "unavailable": 0,
+          "failures": 0,
+          "retained_at_exit": 0
+        }
+      ],
+      "audio_calls": {
+        "count": 271,
+        "sha256": "c857aa8c6ef7f6e0065482ae2c40887d7f7d3abb94963c680c8855a343f4341f"
+      },
+      "executable_sha256": "393b33776c2de324dc4d178d8a74d2814ddab4533f0af70a759339b4a79623d0"
+    }
+  ]
+}

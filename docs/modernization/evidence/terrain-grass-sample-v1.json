@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "PASS technical export only; Miguel visual review pending",
+  "sample": {
+    "format": "Amiga",
+    "tile_id": 0,
+    "logical_size": [
+      16,
+      16
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "family": "low grass"
+  },
+  "source": {
+    "file": "source.png",
+    "sha256": "980726284e08c95ad200896703a7f783c207f776618d5825a615642c7e3bf5bb",
+    "size": [
+      1254,
+      1254
+    ],
+    "generator": "built-in image_gen",
+    "provenance": "New texture; C01 style reference only. No native commercial graphics input."
+  },
+  "manifest_sha256": "645b9d0a0eb0ddbe9b8af7cf07d362dbc0ba73248cf0cb8c0f88731332406dde",
+  "derivatives": [
+    {
+      "density": 8,
+      "bytes": 65536,
+      "sha256": "42389e17e46513ea9c46ecb20211973587643032a1120e88cfdc49276c54fd56"
+    },
+    {
+      "density": 12,
+      "bytes": 147456,
+      "sha256": "d55fc0cc310f62c4367d19a8927ad4ac3644ad178307caae43f1abc4d1b3cb44"
+    }
+  ],
+  "contrast": {
+    "file": "assets/modernization/terrain-grass-000-v1/contrast-12x.png",
+    "sha256": "e56e3ad55e3730a71d4d34fe85b6d5b8d9b70316324a82f333a327f10e488f43",
+    "meaning": "Two 3x3 repetitions at exact 12x; right has approved body/shadow assets. Static diagram, not an engine screenshot."
+  },
+  "checks": [
+    "Original generated master unchanged",
+    "Entire tile opaque; 8x/12x dimensions and exact byte counts",
+    "C++ export reproduced identical derivatives",
+    "Independent PNG to RGBA export matches all bytes and hashes",
+    "Existing bodies and independent shadows verified by hash"
+  ],
+  "pending": [
+    "Miguel visual review of color/detail/repetition/legibility",
+    "Runtime terrain integration and scene acceptance"
+  ],
+  "source_runtime_unchanged": "7c492c98a8cdced4b42625736d539f01776418b5",
+  "limitations": [
+    "No runtime bindings, terrain replacement, performance claims or playable acceptance",
+    "Border MAE is descriptive, not proof of invisible repetition/seams",
+    "Only grass sample; no new paths/water/obstacles",
+    "Scroll/16:9/memory caps unchanged"
+  ]
+}

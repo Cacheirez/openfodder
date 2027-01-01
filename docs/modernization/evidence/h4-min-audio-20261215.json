@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "block": "H4.MIN.REVIEW.AUDIO",
+  "date": "2026-12-15",
+  "status": "PASS technical local/CI5/5 and installed; music/FX and victory celebration confirmed by Miguel; overall H4 minimum review pending",
+  "user_victory_feedback": "User reconfirms no classic recovery during victory celebration on the supplied audio-enabled review; narrow confirmation, not global H4 acceptance",
+  "audio_causes": [
+    "launcher --nosound",
+    "native OPENFODDER_NO_MIXER selected Null before Amiga SDL stream backend"
+  ],
+  "scope": "Native mixer-free Amiga/CD32 sound selection; preserve PC Null fallback and Emscripten; no dependency installations, art, gameplay or clock changes",
+  "tests": {
+    "windows_pcm_asan": "PASS: JON song0, JUNBASE song2, JUNBASE grenade pattern15; 131072 samples each; nonzero128834/128925/88014; peaks17162/638/1706",
+    "runtime": {
+      "windows": {
+        "samples": 1899,
+        "audio_enabled": true,
+        "audio_driver": "dummy",
+        "outcomes": {
+          "no-body": 1,
+          "published": 1897
+        },
+        "published_commands": 9485,
+        "terrain_applied": 1897,
+        "body_classic": 0,
+        "body_missing": 0,
+        "unresolved": 0,
+        "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+        "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+        "log_sha256": "f2e97b0b0df4fb3ad5b974628562800b913be31b9006079cfc6396cb2c074b81",
+        "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033"
+      },
+      "linux": {
+        "samples": 1899,
+        "audio_enabled": true,
+        "audio_driver": "dummy",
+        "outcomes": {
+          "no-body": 1,
+          "published": 1897
+        },
+        "published_commands": 9485,
+        "terrain_applied": 1897,
+        "body_classic": 0,
+        "body_missing": 0,
+        "unresolved": 0,
+        "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+        "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+        "log_sha256": "5014e63c71e29c809b663f6a1efb8a1640c0ae57d94d7955fa15f6926d2a7300",
+        "executable_sha256": "57591a7a59bf3af63b4a59975bc5abe7177912d97b4a813ba37893d1f00c48bb"
+      }
+    },
+    "linux_sanitizers": "PASS ASan/UBSan/LSan JON and JUNBASE music plus grenade FX; same nonzero sample counts and peaks as Windows",
+    "windows_ubsan": "PASS; same three native PCM cases",
+    "h3": {
+      "status": "PASS Windows/Linux",
+      "phases_per_system": 11,
+      "states_per_system": 11361,
+      "two_runs_and_mutation_rejection": true,
+      "pinned_baseline_match": true
+    },
+    "ci": {
+      "commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+      "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+      "runs": [
+        {
+          "id": 49630739351,
+          "name": "Windows - modernization foundation",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Cacheirez/openfodder/actions/runs/49630739351"
+        },
+        {
+          "id": 49630739268,
+          "name": "linux-build",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Cacheirez/openfodder/actions/runs/49630739268"
+        },
+        {
+          "id": 49630775481,
+          "name": "H6 - offline density review",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Cacheirez/openfodder/actions/runs/49630775481"
+        },
+        {
+          "id": 49630775974,
+          "name": "Windows - modernization foundation",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Cacheirez/openfodder/actions/runs/49630775974"
+        },
+        {
+          "id": 49630775816,
+          "name": "linux-build",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/Cacheirez/openfodder/actions/runs/49630775816"
+        }
+      ],
+      "jobs": [
+        {
+          "run_id": 49630739351,
+          "jobs": [
+            {
+              "id": 152850825147,
+              "name": "windows-x64",
+              "conclusion": "success",
+              "successful_steps": [
+                "Set up job",
+                "Run actions/checkout@v4",
+                "Run actions/setup-python@v5",
+                "Get pinned replay fixtures",
+                "Fetch pinned classic selector reference",
+                "H5.5 - screen transform mathematical contract",
+                "Test the audit gate",
+                "H3.6 - verify the legacy visibility contract",
+                "H2.3 - verify actual sprite frame metadata",
+                "Configure Windows x64",
+                "Build",
+                "H2.3 - direction lookup boundary tests",
+                "A2 - ordered resolver with missing-art gate and original H3",
+                "H5.5 - fitted mission pause and resumed inverse with original H3",
+                "Replay all available demos and compare completion outcomes",
+                "H3 - compare two real PC Format gameplay traces",
+                "H3 - compare two real Amiga The One gameplay traces",
+                "H3 - compare with pinned pre-stabilization gameplay baseline",
+                "H4.2 - semantic soldier original graphics and bounded pause",
+                "H4.4 - individual original pose and bounded pause",
+                "H6.3 - C01 RGBA selected pose with original H3",
+                "H6 - reproducible visible C01 comparison with original H3",
+                "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+                "H6 - six-key batch publication and original Amiga H3",
+                "Prepare playable demo package",
+                "Upload Windows demo build",
+                "Preserve test evidence",
+                "Post Run actions/setup-python@v5",
+                "Post Run actions/checkout@v4",
+                "Complete job"
+              ],
+              "other_steps": []
+            }
+          ]
+        },
+        {
+          "run_id": 49630739268,
+          "jobs": [
+            {
+              "id": 152850816229,
+              "name": "build",
+              "conclusion": "success",
+              "successful_steps": [
+                "Set up job",
+                "Run actions/checkout@v4",
+                "Fetch pinned classic selector reference",
+                "H5.5 - screen transform mathematical contract",
+                "Install build tools",
+                "Build SDL3",
+                "Build SDL3_mixer",
+                "H2.3 - verify actual sprite frame metadata",
+                "Configure",
+                "Build",
+                "H2.3 - direction lookup boundary tests",
+                "Prepare pinned gameplay fixtures",
+                "A2 - ordered resolver with missing-art gate and original H3",
+                "H5.5 - fitted mission pause and resumed inverse with original H3",
+                "H3.6 - verify the legacy visibility contract",
+                "H4.1 - retail final timer equivalence with accepted classic base",
+                "H4.1 - value-only sprite preparation and clipping equivalence",
+                "H4.1 - explicit sprite raster pixels and register equivalence",
+                "H4.1 - retained sprite resources and original palette resolution",
+                "H4.1 - retained visible terrain and atlas equivalence",
+                "H4.1 - retained HUD and cursor equivalence",
+                "H4.1 - retained effective RGB palette and owned destinations",
+                "H4.1 - owned indexed destinations and ordered layer composition",
+                "H4.1 - GUI raster, scene and minimap producers",
+                "H5.5 - mission screen draw and mouse inverse under ASan UBSan",
+                "H4.1 - retained pause scene and zero/one/many presentations",
+                "H4.1 - complete composed mission and mission-pause scheduling",
+                "H4.1 - presentation destination identity and geometry",
+                "H4.1 - ordered mission layers with independent destinations",
+                "H4.1 - real mission producer recording and missing-write detection",
+                "H4.1 - software video replays with mission layer audit",
+                "H4.3 - recorded publication and original H3 states",
+                "H4.2 - semantic soldier with original resources and H3",
+                "H4.4 - one original pose replacement and classic fallback",
+                "H6.3 - C01 RGBA selected pose with original H3",
+                "H6 - reproducible visible C01 comparison with original H3",
+                "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+                "H6 - six-key batch publication and original Amiga H3",
+                "H4.6 - real engine zero and five mission presentations with original H3",
+                "H4.6 - bounded SDL pause and resumed mission with zero one five presentations",
+                "H2 - bounded RNC fixtures under ASan and UBSan",
+                "H3 - Linux PC Format gameplay reference",
+                "H3 - Linux Amiga The One gameplay reference",
+                "H3 - compare with pinned pre-stabilization gameplay baseline",
+                "H2.3 - full game-engine ASan and UBSan diagnostic",
+                "H2.3 - enforce zero ASan and UBSan findings",
+                "H2.3 - LeakSanitizer on all 29 public demos",
+                "H4.3 - active publication with ASan UBSan and LSan",
+                "H4.6 - bounded SDL pause with ASan UBSan and LSan",
+                "H2.4 - ThreadSanitizer diagnostic on all public demos",
+                "H4.3 - first PC and Amiga phases with active publication and ThreadSanitizer",
+                "H4.6 - bounded SDL pause with ThreadSanitizer",
+                "Upload H3 Linux reference evidence",
+                "Package",
+                "Upload artifact",
+                "Post Run actions/checkout@v4",
+                "Complete job"
+              ],
+              "other_steps": [
+                {
+                  "name": "Discord notification",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "run_id": 49630775481,
+          "jobs": [
+            {
+              "id": 152850948468,
+              "name": "model",
+              "conclusion": "success",
+              "successful_steps": [
+                "Set up job",
+                "Run actions/checkout@v4",
+                "Run actions/setup-node@v4",
+                "Check native equivalence, density geometry and alpha",
+                "Check standalone page is reproducible",
+                "Install pinned browser test tooling",
+                "Verify actual page and capture comparison",
+                "Run actions/upload-artifact@v4",
+                "Post Run actions/setup-node@v4",
+                "Post Run actions/checkout@v4",
+                "Complete job"
+              ],
+              "other_steps": []
+            }
+          ]
+        },
+        {
+          "run_id": 49630775974,
+          "jobs": [
+            {
+              "id": 152850950286,
+              "name": "windows-x64",
+              "conclusion": "success",
+              "successful_steps": [
+                "Set up job",
+                "Run actions/checkout@v4",
+                "Run actions/setup-python@v5",
+                "Get pinned replay fixtures",
+                "Fetch pinned classic selector reference",
+                "H5.5 - screen transform mathematical contract",
+                "Test the audit gate",
+                "H3.6 - verify the legacy visibility contract",
+                "H2.3 - verify actual sprite frame metadata",
+                "Configure Windows x64",
+                "Build",
+                "H2.3 - direction lookup boundary tests",
+                "A2 - ordered resolver with missing-art gate and original H3",
+                "H5.5 - fitted mission pause and resumed inverse with original H3",
+                "Replay all available demos and compare completion outcomes",
+                "H3 - compare two real PC Format gameplay traces",
+                "H3 - compare two real Amiga The One gameplay traces",
+                "H3 - compare with pinned pre-stabilization gameplay baseline",
+                "H4.2 - semantic soldier original graphics and bounded pause",
+                "H4.4 - individual original pose and bounded pause",
+                "H6.3 - C01 RGBA selected pose with original H3",
+                "H6 - reproducible visible C01 comparison with original H3",
+                "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+                "H6 - six-key batch publication and original Amiga H3",
+                "Prepare playable demo package",
+                "Upload Windows demo build",
+                "Preserve test evidence",
+                "Post Run actions/setup-python@v5",
+                "Post Run actions/checkout@v4",
+                "Complete job"
+              ],
+              "other_steps": []
+            }
+          ]
+        },
+        {
+          "run_id": 49630775816,
+          "jobs": [
+            {
+              "id": 152850949665,
+              "name": "build",
+              "conclusion": "success",
+              "successful_steps": [
+                "Set up job",
+                "Run actions/checkout@v4",
+                "Fetch pinned classic selector reference",
+                "H5.5 - screen transform mathematical contract",
+                "Install build tools",
+                "Build SDL3",
+                "Build SDL3_mixer",
+                "H2.3 - verify actual sprite frame metadata",
+                "Configure",
+                "Build",
+                "H2.3 - direction lookup boundary tests",
+                "Prepare pinned gameplay fixtures",
+                "A2 - ordered resolver with missing-art gate and original H3",
+                "H5.5 - fitted mission pause and resumed inverse with original H3",
+                "H3.6 - verify the legacy visibility contract",
+                "H4.1 - retail final timer equivalence with accepted classic base",
+                "H4.1 - value-only sprite preparation and clipping equivalence",
+                "H4.1 - explicit sprite raster pixels and register equivalence",
+                "H4.1 - retained sprite resources and original palette resolution",
+                "H4.1 - retained visible terrain and atlas equivalence",
+                "H4.1 - retained HUD and cursor equivalence",
+                "H4.1 - retained effective RGB palette and owned destinations",
+                "H4.1 - owned indexed destinations and ordered layer composition",
+                "H4.1 - GUI raster, scene and minimap producers",
+                "H5.5 - mission screen draw and mouse inverse under ASan UBSan",
+                "H4.1 - retained pause scene and zero/one/many presentations",
+                "H4.1 - complete composed mission and mission-pause scheduling",
+                "H4.1 - presentation destination identity and geometry",
+                "H4.1 - ordered mission layers with independent destinations",
+                "H4.1 - real mission producer recording and missing-write detection",
+                "H4.1 - software video replays with mission layer audit",
+                "H4.3 - recorded publication and original H3 states",
+                "H4.2 - semantic soldier with original resources and H3",
+                "H4.4 - one original pose replacement and classic fallback",
+                "H6.3 - C01 RGBA selected pose with original H3",
+                "H6 - reproducible visible C01 comparison with original H3",
+                "H6 - optional SDL HD 8x and 12x with original H3 and pause transitions",
+                "H6 - six-key batch publication and original Amiga H3",
+                "H4.6 - real engine zero and five mission presentations with original H3",
+                "H4.6 - bounded SDL pause and resumed mission with zero one five presentations",
+                "H2 - bounded RNC fixtures under ASan and UBSan",
+                "H3 - Linux PC Format gameplay reference",
+                "H3 - Linux Amiga The One gameplay reference",
+                "H3 - compare with pinned pre-stabilization gameplay baseline",
+                "H2.3 - full game-engine ASan and UBSan diagnostic",
+                "H2.3 - enforce zero ASan and UBSan findings",
+                "H2.3 - LeakSanitizer on all 29 public demos",
+                "H4.3 - active publication with ASan UBSan and LSan",
+                "H4.6 - bounded SDL pause with ASan UBSan and LSan",
+                "H2.4 - ThreadSanitizer diagnostic on all public demos",
+                "H4.3 - first PC and Amiga phases with active publication and ThreadSanitizer",
+                "H4.6 - bounded SDL pause with ThreadSanitizer",
+                "Upload H3 Linux reference evidence",
+                "Package",
+                "Upload artifact",
+                "Post Run actions/checkout@v4",
+                "Complete job"
+              ],
+              "other_steps": [
+                {
+                  "name": "Discord notification",
+                  "status": "completed",
+                  "conclusion": "skipped"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "audible_review": "PASS user-confirmed music and FX, 2026-12-15; see h4-min-user-review-20261215.json",
+    "native_sdl_device_output": {
+      "status": "PASS actual native Amiga SDL stream emits non-silent device data",
+      "driver": "disk",
+      "format": "S16LE/44100Hz/stereo",
+      "bytes": 466944,
+      "nonzero_bytes": 409784,
+      "sha256": "0e3e94f1c6f6e80b4c5ccde871bae2c3795560482621d3db6bc7a218e789b28f",
+      "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+      "exit_code": 4294967295,
+      "mission": "Phase Failed after bounded input, no mission victory claimed; same fixture outcome as bounded controls",
+      "audible_playback": "PENDING human device review",
+      "private_recording": "outside checkout; never publish raw recording",
+      "qualification_scope": "Non-silent native SDL callback output only; probe is not a won mission. Initial wrapper wrongly expected exit0, corrected interpretation uses expected unsigned-1 phase-failed result; no rerun."
+    }
+  },
+  "fixture_correction": "Initial diagnostic passed packed RNC bytes directly into RJP1 and failed ASan. Corrected diagnostic uses bounded RNC decompression and RJP signature checks like resource loading; final Windows ASan passes. Initial failure was in the diagnostic input path, not gameplay resource loading.",
+  "commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+  "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+  "log_hashes": {
+    "pcm-windows-rnc-v2.log": "f94ec001229bb6a2a67b2d71794201dece9b4547364d54b8e3d26ed5c81b750d",
+    "pcm-ubsan.log": "f94ec001229bb6a2a67b2d71794201dece9b4547364d54b8e3d26ed5c81b750d",
+    "pcm-linux.log": "e42c05671f8582e830c05397cef2325365a6046967bd723b76dcfdb39fe9d43c",
+    "h3-windows-baseline.log": "2da9dcdf437dfbe03a7a03021df861edd607362fbf990988fe90079152324520",
+    "h3-linux-baseline.log": "3d89d4e9dd67fa4f3553c512e7d4d654bd01d76b685dd8246be4758dc469e62c"
+  },
+  "deployment": {
+    "schema": 1,
+    "block": "H4.MIN.REVIEW.AUDIO",
+    "old_executable_sha256": "a0119778224fac33422c66eca98b3cb9cb7fd2115e21c5a53f1963a3eaf2c5dc",
+    "executable_sha256": "d3947663a0e9b0a0e493dc509dfc3031e4a3037ed18202d8ffcb4d733e45e033",
+    "old_launcher_sha256": "15cb35b17216234e59982f94e8afe64e17ac359951c2bf25cea84498aa47fa23",
+    "launcher_sha256": "53a7ca9ef820f6af1b0c1de97c02a135f8cd86d2f11d8ed6b78da15aa2eb97b8",
+    "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+    "source_tree": "a212c48a00dc08b989a2079b423d6c74c7121d91",
+    "ci_commit": "b072bab14318f46ccb286ad5f443a2bb64de6e10",
+    "backup_relative": "backups/h4-audio-20261215",
+    "assets_data_catalogs_unchanged": true,
+    "installed": true
+  },
+  "guarantees": [
+    "No simulation/clock/RNG/frame/visibility or art changes",
+    "PC mixer-free fallback remains Null; Emscripten early Null preserved",
+    "No installation, external-tool rebuild or execution-policy change",
+    "No raw audio, commercial data or assets published",
+    "Dummy/disk SDL device testing cannot establish audible default Windows output; Miguel review required"
+  ],
+  "next": "H4.MIN.REVIEW.FINAL: remaining window/mouse/visual-continuity/pause criteria and overall human decision"
+}

@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "status": "PASS technical qualification; remote CI 5/5 and preflight PASS; Miguel visual/gameplay review pending",
+  "commit": "1664dbe96c7bb0551239cc5469912f2cdd6519db",
+  "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
+  "runtime": [
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 8,
+      "presentations": 1,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 1897,
+      "terrain_max_total_cells": 1439,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "bbc26586d774f8e4b77fe27ceb89fe70e4c5b670d33d0c941c6ecc7d6a399029",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 1,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 1897,
+      "terrain_max_total_cells": 1440,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "5540df904b9d1d3028c10b00971cc3831dc4be5877371325c5cef6b0daaf47e0",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 0,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 0,
+      "terrain_max_total_cells": 0,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {},
+      "attempts": 0,
+      "published_commands": 0,
+      "verified_empty_intervals": 0,
+      "unresolved": 0,
+      "visible_body_states": 0,
+      "body_replacements": 0,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {},
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "677401e9d31e76a00c71ff0cb978e15060b2232ba942e7c5d25564c9bab6296a",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Windows-x64",
+      "density": 12,
+      "presentations": 5,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 9485,
+      "terrain_max_total_cells": 1440,
+      "samples": 1899,
+      "exit_code": 4294967295,
+      "outcomes": {
+        "no-body": 5,
+        "published": 9485
+      },
+      "attempts": 9490,
+      "published_commands": 47425,
+      "verified_empty_intervals": 5,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 47425,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82",
+      "trace_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "f2559b4db96c95c95f03b1b66d8d47d1003e9df0edd4b0c82d318eb1b4fe58dd",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 8,
+      "presentations": 1,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 1897,
+      "terrain_max_total_cells": 1439,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1b985a774cc60423d8e77e4f0beda00efc3b7581c66da89e9d044728e2db8f5b",
+      "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "39cc096dab66c45d850eb49fb0454154ecbd63873bf689c8f29524f88a82108e",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 1,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 1897,
+      "terrain_max_total_cells": 1440,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 1,
+        "published": 1897
+      },
+      "attempts": 1898,
+      "published_commands": 9485,
+      "verified_empty_intervals": 1,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 9485,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "c12e04471d33418cd222cdb54530bc194d599328aaf748c80f1eaa5047ed4016",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 0,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 0,
+      "terrain_max_total_cells": 0,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {},
+      "attempts": 0,
+      "published_commands": 0,
+      "verified_empty_intervals": 0,
+      "unresolved": 0,
+      "visible_body_states": 0,
+      "body_replacements": 0,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {},
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "763a1415b114050524f60179851fa8c22263f7973f700e7a2468f241f5f165ba",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    },
+    {
+      "schema": 1,
+      "status": "PASS bounded state equivalence/publication; no mission victory or visual acceptance",
+      "platform": "Linux-x64",
+      "density": 12,
+      "presentations": 5,
+      "alternate_mouse": true,
+      "terrain_fragment": true,
+      "terrain_applied": 9485,
+      "terrain_max_total_cells": 1440,
+      "samples": 1899,
+      "exit_code": 255,
+      "outcomes": {
+        "no-body": 5,
+        "published": 9485
+      },
+      "attempts": 9490,
+      "published_commands": 47425,
+      "verified_empty_intervals": 5,
+      "unresolved": 0,
+      "visible_body_states": 148,
+      "body_replacements": 47425,
+      "body_classic": 0,
+      "body_missing": 0,
+      "hd_reasons": {
+        "missing-audit-interval": 1,
+        "black-palette": 1,
+        "ordered-no-body": 1,
+        "ordered-published": 1
+      },
+      "manifest_sha256": "1738179a056363f55e81b2d9045cd0265514d3f02f8acbcc8cb356e0c1213a3a",
+      "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b",
+      "trace_sha256": "8ea4d098b1a7bcee6eef6bb920df14059a94eedfa497f61f46e0c5d3598cf419",
+      "reference_sha256": "475c0bee0c7c63d4a3c4114ce76678efc62d7d24f9256371e91dd232564d6a0f",
+      "log_sha256": "93b1614cfe898f5b31e104aeef6d0560ae7fe2fb626a2e0e14becaf6815d4570",
+      "limits": [
+        "Bounded private input probe ends without victory",
+        "No water/airborne/independent-shadow gameplay observation inferred",
+        "Ordered transaction publication does not erase separately recorded presentation fallback reasons"
+      ]
+    }
+  ],
+  "sanitizers": {
+    "status": "PASS",
+    "platforms": [
+      "Windows MSVC14.44 ASan /MD",
+      "Windows Clang19.1.5 UBSan /MT",
+      "Linux Clang21.1.8 ASan/UBSan/LSan"
+    ],
+    "densities": [
+      8,
+      12
+    ],
+    "runs": 6,
+    "per_run": {
+      "crop_kernels": 256,
+      "compositions": 521,
+      "rejections": 7
+    },
+    "palette": "RGB24 identity; SDL target FF alpha equals indexed 00 alpha; altered RGB rejected",
+    "native_equal_color_occlusion": "PASS: overwrite/OR zero and actual equal native index; later identical native terrain tile erases precisely its OR-write footprint, preserves indexed oracle"
+  },
+  "classic_terrain_equivalence": {
+    "status": "PASS",
+    "cases": 7680,
+    "crop_pairs": 256,
+    "formats": [
+      "PC",
+      "Amiga"
+    ],
+    "checked_OR_replay_against_pinned_native": true
+  },
+  "python_tests": {
+    "status": "PASS",
+    "count": 104
+  },
+  "memory": {
+    "resident_art_rgba_bytes": {
+      "8": 26939904,
+      "12": 60614784
+    },
+    "cap_bytes": 67108864,
+    "max_active_HD_cells_12x": 1440,
+    "max_active_HD_cell_pixel_bytes_12x": 829440,
+    "fragment_RGBA_bytes_12x": 147456,
+    "VRAM_physical_measured": false,
+    "notes": "Software SDL; cell payload excludes allocator overhead, independent indexed/backing images, saved cells, upload staging and SDL textures. No claim of total process RSS or physical VRAM."
+  },
+  "windows_sdk": {
+    "source": "https://github.com/libsdl-org/SDL/releases/tag/release-3.4.0",
+    "version": "3.4.0",
+    "zip_sha256": "4489ba0070b8ce047b8717e4b71fa7e35ac71362e7a6bb2a90a7a27f624b3d5d",
+    "dll_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3"
+  },
+  "limits": [
+    "One fixed mapm1 grass cell (10,2), native byte offset192",
+    "No new art/families/camera/viewport/simulation changes",
+    "Initial empty no-body intervals remain independent classic; palette/audit fallback reasons retained",
+    "Cropped first native row is verified classic, not HD",
+    "Native map identity changes reject safely; no qualification of destroyed/modified map variants inferred",
+    "Bounded input exhaustion, no mission victory",
+    "No visual/play acceptance inferred; accepted actor-only pilot preserved"
+  ],
+  "resolved_failure": {
+    "observed": "26 initial palette rejections in first terrain replay",
+    "cause": "Comparing indexed RGB00 palette against SDL RGBFF-alpha fade target as RGBA",
+    "fix": "Compare RGB24 only; retain strict native RGB hash, target transfer and negative RGB test",
+    "old_failure_preserved_privately": true
+  },
+  "window_fixture": {
+    "status": "PASS",
+    "real_method": true,
+    "sanitizers": "Linux ASan/UBSan/LSan",
+    "external_intervals": 128,
+    "external_commands": 256,
+    "coverage_and_hybrid": "PASS",
+    "SDL_recovery": "PASS",
+    "resolved_CI_build_failure": "Fixture lacked newly read version/map fields; updated stub, production Source unchanged",
+    "out_of_scope_opt_in": "PASS; real Window lifecycle/SDL recovery unchanged under requested terrain flag outside admitted edition/campaign"
+  },
+  "H3_local": {
+    "status": "PASS",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "per_platform_phases": 11,
+    "per_platform_states": 11361,
+    "two_runs_compared_per_campaign": true,
+    "pinned_baseline_unchanged": true,
+    "reports": [
+      {
+        "campaign": "PC Format",
+        "verdict": "PASS",
+        "compared_phases": 8,
+        "compared_ticks": 7956,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b"
+      },
+      {
+        "campaign": "Amiga The One",
+        "verdict": "PASS",
+        "compared_phases": 3,
+        "compared_ticks": 3405,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "4820fdd39185772a7de1eab11ff52631086e0be9bbe2d3659a9a43ee0b8df02b"
+      },
+      {
+        "campaign": "PC Format",
+        "verdict": "PASS",
+        "compared_phases": 8,
+        "compared_ticks": 7956,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82"
+      },
+      {
+        "campaign": "Amiga The One",
+        "verdict": "PASS",
+        "compared_phases": 3,
+        "compared_ticks": 3405,
+        "fixtures_sha256": "3208f5f28ba2a155094cfe4df77f5a3a13d06b0aaa70fba9028720973ca8b0fd",
+        "executable_sha256": "5f0e1777e9568511faf38889a7a2a33774eac3bcfe82f5c761e44c3059d4af82"
+      }
+    ]
+  },
+  "private_neighbourhood_preview": {
+    "status": "Rendered and inspected",
+    "source": "Actual ordered compositor, one tile plus immediate original neighbours, 12x",
+    "not_a_game_screenshot": true,
+    "native_pixels_not_published": true,
+    "sha256": "3f71480ac0249e7074225344f0311e330828b0e61cc941a9180f35b4fa2e0864"
+  },
+  "CI_catalog_provenance_fix": {
+    "status": "Verified one-field change only",
+    "field": "sources/Source/WindowHD.cpp",
+    "old": "e4d11c1609c11613f3b5482706b0a65a3c983ab35071b8c04ae7852c65af223e",
+    "new": "617138519e623369451b90ffe3659099408c4a488a7981a942a0bd41cc169bfc",
+    "all_other_generated_fields_equal": true,
+    "H3_references_changed": false
+  },
+  "CI": {
+    "status": "PASS",
+    "runs": 5,
+    "commit": "23e7208d5800289d46c0a66589c52c3f12378cdd",
+    "source_tree": "5fb52c2f6fe3069c4480928b150c919c6430f071",
+    "evidence": "cd32-terrain-ci-v1.json"
+  },
+  "review": "cd32-terrain-review-v1.json"
+}

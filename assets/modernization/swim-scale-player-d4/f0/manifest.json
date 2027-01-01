@@ -1,0 +1,132 @@
+{
+  "status": "Swimming scale prototype, native contract preserved; not activated in a candidate",
+  "pose": {
+    "type": 0,
+    "sheet": 28,
+    "frame": 0
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "player-pose-1c-f0-8x.rgba",
+      "height": 14,
+      "id": "player-pose-1c-f0-8x",
+      "sha256": "c558d0b26afe4ac48aefc1d1d1361309dfdf99d9539fcaba4a61cfd87abab13c",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "player-pose-1c-f0-12x.rgba",
+      "height": 14,
+      "id": "player-pose-1c-f0-12x",
+      "sha256": "858990919bdc293535258b34b28f307b4ee34f797367ead3b6c0d8f671882cea",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../../demo-a1-player-pose-1c-f0/source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95",
+    "generator": "built-in image_gen; original preserved"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      171,
+      280,
+      1081,
+      980
+    ],
+    "placement": {
+      "x": 1,
+      "y": 4,
+      "width": 13,
+      "height": 10
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "7b1e71a5595dbbff296adab4e280533b442176b43011249a2e99b7221020f6d3",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "7b1e71a5595dbbff296adab4e280533b442176b43011249a2e99b7221020f6d3",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "previous_art_export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      280,
+      330,
+      970,
+      945
+    ],
+    "placement": {
+      "x": 1,
+      "y": 0,
+      "width": 13,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "7b1e71a5595dbbff296adab4e280533b442176b43011249a2e99b7221020f6d3",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "7b1e71a5595dbbff296adab4e280533b442176b43011249a2e99b7221020f6d3",
+        "bbox": [
+          1,
+          0,
+          15,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "scale_correction": {
+    "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f0/manifest.json",
+    "original_source_sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95",
+    "native_canvas_unchanged": [
+      16,
+      14
+    ],
+    "purpose": "Match validated walking anatomy; avoid fitting body to long wave tail",
+    "derivative_alpha": "Intentionally changes with art framing/scale; source alpha/RGB and native signatures unchanged",
+    "acceptance": "Internal prototype; Miguel visual review required"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.CORPSE.D7.ALIAS",
+  "family": "death",
+  "sheet": 47,
+  "poses": [
+    {
+      "sheet": 47,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-2f-f0/manifest.json"
+    },
+    {
+      "sheet": 47,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-death-2f-f1/manifest.json"
+    }
+  ]
+}

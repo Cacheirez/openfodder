@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "scope": "E3.IMPACT.F1\u20133 one native direction/family; F0approved retained",
+  "status": "PASS artwork export only; production integration and gameplay review pending",
+  "sample": "assets/modernization/bullet-impact-animation-v1",
+  "masters": 4,
+  "derivatives": 8,
+  "approved_F0_source_unchanged": true,
+  "shared_crop": [
+    481,
+    111,
+    1424,
+    717
+  ],
+  "logical_size": [
+    16,
+    6
+  ],
+  "paint_box": {
+    "x": 3,
+    "y": 0,
+    "width": 12,
+    "height": 6
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "source_sha256": "216b31ba8bdb7f0b515fec3734b9778a1b730183a119f516ed835d0bd164a555",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            24,
+            7,
+            107,
+            48
+          ],
+          "alpha_area": 21.048
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            36,
+            11,
+            160,
+            72
+          ],
+          "alpha_area": 21.053
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "source_sha256": "3511c090d1fe81f94c79fc4a91bd4eb9bf5642409d0fa64876cbb24ec7604220",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            24,
+            0,
+            120,
+            48
+          ],
+          "alpha_area": 27.077
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            36,
+            0,
+            180,
+            72
+          ],
+          "alpha_area": 27.078
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "source_sha256": "6badd7984bf814659709edb19292393c40d3205df581dc970ff72b53fa79d66f",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            39,
+            7,
+            93,
+            42
+          ],
+          "alpha_area": 5.607
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            59,
+            11,
+            140,
+            63
+          ],
+          "alpha_area": 5.593
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "source_sha256": "9bc204f3a37d9016bf592aff74d6d28cf9f3198ea8cbe687798f53c5379ca558",
+      "checks": [
+        {
+          "density": 8,
+          "size": [
+            128,
+            48
+          ],
+          "bbox": [
+            56,
+            8,
+            97,
+            36
+          ],
+          "alpha_area": 2.014
+        },
+        {
+          "density": 12,
+          "size": [
+            192,
+            72
+          ],
+          "bbox": [
+            84,
+            12,
+            145,
+            54
+          ],
+          "alpha_area": 2.007
+        }
+      ]
+    }
+  ],
+  "note": "F0 is re-exported in a common animation crop; source master is unchanged. No per-frame scale normalization. F1 peak, F2/F3 decreasing. Original F0 sample preserved.",
+  "source_runtime_changes": "None; native handlers/timing/RNG untouched",
+  "pending": [
+    "Production type6/0x96 catalog and composition/replay/H3/sanitizers/CI",
+    "Miguel final gameplay review"
+  ]
+}

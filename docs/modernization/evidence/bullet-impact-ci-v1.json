@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "scope": "E3.IMPACT technical qualification; gameplay acceptance pending",
+  "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+  "source_tree_sha": "e4bde699f48d5a84f90a2cc5750d24af0653262f",
+  "cmake_blob_sha": "01531cac1a2caa6eeff6087f3c918f7827e5e277",
+  "status": "PASS5/5 completed checks",
+  "runs": [
+    {
+      "id": 47591992742,
+      "workflow": "H6 - offline density review",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47591992742"
+    },
+    {
+      "id": 47591992796,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47591992796"
+    },
+    {
+      "id": 47591992830,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47591992830"
+    },
+    {
+      "id": 47591984720,
+      "workflow": "Windows - modernization foundation",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47591984720"
+    },
+    {
+      "id": 47591984761,
+      "workflow": "linux-build",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "0488194d32df5d760678e91e8674b8672ce3b1a1",
+      "url": "https://github.com/Cacheirez/openfodder/actions/runs/47591984761"
+    }
+  ],
+  "coverage": [
+    "Windows full workflow twice:48CTest contracts, replay completion, PC/Amiga H3 pinned reference, HD8x/12x and pause transitions",
+    "Linux full workflow twice:48contracts, native composition, H3, zero/one/five presentations, ASan/UBSan/LSan/TSan demos and active publication/pause",
+    "H6 offline density review"
+  ],
+  "source_equivalence": "Source/CMake unchanged since0488194d, including final handoff; following changes only tools for launcher and documentation/evidence",
+  "launcher_check": "PASS immediately before delivery:485assets,339protagonist and679enemy contracts, executable/manifest hashes",
+  "visual_acceptance": "PENDING Miguel gameplay review",
+  "limits": [
+    "Only type6/sheet0x96 F0..3 modernized; other projectile sheets remain classic",
+    "Graphic replay qualification M1P2; inherited full-campaign HD continuity limits remain",
+    "Commercial CD32 runtime not exercised; no new family/B/scroll/16:9 authorization"
+  ]
+}

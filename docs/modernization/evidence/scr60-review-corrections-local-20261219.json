@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "block": "SCR60.REVIEW.CORRECCIONES",
+  "status": "PASS local correction and observer; current CI pending; human review pending",
+  "motor_commit": "42b0f26447eb38ee7a98efb8763faef0edc7f50a",
+  "ci_candidate": "c618c3fd4fc4c1046e5a508a935a9dd8261ad975",
+  "source_tree": "deaf07e3fc8e6cd88e68d2c29754ec4f0795b0f1",
+  "canonical_sha256": "edce3e523de53b5eb8456582a1ce586cfe052c509447d78e995715eb40d23bfb",
+  "probe_sha256": "814bfe893c81026ac164b5edde79538fe877334f73c64971fc42f5c010a24ecb",
+  "sdl_sha256": "2632e21625861a0dc106f2b1abb649e610d8be88534ba74c76a763abe5aefaa3",
+  "trace_schema": 2,
+  "fixed": "Right hold continues from fresh physical observations only after admitted original down; original token never rejuvenated",
+  "map_resolution": {
+    "user_confirmed": "Bridge over the River Pie",
+    "edition": "CD32",
+    "mission": 2,
+    "phase": 1,
+    "map": "mapm2",
+    "comparison": "Prior H4 pilot used CD32 M1P1; inspected map files match prior retail CD32 copy",
+    "future_capture": "Interactive M2P1 capture pending; actual decoder identity will be in maps.csv"
+  },
+  "tests": {
+    "selection_cases": 27500,
+    "native_right_dispatches": 180,
+    "old_expired_event_unchanged": true,
+    "native_to_temporal_start": true,
+    "window_coordinates": 544000,
+    "window_gui_lifecycle_cases": 864,
+    "event_cases": 40,
+    "python_tests": 118,
+    "timer_transitions": 184320,
+    "sanitizers": [
+      "Windows ASan input/window/buffer",
+      "Windows UBSan input",
+      "Linux ASan/UBSan input/window/buffer",
+      "Linux LSan input/buffer"
+    ],
+    "scope": "No global new sanitizer or visual acceptance claim for private observer beyond exercised paths"
+  },
+  "engine_controls": {
+    "fixture": "Existing private CD32 M1P1 replay/reference, not M2P1 or mission victory",
+    "audio": "Native Amiga audio enabled with dummy device, not audible acceptance",
+    "controls": [
+      {
+        "name": "hold-runtime-0",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "3bc03d713a3356e9316ecfd07ddd5e978fccbd3e610a5fadd45f1961907f5215"
+      },
+      {
+        "name": "hold-runtime-1",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "f2250cc7135aeaf296e5de2acaf6bcc002495b7e6ab65380a3193f2d544b3dfd"
+      },
+      {
+        "name": "hold-runtime-5",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "c4380eb7f982aac2dc3352d1a0f92ecbb3269134948b6714ca66076aafa33eb7"
+      },
+      {
+        "name": "hold-runtime-irregular",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "92a68c55c787a93a0b5fc430711ecdd384bf279a42ad7b11eae122b8d8cd8cab"
+      },
+      {
+        "name": "hold-native-v3",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "15b9135c74c24e8de51b8b373a2f6d7106c9cb7378fcbbcc7cb5923d280803ea"
+      },
+      {
+        "name": "hold-classic-v3",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "ab07d98538cf301d79c198fea50484c7de5921f05305d495c1858b95767494b1"
+      },
+      {
+        "name": "trace-runtime-v3",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "01283fda48b5a8dece5411953e250db1a0b28045092405fd71ee9cbf100875f4"
+      },
+      {
+        "name": "hold-trace-native-v4",
+        "states": 1899,
+        "status": "PASS",
+        "report_sha256": "6ba442071a29dedbb784c65aa1ab2af54cedb18671f7f5b9c2038ec4254f9217"
+      }
+    ]
+  },
+  "observer": {
+    "input_injection": false,
+    "automatic_exit": false,
+    "per_frame_file_io": false,
+    "buffer_limit_bytes": 8388608,
+    "observed": {
+      "schema": 2,
+      "records": 6724,
+      "dropped": 0,
+      "maps": 2,
+      "maps_dropped": 0,
+      "buffer_bytes": 6818848,
+      "internal_write_ns": 559600,
+      "internal_write_max_ns": 9300,
+      "files_closed_ok": true
+    },
+    "successful_presents": 987,
+    "coverage": "COMPLETE_BUFFER",
+    "loaded_maps": [
+      {
+        "ns": 735311504727100,
+        "scene": 94,
+        "edition": "Amiga_CD",
+        "map": "mapm1",
+        "decoded_map_sha256": "beaa98ceb501a08a0cb710dde361b9d7a7be16c08a411c229b15d7f18d27b13f"
+      },
+      {
+        "ns": 735311505808800,
+        "scene": 186,
+        "edition": "Amiga_CD",
+        "map": "mapm1",
+        "decoded_map_sha256": "beaa98ceb501a08a0cb710dde361b9d7a7be16c08a411c229b15d7f18d27b13f"
+      }
+    ],
+    "native_off_presentations": 1901,
+    "native_off_world_intervals": 1898,
+    "buffer_stress": {
+      "windows": {
+        "schema": 2,
+        "records": 65536,
+        "dropped": 4464,
+        "maps": 1,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818848,
+        "internal_write_ns": 20411400,
+        "internal_write_max_ns": 62100,
+        "files_closed_ok": true
+      },
+      "linux": {
+        "schema": 2,
+        "records": 65536,
+        "dropped": 4464,
+        "maps": 1,
+        "maps_dropped": 0,
+        "buffer_bytes": 6818808,
+        "internal_write_ns": 4243132,
+        "internal_write_max_ns": 49951,
+        "files_closed_ok": true
+      }
+    },
+    "limitations": [
+      "SDL return timestamps are not display scanout or click-to-photon measurements",
+      "Camera coordinates are compositor parameters, not readback proof of distinct pixels",
+      "Input rejection/reset correlation does not by itself establish causality",
+      "Buffer loss or abnormal exit leaves uncovered intervals; never infer missing samples",
+      "Diagnostic code and existing engine diagnostics add overhead; compare equal configurations",
+      "Map marker follows native resource-loader return; not proof of mission/scene acceptance",
+      "Decoded-map SHA identifies loaded memory, not the compressed map file hash",
+      "Global and per-scene distributions include user pauses; inspect lifecycle markers and the timeline"
+    ]
+  },
+  "catalog_correction": {
+    "initial_ci": "42b0f264 Linux failed catalog provenance, not green",
+    "exact_changes": [
+      "Source/Fodder.cpp SHA",
+      "Source/Fodder.hpp SHA",
+      "reachability/mode_references/6/line 527 to530"
+    ],
+    "platforms_poses_assets_equal": true,
+    "generator_check": "PASS",
+    "contract_tests": 8,
+    "h3_reference_modified": false
+  },
+  "preflight": {
+    "canonical_scroll_12": "PASS",
+    "canonical_scroll_8": "PASS",
+    "native_12": "PASS",
+    "independent_classic": "PASS",
+    "final_schema2_observer_12": "PASS",
+    "final_schema2_observer_8": "PASS",
+    "launcher_sha256": "8ed4e75dc48eee8bf32c7854c795496e90e29346bcd80aafdef658ebc83a7077",
+    "game_not_launched_by_preflight": true,
+    "execution_policy_unchanged": true
+  },
+  "copy": {
+    "staged": true,
+    "launch_ready": false,
+    "previous_v1_and_h4_pilot_untouched": true,
+    "commercial_data_and_binaries_private": true
+  },
+  "ci": {
+    "status": "PENDING",
+    "runs": [
+      50504409763,
+      50504398694,
+      50504409762,
+      50504398698,
+      50504409769
+    ]
+  },
+  "human": {
+    "scroll": "NOT ACCEPTED; reported stutter, cause still to measure",
+    "autofire": "PENDING real play after correction",
+    "audio": "PENDING",
+    "next": "Miguel captures30-60s M2P1 using LOG launcher, exits normally; assistant analyses local logs"
+  },
+  "guarantees": {
+    "master_untouched": true,
+    "pr": 1,
+    "draft": true,
+    "merged": false,
+    "subagents": false,
+    "model_change": false,
+    "new_art": false,
+    "phase_b": false,
+    "native_16_9": false
+  }
+}

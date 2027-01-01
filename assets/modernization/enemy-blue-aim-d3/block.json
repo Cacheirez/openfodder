@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.AIM.D3",
+  "family": "prone",
+  "sheet": 19,
+  "poses": [
+    {
+      "sheet": 19,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-13-f0/manifest.json"
+    },
+    {
+      "sheet": 85,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-prone-55-f0/manifest.json"
+    }
+  ]
+}

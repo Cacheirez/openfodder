@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.SLIDE.D6",
+  "family": "pose",
+  "sheet": 164,
+  "poses": [
+    {
+      "sheet": 164,
+      "frame": 6,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a4-f6/manifest.json"
+    },
+    {
+      "sheet": 167,
+      "frame": 6,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-a7-f6/manifest.json"
+    }
+  ]
+}

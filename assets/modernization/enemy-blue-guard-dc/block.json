@@ -1,0 +1,12 @@
+{
+  "block": "E3.BLUE.GUARD.DC",
+  "family": "pose",
+  "sheet": 220,
+  "poses": [
+    {
+      "sheet": 220,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-dc-f0/manifest.json"
+    }
+  ]
+}

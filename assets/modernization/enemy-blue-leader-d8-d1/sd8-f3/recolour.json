@@ -1,0 +1,17 @@
+{
+  "changed_pixels": 267761,
+  "mask_sha256": "abd38ba62906d3351331bce62939cdae7136f4fd9fbb35fe306ace0be817dfd7",
+  "alpha_sha256": "4f209d3cc1bcb4bc6bc805b023637341bab271a5e64857ef0cfb81157f92a378",
+  "alpha_identical": true,
+  "protected_identical": true,
+  "outside_mask_identical": true,
+  "source": "assets/modernization/demo-a1-enemy-v2-pose-d8-f3/source.png",
+  "original_sha256": "7d557e78ece0179e149ed26c38ec0be66736042e958053653a8bbb7b49331e54",
+  "revised_sha256": "5ef94825865586192fe9c88629bfe37ebf0235272fc2f0cf6f32f1ba28118ae7",
+  "size": [
+    948,
+    1660
+  ],
+  "config_sha256": "352e5c37e622c8312212e7c63382f6f2cc3bd10e225966698960e0accfd11921",
+  "status": "Exact pixel invariants PASS; internal visual inspection required"
+}

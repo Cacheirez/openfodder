@@ -1,0 +1,75 @@
+{
+  "actor": "player",
+  "direction": 4,
+  "preserve_previous_head_centre": true,
+  "target": "Miguel approved enemyD2 helmet width at native scale",
+  "frames": [
+    {
+      "frame": 0,
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f0/manifest.json",
+      "source_sha256": "a7a353bb4c6805ccc10aea9b90515ce1c656b34d2b09bf872a2544b58cb1af95",
+      "helmet_source_bbox": [
+        434,
+        341,
+        811,
+        659
+      ],
+      "body_colour_bbox": [
+        463,
+        389,
+        937,
+        843
+      ],
+      "water_anchor_baseline": 14,
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.014289009341483106,
+      "crop": [
+        171,
+        280,
+        1081,
+        980
+      ],
+      "placement": [
+        1,
+        4,
+        13,
+        10
+      ],
+      "actual_helmet_width": 5.385714285714286
+    },
+    {
+      "frame": 1,
+      "original_manifest": "assets/modernization/demo-a1-player-pose-1c-f1/manifest.json",
+      "source_sha256": "556d677461e4fade0a88089bdeffff307e66008191b2270e2c1c65187a24f4ed",
+      "helmet_source_bbox": [
+        436,
+        338,
+        814,
+        659
+      ],
+      "body_colour_bbox": [
+        465,
+        381,
+        849,
+        838
+      ],
+      "water_anchor_baseline": 14,
+      "target_helmet_width": 5.386956521739131,
+      "scale": 0.0142512077294686,
+      "crop": [
+        169,
+        278,
+        1081,
+        980
+      ],
+      "placement": [
+        1,
+        4,
+        13,
+        10
+      ],
+      "actual_helmet_width": 5.3881578947368425
+    }
+  ],
+  "private_candidate": "C:/Users/migue/.codex/visualizations/2026/11/19/01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3/enemy-blue-review-v1/candidate"
+}

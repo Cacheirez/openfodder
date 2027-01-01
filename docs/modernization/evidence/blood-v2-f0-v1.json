@@ -1,0 +1,84 @@
+{
+  "status": "PASS technical F0 export/composition only; Miguel artistic review pending",
+  "sample": "assets/modernization/blood-v2-f0-v1",
+  "runtime_source_unchanged": true,
+  "validated_runtime_commit": "60680918",
+  "source_sha256": "057c73f79d099eafe6e1f4c9d9186d8ff0f4a6eb0fd0d090a15538551b80c583",
+  "master_alpha_unchanged": true,
+  "native_logical_size": [
+    16,
+    6
+  ],
+  "old_native_paint_box": [
+    3,
+    4,
+    7,
+    6
+  ],
+  "revised_hd_paint_box": {
+    "x": 3,
+    "y": 0,
+    "width": 12,
+    "height": 6
+  },
+  "checks": {
+    "win-8": {
+      "sha256": "c446b708c8d1feedaea0926f1cf44f44bc261e538b866f5f3588dd4ba22495e6",
+      "summary": "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-v2-f0-sample-v1\\validator-8-win.log"
+    },
+    "win-12": {
+      "sha256": "f3c17b60f27e643e543d2e3e5953555b92a6e76e8a1d1c9502182c285bb6f706",
+      "summary": "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-v2-f0-sample-v1\\validator-12-win.log"
+    },
+    "linux-8": {
+      "sha256": "45e7823336a5e21f2439f2401a4071f07e6eddc7a0d9c08d90ebe15d0b3627da",
+      "summary": "PASS blood candidate: density=8 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-v2-f0-sample-v1\\validator-8-linux.log"
+    },
+    "linux-12": {
+      "sha256": "3dc3a49569c52cd8233a1c46ba6051e19c844c7cf1cee3862d529202d6d7b7aa",
+      "summary": "PASS blood candidate: density=12 slots=8 ordered_compositions=56; native banks, authored assets, height/crop/edges and two effects",
+      "log": "C:\\Users\\migue\\.codex\\visualizations\\2026\\11\\19\\01a1f3ca-14cf-76a1-a9ab-bf2ff6bf17c3\\blood-v2-f0-sample-v1\\validator-12-linux.log"
+    }
+  },
+  "paint_area": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        0,
+        120,
+        48
+      ],
+      "alpha_area": 24.116
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        0,
+        180,
+        72
+      ],
+      "alpha_area": 24.121
+    }
+  ],
+  "scope": "type23 sheet96 frame0 only; original pilot and all launchers unchanged",
+  "technical_fixtures": "Private mixtures F0V2/F1..3V1 for composition tests only; not a gameplay candidate",
+  "pending": [
+    "Miguel intensity/shape review",
+    "F1..3 and four-frame coherence after reference approval",
+    "fresh gameplay candidate after complete four-frame qualification"
+  ],
+  "impact_status": "type6 sheet96 F0..3 confirmed classic; no runtime dispatch or impacts changed"
+}

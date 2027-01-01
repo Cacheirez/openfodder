@@ -1,0 +1,45 @@
+{
+  "status": "PASS focused asset export; visual review pending",
+  "checks": [
+    {
+      "density": 8,
+      "size": [
+        128,
+        48
+      ],
+      "bbox": [
+        24,
+        32,
+        56,
+        48
+      ],
+      "sha256": "c7453a7b6777fbca19c1f46f929f20ba8965fd2205f60442367a5a00fac3b042",
+      "bytes": 24576
+    },
+    {
+      "density": 12,
+      "size": [
+        192,
+        72
+      ],
+      "bbox": [
+        36,
+        48,
+        84,
+        72
+      ],
+      "sha256": "c2fd9a13b6c00688373a827fda129011bc1c9a593c01e1a0b7b5051f1dbf1cbb",
+      "bytes": 55296
+    }
+  ],
+  "master_unchanged": true,
+  "source_changed": false,
+  "runtime_integrated": false,
+  "pending": [
+    "Miguel F0 visual review",
+    "F1..3 artwork",
+    "finite resolver integration",
+    "H3/Windows/Linux/sanitizers after runtime changes",
+    "CD32 gameplay review"
+  ]
+}

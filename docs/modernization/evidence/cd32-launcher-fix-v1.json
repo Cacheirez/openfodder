@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "task": "CD32.M1P1.PILOT.REVIEW.LAUNCHFIX",
+  "status": "PASS launch correction and real hybrid window observed; Miguel gameplay review PENDING",
+  "head_before": "f1a6e4bb",
+  "source_tree": "1b046ef253dd2032e1f01b0ec63a4043d764935c",
+  "cause": "CMD froze a versioned internal Codex PowerShell path discovered through PATH; that executable no longer exists after app update",
+  "secondary_issue": "Windows PowerShell launched via CMD inherited PowerShell 7/Codex module paths; Get-FileHash could not autoload. CMD now isolates built-in Windows module lookup with setlocal, without changing user/global module paths or execution policy.",
+  "fix": [
+    "Use built-in Windows PowerShell through SystemRoot, not a versioned Codex dependency",
+    "Isolate built-in Windows module lookup for this batch process",
+    "Propagate nonzero PowerShell status through CMD pause",
+    "Cache child process handle and refresh before reading ExitCode; explicitly record unknown instead of an empty/success code"
+  ],
+  "checks": {
+    "windows_powershell": "5.1.26100.10248",
+    "execution_policy": "RemoteSigned, unchanged",
+    "hybrid_cmd_preflight": "PASS",
+    "classic_cmd_preflight": "PASS",
+    "silent_child_exit_7": "PASS",
+    "cmd_nonzero_exit_7": "PASS",
+    "real_hybrid_window": "Observed by native window inventory: Open Fodder, mission 1/phase 1; user confirmed accidentally closing it",
+    "real_classic_window": "Not opened in this check; shared CMD and classic preflight passed",
+    "screenshot": "Not captured: user closed window before state capture"
+  },
+  "real_session_summary": {
+    "attempts": 880,
+    "outcomes": {
+      "no-body": 1,
+      "published": 879
+    },
+    "published_command_presentations": 4395,
+    "unresolved_commands": 0
+  },
+  "user_feedback": "Miguel accidentally closed the window opened during the check. No further launch after that message. Not visual/gameplay acceptance.",
+  "previous_exit_record": "The first real session left an empty ExitCode record under Windows PowerShell. Retained as original evidence; handle/exit fix verified with a silent known-exit process, without reopening game.",
+  "current_launchers_sha256": {
+    "PROBAR_CD32_M1P1.cmd": "04a987bc75ee98adf630afd307d0ce2428840e7d7fd2d3254a70243238ea1d1c",
+    "PROBAR_CD32_M1P1_CLASICO.cmd": "fb2ffaad30e6120f64303ea166152631cf49d6cb996d3a98a494fd63a5a496e1",
+    "Probar-CD32-M1P1.ps1": "0690e2ccd55450cf52d7998cdb044fa82ad715ce1276e54fd8e09a394e37cf55"
+  },
+  "unchanged": [
+    "Game executable and SDL DLL",
+    "Source/CMake/workflows",
+    "Native/commercial data and art",
+    "H3 references and original installations",
+    "Existing candidate and qualification results"
+  ],
+  "private_recovery": "Original CMD and PS1 preserved in permanent environment directory; real session logs preserved in private review sessions",
+  "next_task": "CD32.M1P1.PILOT.REVIEW remains pending Miguel. No terrain HD before that gate."
+}

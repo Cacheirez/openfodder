@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "PASS census/provenance checks; HD eligibility NOT approved by this audit",
+  "scope": "Stable-palette commands retained before early resolver rejection; replay coverage, not all campaign possibilities",
+  "metadata": 229,
+  "observations": {
+    "resource_not_admitted": 229,
+    "pose_signature_not_catalogued": 226,
+    "role_1": 61,
+    "role_0": 97,
+    "role_2": 63,
+    "pose_signature_known": 3,
+    "role_4": 6,
+    "role_3": 2
+  },
+  "banks": [
+    {
+      "sha256": "3e0bf6247b71ccbbf9ab4a48104a8d680db60b1ff001227a624a39f99166e7c9",
+      "bytes": 53760,
+      "format": 1,
+      "segment": 0,
+      "layout_height": 336,
+      "catalogs": {
+        "player_catalog": {
+          "slots": 163,
+          "new_signature": 158,
+          "changed_mask": 137,
+          "same_mask": 26,
+          "signature_known": 5,
+          "no_write": 5,
+          "comparison_examples": [
+            {
+              "type": 0,
+              "sheet": 0,
+              "frame": 0,
+              "changed_pixels": 77,
+              "changed_mask_pixels": 6,
+              "total_pixels": 224
+            },
+            {
+              "type": 0,
+              "sheet": 0,
+              "frame": 1,
+              "changed_pixels": 77,
+              "changed_mask_pixels": 4,
+              "total_pixels": 224
+            },
+            {
+              "type": 0,
+              "sheet": 0,
+              "frame": 2,
+              "changed_pixels": 73,
+              "changed_mask_pixels": 6,
+              "total_pixels": 224
+            },
+            {
+              "type": 0,
+              "sheet": 1,
+              "frame": 0,
+              "changed_pixels": 83,
+              "changed_mask_pixels": 11,
+              "total_pixels": 224
+            },
+            {
+              "type": 0,
+              "sheet": 1,
+              "frame": 1,
+              "changed_pixels": 81,
+              "changed_mask_pixels": 6,
+              "total_pixels": 224
+            },
+            {
+              "type": 0,
+              "sheet": 1,
+              "frame": 2,
+              "changed_pixels": 85,
+              "changed_mask_pixels": 7,
+              "total_pixels": 224
+            }
+          ]
+        },
+        "enemy_catalog": {
+          "slots": 328,
+          "new_signature": 276,
+          "changed_mask": 241,
+          "same_mask": 87,
+          "signature_known": 52,
+          "no_write": 52,
+          "comparison_examples": [
+            {
+              "type": 5,
+              "sheet": 16,
+              "frame": 0,
+              "changed_pixels": 64,
+              "changed_mask_pixels": 5,
+              "total_pixels": 224
+            },
+            {
+              "type": 5,
+              "sheet": 17,
+              "frame": 0,
+              "changed_pixels": 68,
+              "changed_mask_pixels": 4,
+              "total_pixels": 224
+            },
+            {
+              "type": 5,
+              "sheet": 18,
+              "frame": 0,
+              "changed_pixels": 64,
+              "changed_mask_pixels": 0,
+              "total_pixels": 224
+            },
+            {
+              "type": 5,
+              "sheet": 19,
+              "frame": 0,
+              "changed_pixels": 66,
+              "changed_mask_pixels": 0,
+              "total_pixels": 224
+            },
+            {
+              "type": 5,
+              "sheet": 20,
+              "frame": 0,
+              "changed_pixels": 59,
+              "changed_mask_pixels": 2,
+              "total_pixels": 224
+            },
+            {
+              "type": 5,
+              "sheet": 21,
+              "frame": 0,
+              "changed_pixels": 67,
+              "changed_mask_pixels": 0,
+              "total_pixels": 224
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sha256": "8e20d6f4c1135341a8215fa7fbcb0709ab9a614d4673bd51033ea4d905f62476",
+      "bytes": 40960,
+      "format": 1,
+      "segment": 1,
+      "layout_height": 256,
+      "catalogs": {
+        "player_catalog": {
+          "slots": 7,
+          "signature_known": 3,
+          "no_write": 3,
+          "new_signature": 4,
+          "comparison_examples": []
+        },
+        "enemy_catalog": {
+          "slots": 12,
+          "signature_known": 9,
+          "no_write": 9,
+          "new_signature": 3,
+          "comparison_examples": []
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Non-identical native poses require semantic/art correspondence review before candidate extension",
+    "Unknown bank hashes and unknown pose signatures remain rejected",
+    "No Source or catalog mutation"
+  ],
+  "h3": {
+    "status": "PASS",
+    "phase": "Amiga The One M1P3",
+    "canonical_states": 1710
+  },
+  "no_write_classification_changes": 0,
+  "private_evidence": "m1p3-scene-inventory-v1 in existing private visualization workspace; native bytes excluded from Git",
+  "hashes": {
+    "diagnostic_executable": "84d5a8f05908d0d1df723ab182f52f42bd221e32f23651a1e9c7b8874ccafa23",
+    "engine_log": "f97e214bb9c687cb4f14bcd16a4885b7914d1fcdbcbafad1a93a51d46ebe2288",
+    "private_details": "7b842ffe08fd8f0a60ee1af139e685ccac6043d6ba99a95e2bce95c93096324b"
+  }
+}

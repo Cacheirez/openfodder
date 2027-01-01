@@ -1,0 +1,86 @@
+{
+  "status": "Selective approved navy correction; internal inspection required; no gameplay acceptance",
+  "pose": {
+    "type": 5,
+    "sheet": 69,
+    "frame": 1
+  },
+  "assets": [
+    {
+      "density": 8,
+      "file": "enemy-v2-walk-45-f1-8x.rgba",
+      "height": 14,
+      "id": "enemy-v2-walk-45-f1-8x",
+      "sha256": "d3002cdef9b83a6edb33f9b9ea38cb3ea25baec302bf6d74e6ca33640441e5b8",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "enemy-v2-walk-45-f1-12x.rgba",
+      "height": 14,
+      "id": "enemy-v2-walk-45-f1-12x",
+      "sha256": "bbbcdf2e5c344f1a7f5d6dc49acb904e55d8c7cdb91d1c1c6556480d575b75ff",
+      "width": 16
+    }
+  ],
+  "bindings": [],
+  "source": {
+    "file": "../source.png",
+    "size": [
+      1005,
+      1565
+    ],
+    "mode": "RGBA",
+    "sha256": "55ac10ac3052d2248c56ca89e7aa8a2b4e88e7e7727faaeb6c4d619a36213a45",
+    "generator": "Authorized deterministic selective navy mask; original master retained"
+  },
+  "export": {
+    "builder": "existing build_soldier_batch.cpp + build_ordered_soldier_asset.cpp",
+    "crop": [
+      102,
+      60,
+      904,
+      1487
+    ],
+    "placement": {
+      "x": 3,
+      "y": 0,
+      "width": 9,
+      "height": 14
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signature": "ce9e2ca778988809cff7f481004500dc1d294f88dc6f784fbe7771c457449aaf",
+        "bbox": [
+          3,
+          0,
+          12,
+          14
+        ]
+      },
+      {
+        "format": 1,
+        "native_signature": "ce9e2ca778988809cff7f481004500dc1d294f88dc6f784fbe7771c457449aaf",
+        "bbox": [
+          3,
+          0,
+          12,
+          14
+        ]
+      }
+    ],
+    "ground_shadow": "none; preserve independent native commands"
+  },
+  "enemy_identity": 2,
+  "identity_master_sha256": "4ab63283d6e83d74128145ad08326e0726ab0d3aa437a5718dce3b5c2044d380",
+  "uniform_revision": {
+    "original_manifest": "assets/modernization/demo-a1-enemy-v2-walk-45-f1/manifest.json",
+    "original_source_sha256": "652190ff5c46efb338a2ad010fdfd1f47ff7e5517764a7a1a3a7d906b2334bd9",
+    "method": "Approved selective navy mask"
+  }
+}

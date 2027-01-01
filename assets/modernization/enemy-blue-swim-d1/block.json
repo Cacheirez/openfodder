@@ -1,0 +1,17 @@
+{
+  "block": "E3.BLUE.SWIM.D1",
+  "family": "pose",
+  "sheet": 91,
+  "poses": [
+    {
+      "sheet": 91,
+      "frame": 0,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-5b-f0/manifest.json"
+    },
+    {
+      "sheet": 91,
+      "frame": 1,
+      "original": "assets/modernization/demo-a1-enemy-v2-pose-5b-f1/manifest.json"
+    }
+  ]
+}

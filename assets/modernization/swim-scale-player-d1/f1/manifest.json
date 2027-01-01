@@ -1,0 +1,123 @@
+{
+  "assets": [
+    {
+      "density": 8,
+      "file": "player-swim-19-f1-8x.rgba",
+      "height": 14,
+      "id": "player-swim-19-f1-8x",
+      "sha256": "2f006f9ac630a9282aa6df62460684e1559e413b042bc062e42e6cc595f722c5",
+      "width": 16
+    },
+    {
+      "density": 12,
+      "file": "player-swim-19-f1-12x.rgba",
+      "height": 14,
+      "id": "player-swim-19-f1-12x",
+      "sha256": "a291ef04ea37b7a6bfe8b8be63abecee11fd47fbef23f4558d2138e8a6f6f3ce",
+      "width": 16
+    }
+  ],
+  "bindings": [
+    {
+      "key": "b1640a60f56c1ab4f292ac6b58bdba69bb639a3087797e589c878260b28ad2a1",
+      "decision": "replace-art",
+      "assets": {
+        "8": "player-swim-19-f1-8x",
+        "12": "player-swim-19-f1-12x"
+      }
+    }
+  ],
+  "pose": {
+    "type": 0,
+    "sheet": 25,
+    "frame": 1
+  },
+  "source": {
+    "file": "../../demo-a1-player-swim-19-f1/source.png",
+    "size": [
+      1341,
+      1173
+    ],
+    "mode": "RGBA",
+    "sha256": "1931c37e935489a0d32e6de4374d0fbc360e3fe197db63f66d58261a8d22f677",
+    "generator": "Original legacy master preserved"
+  },
+  "export": {
+    "builder": "Existing C++ builders; byte-exact old8x/12x re-export verified",
+    "crop": [
+      87,
+      324,
+      1046,
+      872
+    ],
+    "placement": {
+      "x": 1,
+      "y": 5,
+      "width": 14,
+      "height": 8
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signatures": [
+          "6af5a2e988e2df140ccc386830441cd62044061a284a7f8b049874a04f376607"
+        ]
+      },
+      {
+        "format": 1,
+        "native_signatures": [
+          "6af5a2e988e2df140ccc386830441cd62044061a284a7f8b049874a04f376607"
+        ]
+      }
+    ]
+  },
+  "previous_art_export": {
+    "builder": "Existing C++ builders; byte-exact old8x/12x re-export verified",
+    "crop": [
+      87,
+      358,
+      1216,
+      838
+    ],
+    "placement": {
+      "x": 1,
+      "y": 3,
+      "width": 14,
+      "height": 10
+    },
+    "logical_size": [
+      16,
+      14
+    ],
+    "native": [
+      {
+        "format": 0,
+        "native_signatures": [
+          "6af5a2e988e2df140ccc386830441cd62044061a284a7f8b049874a04f376607"
+        ]
+      },
+      {
+        "format": 1,
+        "native_signatures": [
+          "6af5a2e988e2df140ccc386830441cd62044061a284a7f8b049874a04f376607"
+        ]
+      }
+    ]
+  },
+  "scale_correction": {
+    "original_manifest": "assets/modernization/demo-a1-player-swim-19-f1/manifest.json",
+    "original_source_sha256": "1931c37e935489a0d32e6de4374d0fbc360e3fe197db63f66d58261a8d22f677",
+    "native_canvas_unchanged": [
+      16,
+      14
+    ],
+    "purpose": "Match validated walking anatomy; avoid fitting body to long wave tail",
+    "derivative_alpha": "Intentionally changes with art framing/scale; source alpha/RGB and native signatures unchanged",
+    "acceptance": "Internal prototype; Miguel visual review required"
+  },
+  "status": "Swimming scale prototype, native contract preserved; not activated in a candidate"
+}

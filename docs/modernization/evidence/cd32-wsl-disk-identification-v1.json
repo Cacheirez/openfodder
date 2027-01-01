@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "task": "CD32.M1P1.PILOT.CONTRACT",
+  "status": "BLOCKED environment; available VHDX identified as Ubuntu",
+  "head_before": "b21e2d4a",
+  "user_report": "No recoverable copy of openfodder-d3-crops or win23 found; original parent folder also missing",
+  "identified_disk": {
+    "bytes": 3353346048,
+    "distribution": "Ubuntu",
+    "version": 2,
+    "source": "Read-only HKCU/Software/Microsoft/Windows/CurrentVersion/Lxss association",
+    "path_record": "Private local record, omitted from Git"
+  },
+  "missing_distribution": {
+    "name": "OpenFodderD3",
+    "registered": true,
+    "version": 2,
+    "disk_exists": false,
+    "registered_disk": "Historical OpenFodderD3 linux-wsl/ext4.vhdx, absent"
+  },
+  "operations": {
+    "registry_read": true,
+    "vhd_mounted": false,
+    "distribution_started": false,
+    "registry_changed": false,
+    "distribution_unregistered": false,
+    "software_installed": false,
+    "tests_repeated": false
+  },
+  "access_note": "Initial restricted registry query denied; approved read-only query succeeded. No disk repair or WSL registration action performed.",
+  "proposal": {
+    "status": "REQUIRES APPROVAL for new test infrastructure only; existing CD32 pilot scope remains authorized",
+    "action": "Prepare a minimal replacement Linux test environment in existing Ubuntu, reusing available Windows tools, and qualify required sanitizers with explicit versions/results",
+    "requirements": [
+      "C++ compiler and build tools",
+      "Required SDL3 dependency",
+      "ASan/UBSan/LSan where required",
+      "Current CD32 candidate tests with explicit nonzero samples"
+    ],
+    "principle": "A reproducible, validated replacement is sufficient; exact recovery of former folder names or LLVM23 is not itself a product guarantee",
+    "stop_condition": "No toolchain download/rebuild or WSL registration changes until infrastructure decision",
+    "persistent_storage": "Choose permanent local development root with Miguel, outside checkout, visualizations and temporary directories; keep machine configuration private"
+  },
+  "recovery": "Preserve private census folders and published commits 500e2483/b21e2d4a; next remains bounded candidate contract after environment decision",
+  "upstream_supervision": "b45ace9888b459c7e7d3e35f384938bf84dbe580"
+}
