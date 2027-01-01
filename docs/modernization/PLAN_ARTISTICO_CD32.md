@@ -4,7 +4,7 @@
 
 ## Qué queremos ver primero
 
-Una escena completa y legible a escala de juego. Mantener el 16:9 aceptado (400×225, HUD de 48, mundo de 352, laterales de observación) y el estilo C01 de pintado moderado. Los protagonistas y la infantería enemiga tipo 5 aceptados en M2P1 fijan la escala, el contraste y la cantidad de detalle. Conservar su presentación y sus sombras. No extrapolar su aceptación a otras fases.
+Una escena completa y legible a escala de juego. Mantener el estilo C01 de pintado moderado. En el modo original panorámico (400×225), reservar 48 columnas al HUD y mantener legible todo el mundo interactivo de 352 columnas. Solo el piloto .3 limita los laterales a observación. En M1 conservar la vista compacta centrada, sin arte ni interacción en las bandas negras. Los protagonistas y la infantería enemiga tipo 5 aceptados en M2P1 fijan la escala, el contraste y la cantidad de detalle. Conservar su presentación y sus sombras. No extrapolar su aceptación a otras fases.
 
 **Primera revisión propuesta · M2P1, selva.** Componer una vista real que reúna suelo, vegetación baja y alta, un arbusto y un árbol, con tropas delante y detrás cuando la escena lo permita. El censo registra tres arbustos, cinco árboles y un ave de tipo 67 en el mapa. Buscar el encuadre en los datos privados sin mover objetos. Si hace falta, usar dos vistas de la misma fase. Comparar encuadre original y propuesta con cámara idéntica, una vista del juego completo y un recorte al tamaño de lectura. Comprobar también en movimiento. Miguel decide si se distinguen aliados, rivales, obstáculos y destinos sin esfuerzo.
 
